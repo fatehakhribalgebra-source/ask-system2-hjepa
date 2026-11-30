@@ -110,8 +110,7 @@ window.MathJax = { tex:{ inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']]
     <li><strong>Dreams become Dirichlet prior mass, never counts.</strong> Your rule R1 ("plan only on seen evidence") is then just Bayes' rule. An unconfirmed edge looks informative (high novelty) and unreliable (low expected‑log reach) at the same time.</li>
     <li><strong>Sleep is Bayesian model reduction.</strong> "Is this a wall?", "are these one place?", "is this a new world?" become hypotheses. Awake, the agent picks the moves that best tell them apart (active reasoning).</li>
     <li><strong>Action is control as inference.</strong> The reflex minimises a precision-weighted error to the predicted place, using that place's own covariance as the precision.</li>
-    <li><strong>Give every H‑JEPA level its own RGM</strong> (<a href="#tower">section 11</a>). Each level has places on its own \(z_\ell\). The levels are linked by the RGM's renormalisation: up go place sequences, down go first places and move pairs, and goals pass down as preferences. Chen's identity is the prior on how moves compose.</li>
-    <li><strong>Upper actions become RGM paths</strong> (<a href="#paths">section 12</a>). From level 2 up, an action is a discrete label for an episode of the level below. A path library learned from experience defines the labels. Level 1 keeps H‑JEPA's torque actions unchanged.</li>
+    <li><strong>Replace H‑JEPA by a pyramid of blocks</strong> (<a href="#tower">section 11</a>). A block is one flat JEPA plus one active‑inference agent. Each block above sees what the JEPA below encoded, and acts only by giving the block below a goal: one of its places.</li>
   </ol>
 </section>
 
@@ -579,482 +578,169 @@ sleep (when due): BMR over {walls, compositions}; merge evidence for clones;
 </div>
 
 <!-- ============================================================ 11 -->
-<h2 id="tower"><span class="n">11</span>An RGM for every H‑JEPA level</h2>
+<h2 id="tower"><span class="n">11</span>A pyramid of JEPA + active‑inference blocks</h2>
 <div class="col">
-<p>Sections 2–9 put one RGM on \(z_3\) and leave levels 1 and 2 to the continuous reflex. H‑JEPA, though, already has a coarse‑graining at every level. Each level has its own encoder \(E_\ell\), its own latent \(z_\ell\) and its own composed action. So each level can carry its own discrete RGM: places on \(z_\ell\), moves from level‑ℓ log‑signatures, and Dirichlet landing counts. The levels are then linked the way the RGM paper links its scales. This section is a proposal. The level‑1 tick of about 5 env steps follows from stride 2 at levels 2 and 3 (<code>DESIGN_ACTION_BUNDLE.md</code>) and a level‑3 tick of 20 env steps.</p>
+<p>H‑JEPA is replaced by a <strong>single‑level JEPA</strong>: one encoder, one predictor, actions that are torque blocks. Paired with one active‑inference agent, it forms a <strong>block</strong>. The agent can be a one‑level RGM, a pymdp agent, or the full \(G\) of sections 2–9. Sections 2–9 now describe the agent inside one block, with the flat JEPA in place of H‑JEPA.</p>
+<p>The hierarchy is built by stacking the same block. Each block above <em>sees what the JEPA below encoded</em>, a window of its latents \(z_{\ell-1}\). It acts only by giving the block below a goal. This is the setup of the best run so far (paper‑style RGM, 13/13, 13/13, 11/13), turned into a unit that repeats. All the papers it draws on are single‑level JEPAs (Slow SVReg, AdaJEPA, JEPA‑TTT, OpTTA, counterfactual world models), so each drops into a block without retrofitting.</p>
 </div>
 
 <figure>
 <div class="frame">
-<svg viewBox="0 0 760 530" role="img" aria-label="Two towers side by side. Left: H-JEPA encoders E1 to E3 produce latents z1 to z3 at ticks of about 5, 10 and 20 env steps. Right: one RGM per level, each with its own places and moves. Each z feeds its RGM through a Gaussian likelihood. Between RGM levels, place sequences go up and first places, move pairs and goals go down. RGM level 1 sends a target place to the reflex, which sends torques to the world.">
+<svg viewBox="0 0 760 400" role="img" aria-label="One block. A goal from above enters the agent as a preference. The JEPA encoder turns the observation from below into z, which goes to the agent and up to the block above. The agent infers its place, chooses the next place by expected free energy and hands that place's mean and covariance to the JEPA planner. The planner, using the predictor, picks the action for below: torques, or a goal for the block below.">
   <defs>
-    <marker id="t-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
-    <marker id="t-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
+    <marker id="b-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+    <marker id="b-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
+    <marker id="b-ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--prior)"/></marker>
   </defs>
-  <text x="150" y="14" text-anchor="middle" class="sub">H‑JEPA (continuous, frozen or slow)</text>
-  <text x="585" y="14" text-anchor="middle" class="sub">RGM tower (discrete, counts)</text>
+  <rect x="60" y="20" width="280" height="42" rx="6" class="box" style="stroke:var(--prior)"/>
+  <text x="76" y="46" class="t-pri">Goal from above → preference C</text>
+  <rect x="420" y="20" width="280" height="42" rx="6" class="box" style="stroke:var(--accent)"/>
+  <text x="436" y="46" class="t-acc">Up: z, what this JEPA encoded</text>
 
-  <!-- left: H-JEPA -->
-  <rect x="40" y="100" width="220" height="70" rx="6" class="box2"/>
-  <text x="56" y="126">E₃ → z₃</text><text x="56" y="148" class="sub">20 env steps · stride 2</text>
-  <rect x="40" y="220" width="220" height="70" rx="6" class="box2"/>
-  <text x="56" y="246">E₂ → z₂</text><text x="56" y="268" class="sub">≈ 10 env steps · stride 2</text>
-  <rect x="40" y="340" width="220" height="70" rx="6" class="box2"/>
-  <text x="56" y="366">E₁ → z₁</text><text x="56" y="388" class="sub">≈ 5 env steps · torque blocks</text>
-  <rect x="40" y="460" width="220" height="50" rx="6" class="box2"/>
-  <text x="56" y="490">World (AntMaze, Push‑T, …)</text>
-  <line x1="150" y1="460" x2="150" y2="412" class="ln" marker-end="url(#t-ah)"/><text x="158" y="440" class="lab">pixels</text>
-  <line x1="150" y1="340" x2="150" y2="292" class="ln" marker-end="url(#t-ah)"/><text x="158" y="320" class="lab">z₁ windows</text>
-  <line x1="150" y1="220" x2="150" y2="172" class="ln" marker-end="url(#t-ah)"/><text x="158" y="200" class="lab">z₂ windows</text>
+  <rect x="40" y="80" width="680" height="240" rx="10" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
+  <text x="56" y="98" class="sub">One block</text>
 
-  <!-- right: RGM tower -->
-  <rect x="440" y="24" width="290" height="50" rx="6" class="box"/>
-  <text x="456" y="46">Routes r</text><text x="456" y="64" class="sub">frequent level‑3 place sequences</text>
-  <rect x="440" y="100" width="290" height="70" rx="6" class="box"/>
-  <text x="456" y="124">RGM 3 · places s³ · moves k³</text>
-  <text x="456" y="144" class="sub">A³ on z₃ · B³: Dir per (s³, k³)</text>
-  <text x="456" y="161" class="sub">the map of sections 2–9</text>
-  <rect x="440" y="220" width="290" height="70" rx="6" class="box"/>
-  <text x="456" y="244">RGM 2 · places s² · moves k²</text>
-  <text x="456" y="264" class="sub">A² on z₂ · B² · linked up by D³, E³</text>
-  <text x="456" y="281" class="sub">plans H = 2 inside one level‑3 tick</text>
-  <rect x="440" y="340" width="290" height="70" rx="6" class="box"/>
-  <text x="456" y="364">RGM 1 · places s¹ · moves k¹</text>
-  <text x="456" y="384" class="sub">A¹ on z₁ · B¹ · linked up by D², E²</text>
-  <text x="456" y="401" class="sub">plans H = 2 inside one level‑2 tick</text>
-  <rect x="440" y="460" width="290" height="50" rx="6" class="box2"/>
-  <text x="456" y="482">Reflex: Mahalanobis to μ¹ₛ′</text>
-  <text x="456" y="500" class="sub">precision from Σ¹ₛ′ (section 7)</text>
+  <rect x="60" y="108" width="280" height="52" rx="6" class="box"/><text x="76" y="130">AIF: where am I, Q(s)</text><text x="76" y="149" class="sub">Gaussian places on z</text>
+  <rect x="60" y="176" width="280" height="52" rx="6" class="box"/><text x="76" y="198">AIF: choose by G</text><text x="76" y="217" class="sub">next place, explore, or hand over</text>
+  <rect x="60" y="244" width="280" height="52" rx="6" class="box"/><text x="76" y="266">Target: μ, Σ of the next place</text><text x="76" y="285" class="sub">handed to the planner</text>
 
-  <!-- evidence across -->
-  <line x1="262" y1="135" x2="438" y2="135" class="ln-acc" marker-end="url(#t-aha)"/><text x="350" y="127" text-anchor="middle" class="lab t-acc">A³: 𝒩(z₃; μ³, Σ³)</text>
-  <line x1="262" y1="255" x2="438" y2="255" class="ln-acc" marker-end="url(#t-aha)"/><text x="350" y="247" text-anchor="middle" class="lab t-acc">A²: 𝒩(z₂; μ², Σ²)</text>
-  <line x1="262" y1="375" x2="438" y2="375" class="ln-acc" marker-end="url(#t-aha)"/><text x="350" y="367" text-anchor="middle" class="lab t-acc">A¹: 𝒩(z₁; μ¹, Σ¹)</text>
+  <rect x="420" y="108" width="280" height="52" rx="6" class="box2"/><text x="436" y="130">JEPA encoder: o → z</text><text x="436" y="149" class="sub">a window of the input · Slow SVReg</text>
+  <rect x="420" y="176" width="280" height="52" rx="6" class="box2"/><text x="436" y="198">JEPA predictor F(z, a)</text><text x="436" y="217" class="sub">adapted during life</text>
+  <rect x="420" y="244" width="280" height="52" rx="6" class="box2"/><text x="436" y="266">JEPA planner</text><text x="436" y="285" class="sub">the a whose prediction lands in the target</text>
 
-  <!-- up: renormalised sequences -->
-  <line x1="480" y1="100" x2="480" y2="77" class="ln-acc" marker-end="url(#t-aha)"/><text x="488" y="92" class="lab t-acc">s³ seq.</text>
-  <line x1="480" y1="220" x2="480" y2="173" class="ln-acc" marker-end="url(#t-aha)"/><text x="488" y="200" class="lab t-acc">s² sequence</text>
-  <line x1="480" y1="340" x2="480" y2="293" class="ln-acc" marker-end="url(#t-aha)"/><text x="488" y="320" class="lab t-acc">s¹ sequence</text>
-  <!-- down: D, E, goals -->
-  <line x1="690" y1="74" x2="690" y2="97" class="ln" marker-end="url(#t-ah)"/><text x="682" y="92" text-anchor="end" class="lab">D, E</text>
-  <line x1="690" y1="170" x2="690" y2="217" class="ln" marker-end="url(#t-ah)"/><text x="682" y="200" text-anchor="end" class="lab">D³, E³ · goal C̃²</text>
-  <line x1="690" y1="290" x2="690" y2="337" class="ln" marker-end="url(#t-ah)"/><text x="682" y="320" text-anchor="end" class="lab">D², E² · goal C̃¹</text>
-  <!-- to body -->
-  <line x1="585" y1="410" x2="585" y2="457" class="ln" marker-end="url(#t-ah)"/><text x="593" y="438" class="lab">target s¹′: (μ, Σ)</text>
-  <line x1="440" y1="485" x2="263" y2="485" class="ln" marker-end="url(#t-ah)"/><text x="350" y="477" text-anchor="middle" class="lab">torques</text>
+  <line x1="418" y1="134" x2="343" y2="134" class="ln-acc" marker-end="url(#b-aha)"/>
+  <line x1="200" y1="160" x2="200" y2="173" class="ln" marker-end="url(#b-ah)"/>
+  <line x1="200" y1="228" x2="200" y2="241" class="ln" marker-end="url(#b-ah)"/>
+  <line x1="340" y1="270" x2="417" y2="270" class="ln" marker-end="url(#b-ah)"/>
+  <line x1="560" y1="228" x2="560" y2="241" class="ln" marker-end="url(#b-ah)"/>
+  <line x1="560" y1="108" x2="560" y2="65" class="ln-acc" marker-end="url(#b-aha)"/>
+  <path d="M60,41 L48,41 L48,202 L57,202" class="ln-pri" style="stroke-dasharray:none" marker-end="url(#b-ahp)"/>
+
+  <rect x="60" y="344" width="640" height="40" rx="6" class="box2"/>
+  <text x="76" y="369">Below: pixels (block 1) or the block below</text>
+  <line x1="640" y1="296" x2="640" y2="341" class="ln-pri" style="stroke-dasharray:none" marker-end="url(#b-ahp)"/>
+  <text x="632" y="337" text-anchor="end" class="lab t-pri">a: torques, or a goal below</text>
+  <path d="M700,364 L732,364 L732,134 L703,134" class="ln-acc" marker-end="url(#b-aha)"/>
+  <text x="738" y="254" class="lab t-acc">o</text>
 </svg>
 </div>
-<figcaption><strong>Figure 11.1. The two towers.</strong> Each H‑JEPA latent is the observation of its own RGM (blue, across). Between RGM levels the RGM paper's two messages run as usual. Up go the place sequences of the level below, renormalised into evidence. Down go \(\mathbf D\) (the first lower place) and \(\mathbf E\) (the pair of lower moves), and with them the goal as a preference \(\tilde C\). Only level 1 talks to the body.</figcaption>
+<figcaption><strong>Figure 11.1. One block and its contract.</strong> A block takes an observation from below and a goal from above. It sends up only what its JEPA encoded, \(z\). It sends down one action: torques for block 1, or a goal for the block below. The agent decides where to be next, and the JEPA works out how to get there. The agent's places and counts stay inside the block.</figcaption>
 </figure>
 
-<h3>Time: one upper tick is two lower ticks</h3>
 <figure>
 <div class="frame">
-<svg viewBox="0 0 760 345" role="img" aria-label="A timeline of 40 env steps. Level 3 has two ticks, places P and Q. Level 2 has four ticks, places a to d. Level 1 has eight ticks, places 1 to 8. Each upper tick covers two lower ticks. D gives the first lower place and E the pair of lower moves. The upper move is the composition of the two lower moves by Chen's identity.">
+<svg viewBox="0 0 760 420" role="img" aria-label="Three identical blocks stacked on the world. Block 1 encodes pixels and acts with torques. Block 2 encodes windows of block 1's latent and acts by giving block 1 a goal, one of block 1's places. Block 3 encodes windows of block 2's latent and gives block 2 a goal. The task goal enters at the top. Encodings go up, goals go down.">
   <defs>
-    <marker id="n-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
-    <marker id="n-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
+    <marker id="y-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--prior)"/></marker>
+    <marker id="y-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
   </defs>
-  <text x="20" y="58">Level 3</text><text x="20" y="75" class="sub">20 env steps</text>
-  <text x="20" y="148">Level 2</text><text x="20" y="165" class="sub">≈ 10 env steps</text>
-  <text x="20" y="238">Level 1</text><text x="20" y="255" class="sub">≈ 5 env steps</text>
+  <rect x="300" y="14" width="160" height="34" rx="6" class="box" style="stroke:var(--prior)"/>
+  <text x="380" y="36" text-anchor="middle" class="t-pri">Task goal → C</text>
+  <line x1="380" y1="48" x2="380" y2="67" class="ln-pri" style="stroke-dasharray:none" marker-end="url(#y-ah)"/>
 
-  <!-- covers L3 -> L2 -->
-  <polygon points="150,84 386,84 416,130 122,130" class="cover"/>
-  <polygon points="450,84 686,84 716,130 422,130" class="cover"/>
-  <!-- covers L2 -> L1 -->
-  <polygon points="140,174 246,174 266,220 122,220" class="cover"/>
-  <polygon points="290,174 396,174 416,220 272,220" class="cover"/>
-  <polygon points="440,174 546,174 566,220 422,220" class="cover"/>
-  <polygon points="590,174 696,174 716,220 572,220" class="cover"/>
+  <rect x="230" y="70" width="300" height="60" rx="6" class="box"/>
+  <text x="380" y="95" text-anchor="middle">Block 3 · JEPA₃ + AIF₃</text>
+  <text x="380" y="116" text-anchor="middle" class="sub">encodes windows of z₂ · slowest</text>
+  <rect x="150" y="170" width="460" height="60" rx="6" class="box"/>
+  <text x="380" y="195" text-anchor="middle">Block 2 · JEPA₂ + AIF₂</text>
+  <text x="380" y="216" text-anchor="middle" class="sub">encodes windows of z₁ · acts by giving block 1 a goal</text>
+  <rect x="70" y="270" width="620" height="60" rx="6" class="box2"/>
+  <text x="380" y="295" text-anchor="middle">Block 1 · JEPA₁ + AIF₁</text>
+  <text x="380" y="316" text-anchor="middle" class="sub">encodes pixels · acts with torques · fastest</text>
+  <rect x="40" y="370" width="680" height="36" rx="6" class="box2"/>
+  <text x="380" y="393" text-anchor="middle">World</text>
 
-  <!-- L3 cells -->
-  <rect x="122" y="40" width="296" height="44" rx="5" class="box"/>
-  <text x="270" y="58" text-anchor="middle">s³ = P</text><text x="270" y="76" text-anchor="middle" class="sub">move g³₁</text>
-  <rect x="422" y="40" width="296" height="44" rx="5" class="box"/>
-  <text x="570" y="58" text-anchor="middle">s³ = Q</text><text x="570" y="76" text-anchor="middle" class="sub">move g³₂</text>
-  <!-- L2 cells -->
-  <rect x="122" y="130" width="146" height="44" rx="5" class="box"/><text x="195" y="148" text-anchor="middle">s² = a</text><text x="195" y="166" text-anchor="middle" class="sub">g²₁</text>
-  <rect x="272" y="130" width="146" height="44" rx="5" class="box"/><text x="345" y="148" text-anchor="middle">s² = b</text><text x="345" y="166" text-anchor="middle" class="sub">g²₂</text>
-  <rect x="422" y="130" width="146" height="44" rx="5" class="box"/><text x="495" y="148" text-anchor="middle">s² = c</text><text x="495" y="166" text-anchor="middle" class="sub">g²₃</text>
-  <rect x="572" y="130" width="146" height="44" rx="5" class="box"/><text x="645" y="148" text-anchor="middle">s² = d</text><text x="645" y="166" text-anchor="middle" class="sub">g²₄</text>
-  <!-- L1 cells -->
-  <g>
-  <rect x="122" y="220" width="71" height="44" rx="5" class="box"/><text x="157" y="238" text-anchor="middle">s¹ = 1</text><text x="157" y="256" text-anchor="middle" class="sub">g¹₁</text>
-  <rect x="197" y="220" width="71" height="44" rx="5" class="box"/><text x="232" y="238" text-anchor="middle">s¹ = 2</text><text x="232" y="256" text-anchor="middle" class="sub">g¹₂</text>
-  <rect x="272" y="220" width="71" height="44" rx="5" class="box"/><text x="307" y="238" text-anchor="middle">s¹ = 3</text><text x="307" y="256" text-anchor="middle" class="sub">g¹₃</text>
-  <rect x="347" y="220" width="71" height="44" rx="5" class="box"/><text x="382" y="238" text-anchor="middle">s¹ = 4</text><text x="382" y="256" text-anchor="middle" class="sub">g¹₄</text>
-  <rect x="422" y="220" width="71" height="44" rx="5" class="box"/><text x="457" y="238" text-anchor="middle">s¹ = 5</text><text x="457" y="256" text-anchor="middle" class="sub">g¹₅</text>
-  <rect x="497" y="220" width="71" height="44" rx="5" class="box"/><text x="532" y="238" text-anchor="middle">s¹ = 6</text><text x="532" y="256" text-anchor="middle" class="sub">g¹₆</text>
-  <rect x="572" y="220" width="71" height="44" rx="5" class="box"/><text x="607" y="238" text-anchor="middle">s¹ = 7</text><text x="607" y="256" text-anchor="middle" class="sub">g¹₇</text>
-  <rect x="647" y="220" width="71" height="44" rx="5" class="box"/><text x="682" y="238" text-anchor="middle">s¹ = 8</text><text x="682" y="256" text-anchor="middle" class="sub">g¹₈</text>
-  </g>
-
-  <!-- annotated block P -> (a, b) -->
-  <line x1="160" y1="86" x2="160" y2="127" class="ln" marker-end="url(#n-ah)"/>
-  <line x1="384" y1="127" x2="384" y2="88" class="ln-acc" marker-end="url(#n-aha)"/>
-  <text x="270" y="105" text-anchor="middle" class="lab">D³: P starts at a · E³: g³₁ → (g²₁, g²₂)</text>
-  <text x="270" y="121" text-anchor="middle" class="lab t-acc">up: the pair (a, b) is evidence for P</text>
-  <!-- annotated block a -> (1, 2) -->
-  <line x1="136" y1="176" x2="136" y2="217" class="ln" marker-end="url(#n-ah)"/>
-  <line x1="254" y1="217" x2="254" y2="178" class="ln-acc" marker-end="url(#n-aha)"/>
-  <text x="195" y="201" text-anchor="middle" class="lab">D², E²</text>
-
-  <!-- axis -->
-  <line x1="120" y1="282" x2="720" y2="282" class="ln" opacity=".6"/>
-  <g class="sub" text-anchor="middle">
-    <text x="120" y="298">0</text><text x="195" y="298">5</text><text x="270" y="298">10</text><text x="345" y="298">15</text><text x="420" y="298">20</text><text x="495" y="298">25</text><text x="570" y="298">30</text><text x="645" y="298">35</text><text x="720" y="298">40</text>
-  </g>
-  <text x="20" y="298" class="sub">env steps</text>
-  <text x="420" y="330" text-anchor="middle" class="lab">Chen's identity: g³₁ = g²₁ · g²₂ and g²₁ = g¹₁ · g¹₂, exactly, for log‑signatures. E's prior puts its mass there.</text>
+  <line x1="260" y1="168" x2="260" y2="133" class="ln-acc" marker-end="url(#y-aha)"/><text x="268" y="155" class="lab t-acc">z₂ windows</text>
+  <line x1="190" y1="268" x2="190" y2="233" class="ln-acc" marker-end="url(#y-aha)"/><text x="198" y="255" class="lab t-acc">z₁ windows</text>
+  <line x1="110" y1="368" x2="110" y2="333" class="ln-acc" marker-end="url(#y-aha)"/><text x="118" y="355" class="lab t-acc">pixels</text>
+  <line x1="500" y1="130" x2="500" y2="167" class="ln-pri" style="stroke-dasharray:none" marker-end="url(#y-ah)"/><text x="492" y="155" text-anchor="end" class="lab t-pri">goal: a block‑2 place</text>
+  <line x1="580" y1="230" x2="580" y2="267" class="ln-pri" style="stroke-dasharray:none" marker-end="url(#y-ah)"/><text x="572" y="255" text-anchor="end" class="lab t-pri">goal: a block‑1 place</text>
+  <line x1="660" y1="330" x2="660" y2="367" class="ln-pri" style="stroke-dasharray:none" marker-end="url(#y-ah)"/><text x="652" y="355" text-anchor="end" class="lab t-pri">torques</text>
 </svg>
 </div>
-<figcaption><strong>Figure 11.2. Renormalisation in time.</strong> Each shaded wedge is one upper tick covering two lower ticks, the stride 2 of H‑JEPA. Down (black), \(\mathbf D\) says where the block starts and \(\mathbf E\) which pair of lower moves the upper move expands into. Up (blue), the realised pair of lower places is evidence for the upper place. Lower levels run twice per upper tick, so each plans only two steps ahead.</figcaption>
+<figcaption><strong>Figure 11.2. The pyramid.</strong> Every block runs the same code. A block's world is the block below it. It observes the latents that block's JEPA encoded (blue) and acts by handing it a goal, one of that block's places (amber). Only block 1 touches the body. Each block runs slower than the one below, because one of its steps is a whole goal‑reach of the block below.</figcaption>
 </figure>
 
 <div class="col">
-<p>The tensors that link level ℓ to level ℓ−1, written for a block that starts at lower tick \(2\tau\):</p>
+<p>Written out for block ℓ, with \(z_0\) the pixels:</p>
 </div>
 <div class="eq">\[
 \begin{aligned}
-\textbf{D}^\ell:\quad &P\big(s^{\ell-1}_{2\tau}{=}i\mid s^\ell_\tau{=}j\big)=\delta^\ell_{ij}, &&\delta^\ell_{\cdot j}\sim\mathrm{Dir}(\mathbf d^\ell_{\cdot j}),\ \ \mathbf d=\mathbf d^{\text{prior}}+\mathbf n^{D}\\
-\textbf{E}^\ell:\quad &P\big(k^{\ell-1}_{2\tau},k^{\ell-1}_{2\tau+1}{=}(k_1,k_2)\mid k^\ell_\tau{=}k\big)=\epsilon^\ell_{(k_1k_2)k}, &&\epsilon^\ell_{\cdot k}\sim\mathrm{Dir}(\mathbf e^\ell_{\cdot k})\\
-&e^{\ell,\text{prior}}_{(k_1k_2)k}\propto\omega_E\,\exp\!\Big(-\tfrac{1}{2\sigma_E^2}\big\lVert\log\!\big(g_{k_1}g_{k_2}\big)-\log g_k\big\rVert^2\Big) &&\text{Chen / BCH: composition as prior mass}
+\text{encode}:\quad &z_{\ell,\tau}=E_\ell\big(z_{\ell-1,\,N\tau-W+1:N\tau}\big) &&\text{stride }N\\
+\text{predict}:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,g_\tau\big),\qquad g_\tau\in\mathcal A_\ell \\
+\text{act}:\quad &g^*=\arg\min_{g\in\mathcal A_\ell}\ \tfrac12\big(F_\ell(z_{\ell,\tau},g)-\mu^\ell_{s'}\big)^{\!\top}\Sigma^{\ell\,-1}_{s'}\big(F_\ell(z_{\ell,\tau},g)-\mu^\ell_{s'}\big) \\
+\text{hand down}:\quad &\ln C^{\ell-1}_j=\ln\mathcal N\big(\mu^{\ell-1}_j;\,g^*,\Sigma_g\big) &&\text{deadline }N
 \end{aligned}
 \]</div>
 <div class="col">
-<p>\(\mathbf E^\ell\) follows section 5's rule: the composition law goes in as prior mass, never as counts, and the data can overrule it where contacts break composition.</p>
-</div>
-
-<h3>Perception: two kinds of evidence at every level</h3>
-<div class="col">
-<p>In the RGM paper, an upper state is seen only through the level below. Here it also has its own latent \(z_\ell\). The filter of section 3 gains one message:</p>
-</div>
-<div class="eq">\[
-\ln Q(s^\ell_\tau{=}i)=\underbrace{\ln\mathcal N(z_{\ell,\tau};\mu^\ell_i,\Sigma^\ell_i)}_{\text{own latent }(\mathbf A^\ell)}
-+\underbrace{\textstyle\sum_j Q(s^{\ell-1}_{2\tau}{=}j)\,\overline{\ln\delta}^{\,\ell}_{ji}}_{\text{from below }(\mathbf D^\ell)}
-+\underbrace{\textstyle\sum_{j}Q(s^\ell_{\tau-1}{=}j)\,\overline{\ln\theta}^{\,\ell}_{ij k_{\tau-1}}}_{\text{last hop }(\mathbf B^\ell)}
-+\underbrace{\ln P(s^\ell_\tau\mid\text{level }\ell{+}1)}_{\text{from above}}-\ln Z^\ell_\tau
-\]</div>
-
-<figure>
-<div class="frame">
-<svg viewBox="0 0 760 372" role="img" aria-label="Two rows of bar charts over five level-2 places a to e. In each row, the own-latent likelihood times the message from below gives the posterior. Top row: both favour place b, the posterior is sharp, log Z is minus 0.78. Bottom row: own latent favours b, the message from below favours d, the posterior is split between b and d, log Z is minus 2.38, a high free energy that flags a fold or a wrong D.">
-  <text x="155" y="20" text-anchor="middle" class="t-acc">own latent: 𝒩(z₂; μ², Σ²)</text>
-  <text x="405" y="20" text-anchor="middle" style="fill:var(--nov)">from below: s¹ via D²</text>
-  <text x="655" y="20" text-anchor="middle">posterior Q(s²)</text>
-  <!-- row 1 -->
-  <g class="b-own"><rect x="70" y="145.5" width="26" height="4.5"/><rect x="106" y="87" width="26" height="63"/><rect x="142" y="136.5" width="26" height="13.5"/><rect x="178" y="145.5" width="26" height="4.5"/><rect x="214" y="145.5" width="26" height="4.5"/></g>
-  <g class="b-below"><rect x="320" y="141" width="26" height="9"/><rect x="356" y="96" width="26" height="54"/><rect x="392" y="132" width="26" height="18"/><rect x="428" y="145.5" width="26" height="4.5"/><rect x="464" y="145.5" width="26" height="4.5"/></g>
-  <g class="b-post"><rect x="570" y="149" width="26" height="1"/><rect x="606" y="68" width="26" height="82"/><rect x="642" y="144" width="26" height="6"/><rect x="678" y="149" width="26" height="1"/><rect x="714" y="149" width="26" height="1"/></g>
-  <line x1="66" y1="150" x2="244" y2="150" class="ln"/><line x1="316" y1="150" x2="494" y2="150" class="ln"/><line x1="566" y1="150" x2="744" y2="150" class="ln"/>
-  <text x="280" y="116" text-anchor="middle" style="font-size:20px">×</text><text x="530" y="116" text-anchor="middle" style="font-size:20px">=</text>
-  <g class="sub" text-anchor="middle">
-    <text x="83" y="165">a</text><text x="119" y="165">b</text><text x="155" y="165">c</text><text x="191" y="165">d</text><text x="227" y="165">e</text>
-    <text x="333" y="165">a</text><text x="369" y="165">b</text><text x="405" y="165">c</text><text x="441" y="165">d</text><text x="477" y="165">e</text>
-    <text x="583" y="165">a</text><text x="619" y="165">b</text><text x="655" y="165">c</text><text x="691" y="165">d</text><text x="727" y="165">e</text>
-  </g>
-  <text x="70" y="190" class="lab"><tspan font-weight="600">Agree.</tspan> Both name place b. ln Z = −0.78: the posterior is sharp and the cross‑level free energy is low.</text>
-  <line x1="20" y1="208" x2="740" y2="208" class="ln" stroke-dasharray="2 4" opacity=".4"/>
-  <!-- row 2 -->
-  <g class="b-own"><rect x="70" y="315.5" width="26" height="4.5"/><rect x="106" y="257" width="26" height="63"/><rect x="142" y="306.5" width="26" height="13.5"/><rect x="178" y="315.5" width="26" height="4.5"/><rect x="214" y="315.5" width="26" height="4.5"/></g>
-  <g class="b-below"><rect x="320" y="315.5" width="26" height="4.5"/><rect x="356" y="315.5" width="26" height="4.5"/><rect x="392" y="311" width="26" height="9"/><rect x="428" y="257" width="26" height="63"/><rect x="464" y="311" width="26" height="9"/></g>
-  <g class="b-post"><rect x="570" y="317.6" width="26" height="2.4"/><rect x="606" y="286" width="26" height="34"/><rect x="642" y="305.4" width="26" height="14.6"/><rect x="678" y="286" width="26" height="34"/><rect x="714" y="315.1" width="26" height="4.9"/></g>
-  <line x1="66" y1="320" x2="244" y2="320" class="ln"/><line x1="316" y1="320" x2="494" y2="320" class="ln"/><line x1="566" y1="320" x2="744" y2="320" class="ln"/>
-  <text x="280" y="286" text-anchor="middle" style="font-size:20px">×</text><text x="530" y="286" text-anchor="middle" style="font-size:20px">=</text>
-  <g class="sub" text-anchor="middle">
-    <text x="83" y="335">a</text><text x="119" y="335">b</text><text x="155" y="335">c</text><text x="191" y="335">d</text><text x="227" y="335">e</text>
-    <text x="333" y="335">a</text><text x="369" y="335">b</text><text x="405" y="335">c</text><text x="441" y="335">d</text><text x="477" y="335">e</text>
-    <text x="583" y="335">a</text><text x="619" y="335">b</text><text x="655" y="335">c</text><text x="691" y="335">d</text><text x="727" y="335">e</text>
-  </g>
-  <text x="70" y="360" class="lab"><tspan font-weight="600" class="t-risk">Disagree.</tspan> z₂ says b, the level below says d. ln Z = −2.38: split posterior, high free energy, flag it.</text>
-</svg>
-</div>
-<figcaption><strong>Figure 11.3. Why a second message helps.</strong> Illustrative numbers over five level‑2 places. \(Z^\ell_\tau=\sum_i(\text{own})_i(\text{below})_i\) is the chance that the two messages name the same place. When they agree, the upper place is pinned down and \(F\) stays low. When they disagree for many ticks, either \(z_\ell\) has a fold there (two places look alike in \(z_\ell\)) or \(\mathbf D^\ell\) is wrong. Sleep tells these apart: a clone split for the first, a recount of \(\mathbf D\) for the second. The classic RGM, with no own latent, cannot see this.</figcaption>
-</figure>
-
-<h3>Choice: goals pass down as preferences</h3>
-<div class="col">
-<p>Each level evaluates its own \(G\) (section 4) once per tick, over its own moves. The upper level's choice becomes the lower level's preference. The predicted next upper place is pushed through \(\mathbf D\), so the lower level prefers to <em>enter</em> it:</p>
-</div>
-<div class="eq">\[
-\ln\tilde C^{\,\ell-1}_i=\ln\textstyle\sum_j\bar\delta^{\,\ell}_{ij}\,Q\big(s^\ell_{\tau+1}{=}j\mid k^\ell_\tau\big),
-\qquad H^{\ell-1}=2,\qquad G_{H+1}^{\ell-1}=-\ln\tilde C^{\,\ell-1}
-\]</div>
-
-<figure>
-<div class="frame">
-<svg viewBox="0 0 760 340" role="img" aria-label="Left: a route through nested places at three scales. Large ellipses are level-3 places, medium circles are level-2 places, small circles are level-1 places. The chosen next level-3 place is outlined in blue. Its entry level-2 place is amber, the level-2 preference. The next small level-1 place is amber, the level-1 preference, and the reflex arrow points from the agent to it. Right: the cascade from level 3 down to the reflex.">
-  <defs>
-    <marker id="g-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
-    <marker id="g-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
-  </defs>
-  <!-- level-3 places -->
-  <ellipse cx="110" cy="230" rx="75" ry="55" class="place-dim"/>
-  <ellipse cx="250" cy="160" rx="80" ry="55" class="place"/>
-  <ellipse cx="380" cy="90" rx="70" ry="50" class="place-dim"/>
-  <text x="250" y="99" text-anchor="middle" class="lab t-acc">s³′ (chosen)</text>
-  <text x="60" y="166" class="sub">s³ now</text>
-  <!-- route -->
-  <path class="ln" d="M50,262 C90,245 120,228 150,212 C190,190 230,170 270,148 C320,120 360,100 430,60"/>
-  <!-- level-2 places -->
-  <circle cx="70" cy="250" r="20" class="place-dim"/>
-  <circle cx="140" cy="215" r="20" class="place-dim"/>
-  <circle cx="205" cy="182" r="20" class="place-goal"/>
-  <circle cx="290" cy="138" r="20" class="place-dim"/>
-  <circle cx="345" cy="108" r="20" class="place-dim"/>
-  <circle cx="410" cy="72" r="20" class="place-dim"/>
-  <text x="230" y="190" class="lab t-pri">C̃²</text>
-  <!-- level-1 places -->
-  <circle cx="88" cy="242" r="7" class="place-dim"/>
-  <circle cx="112" cy="229" r="7" class="place-goal"/>
-  <circle cx="140" cy="214" r="7" class="place-dim"/>
-  <circle cx="168" cy="199" r="7" class="place-dim"/>
-  <text x="118" y="258" class="lab t-pri">C̃¹</text>
-  <!-- agent -->
-  <circle cx="74" cy="249" r="4.5" class="dot"/>
-  <line x1="78" y1="246" x2="103" y2="234" class="ln-acc" marker-end="url(#g-aha)"/>
-  <text x="30" y="296" class="sub">● agent · blue arrow: the reflex</text>
-  <text x="20" y="328" class="sub">large: level‑3 places · medium: level 2 · small: level 1 · amber: preference passed down</text>
-
-  <line x1="470" y1="20" x2="470" y2="310" class="ln" stroke-dasharray="2 4" opacity=".4"/>
-  <!-- cascade -->
-  <rect x="495" y="20" width="245" height="56" rx="6" class="box"/>
-  <text x="510" y="42">Level 3 · G³ over moves k³</text><text x="510" y="62" class="sub">picks the next place s³′ (blue)</text>
-  <line x1="617" y1="76" x2="617" y2="98" class="ln" marker-end="url(#g-ah)"/><text x="625" y="92" class="lab">D³ · s³′</text>
-  <rect x="495" y="100" width="245" height="56" rx="6" class="box"/>
-  <text x="510" y="122">Level 2 · preference C̃²</text><text x="510" y="142" class="sub">the entry place of s³′ (amber), H = 2</text>
-  <line x1="617" y1="156" x2="617" y2="178" class="ln" marker-end="url(#g-ah)"/><text x="625" y="172" class="lab">D² · s²′</text>
-  <rect x="495" y="180" width="245" height="56" rx="6" class="box"/>
-  <text x="510" y="202">Level 1 · preference C̃¹</text><text x="510" y="222" class="sub">the next small place (amber), H = 2</text>
-  <line x1="617" y1="236" x2="617" y2="258" class="ln" marker-end="url(#g-ah)"/><text x="625" y="252" class="lab">μ¹ₛ′, Σ¹ₛ′</text>
-  <rect x="495" y="260" width="245" height="44" rx="6" class="box2"/>
-  <text x="510" y="287">Reflex: Mahalanobis to μ¹ₛ′</text>
-</svg>
-</div>
-<figcaption><strong>Figure 11.4. One goal, three scales.</strong> Level 3 picks a big step: the blue place. Level 2 does not aim at its centre. Through \(\mathbf D^3\) it prefers the place where that step begins (amber), and plans two hops there. Level 1 does the same one scale down, and only its target reaches the reflex. Every level searches only two steps ahead, so the cost is about three small trees per level‑3 tick instead of one deep tree.</figcaption>
-</figure>
-
-<div class="col">
 <ul class="tight">
-<li><strong>Epistemic terms stay at their own level.</strong> Novelty about \(\mathbf b^\ell\) and about \(\mathbf b^{\ell-1}\) concerns different parameters, so one experience can teach both without being counted twice. Novelty about \(\mathbf D^\ell\) and \(\mathbf E^\ell\) belongs to level ℓ.</li>
-<li><strong>Hand‑over generalises.</strong> At any level the hand‑over option of section 4 can say "let H‑JEPA's level‑ℓ gradient planner do this tick". A level whose places fail the geometry gate below simply always hands over.</li>
-<li><strong>Learning.</strong> Each level counts its own windows with \(w=1/\text{stride}_\ell\). \(\mathbf D^\ell\) and \(\mathbf E^\ell\) get soft counts \(Q(s^{\ell-1}_{2\tau})\,Q(s^\ell_\tau)\) and \(Q(k^{\ell-1}_{2\tau},k^{\ell-1}_{2\tau+1})\,Q(k^\ell_\tau)\).</li>
+<li>Here \(s'\) is the next place AIF\(_\ell\) chose, \(\mathcal A_1\) is the torque blocks, \(\mathcal A_{\ell>1}=\{\mu^{\ell-1}_j\}\) is the set of block ℓ−1's place means, and \(C^{\ell-1}\) is the preference handed down, to be met within \(N\) ticks of block ℓ−1.</li>
+<li><strong>Above block 1, actions are the places of the block below.</strong> The upper predictor is conditioned on <em>what it asked for</em>. It learns "if I ask block ℓ−1 to go to place \(j\), where does my own latent end up?" Choosing a goal is then an enumeration over a few nearby places, not a search in a continuous space.</li>
+<li><strong>Failures are learned where they happen.</strong> A goal the lower block cannot reach in \(N\) ticks shows up as a wrong \(\hat z\), and in AIF\(_\ell\)'s counts as a landing somewhere else.</li>
+<li><strong>Nothing inside a block is shared upward except \(z\).</strong> The upper block builds its own places on its own latent.</li>
 </ul>
 </div>
 
-<h3>Sleep across levels</h3>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 760 270" role="img" aria-label="Timeline. One block-2 step covers four block-1 ticks. In the first, block 2 asks for block-1 place 7; block 1 visits places 3, 5, 6 and reaches 7 at tick 4, a success. In the second, block 2 asks for place 10; block 1 visits 7, 8, 8 and ends in 9, a miss. Block 2's predictor learns from both: what it asked for and where the latent really went.">
+  <text x="20" y="62">Block 2</text><text x="20" y="79" class="sub">one step = N = 4</text>
+  <text x="20" y="152">Block 1</text><text x="20" y="169" class="sub">decision ticks</text>
+  <polygon points="150,92 390,92 418,130 122,130" class="cover"/>
+  <polygon points="450,92 690,92 718,130 422,130" class="cover"/>
+  <rect x="122" y="40" width="296" height="52" rx="5" class="box"/>
+  <text x="270" y="62" text-anchor="middle">goal g = block‑1 place 7</text>
+  <text x="270" y="81" text-anchor="middle" class="sub" style="fill:var(--nov)">reached at tick 4 ✓</text>
+  <rect x="422" y="40" width="296" height="52" rx="5" class="box"/>
+  <text x="570" y="62" text-anchor="middle">goal g = block‑1 place 10</text>
+  <text x="570" y="81" text-anchor="middle" class="sub t-risk">missed: ended in 9 ✗</text>
+  <rect x="122" y="130" width="71" height="44" rx="5" class="box2"/><text x="157" y="157" text-anchor="middle">3</text>
+  <rect x="197" y="130" width="71" height="44" rx="5" class="box2"/><text x="232" y="157" text-anchor="middle">5</text>
+  <rect x="272" y="130" width="71" height="44" rx="5" class="box2"/><text x="307" y="157" text-anchor="middle">6</text>
+  <rect x="347" y="130" width="71" height="44" rx="5" class="place"/><text x="382" y="157" text-anchor="middle">7</text>
+  <rect x="422" y="130" width="71" height="44" rx="5" class="box2"/><text x="457" y="157" text-anchor="middle">7</text>
+  <rect x="497" y="130" width="71" height="44" rx="5" class="box2"/><text x="532" y="157" text-anchor="middle">8</text>
+  <rect x="572" y="130" width="71" height="44" rx="5" class="box2"/><text x="607" y="157" text-anchor="middle">8</text>
+  <rect x="647" y="130" width="71" height="44" rx="5" class="place-bad"/><text x="682" y="157" text-anchor="middle">9</text>
+  <line x1="120" y1="192" x2="720" y2="192" class="ln" opacity=".6"/>
+  <g class="sub" text-anchor="middle"><text x="157" y="208">1</text><text x="232" y="208">2</text><text x="307" y="208">3</text><text x="382" y="208">4</text><text x="457" y="208">5</text><text x="532" y="208">6</text><text x="607" y="208">7</text><text x="682" y="208">8</text></g>
+  <text x="20" y="208" class="sub">block‑1 ticks</text>
+  <text x="420" y="246" text-anchor="middle" class="lab">F₂ trains on (z₂, g, z₂′): what was asked for, and where the latent really went</text>
+</svg>
+</div>
+<figcaption><strong>Figure 11.3. One upper step is one goal‑reach below.</strong> Block 2 commits to a goal for \(N\) block‑1 ticks, which is the deadline. Block 1 plans toward it with its own agent and JEPA. Hits and misses both become training data for block 2. This is why block 2 has to learn from live runs, where the goal asked for and the place reached can differ. Offline logs give only hindsight goals, which always succeed.</figcaption>
+</figure>
+
+<h3>Training, bottom‑up</h3>
 <div class="tbl"><table>
-<thead><tr><th>Hypothesis</th><th>How it is scored</th><th>What it settles</th></tr></thead>
+<thead><tr><th>Block</th><th>Data</th><th>Learns</th><th>In life</th></tr></thead>
 <tbody>
-<tr><td>Composition: upper move \(k\) is the lower pair \((k_1,k_2)\)</td><td>BMR on \(\mathbf e^\ell_{\cdot k}\), mass on one pair</td><td>Where Chen's free lunch holds, per level. It replaces the B2/B4 check of section 6.</td></tr>
-<tr><td>Nesting: upper place \(j\) always starts in lower place \(i\)</td><td>BMR on \(\mathbf d^\ell_{\cdot j}\), sparse column</td><td>A clean tree of places, cheaper goal passing</td></tr>
-<tr><td>Fold: one place in \(z_\ell\), two places below</td><td>Split evidence: NIW for \(\mathbf A^\ell\) plus the \(\mathbf D^\ell\) counts, before and after a split</td><td>Persistent disagreement in Figure 11.3</td></tr>
-<tr><td>Level needed: does level ℓ add evidence?</td><td>Summed \(-F\) with and without RGM ℓ</td><td>Whether a level keeps its RGM or always hands over</td></tr>
+<tr><td class="num">1</td><td>Offline pixels + torques (the current AntMaze set)</td><td>\(E_1, F_1\) with Slow SVReg; AIF\(_1\) places and counts on \(z_1\)</td><td>AdaJEPA / JEPA‑TTT on \(F_1\); counts keep growing; sleep as in section 6</td></tr>
+<tr><td class="num">2</td><td>Windows of \(z_1\) and the goals block 1 was given. Bootstrap with hindsight goals (the place reached), then live runs</td><td>\(E_2, F_2\) conditioned on goals; AIF\(_2\) places on \(z_2\)</td><td>\(F_2\) adapts on hits and misses; block 1 below keeps adapting</td></tr>
+<tr><td class="num">ℓ</td><td>The same, one block up</td><td>The same</td><td>The same</td></tr>
 </tbody></table></div>
 
-<h3>Per‑level gate and build steps</h3>
-<div class="col">
-<p>E0b measured geometry only on \(z_3\). A level gets an RGM only if its latent passes the same tests used for \(z_3\). Otherwise that level keeps the continuous planner:</p>
-</div>
+<h3>Build steps</h3>
 <div class="tbl"><table>
 <thead><tr><th>Step</th><th>Change</th><th>Pass if</th></tr></thead>
 <tbody>
-<tr><td class="num">A9a</td><td>Measure jaggedness \(J_\ell\), local and global Spearman, and per‑place Gaussian held‑out log‑likelihood for \(z_1\) and \(z_2\)</td><td>Same bar as \(z_3\): local Spearman ≳ 0.8; Gaussian places beat nearest‑place on held‑out hops</td></tr>
-<tr><td class="num">A9b</td><td>RGM 2 under RGM 3, with \(\mathbf D^3\), \(\mathbf E^3\) and the fused filter; goal passing down</td><td>Level‑3 hop success rises and the hand‑over rate falls, at the same \(K^3\)</td></tr>
-<tr><td class="num">A10</td><td>RGM 1 under RGM 2; reflex targets level‑1 places</td><td>Hop success at level 2 rises; fewer stuck events</td></tr>
-<tr><td class="num">A11</td><td>Chen prior on \(\mathbf E\); composition and fold hypotheses in sleep</td><td>BMR confirms composition in open space and rejects it at contacts</td></tr>
+<tr><td class="num">P0</td><td>Train a flat JEPA on AntMaze with Slow SVReg. Measure jaggedness, local and global Spearman, and planner reach: from \(z\), can MPC reach the mean of a place \(k\) ticks away?</td><td>Reach ≥ 90% at the chosen place spacing; places Gaussian on held‑out data</td></tr>
+<tr><td class="num">P1</td><td>Block 1 alone: a one‑level RGM on \(z_1\) predicts the next place, and the flat JEPA's planner reaches it</td><td>Matches the 13/13 run on tasks 0–12 (one machine, ≥ 3 repeats)</td></tr>
+<tr><td class="num">P2</td><td>Log goal‑conditioned data: block 1 is given place goals with a deadline \(N\)</td><td>Hit rate known per goal distance; misses recorded</td></tr>
+<tr><td class="num">P3</td><td>Train block 2 (\(E_2, F_2\) on goals) and AIF\(_2\) on \(z_2\)</td><td>\(F_2\) predicts hits and misses better than "the goal is always reached"</td></tr>
+<tr><td class="num">P4</td><td>Blocks 1 + 2 on long goals (the hard tasks, other mazes)</td><td>More long goals solved than block 1 alone, fewer replans</td></tr>
+<tr><td class="num">P5</td><td>Swap the agent inside a block: one‑level RGM → the full \(G\) (sections 3–6)</td><td>≥ P1 with no hand‑set modes</td></tr>
 </tbody></table></div>
-<div class="col">
-<p><strong>Risks.</strong> Level 1 may be mostly body pose, which is fast and not place‑like. Then A9a fails and level 1 stays continuous: the tower is RGM 3 + RGM 2 + reflex. The two messages are not independent: \(z_\ell=E_\ell(z_{\ell-1}\text{ window})\) is computed from the same data the level below sees. So the fused filter double‑counts some evidence, most when \(\mathbf D\) is sharp. Temper the from‑below message by a weight \(\lambda<1\), fitted by held‑out log‑likelihood of \(s^\ell\), and watch for overconfident \(Q(s^\ell)\).</p>
-</div>
 
-<!-- ============================================================ 12 -->
-<h2 id="paths"><span class="n">12</span>Upper actions as RGM paths</h2>
 <div class="col">
-<p>In an RGM, no level above the body has actions of its own. Each level has states \(s\) and paths \(u\). A higher state generates an episode of the level below: its first state through \(\mathbf D\) and its path through \(\mathbf E\). A higher "action" is therefore a higher path, a label meaning "run this kind of episode next". Only the lowest paths touch the body. This section rebuilds H‑JEPA's upper actions that way.</p>
+<p><strong>Risks.</strong></p>
 <ul class="tight">
-<li><strong>Level 1 is unchanged:</strong> torque blocks, <code>action_embed</code>, and H‑JEPA's own continuous planner.</li>
-<li><strong>Levels 2 and up drop the learned code.</strong> A level‑ℓ action is a discrete path index \(u^\ell\in\{1,\dots,U_\ell\}\), and its meaning is the episode of level‑(ℓ−1) places it unpacks into.</li>
+<li><strong>Pose in the flat latent.</strong> The RGM run on \(z_2\), with level 1 as the reflex, scored 5/13 because "\(z_2\) exemplars carry pose; level‑1 cost is flat" (NOTES 20 Nov). A flat \(z_1\) will mix pose with position as well. Slow SVReg keeps slow factors, places can be fitted on the slow subspace, and the planner aims with \(\Sigma_{s'}\) as precision (section 7). P0 tests this before anything is stacked.</li>
+<li><strong>Place spacing against planner reach.</strong> Places must lie within one reliable reach of the flat planner, so P0's reach curve sets \(K\).</li>
+<li><strong>Hindsight goals.</strong> Offline logs make every goal look reached. Block 2's goal‑success knowledge must come from live runs (P2).</li>
+<li><strong>Moving targets.</strong> Block 1 keeps adapting, so block 2's world drifts. Refit block 2 in sleep, after block 1, never during the same tick.</li>
 </ul>
-<p>For ℓ ≥ 2 this replaces the log‑signature moves \(k^\ell\) and the Chen prior of section 11. The RGM tower, the fused filter and goal passing stay as they are.</p>
-</div>
-
-<figure>
-<div class="frame">
-<svg viewBox="0 0 760 370" role="img" aria-label="Top row, today: a chunk of lower actions goes through the action encoder with LayerNorm(4) to a 4-d code on a fixed shell, then into the predictor. Bottom rows, RGM-style: a lower episode of places is matched in a path library learned by structure learning, giving a path index u with an embedding e_u that the predictor takes. Going down, u unpacks through E into lower places, which the lower level plans to reach, and at level 1 torques reach them.">
-  <defs>
-    <marker id="p-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
-    <marker id="p-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
-  </defs>
-  <text x="40" y="28" class="sub">Today, levels 2 and 3</text>
-  <rect x="40" y="40" width="150" height="56" rx="6" class="box2"/><text x="54" y="63">Lower actions</text><text x="54" y="83" class="sub">a chunk of 2 codes</text>
-  <rect x="230" y="40" width="180" height="56" rx="6" class="box2"/><text x="244" y="63">action_encoder</text><text x="244" y="83" class="sub">transformer + LayerNorm(4)</text>
-  <rect x="450" y="40" width="130" height="56" rx="6" class="box2"/><text x="464" y="63">4‑d code</text><text x="464" y="83" class="sub">on a fixed shell</text>
-  <rect x="620" y="40" width="110" height="56" rx="6" class="box2"/><text x="634" y="63">Predictor F_ℓ</text><text x="634" y="83" class="sub">z, code → z′</text>
-  <line x1="190" y1="68" x2="227" y2="68" class="ln" marker-end="url(#p-ah)"/>
-  <line x1="410" y1="68" x2="447" y2="68" class="ln" marker-end="url(#p-ah)"/>
-  <line x1="580" y1="68" x2="617" y2="68" class="ln" marker-end="url(#p-ah)"/>
-  <line x1="40" y1="128" x2="730" y2="128" class="ln" stroke-dasharray="2 4" opacity=".4"/>
-
-  <text x="40" y="158" class="sub t-acc" style="fill:var(--accent)">RGM‑style, levels 2 and 3 (up: learning)</text>
-  <rect x="40" y="170" width="150" height="56" rx="6" class="box"/><text x="54" y="193">Lower episode</text><text x="54" y="213" class="sub">places i → j below</text>
-  <rect x="230" y="170" width="180" height="56" rx="6" class="box" style="stroke:var(--accent)"/><text x="244" y="193" class="t-acc">Path library</text><text x="244" y="213" class="sub">structure learning, BMR</text>
-  <rect x="450" y="170" width="130" height="56" rx="6" class="box"/><text x="464" y="193">Path index u</text><text x="464" y="213" class="sub">embedding e_u</text>
-  <rect x="620" y="170" width="110" height="56" rx="6" class="box"/><text x="634" y="193">Predictor F_ℓ</text><text x="634" y="213" class="sub">z, e_u → z′</text>
-  <line x1="190" y1="198" x2="227" y2="198" class="ln-acc" marker-end="url(#p-aha)"/>
-  <line x1="410" y1="198" x2="447" y2="198" class="ln-acc" marker-end="url(#p-aha)"/>
-  <line x1="580" y1="198" x2="617" y2="198" class="ln-acc" marker-end="url(#p-aha)"/>
-
-  <text x="40" y="262" class="sub">down: acting</text>
-  <rect x="40" y="274" width="150" height="56" rx="6" class="box2"/><text x="54" y="297">Level 1</text><text x="54" y="317" class="sub">torques reach them</text>
-  <rect x="230" y="274" width="180" height="56" rx="6" class="box2"/><text x="244" y="297">Level ℓ−1 plans</text><text x="244" y="317" class="sub">to reach those places</text>
-  <rect x="450" y="274" width="130" height="56" rx="6" class="box2"/><text x="464" y="297">Unpack E</text><text x="464" y="317" class="sub">u → lower places</text>
-  <line x1="515" y1="226" x2="515" y2="271" class="ln" marker-end="url(#p-ah)"/>
-  <line x1="450" y1="302" x2="413" y2="302" class="ln" marker-end="url(#p-ah)"/>
-  <line x1="230" y1="302" x2="193" y2="302" class="ln" marker-end="url(#p-ah)"/>
-  <text x="40" y="360" class="sub">Level 1 is untouched: torque blocks, action_embed and H‑JEPA's own planner.</text>
-</svg>
-</div>
-<figcaption><strong>Figure 12.1. What changes.</strong> The learned encoder and the shell are gone. Going up, an executed chunk is read as an <em>episode</em> of lower places and looked up in a path library. Its index \(u\) is the action, and the predictor takes a learned embedding \(e_u\). Going down, \(u\) unpacks through \(\mathbf E^\ell\) into lower places, which become the lower level's targets, down to level 1's torques.</figcaption>
-</figure>
-
-<h3>Where paths come from: fast structure learning</h3>
-<figure>
-<div class="frame">
-<svg viewBox="0 0 760 290" role="img" aria-label="A stream of eight level-1 places, 3 5 5 6 6 9 3 5, cut into blocks of two, one per level-2 tick. Each block is an episode: 3 to 5, 5 to 6, 6 to 9, 3 to 5. The path library gives them labels u1, u2, u3 and u1 again, since 3 to 5 was seen before. Below, the level-2 latent ticks are linked by these labels, which is what the level-2 predictor and counts see as actions.">
-  <defs>
-    <marker id="s-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
-  </defs>
-  <text x="40" y="30" class="sub">Level‑1 places, one per level‑1 tick</text>
-  <g>
-  <rect x="42" y="42" width="46" height="40" rx="5" class="place"/><text x="65" y="67" text-anchor="middle">3</text>
-  <rect x="92" y="42" width="46" height="40" rx="5" class="place"/><text x="115" y="67" text-anchor="middle">5</text>
-  <rect x="142" y="42" width="46" height="40" rx="5" class="box"/><text x="165" y="67" text-anchor="middle">5</text>
-  <rect x="192" y="42" width="46" height="40" rx="5" class="box"/><text x="215" y="67" text-anchor="middle">6</text>
-  <rect x="242" y="42" width="46" height="40" rx="5" class="box"/><text x="265" y="67" text-anchor="middle">6</text>
-  <rect x="292" y="42" width="46" height="40" rx="5" class="box"/><text x="315" y="67" text-anchor="middle">9</text>
-  <rect x="342" y="42" width="46" height="40" rx="5" class="place"/><text x="365" y="67" text-anchor="middle">3</text>
-  <rect x="392" y="42" width="46" height="40" rx="5" class="place"/><text x="415" y="67" text-anchor="middle">5</text>
-  </g>
-  <polyline points="44,92 44,100 136,100 136,92" class="ln"/>
-  <polyline points="144,92 144,100 236,100 236,92" class="ln"/>
-  <polyline points="244,92 244,100 336,100 336,92" class="ln"/>
-  <polyline points="344,92 344,100 436,100 436,92" class="ln"/>
-  <text x="90" y="122" text-anchor="middle" class="t-acc">u₁</text>
-  <text x="190" y="122" text-anchor="middle" class="t-acc">u₂</text>
-  <text x="290" y="122" text-anchor="middle" class="t-acc">u₃</text>
-  <text x="390" y="122" text-anchor="middle" class="t-acc">u₁</text>
-
-  <text x="40" y="170" class="sub">Level‑2 ticks: what the upper level sees</text>
-  <circle cx="44" cy="210" r="6" class="dot"/><circle cx="144" cy="210" r="6" class="dot"/><circle cx="244" cy="210" r="6" class="dot"/><circle cx="344" cy="210" r="6" class="dot"/><circle cx="436" cy="210" r="6" class="dot"/>
-  <line x1="52" y1="210" x2="135" y2="210" class="ln-acc" marker-end="url(#s-ah)"/>
-  <line x1="152" y1="210" x2="235" y2="210" class="ln-acc" marker-end="url(#s-ah)"/>
-  <line x1="252" y1="210" x2="335" y2="210" class="ln-acc" marker-end="url(#s-ah)"/>
-  <line x1="352" y1="210" x2="427" y2="210" class="ln-acc" marker-end="url(#s-ah)"/>
-  <text x="94" y="200" text-anchor="middle" class="lab t-acc">u₁</text><text x="194" y="200" text-anchor="middle" class="lab t-acc">u₂</text><text x="294" y="200" text-anchor="middle" class="lab t-acc">u₃</text><text x="390" y="200" text-anchor="middle" class="lab t-acc">u₁</text>
-  <g class="sub" text-anchor="middle"><text x="44" y="234">z₂</text><text x="144" y="234">z₂′</text><text x="244" y="234">z₂″</text><text x="344" y="234">…</text></g>
-  <text x="40" y="270" class="sub">the predictor learns F₂(z₂, e_u); the counts learn B²(s′ | s, u)</text>
-
-  <!-- library -->
-  <rect x="480" y="30" width="250" height="232" rx="6" class="box" style="stroke:var(--accent)"/>
-  <text x="496" y="54" class="t-acc">Path library, level 2</text>
-  <line x1="496" y1="66" x2="714" y2="66" class="ln" opacity=".4"/>
-  <text x="496" y="88">u₁ : 3 → 5</text><text x="714" y="88" text-anchor="end" class="sub">seen 2</text>
-  <text x="496" y="112">u₂ : 5 → 6</text><text x="714" y="112" text-anchor="end" class="sub">seen 1</text>
-  <text x="496" y="136">u₃ : 6 → 9</text><text x="714" y="136" text-anchor="end" class="sub">seen 1</text>
-  <line x1="496" y1="150" x2="714" y2="150" class="ln" opacity=".4"/>
-  <text x="496" y="172" class="sub">unseen episode → candidate u, buffered</text>
-  <text x="496" y="194" class="sub">sleep accepts it if ΔF + ΔG &gt; 0</text>
-  <text x="496" y="216" class="sub">sleep merges paths whose effect is</text>
-  <text x="496" y="234" class="sub">the same (BMR on Bˡ and Eˡ)</text>
-</svg>
-</div>
-<figcaption><strong>Figure 12.2. Paths are labels for episodes that happened.</strong> Each level‑2 tick covers two level‑1 ticks. The places visited in that block form an episode, and the library gives each distinct episode a path index. An episode seen again reuses its index (block 4 is \(u_1\) again). From the upper level's point of view, its actions are just this label sequence. This is the RGM paper's fast structure learning with places in place of pixel blocks. New paths enter through the model‑growth test (RGM Eq. 9) and are merged by model reduction, as places are in sections 3 and 6.</figcaption>
-</figure>
-
-<div class="col">
-<p>The pieces, for a level‑ℓ tick that covers lower ticks \(2\tau\) and \(2\tau+1\):</p>
-</div>
-<div class="eq">\[
-\begin{aligned}
-\textbf{E}^\ell:\quad &P\big(s^{\ell-1}_{2\tau},\,s^{\ell-1}_{2\tau+1}\mid u^\ell_\tau{=}u\big)=\epsilon^\ell_{\cdot u}, &&\epsilon^\ell_{\cdot u}\sim\mathrm{Dir}(\mathbf e^\ell_{\cdot u})\quad\text{the episode a path unpacks into}\\
-\textbf{B}^\ell:\quad &P\big(s^\ell_{\tau+1}\mid s^\ell_\tau,\,u^\ell_\tau\big)=\theta^\ell_{\cdot s u}, &&\text{counts per (place, path), as in section 2}\\
-F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\in\mathbb R^{d_a}\ \text{a learned table, one row per path}\\
-\text{label}:\quad &u_\tau=\arg\max_u\ \ln\epsilon^\ell_{(s_{2\tau},s_{2\tau+1})u}+\ln n_u\ \ \text{or a new path} &&\text{the CRP rule of section 3, applied to episodes}
-\end{aligned}
-\]</div>
-<div class="col">
-<p>Two models of the same upper transition now share one action alphabet. The continuous predictor \(F_\ell\) says where \(z_\ell\) goes under \(u\), and the counts \(\mathbf B^\ell\) say which place it lands in. That is what lets the RGM's \(G\) and H‑JEPA's planner choose from the same set of actions.</p>
-</div>
-
-<h3>Acting: choose a path, unpack it, hand the places down</h3>
-<figure>
-<div class="frame">
-<svg viewBox="0 0 760 420" role="img" aria-label="Top-down planning. Level 3 scores every path u3 with G and picks one. E3 unpacks it into a pair of level-2 places. Level 2 picks the path u2 whose episode starts and ends at those places. E2 unpacks it into level-1 places. Level 1, unchanged, uses H-JEPA's continuous planner to reach those places with torques. On the right, after each tick the realised episode is labelled and counted, and the predictor and embedding are trained on it; a mismatch between the chosen and realised path is a failed path.">
-  <defs>
-    <marker id="c-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
-    <marker id="c-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
-  </defs>
-  <rect x="40" y="20" width="390" height="52" rx="6" class="box"/>
-  <text x="56" y="42">Level 3 · choose a path u³</text><text x="56" y="61" class="sub">enumerate U₃ paths, score each by G (section 4)</text>
-  <line x1="235" y1="72" x2="235" y2="98" class="ln" marker-end="url(#c-ah)"/><text x="245" y="90" class="lab">E³ unpacks u³</text>
-  <rect x="40" y="100" width="390" height="52" rx="6" class="box2"/>
-  <text x="56" y="122">Target: level‑2 places (a, b)</text><text x="56" y="141" class="sub">the episode u³ stands for</text>
-  <line x1="235" y1="152" x2="235" y2="178" class="ln" marker-end="url(#c-ah)"/>
-  <rect x="40" y="180" width="390" height="52" rx="6" class="box"/>
-  <text x="56" y="202">Level 2 · choose u² that reaches them</text><text x="56" y="221" class="sub">preference C̃² from (a, b); G over U₂ paths, H = 2</text>
-  <line x1="235" y1="232" x2="235" y2="258" class="ln" marker-end="url(#c-ah)"/><text x="245" y="250" class="lab">E² unpacks u²</text>
-  <rect x="40" y="260" width="390" height="52" rx="6" class="box2"/>
-  <text x="56" y="282">Target: level‑1 places (3, 5)</text><text x="56" y="301" class="sub">as latents z₁ (place means μ¹)</text>
-  <line x1="235" y1="312" x2="235" y2="338" class="ln" marker-end="url(#c-ah)"/>
-  <rect x="40" y="340" width="390" height="52" rx="6" class="box2" style="stroke-dasharray:5 4"/>
-  <text x="56" y="362">Level 1 · unchanged H‑JEPA planner</text><text x="56" y="381" class="sub">torque blocks to reach z₁ of 3, then 5</text>
-
-  <rect x="480" y="120" width="250" height="172" rx="6" class="box" style="stroke:var(--accent)"/>
-  <text x="496" y="144" class="t-acc">After each tick, at every level</text>
-  <text x="496" y="170" class="sub">1  label the realised episode → u</text>
-  <text x="496" y="194" class="sub">2  count Bˡ(s, u, s′) and Eˡ</text>
-  <text x="496" y="218" class="sub">3  train F_ℓ and e_u on (z, u, z′)</text>
-  <text x="496" y="242" class="sub">4  chosen u ≠ realised u:</text>
-  <text x="510" y="262" class="sub">a failed path, counted as such</text>
-  <polyline points="430,366 605,366 605,295" class="ln-acc" marker-end="url(#c-aha)"/>
-  <text x="520" y="384" class="lab t-acc">what really happened</text>
-</svg>
-</div>
-<figcaption><strong>Figure 12.3. Planning is discrete above level 1.</strong> There is no gradient search over action codes above level 1. Each upper level scores its finite set of paths with \(G\). The chosen path's episode becomes the preference of the level below, as in Figure 11.4, but now it is two places rather than one. Level 1 is H‑JEPA's continuous planner aiming at level‑1 place means. What really happened is labelled and counted. A chosen path that produced a different episode is a failure of that path, which is exactly the "landing distribution" of section 4.</figcaption>
-</figure>
-
-<h3>What changes in H‑JEPA</h3>
-<div class="tbl"><table>
-<thead><tr><th>Now</th><th>RGM‑style</th><th>Where</th></tr></thead>
-<tbody>
-<tr><td>Level ℓ ≥ 2 action = <code>action_encoder</code>(chunk) → <code>LayerNorm(4)</code></td><td>Action = path index \(u\) from the library; <code>nn.Embedding(U_ℓ, d_a)</code> lookup</td><td><code>models/jepa.py:354</code></td></tr>
-<tr><td>Codes learned only by the prediction loss</td><td>Labels come from structure learning over level‑(ℓ−1) places, precomputed per chunk. Only \(e_u\) and \(F_\ell\) are learned.</td><td>data pipeline + <code>system2</code> path library</td></tr>
-<tr><td>Upper planner: gradient on continuous 4‑d codes</td><td>Enumerate or sample the \(U_\ell\) paths, scored by \(G\) (or by H‑JEPA's cost, as a fallback)</td><td><code>hierarchical_solver.py</code> level solvers</td></tr>
-<tr><td>Lower level pulled to the upper code by an action MSE</td><td>Lower level aims at the places of \(\mathbf E^\ell[u]\); the action cost is dropped</td><td><code>hierarchical_solver.py:487</code>, <code>:515</code></td></tr>
-<tr><td><code>latent_action_queue</code> (4,000 real codes)</td><td>The path library with its counts</td><td><code>models/jepa.py</code></td></tr>
-<tr><td>Level‑1 torque actions</td><td>Unchanged</td><td>—</td></tr>
-</tbody></table></div>
-
-<div class="tbl"><table>
-<thead><tr><th>Step</th><th>Change</th><th>Pass if</th></tr></thead>
-<tbody>
-<tr><td class="num">A12</td><td>Build the level‑2 path library from logged play (level‑1 places, blocks of 2). <strong>No retraining:</strong> set \(e_u\) to the mean release code of the chunks labelled \(u\) and feed it to the frozen \(F_2\)</td><td>Held‑out \(z_2\) prediction with \(e_u\) close to the release codes; few paths cover most episodes</td></tr>
-<tr><td class="num">A13</td><td>Discrete upper planner over \(u\) and lower targets from \(\mathbf E\), still on the frozen model</td><td>Goal success ≥ the gradient planner on the same goals, one machine, ≥ 3 repeats</td></tr>
-<tr><td class="num">A14</td><td>Retrain levels 2–3 with <code>nn.Embedding</code> actions (warm‑started from A12's means), with Slow SVReg (T1)</td><td>Prediction ≥ release; jaggedness down; failed‑path rate down</td></tr>
-<tr><td class="num">A15</td><td>Level 3 over level‑2 paths: the same library one level up</td><td>Longer goals solved with fewer replans</td></tr>
-</tbody></table></div>
-
-<div class="col">
-<p><strong>What this gives up, and the risks.</strong></p>
-<ul class="tight">
-<li><strong>No algebra.</strong> Paths have no size, inverse or composition. This is the RGM's own choice: a path means only the episode it unpacks into.</li>
-<li><strong>No unseen actions.</strong> The agent cannot command an episode it has never had. Novelty on rarely used paths drives exploration (section 4). Dreams can propose candidate episodes, but only as prior mass on \(\mathbf E\) and \(\mathbf B\), never as counts (section 5).</li>
-<li><strong>Labels inherit place noise.</strong> Paths are only as good as the level‑(ℓ−1) places, so gate A9a comes first.</li>
-<li><strong>Relabelling.</strong> When sleep refits places, keep path ids stable by matching old episodes to new ones. Retraining \(e_u\) is then cheap.</li>
-<li><strong>Library growth.</strong> The library can grow fast in open space. Cap \(U_\ell\), and let model reduction merge paths whose \(\mathbf B\) and \(\mathbf E\) are the same.</li>
-</ul>
+<p><strong>Later: deep temporal policies.</strong> A block's agent could choose a policy that sets the lower block's start and plan prior (\(\mathbf D,\mathbf E\)), not only a goal place (Friston et al. 2017). The block contract stays the same; only what goes down changes.</p>
 </div>
 
 <h2>Sources</h2>
