@@ -1,0 +1,17 @@
+unexpected checkpoint keys: 0
+complete-v2_w0.npz: 134 frames, 82 frames/s
+complete-v2_w1.npz: 129 frames, 105 frames/s
+complete-v2_w2.npz: 134 frames, 119 frames/s
+complete-v2_w3.npz: 93 frames, 147 frames/s
+complete-v2_w4.npz: 89 frames, 138 frames/s
+complete-v2_w5.npz: 90 frames, 145 frames/s
+complete-v2_w6.npz: 95 frames, 145 frames/s
+complete-v2_w7.npz: 88 frames, 142 frames/s
+mixed-v2_w0.npz: 3919 frames, 147 frames/s
+mixed-v2_w1.npz: 3973 frames, 148 frames/s
+mixed-v2_w2.npz: 4004 frames, 147 frames/s
+mixed-v2_w3.npz: 4011 frames, 149 frames/s
+mixed-v2_w4.npz: 3994 frames, 148 frames/s
+mixed-v2_w5.npz: 3955 frames, 148 frames/s
+mixed-v2_w6.npz: 3970 frames, 146 frames/s
+mixed-v2_w7.npz: 3864 frames, 148 frames/s

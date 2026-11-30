@@ -1,0 +1,76 @@
+{
+  "ckpt": "C:\\Users\\TP130289\\Documents\\jepa-system2\\ask-system2-hjepa\\results\\kitchen\\slow_svreg\\slow_svreg_cube_cfg_s0\\ckpt.pt",
+  "step": 10000,
+  "frames": 8286,
+  "held_episodes": 160,
+  "results": {
+    "Slow SVReg (384)": {
+      "readout_r2": {
+        "arm joints": 0.7684099078178406,
+        "gripper": 0.3904513120651245,
+        "bottom burner": 0.6727941036224365,
+        "top burner": 0.5758212804794312,
+        "light switch": 0.4535048305988312,
+        "slide cabinet": 0.7633557915687561,
+        "hinge cabinet": 0.33129972219467163,
+        "microwave": 0.9864681363105774,
+        "kettle pos": 0.7754084467887878,
+        "kettle quat": 0.316933274269104
+      },
+      "J": 1.229164386701883,
+      "rho": 0.2852747583381869,
+      "eff_dim": 1.9596406240553847
+    },
+    "V-JEPA 2.1 mean (1024)": {
+      "readout_r2": {
+        "arm joints": 0.9432905912399292,
+        "gripper": 0.7169783711433411,
+        "bottom burner": 0.7985823750495911,
+        "top burner": 0.8060393333435059,
+        "light switch": 0.9769871830940247,
+        "slide cabinet": 0.9955344200134277,
+        "hinge cabinet": 0.6220654845237732,
+        "microwave": 0.9984620213508606,
+        "kettle pos": 0.8850440382957458,
+        "kettle quat": 0.6473974585533142
+      },
+      "J": 5.691721331852877,
+      "rho": 0.5749165061717911,
+      "eff_dim": 8.25114086130218
+    },
+    "V-JEPA 2.1 4x4 grid (16384)": {
+      "readout_r2": {
+        "arm joints": 0.979573130607605,
+        "gripper": 0.7984722852706909,
+        "bottom burner": 0.840474545955658,
+        "top burner": 0.8963083028793335,
+        "light switch": 0.986514687538147,
+        "slide cabinet": 0.9997104406356812,
+        "hinge cabinet": 0.6471749544143677,
+        "microwave": 0.9997637867927551,
+        "kettle pos": 0.9484291672706604,
+        "kettle quat": 0.7718764543533325
+      },
+      "J": 5.2744287465178,
+      "rho": 0.5840871566137179,
+      "eff_dim": 9.570485587885875
+    },
+    "pixels 16x16 (256)": {
+      "readout_r2": {
+        "arm joints": 0.9219285249710083,
+        "gripper": 0.6541415452957153,
+        "bottom burner": 0.583471417427063,
+        "top burner": 0.4298586845397949,
+        "light switch": 0.9224579930305481,
+        "slide cabinet": 0.9999326467514038,
+        "hinge cabinet": 0.6071764826774597,
+        "microwave": 0.9998277425765991,
+        "kettle pos": 0.8117918968200684,
+        "kettle quat": 0.38460808992385864
+      },
+      "J": 4.412289334703233,
+      "rho": 0.48427375881018436,
+      "eff_dim": 7.844830769209907
+    }
+  }
+}

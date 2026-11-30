@@ -111,6 +111,7 @@ window.MathJax = { tex:{ inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']]
     <li><strong>Sleep is Bayesian model reduction.</strong> "Is this a wall?", "are these one place?", "is this a new world?" become hypotheses. Awake, the agent picks the moves that best tell them apart (active reasoning).</li>
     <li><strong>Action is control as inference.</strong> The reflex minimises a precision-weighted error to the predicted place, using that place's own covariance as the precision.</li>
     <li><strong>Give every H‑JEPA level its own RGM</strong> (<a href="#tower">section 11</a>). Each level has places on its own \(z_\ell\). The levels are linked by the RGM's renormalisation: up go place sequences, down go first places and move pairs, and goals pass down as preferences. Chen's identity is the prior on how moves compose.</li>
+    <li><strong>Upper actions become RGM paths</strong> (<a href="#paths">section 12</a>). From level 2 up, an action is a discrete label for an episode of the level below. A path library learned from experience defines the labels. Level 1 keeps H‑JEPA's torque actions unchanged.</li>
   </ol>
 </section>
 
@@ -866,6 +867,194 @@ sleep (when due): BMR over {walls, compositions}; merge evidence for clones;
 </tbody></table></div>
 <div class="col">
 <p><strong>Risks.</strong> Level 1 may be mostly body pose, which is fast and not place‑like. Then A9a fails and level 1 stays continuous: the tower is RGM 3 + RGM 2 + reflex. The two messages are not independent: \(z_\ell=E_\ell(z_{\ell-1}\text{ window})\) is computed from the same data the level below sees. So the fused filter double‑counts some evidence, most when \(\mathbf D\) is sharp. Temper the from‑below message by a weight \(\lambda<1\), fitted by held‑out log‑likelihood of \(s^\ell\), and watch for overconfident \(Q(s^\ell)\).</p>
+</div>
+
+<!-- ============================================================ 12 -->
+<h2 id="paths"><span class="n">12</span>Upper actions as RGM paths</h2>
+<div class="col">
+<p>In an RGM, no level above the body has actions of its own. Each level has states \(s\) and paths \(u\). A higher state generates an episode of the level below: its first state through \(\mathbf D\) and its path through \(\mathbf E\). A higher "action" is therefore a higher path, a label meaning "run this kind of episode next". Only the lowest paths touch the body. This section rebuilds H‑JEPA's upper actions that way.</p>
+<ul class="tight">
+<li><strong>Level 1 is unchanged:</strong> torque blocks, <code>action_embed</code>, and H‑JEPA's own continuous planner.</li>
+<li><strong>Levels 2 and up drop the learned code.</strong> A level‑ℓ action is a discrete path index \(u^\ell\in\{1,\dots,U_\ell\}\), and its meaning is the episode of level‑(ℓ−1) places it unpacks into.</li>
+</ul>
+<p>For ℓ ≥ 2 this replaces the log‑signature moves \(k^\ell\) and the Chen prior of section 11. The RGM tower, the fused filter and goal passing stay as they are.</p>
+</div>
+
+<figure>
+<div class="frame">
+<svg viewBox="0 0 760 370" role="img" aria-label="Top row, today: a chunk of lower actions goes through the action encoder with LayerNorm(4) to a 4-d code on a fixed shell, then into the predictor. Bottom rows, RGM-style: a lower episode of places is matched in a path library learned by structure learning, giving a path index u with an embedding e_u that the predictor takes. Going down, u unpacks through E into lower places, which the lower level plans to reach, and at level 1 torques reach them.">
+  <defs>
+    <marker id="p-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+    <marker id="p-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
+  </defs>
+  <text x="40" y="28" class="sub">Today, levels 2 and 3</text>
+  <rect x="40" y="40" width="150" height="56" rx="6" class="box2"/><text x="54" y="63">Lower actions</text><text x="54" y="83" class="sub">a chunk of 2 codes</text>
+  <rect x="230" y="40" width="180" height="56" rx="6" class="box2"/><text x="244" y="63">action_encoder</text><text x="244" y="83" class="sub">transformer + LayerNorm(4)</text>
+  <rect x="450" y="40" width="130" height="56" rx="6" class="box2"/><text x="464" y="63">4‑d code</text><text x="464" y="83" class="sub">on a fixed shell</text>
+  <rect x="620" y="40" width="110" height="56" rx="6" class="box2"/><text x="634" y="63">Predictor F_ℓ</text><text x="634" y="83" class="sub">z, code → z′</text>
+  <line x1="190" y1="68" x2="227" y2="68" class="ln" marker-end="url(#p-ah)"/>
+  <line x1="410" y1="68" x2="447" y2="68" class="ln" marker-end="url(#p-ah)"/>
+  <line x1="580" y1="68" x2="617" y2="68" class="ln" marker-end="url(#p-ah)"/>
+  <line x1="40" y1="128" x2="730" y2="128" class="ln" stroke-dasharray="2 4" opacity=".4"/>
+
+  <text x="40" y="158" class="sub t-acc" style="fill:var(--accent)">RGM‑style, levels 2 and 3 (up: learning)</text>
+  <rect x="40" y="170" width="150" height="56" rx="6" class="box"/><text x="54" y="193">Lower episode</text><text x="54" y="213" class="sub">places i → j below</text>
+  <rect x="230" y="170" width="180" height="56" rx="6" class="box" style="stroke:var(--accent)"/><text x="244" y="193" class="t-acc">Path library</text><text x="244" y="213" class="sub">structure learning, BMR</text>
+  <rect x="450" y="170" width="130" height="56" rx="6" class="box"/><text x="464" y="193">Path index u</text><text x="464" y="213" class="sub">embedding e_u</text>
+  <rect x="620" y="170" width="110" height="56" rx="6" class="box"/><text x="634" y="193">Predictor F_ℓ</text><text x="634" y="213" class="sub">z, e_u → z′</text>
+  <line x1="190" y1="198" x2="227" y2="198" class="ln-acc" marker-end="url(#p-aha)"/>
+  <line x1="410" y1="198" x2="447" y2="198" class="ln-acc" marker-end="url(#p-aha)"/>
+  <line x1="580" y1="198" x2="617" y2="198" class="ln-acc" marker-end="url(#p-aha)"/>
+
+  <text x="40" y="262" class="sub">down: acting</text>
+  <rect x="40" y="274" width="150" height="56" rx="6" class="box2"/><text x="54" y="297">Level 1</text><text x="54" y="317" class="sub">torques reach them</text>
+  <rect x="230" y="274" width="180" height="56" rx="6" class="box2"/><text x="244" y="297">Level ℓ−1 plans</text><text x="244" y="317" class="sub">to reach those places</text>
+  <rect x="450" y="274" width="130" height="56" rx="6" class="box2"/><text x="464" y="297">Unpack E</text><text x="464" y="317" class="sub">u → lower places</text>
+  <line x1="515" y1="226" x2="515" y2="271" class="ln" marker-end="url(#p-ah)"/>
+  <line x1="450" y1="302" x2="413" y2="302" class="ln" marker-end="url(#p-ah)"/>
+  <line x1="230" y1="302" x2="193" y2="302" class="ln" marker-end="url(#p-ah)"/>
+  <text x="40" y="360" class="sub">Level 1 is untouched: torque blocks, action_embed and H‑JEPA's own planner.</text>
+</svg>
+</div>
+<figcaption><strong>Figure 12.1. What changes.</strong> The learned encoder and the shell are gone. Going up, an executed chunk is read as an <em>episode</em> of lower places and looked up in a path library. Its index \(u\) is the action, and the predictor takes a learned embedding \(e_u\). Going down, \(u\) unpacks through \(\mathbf E^\ell\) into lower places, which become the lower level's targets, down to level 1's torques.</figcaption>
+</figure>
+
+<h3>Where paths come from: fast structure learning</h3>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 760 290" role="img" aria-label="A stream of eight level-1 places, 3 5 5 6 6 9 3 5, cut into blocks of two, one per level-2 tick. Each block is an episode: 3 to 5, 5 to 6, 6 to 9, 3 to 5. The path library gives them labels u1, u2, u3 and u1 again, since 3 to 5 was seen before. Below, the level-2 latent ticks are linked by these labels, which is what the level-2 predictor and counts see as actions.">
+  <defs>
+    <marker id="s-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
+  </defs>
+  <text x="40" y="30" class="sub">Level‑1 places, one per level‑1 tick</text>
+  <g>
+  <rect x="42" y="42" width="46" height="40" rx="5" class="place"/><text x="65" y="67" text-anchor="middle">3</text>
+  <rect x="92" y="42" width="46" height="40" rx="5" class="place"/><text x="115" y="67" text-anchor="middle">5</text>
+  <rect x="142" y="42" width="46" height="40" rx="5" class="box"/><text x="165" y="67" text-anchor="middle">5</text>
+  <rect x="192" y="42" width="46" height="40" rx="5" class="box"/><text x="215" y="67" text-anchor="middle">6</text>
+  <rect x="242" y="42" width="46" height="40" rx="5" class="box"/><text x="265" y="67" text-anchor="middle">6</text>
+  <rect x="292" y="42" width="46" height="40" rx="5" class="box"/><text x="315" y="67" text-anchor="middle">9</text>
+  <rect x="342" y="42" width="46" height="40" rx="5" class="place"/><text x="365" y="67" text-anchor="middle">3</text>
+  <rect x="392" y="42" width="46" height="40" rx="5" class="place"/><text x="415" y="67" text-anchor="middle">5</text>
+  </g>
+  <polyline points="44,92 44,100 136,100 136,92" class="ln"/>
+  <polyline points="144,92 144,100 236,100 236,92" class="ln"/>
+  <polyline points="244,92 244,100 336,100 336,92" class="ln"/>
+  <polyline points="344,92 344,100 436,100 436,92" class="ln"/>
+  <text x="90" y="122" text-anchor="middle" class="t-acc">u₁</text>
+  <text x="190" y="122" text-anchor="middle" class="t-acc">u₂</text>
+  <text x="290" y="122" text-anchor="middle" class="t-acc">u₃</text>
+  <text x="390" y="122" text-anchor="middle" class="t-acc">u₁</text>
+
+  <text x="40" y="170" class="sub">Level‑2 ticks: what the upper level sees</text>
+  <circle cx="44" cy="210" r="6" class="dot"/><circle cx="144" cy="210" r="6" class="dot"/><circle cx="244" cy="210" r="6" class="dot"/><circle cx="344" cy="210" r="6" class="dot"/><circle cx="436" cy="210" r="6" class="dot"/>
+  <line x1="52" y1="210" x2="135" y2="210" class="ln-acc" marker-end="url(#s-ah)"/>
+  <line x1="152" y1="210" x2="235" y2="210" class="ln-acc" marker-end="url(#s-ah)"/>
+  <line x1="252" y1="210" x2="335" y2="210" class="ln-acc" marker-end="url(#s-ah)"/>
+  <line x1="352" y1="210" x2="427" y2="210" class="ln-acc" marker-end="url(#s-ah)"/>
+  <text x="94" y="200" text-anchor="middle" class="lab t-acc">u₁</text><text x="194" y="200" text-anchor="middle" class="lab t-acc">u₂</text><text x="294" y="200" text-anchor="middle" class="lab t-acc">u₃</text><text x="390" y="200" text-anchor="middle" class="lab t-acc">u₁</text>
+  <g class="sub" text-anchor="middle"><text x="44" y="234">z₂</text><text x="144" y="234">z₂′</text><text x="244" y="234">z₂″</text><text x="344" y="234">…</text></g>
+  <text x="40" y="270" class="sub">the predictor learns F₂(z₂, e_u); the counts learn B²(s′ | s, u)</text>
+
+  <!-- library -->
+  <rect x="480" y="30" width="250" height="232" rx="6" class="box" style="stroke:var(--accent)"/>
+  <text x="496" y="54" class="t-acc">Path library, level 2</text>
+  <line x1="496" y1="66" x2="714" y2="66" class="ln" opacity=".4"/>
+  <text x="496" y="88">u₁ : 3 → 5</text><text x="714" y="88" text-anchor="end" class="sub">seen 2</text>
+  <text x="496" y="112">u₂ : 5 → 6</text><text x="714" y="112" text-anchor="end" class="sub">seen 1</text>
+  <text x="496" y="136">u₃ : 6 → 9</text><text x="714" y="136" text-anchor="end" class="sub">seen 1</text>
+  <line x1="496" y1="150" x2="714" y2="150" class="ln" opacity=".4"/>
+  <text x="496" y="172" class="sub">unseen episode → candidate u, buffered</text>
+  <text x="496" y="194" class="sub">sleep accepts it if ΔF + ΔG &gt; 0</text>
+  <text x="496" y="216" class="sub">sleep merges paths whose effect is</text>
+  <text x="496" y="234" class="sub">the same (BMR on Bˡ and Eˡ)</text>
+</svg>
+</div>
+<figcaption><strong>Figure 12.2. Paths are labels for episodes that happened.</strong> Each level‑2 tick covers two level‑1 ticks. The places visited in that block form an episode, and the library gives each distinct episode a path index. An episode seen again reuses its index (block 4 is \(u_1\) again). From the upper level's point of view, its actions are just this label sequence. This is the RGM paper's fast structure learning with places in place of pixel blocks. New paths enter through the model‑growth test (RGM Eq. 9) and are merged by model reduction, as places are in sections 3 and 6.</figcaption>
+</figure>
+
+<div class="col">
+<p>The pieces, for a level‑ℓ tick that covers lower ticks \(2\tau\) and \(2\tau+1\):</p>
+</div>
+<div class="eq">\[
+\begin{aligned}
+\textbf{E}^\ell:\quad &P\big(s^{\ell-1}_{2\tau},\,s^{\ell-1}_{2\tau+1}\mid u^\ell_\tau{=}u\big)=\epsilon^\ell_{\cdot u}, &&\epsilon^\ell_{\cdot u}\sim\mathrm{Dir}(\mathbf e^\ell_{\cdot u})\quad\text{the episode a path unpacks into}\\
+\textbf{B}^\ell:\quad &P\big(s^\ell_{\tau+1}\mid s^\ell_\tau,\,u^\ell_\tau\big)=\theta^\ell_{\cdot s u}, &&\text{counts per (place, path), as in section 2}\\
+F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\in\mathbb R^{d_a}\ \text{a learned table, one row per path}\\
+\text{label}:\quad &u_\tau=\arg\max_u\ \ln\epsilon^\ell_{(s_{2\tau},s_{2\tau+1})u}+\ln n_u\ \ \text{or a new path} &&\text{the CRP rule of section 3, applied to episodes}
+\end{aligned}
+\]</div>
+<div class="col">
+<p>Two models of the same upper transition now share one action alphabet. The continuous predictor \(F_\ell\) says where \(z_\ell\) goes under \(u\), and the counts \(\mathbf B^\ell\) say which place it lands in. That is what lets the RGM's \(G\) and H‑JEPA's planner choose from the same set of actions.</p>
+</div>
+
+<h3>Acting: choose a path, unpack it, hand the places down</h3>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 760 420" role="img" aria-label="Top-down planning. Level 3 scores every path u3 with G and picks one. E3 unpacks it into a pair of level-2 places. Level 2 picks the path u2 whose episode starts and ends at those places. E2 unpacks it into level-1 places. Level 1, unchanged, uses H-JEPA's continuous planner to reach those places with torques. On the right, after each tick the realised episode is labelled and counted, and the predictor and embedding are trained on it; a mismatch between the chosen and realised path is a failed path.">
+  <defs>
+    <marker id="c-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+    <marker id="c-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker>
+  </defs>
+  <rect x="40" y="20" width="390" height="52" rx="6" class="box"/>
+  <text x="56" y="42">Level 3 · choose a path u³</text><text x="56" y="61" class="sub">enumerate U₃ paths, score each by G (section 4)</text>
+  <line x1="235" y1="72" x2="235" y2="98" class="ln" marker-end="url(#c-ah)"/><text x="245" y="90" class="lab">E³ unpacks u³</text>
+  <rect x="40" y="100" width="390" height="52" rx="6" class="box2"/>
+  <text x="56" y="122">Target: level‑2 places (a, b)</text><text x="56" y="141" class="sub">the episode u³ stands for</text>
+  <line x1="235" y1="152" x2="235" y2="178" class="ln" marker-end="url(#c-ah)"/>
+  <rect x="40" y="180" width="390" height="52" rx="6" class="box"/>
+  <text x="56" y="202">Level 2 · choose u² that reaches them</text><text x="56" y="221" class="sub">preference C̃² from (a, b); G over U₂ paths, H = 2</text>
+  <line x1="235" y1="232" x2="235" y2="258" class="ln" marker-end="url(#c-ah)"/><text x="245" y="250" class="lab">E² unpacks u²</text>
+  <rect x="40" y="260" width="390" height="52" rx="6" class="box2"/>
+  <text x="56" y="282">Target: level‑1 places (3, 5)</text><text x="56" y="301" class="sub">as latents z₁ (place means μ¹)</text>
+  <line x1="235" y1="312" x2="235" y2="338" class="ln" marker-end="url(#c-ah)"/>
+  <rect x="40" y="340" width="390" height="52" rx="6" class="box2" style="stroke-dasharray:5 4"/>
+  <text x="56" y="362">Level 1 · unchanged H‑JEPA planner</text><text x="56" y="381" class="sub">torque blocks to reach z₁ of 3, then 5</text>
+
+  <rect x="480" y="120" width="250" height="172" rx="6" class="box" style="stroke:var(--accent)"/>
+  <text x="496" y="144" class="t-acc">After each tick, at every level</text>
+  <text x="496" y="170" class="sub">1  label the realised episode → u</text>
+  <text x="496" y="194" class="sub">2  count Bˡ(s, u, s′) and Eˡ</text>
+  <text x="496" y="218" class="sub">3  train F_ℓ and e_u on (z, u, z′)</text>
+  <text x="496" y="242" class="sub">4  chosen u ≠ realised u:</text>
+  <text x="510" y="262" class="sub">a failed path, counted as such</text>
+  <polyline points="430,366 605,366 605,295" class="ln-acc" marker-end="url(#c-aha)"/>
+  <text x="520" y="384" class="lab t-acc">what really happened</text>
+</svg>
+</div>
+<figcaption><strong>Figure 12.3. Planning is discrete above level 1.</strong> There is no gradient search over action codes above level 1. Each upper level scores its finite set of paths with \(G\). The chosen path's episode becomes the preference of the level below, as in Figure 11.4, but now it is two places rather than one. Level 1 is H‑JEPA's continuous planner aiming at level‑1 place means. What really happened is labelled and counted. A chosen path that produced a different episode is a failure of that path, which is exactly the "landing distribution" of section 4.</figcaption>
+</figure>
+
+<h3>What changes in H‑JEPA</h3>
+<div class="tbl"><table>
+<thead><tr><th>Now</th><th>RGM‑style</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Level ℓ ≥ 2 action = <code>action_encoder</code>(chunk) → <code>LayerNorm(4)</code></td><td>Action = path index \(u\) from the library; <code>nn.Embedding(U_ℓ, d_a)</code> lookup</td><td><code>models/jepa.py:354</code></td></tr>
+<tr><td>Codes learned only by the prediction loss</td><td>Labels come from structure learning over level‑(ℓ−1) places, precomputed per chunk. Only \(e_u\) and \(F_\ell\) are learned.</td><td>data pipeline + <code>system2</code> path library</td></tr>
+<tr><td>Upper planner: gradient on continuous 4‑d codes</td><td>Enumerate or sample the \(U_\ell\) paths, scored by \(G\) (or by H‑JEPA's cost, as a fallback)</td><td><code>hierarchical_solver.py</code> level solvers</td></tr>
+<tr><td>Lower level pulled to the upper code by an action MSE</td><td>Lower level aims at the places of \(\mathbf E^\ell[u]\); the action cost is dropped</td><td><code>hierarchical_solver.py:487</code>, <code>:515</code></td></tr>
+<tr><td><code>latent_action_queue</code> (4,000 real codes)</td><td>The path library with its counts</td><td><code>models/jepa.py</code></td></tr>
+<tr><td>Level‑1 torque actions</td><td>Unchanged</td><td>—</td></tr>
+</tbody></table></div>
+
+<div class="tbl"><table>
+<thead><tr><th>Step</th><th>Change</th><th>Pass if</th></tr></thead>
+<tbody>
+<tr><td class="num">A12</td><td>Build the level‑2 path library from logged play (level‑1 places, blocks of 2). <strong>No retraining:</strong> set \(e_u\) to the mean release code of the chunks labelled \(u\) and feed it to the frozen \(F_2\)</td><td>Held‑out \(z_2\) prediction with \(e_u\) close to the release codes; few paths cover most episodes</td></tr>
+<tr><td class="num">A13</td><td>Discrete upper planner over \(u\) and lower targets from \(\mathbf E\), still on the frozen model</td><td>Goal success ≥ the gradient planner on the same goals, one machine, ≥ 3 repeats</td></tr>
+<tr><td class="num">A14</td><td>Retrain levels 2–3 with <code>nn.Embedding</code> actions (warm‑started from A12's means), with Slow SVReg (T1)</td><td>Prediction ≥ release; jaggedness down; failed‑path rate down</td></tr>
+<tr><td class="num">A15</td><td>Level 3 over level‑2 paths: the same library one level up</td><td>Longer goals solved with fewer replans</td></tr>
+</tbody></table></div>
+
+<div class="col">
+<p><strong>What this gives up, and the risks.</strong></p>
+<ul class="tight">
+<li><strong>No algebra.</strong> Paths have no size, inverse or composition. This is the RGM's own choice: a path means only the episode it unpacks into.</li>
+<li><strong>No unseen actions.</strong> The agent cannot command an episode it has never had. Novelty on rarely used paths drives exploration (section 4). Dreams can propose candidate episodes, but only as prior mass on \(\mathbf E\) and \(\mathbf B\), never as counts (section 5).</li>
+<li><strong>Labels inherit place noise.</strong> Paths are only as good as the level‑(ℓ−1) places, so gate A9a comes first.</li>
+<li><strong>Relabelling.</strong> When sleep refits places, keep path ids stable by matching old episodes to new ones. Retraining \(e_u\) is then cheap.</li>
+<li><strong>Library growth.</strong> The library can grow fast in open space. Cap \(U_\ell\), and let model reduction merge paths whose \(\mathbf B\) and \(\mathbf E\) are the same.</li>
+</ul>
 </div>
 
 <h2>Sources</h2>

@@ -8,5 +8,8 @@ results/antmaze_smoke/
 results/crafter_smoke/
 restore.log
 
+# Kitchen Slow SVReg checkpoints (V-JEPA LoRA ones exceed GitHub's 100 MB limit; metrics.jsonl + args.json are kept)
+results/kitchen/slow_svreg/*/ckpt.pt
+
 # Cloned third-party code (see RESTORE.md for the pinned commits)
 third_party/

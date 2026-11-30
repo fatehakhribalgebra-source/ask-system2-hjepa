@@ -1,0 +1,22 @@
+{
+  "data": "C:\\Users\\TP130289\\Documents\\jepa-system2\\ask-system2-hjepa\\data\\kitchen\\train224_k5",
+  "run": "vit_cube_sliced384",
+  "variant": "slow_svreg",
+  "encoder": "vit_tiny",
+  "init_ckpt": "data/ckpts/cube/cube_hjepa_l2/seed42/cube_hjepa_l2_object.ckpt",
+  "floor": "sliced",
+  "steps": 8000,
+  "batch": 64,
+  "hist": 3,
+  "D": 384,
+  "lam": 30.0,
+  "beta": null,
+  "c0": 0.1,
+  "lr_enc": 5e-05,
+  "lr_pred": 0.0005,
+  "held_frac": 0.25,
+  "eval_every": 2000,
+  "log_every": 200,
+  "workers": 6,
+  "seed": 0
+}
