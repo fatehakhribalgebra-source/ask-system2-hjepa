@@ -70,16 +70,27 @@ def main():
     print(f'{len(held)} held-out episodes, {len(idx)} frames (Slow SVReg step {ck["step"]})', flush=True)
 
     slow = args['variant'] == 'slow_svreg'
+    enc = args.get('encoder', 'resnet')
     model = SlowSVReg(meta['act'].shape[1], D=args['D'], hist=args['hist'], lam=args['lam'],
-                      beta=(args['beta'] if slow else 0.0), c0=args['c0'], gated=slow,
-                      encoder=args.get('encoder', 'resnet'), floor=args.get('floor', 'sliced')).cuda()
+                      beta=(args['beta'] if slow else 0.0), c0=args['c0'], gated=slow, encoder=enc,
+                      floor=args.get('floor', 'sliced'), vjepa_k=args.get('vjepa_k', 16),
+                      lora_rank=args.get('lora_rank', 16), grid=args.get('grid', 2)).cuda()
     model.load_state_dict(ck['model']); model.eval()
-    feats = {f'Slow SVReg ({args["D"]})': encode_all(model, frames, idx, 'cuda')}
+    d = pathlib.Path(a.data)            # V-JEPA runs encode from the same cached tokens / pooled features they trained on
+    src = {'vjepa_lora': d / f'vjepa21L_lower{args.get("vjepa_k", 16)}.npy',
+           'vjepa_frozen': d / f'vjepa21L_top_g{args.get("grid", 2)}{args.get("feat_suffix", "")}.npy'}.get(enc)
+    inp = np.load(src, mmap_mode='r') if src else frames
+    feats = {f'Slow SVReg {enc} ({args["D"]})': encode_all(model, inp, idx, 'cuda')}
 
-    vkey, vmean, vgrid = load_vjepa(a.vjepa)
-    vi = np.array([vkey[(int(p), int(q))] for p, q in zip(meta['ep'][idx], meta['t'][idx])])
-    feats['V-JEPA 2.1 mean (1024)'] = vmean[vi]
-    feats['V-JEPA 2.1 4x4 grid (16384)'] = vgrid[vi]
+    if pathlib.Path(a.vjepa).exists():                       # 30 Nov cache (mean + 4x4 grid), not rebuilt on every PC
+        vkey, vmean, vgrid = load_vjepa(a.vjepa)
+        vi = np.array([vkey[(int(p), int(q))] for p, q in zip(meta['ep'][idx], meta['t'][idx])])
+        feats['V-JEPA 2.1 mean (1024)'] = vmean[vi]
+        feats['V-JEPA 2.1 4x4 grid (16384)'] = vgrid[vi]
+    top = d / f'vjepa21L_top_g{args.get("grid", 2)}.npy'
+    if top.exists():
+        feats[f'V-JEPA 2.1 frozen {args.get("grid", 2)}x{args.get("grid", 2)} grid'] = np.asarray(
+            np.load(top, mmap_mode='r')[idx], np.float32)
     feats['pixels 16x16 (256)'] = np.stack([np.asarray(Image.fromarray(frames[i]).convert('L').resize((16, 16)),
                                                        np.float32).ravel() for i in idx])
 

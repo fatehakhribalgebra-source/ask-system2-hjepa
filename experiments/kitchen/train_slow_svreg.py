@@ -101,6 +101,8 @@ def main():
     ap.add_argument('--vjepa-k', type=int, default=16)
     ap.add_argument('--lora-rank', type=int, default=16, help='0 = train the upper blocks fully')
     ap.add_argument('--grid', type=int, default=2, help='token pooling grid for vjepa_lora (1 = mean pool)')
+    ap.add_argument('--feat-suffix', default='', help="vjepa_frozen: read vjepa21L_top_g{grid}{suffix}.npy "
+                                                       "(e.g. _ema05 = causal EMA over each episode, cache_feature_ema.py)")
     ap.add_argument('--init-ckpt', default=None, help='H-JEPA *_object.ckpt to initialise the ViT-tiny from')
     ap.add_argument('--floor', default='sliced',
                     help='sliced = paper SVReg (random directions); spectral = floor on every covariance eigen-direction; '
@@ -114,6 +116,9 @@ def main():
     ap.add_argument('--c0', type=float, default=0.1)
     ap.add_argument('--lr-enc', type=float, default=1e-4)
     ap.add_argument('--lr-pred', type=float, default=5e-4)
+    ap.add_argument('--lr-trunk', type=float, default=None,
+                    help='lr for pretrained V-JEPA blocks under full fine-tune (--lora-rank 0); default --lr-enc. '
+                         'Paper two-stage used 1e-6..1e-5 for the trunk')
     ap.add_argument('--held-frac', type=float, default=0.25)
     ap.add_argument('--eval-every', type=int, default=5000)
     ap.add_argument('--log-every', type=int, default=200)
@@ -126,7 +131,7 @@ def main():
     data = pathlib.Path(a.data)
     meta = dict(np.load(data / 'meta.npz'))
     src = data / {'vjepa_lora': f'vjepa21L_lower{a.vjepa_k}.npy',
-                  'vjepa_frozen': f'vjepa21L_top_g{a.grid}.npy'}.get(a.encoder, 'frames.npy')
+                  'vjepa_frozen': f'vjepa21L_top_g{a.grid}{a.feat_suffix}.npy'}.get(a.encoder, 'frames.npy')
     frames = np.load(src, mmap_mode='r')
     ep = meta['ep']
 
@@ -151,7 +156,13 @@ def main():
     model = SlowSVReg(act.shape[1], D=a.D, hist=H, lam=a.lam, beta=(a.beta if slow else 0.0),
                       c0=a.c0, gated=slow, encoder=a.encoder, init_ckpt=a.init_ckpt, floor=a.floor,
                       vjepa_k=a.vjepa_k, lora_rank=a.lora_rank, grid=a.grid).to(device)
-    opt_e = torch.optim.Adam([p for p in model.enc.parameters() if p.requires_grad], lr=a.lr_enc)
+    full_ft = a.encoder == 'vjepa_lora' and a.lora_rank == 0   # pretrained V-JEPA blocks themselves are trained
+    trunk = [p for n, p in model.enc.named_parameters()
+             if full_ft and p.requires_grad and n.startswith(('blocks.', 'norm.'))]
+    ids = {id(p) for p in trunk}
+    rest = [p for p in model.enc.parameters() if p.requires_grad and id(p) not in ids]
+    groups = [{'params': rest, 'lr': a.lr_enc}] + ([{'params': trunk, 'lr': a.lr_trunk or a.lr_enc}] if trunk else [])
+    opt_e = torch.optim.Adam(groups)
     opt_p = torch.optim.AdamW(model.pred.parameters(), lr=a.lr_pred)
     print(f'params: encoder {sum(p.numel() for p in model.enc.parameters())/1e6:.1f}M '
           f'({sum(p.numel() for p in model.enc.parameters() if p.requires_grad)/1e6:.1f}M trainable), '

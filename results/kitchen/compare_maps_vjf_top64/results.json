@@ -1,0 +1,59 @@
+{
+  "ckpt": "results/kitchen/slow_svreg/vjf_top64_D384_l1/ckpt.pt",
+  "step": 10000,
+  "frames": 8286,
+  "held_episodes": 160,
+  "results": {
+    "Slow SVReg vjepa_frozen (384)": {
+      "readout_r2": {
+        "arm joints": 0.9210820198059082,
+        "gripper": 0.7093242406845093,
+        "bottom burner": 0.6556066870689392,
+        "top burner": 0.542549729347229,
+        "light switch": 0.8638814687728882,
+        "slide cabinet": 0.9944735765457153,
+        "hinge cabinet": 0.63886559009552,
+        "microwave": 0.9968153834342957,
+        "kettle pos": 0.8354945182800293,
+        "kettle quat": 0.5107429027557373
+      },
+      "J": 2.770599147325025,
+      "rho": 0.5136842586407105,
+      "eff_dim": 10.001293615112104
+    },
+    "V-JEPA 2.1 frozen 2x2 grid": {
+      "readout_r2": {
+        "arm joints": 0.9733883738517761,
+        "gripper": 0.7804597616195679,
+        "bottom burner": 0.8354030847549438,
+        "top burner": 0.8904290199279785,
+        "light switch": 0.9815800189971924,
+        "slide cabinet": 0.9992425441741943,
+        "hinge cabinet": 0.6590633392333984,
+        "microwave": 0.9991931915283203,
+        "kettle pos": 0.9348699450492859,
+        "kettle quat": 0.7593957185745239
+      },
+      "J": 5.536748457814415,
+      "rho": 0.5695282842363207,
+      "eff_dim": 9.115882372338437
+    },
+    "pixels 16x16 (256)": {
+      "readout_r2": {
+        "arm joints": 0.921981930732727,
+        "gripper": 0.6540162563323975,
+        "bottom burner": 0.5837348103523254,
+        "top burner": 0.43025535345077515,
+        "light switch": 0.9223780035972595,
+        "slide cabinet": 0.9999326467514038,
+        "hinge cabinet": 0.6070510149002075,
+        "microwave": 0.9998273849487305,
+        "kettle pos": 0.8116051554679871,
+        "kettle quat": 0.3842885196208954
+      },
+      "J": 4.412289447489468,
+      "rho": 0.48427323246168297,
+      "eff_dim": 7.844845538223844
+    }
+  }
+}
