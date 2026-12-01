@@ -13,3 +13,5 @@ results/kitchen/slow_svreg/*/ckpt.pt
 
 # Cloned third-party code (see RESTORE.md for the pinned commits)
 third_party/
+
+logs/save_before_reset*.log
