@@ -10,6 +10,7 @@ used. These models stay here for reproducing old results, not for new claims.
 | File | What | Built from | Built by |
 |---|---|---|---|
 | `rgm/rgm_paper_z3_k64_seed{42,43,44}.pkl` | Paper-style RGM map on z3, K=64. Behind the 76.0 % and 82.1 % results | **val split** | `experiments/antmaze/build/build_rgm_paper.py` |
+| `rgm/rgm_paper_z3_k64_train_seed{42,43,44}.pkl` | Same as the 76 % map, but counted from the **train split** (1,250 of the 25,000 episodes of `visual_antmaze_medium_explore_stitch_train.h5`, every 20th). For the fair paired comparison vs gd (1 Dec) | train split | `scripts/runs_2026-12-01/build_train_split_maps.sh` |
 | `rgm/rgm_paper_z2_k64.pkl` | Same on z2 (seed 42; scored 5/13) | **val split** | same |
 | `rgm/rgm_emeans_z3_k64_seed{42,43,44}.pkl` | Same with e-means clusters (23 Nov) | **val split** | same, `--cluster emeans` |
 | `rgm/rgm_stream_curious_B50.pkl` | Map from 50 curious explore episodes, sliding window (24 Nov, seed 42) | agent's play | `experiments/antmaze/build/build_rgm_stream.py` |

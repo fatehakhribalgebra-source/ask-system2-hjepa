@@ -61,6 +61,18 @@ python experiments/antmaze/build/build_latent_seqs.py --ckpt data/ckpts/ant/ant_
 python experiments/antmaze/build/build_rgm_paper.py --level 3 --k 64 --seqs data/latent_seqs_ant_l2_l3_seed43.npz --out data/rgm_paper_z3_k64_seed43.pkl   # rebuild only if needed
 python experiments/antmaze/build/build_rgm_l3.py --k 64                                  # action-planner RGM (103 MB, not committed)
 ```
+Fair AntMaze comparison (queued 1 Dec 2026, not yet run). RGM with a map counted from the **train split** vs
+H-JEPA's own planner (gd), paired: 50 tasks x seeds 42/43/44 x 3 seeded start poses, 18 jobs, ~9 h on a free GPU.
+The three maps are committed in `checkpoints/rgm/`, so the 22 GB train split is NOT needed to run the eval.
+```bash
+hf download jepa-world-models/h-jepa --local-dir data/ckpts --include "ant/ant_hjepa_l3/seed42/*" --include "ant/ant_hjepa_l3/seed43/*" --include "ant/ant_hjepa_l3/seed44/*"
+hf download jepa-world-models/h-jepa --repo-type dataset --local-dir H-JEPA/h_jepa/assets --include "eval_trajs/*"
+hf download jepa-world-models/h-jepa --repo-type dataset --local-dir data/datasets --include "visual_antmaze_medium_stitch_val.h5"
+copy checkpointsgmgm_paper_z3_k64_train_seed*.pkl data%PY% experiments/run_queue.py scripts/runs_2026-12-01/queue_fair_antmaze.py --parallel 3     # restartable; results in results/antmaze/train_split_map/paired_50x3/
+```
+Only to rebuild the maps: `hf download ... --include "visual_antmaze_medium_explore_stitch_train.h5"` (21,977,637,109
+bytes), then `bash scripts/runs_2026-12-01/build_train_split_maps.sh` (~4 min per seed).
+
 Push-T (next session; code ready, nothing built yet). Checkpoints and val split from the H-JEPA release; the TRAIN
 split is LeWM's release (13.1 GB compressed, MIT). Build the RGM from TRAIN only: the eval tasks come from val.
 ```bash

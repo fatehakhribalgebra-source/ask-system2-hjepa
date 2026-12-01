@@ -1,0 +1,10 @@
+== Tue Dec  1 12:51:07 MPST 2026 small batch
+Still waiting to acquire lock on C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\data\ckpts\.cache\huggingface\.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\data\ckpts\.cache\huggingface\.gitignore.lock (elapsed: 0.1 seconds)
+path=C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\data\ckpts
+path=C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\H-JEPA\h_jepa\assets
+path=C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\data\datasets
+== Tue Dec  1 13:00:03 MPST 2026 small batch done
+path=C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\data\datasets
+== Tue Dec  1 14:48:29 MPST 2026 train split done
+exit 0
