@@ -12,7 +12,7 @@ foreach ($j in $jobs) {
   $pl, $rep, $name = $j
   "== $pl $name $(Get-Date -Format T)"
   [string[]]$extra = if ($pl -eq 'rgm_paper') { '--rgm-obs-level', '3', '--rgm-paper-path', 'data/rgm_paper_z3_k64_seed42.pkl' } else { @() }
-  & $PY experiments/eval_l3_planner.py --planner $pl --seed 42 --tasks @tasks --deterministic --repeat $rep `
-    --out "results/e0_repro/$pl/$name" @extra 2>&1 | Select-Object -Last 14
+  & $PY experiments/antmaze/eval_l3_planner.py --planner $pl --seed 42 --tasks @tasks --deterministic --repeat $rep `
+    --out "results/antmaze/val_split_map/e0_repro_82pct/$pl/$name" @extra 2>&1 | Select-Object -Last 14
 }
 "== done $(Get-Date -Format T)"

@@ -3,7 +3,7 @@
 Jobs are read from a Python file defining JOBS = [dict(name=..., cmd=[...], after=[...]), ...]. A job whose log ends
 with the line 'JOB DONE' is skipped, so the queue can be restarted after a crash or a reboot.
 
-  python experiments/run_queue.py experiments/queue_2026_11_25.py --parallel 5
+  python experiments/run_queue.py scripts/runs_2026-11-25/queue_2026_11_25.py --parallel 5
 """
 from __future__ import annotations
 

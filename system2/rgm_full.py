@@ -15,7 +15,7 @@ Added here, each switchable so its effect can be measured:
    model; updates that blur it (noise, aliasing jumps) are rejected. Accepted updates enter every level as before.
 3. IMAGINED TRANSITIONS from H-JEPA's level-3 predictor F3 (add_transitions): one-step rollouts from real latents
    under real macro-action prototypes, snapped onto the existing states, counted with their own lower weight so
-   dreams cannot overrule experience (built by experiments/build_f3_transitions.py).
+   dreams cannot overrule experience (built by experiments/antmaze/build/build_f3_transitions.py).
 
 State and exemplar latents stay REAL (H-JEPA's reflex only reaches real encodings reliably).
 """

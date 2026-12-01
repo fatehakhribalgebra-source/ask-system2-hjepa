@@ -1,5 +1,5 @@
 # Rebuild everything the Kitchen V-JEPA LoRA run needs on a fresh Windows machine (all of it is git-ignored).
-# Steps from docs/HANDOFF_2026-11-27.md ("What a restart loses") and docs/HANDOFF_2026-11-30.md ("Rebuild").
+# Steps from docs/notes/2026-11-27_handoff.md ("What a restart loses") and docs/notes/2026-11-30_handoff.md ("Rebuild").
 # Run detached:  Start-Process pwsh -ArgumentList '-File', '<this file>' -RedirectStandardOutput logs\rebuild.log ...
 # Each step is skipped if its output already exists, so the script can be re-run after a failure.
 $ErrorActionPreference = 'Continue'
