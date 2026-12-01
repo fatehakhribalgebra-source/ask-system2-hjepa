@@ -196,6 +196,10 @@ class SlowSVReg(nn.Module):
             del full
             torch.cuda.empty_cache()
             self.in_dims = 2
+        elif encoder == 'vjepa_frozen':         # input = cached pooled output of the frozen V-JEPA (paper's two-stage)
+            f = 1024 * grid * grid
+            self.enc = nn.Sequential(nn.Linear(f, 2048), nn.GELU(), nn.Linear(2048, D))
+            self.in_dims = 1
         else:
             self.enc = ViTTinyEncoder(D, init_ckpt) if encoder == 'vit_tiny' else Encoder(D)
         self.pred = GatedResidualPredictor(D, act_dim, depth=pred_depth, hist=hist, c0=c0, gated=gated)

@@ -74,7 +74,9 @@ class UpperEncoder(nn.Module):
         self.grid_args = _grid_args(enc, *img_hw)
         self.hw = (img_hw[0] // enc.patch_size, img_hw[1] // enc.patch_size)
         self.g, self.grad_ckpt = grid, grad_ckpt
-        if lora_rank > 0:
+        if lora_rank < 0:                       # fully frozen upper part (paper's "two-stage" trunk); only the head trains
+            self.blocks.requires_grad_(False); self.norm.requires_grad_(False)
+        elif lora_rank > 0:
             self.blocks.requires_grad_(False); self.norm.requires_grad_(False)
             for b in self.blocks:
                 add_lora(b, lora_rank, lora_alpha)
@@ -86,7 +88,7 @@ class UpperEncoder(nn.Module):
     def _blk(self, blk, x):
         return blk(x, mask=None, return_attn=False, mode='img', **self.grid_args)[0]
 
-    def forward(self, tokens):                  # (N, 196, 1024) -> (N, D)
+    def features(self, tokens):                 # (N, 196, 1024) -> pooled (N, 1024 * g * g), before the head
         x = tokens.float()
         for blk in self.blocks:
             if self.grad_ckpt and self.training and torch.is_grad_enabled():
@@ -96,5 +98,7 @@ class UpperEncoder(nn.Module):
         x = self.norm(x)
         n, _, c = x.shape
         x = x.transpose(1, 2).reshape(n, c, *self.hw)
-        x = F.adaptive_avg_pool2d(x, self.g).flatten(1)          # (N, c * g * g), channel-major per cell
-        return self.head(x)
+        return F.adaptive_avg_pool2d(x, self.g).flatten(1)       # (N, c * g * g), channel-major per cell
+
+    def forward(self, tokens):                  # (N, 196, 1024) -> (N, D)
+        return self.head(self.features(tokens))

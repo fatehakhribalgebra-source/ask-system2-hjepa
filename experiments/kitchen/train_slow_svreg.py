@@ -94,8 +94,10 @@ def main():
     ap.add_argument('--data', default=str(ROOT / 'data' / 'kitchen' / 'train224_k5'))
     ap.add_argument('--run', default='slow_svreg_cube_cfg')
     ap.add_argument('--variant', choices=['slow_svreg', 'svreg'], default='slow_svreg')
-    ap.add_argument('--encoder', choices=['resnet', 'vit_tiny', 'vjepa_lora'], default='vit_tiny',
-                    help='vjepa_lora = V-JEPA 2.1 ViT-L, frozen blocks <k from the token cache, LoRA on blocks >=k')
+    ap.add_argument('--encoder', choices=['resnet', 'vit_tiny', 'vjepa_lora', 'vjepa_frozen'], default='vit_tiny',
+                    help='vjepa_lora = V-JEPA 2.1 ViT-L, frozen blocks <k from the token cache, LoRA on blocks >=k '
+                         '(--lora-rank 0: full fine-tune of blocks >=k from the pretrained weights); '
+                         'vjepa_frozen = whole V-JEPA frozen, only a head on its cached pooled output (paper two-stage)')
     ap.add_argument('--vjepa-k', type=int, default=16)
     ap.add_argument('--lora-rank', type=int, default=16, help='0 = train the upper blocks fully')
     ap.add_argument('--grid', type=int, default=2, help='token pooling grid for vjepa_lora (1 = mean pool)')
@@ -123,7 +125,8 @@ def main():
     device = 'cuda'
     data = pathlib.Path(a.data)
     meta = dict(np.load(data / 'meta.npz'))
-    src = data / (f'vjepa21L_lower{a.vjepa_k}.npy' if a.encoder == 'vjepa_lora' else 'frames.npy')
+    src = data / {'vjepa_lora': f'vjepa21L_lower{a.vjepa_k}.npy',
+                  'vjepa_frozen': f'vjepa21L_top_g{a.grid}.npy'}.get(a.encoder, 'frames.npy')
     frames = np.load(src, mmap_mode='r')
     ep = meta['ep']
 
