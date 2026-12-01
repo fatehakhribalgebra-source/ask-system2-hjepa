@@ -1,0 +1,59 @@
+640 episodes (160 held out), 22846 training windows, frames (32542, 4096)
+params: encoder 9.2M (9.2M trainable), predictor 10.9M, beta 0.0000
+C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\experiments\kitchen\train_slow_svreg.py:51: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  x = torch.from_numpy(np.ascontiguousarray(self.frames[s:s + self.hist + 1]))
+C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\experiments\kitchen\train_slow_svreg.py:51: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  x = torch.from_numpy(np.ascontiguousarray(self.frames[s:s + self.hist + 1]))
+{"step": 200, "pred": 2.9959327375516294, "svreg": 0.8725683537125587, "slow": 0.0, "gate": 1.0, "sec": 24}
+{"step": 400, "pred": 0.07179885804653167, "svreg": 0.8943793815374375, "slow": 0.0, "gate": 1.0, "sec": 45}
+{"step": 600, "pred": 0.06821259278804064, "svreg": 0.8949820548295975, "slow": 0.0, "gate": 1.0, "sec": 65}
+{"step": 800, "pred": 0.06946721322834491, "svreg": 0.8918703955411911, "slow": 0.0, "gate": 1.0, "sec": 85}
+{"step": 1000, "pred": 0.07274481680244207, "svreg": 0.8887275660037994, "slow": 0.0, "gate": 1.0, "sec": 105}
+{"step": 1200, "pred": 0.07627119209617376, "svreg": 0.8849436673521995, "slow": 0.0, "gate": 1.0, "sec": 125}
+{"step": 1400, "pred": 0.07880639430135489, "svreg": 0.8810934054851532, "slow": 0.0, "gate": 1.0, "sec": 145}
+{"step": 1600, "pred": 0.08318691171705722, "svreg": 0.8755764284729958, "slow": 0.0, "gate": 1.0, "sec": 166}
+{"step": 1800, "pred": 0.09099827215075493, "svreg": 0.8684883964061737, "slow": 0.0, "gate": 1.0, "sec": 186}
+{"step": 2000, "pred": 0.09828709922730923, "svreg": 0.8599826180934906, "slow": 0.0, "gate": 1.0, "sec": 206}
+{"step": 2200, "pred": 0.10789939556270838, "svreg": 0.8432795432209969, "slow": 0.0, "gate": 1.0, "sec": 225}
+{"step": 2400, "pred": 0.1288929281756282, "svreg": 0.7696678513288497, "slow": 0.0, "gate": 1.0, "sec": 245}
+{"step": 2600, "pred": 0.1536555713042617, "svreg": 0.6303622773289681, "slow": 0.0, "gate": 1.0, "sec": 264}
+{"step": 2800, "pred": 0.15190733261406422, "svreg": 0.4749368868768215, "slow": 0.0, "gate": 1.0, "sec": 283}
+{"step": 3000, "pred": 0.16239226151257755, "svreg": 0.35228399723768233, "slow": 0.0, "gate": 1.0, "sec": 302}
+{"step": 3200, "pred": 0.1658941961824894, "svreg": 0.2707423482835293, "slow": 0.0, "gate": 1.0, "sec": 321}
+{"step": 3400, "pred": 0.1593314877152443, "svreg": 0.21743069641292095, "slow": 0.0, "gate": 1.0, "sec": 340}
+{"step": 3600, "pred": 0.1581075544655323, "svreg": 0.17381488382816315, "slow": 0.0, "gate": 1.0, "sec": 359}
+{"step": 3800, "pred": 0.15793129716068507, "svreg": 0.1462842249125242, "slow": 0.0, "gate": 1.0, "sec": 378}
+{"step": 4000, "pred": 0.15242154099047184, "svreg": 0.12313442088663579, "slow": 0.0, "gate": 1.0, "sec": 397}
+{"step": 4200, "pred": 0.1386723031848669, "svreg": 0.10281528614461422, "slow": 0.0, "gate": 1.0, "sec": 416}
+{"step": 4400, "pred": 0.14360601097345352, "svreg": 0.0939606911316514, "slow": 0.0, "gate": 1.0, "sec": 434}
+{"step": 4600, "pred": 0.13270107090473174, "svreg": 0.08324879767373204, "slow": 0.0, "gate": 1.0, "sec": 443}
+{"step": 4800, "pred": 0.13363347984850407, "svreg": 0.07718592396005988, "slow": 0.0, "gate": 1.0, "sec": 448}
+{"step": 5000, "pred": 0.1310062535852194, "svreg": 0.06802739625796676, "slow": 0.0, "gate": 1.0, "sec": 452}
+{"step": 5000, "eval": {"readout_r2": {"arm joints": 0.923127293586731, "gripper": 0.6939852833747864, "bottom burner": 0.77305006980896, "top burner": 0.7018364071846008, "light switch": 0.9609266519546509, "slide cabinet": 0.9953422546386719, "hinge cabinet": 0.6302976608276367, "microwave": 0.9973529577255249, "kettle pos": 0.8929400444030762, "kettle quat": 0.5397427082061768}, "J": 2.5224220186181867, "rho": 0.5436303988830758, "eff_dim": 13.92933585565241, "n_frames": 8286}}
+{"step": 5200, "pred": 0.12395604062825441, "svreg": 0.06847992913797497, "slow": 0.0, "gate": 1.0, "sec": 464}
+{"step": 5400, "pred": 0.1147670141980052, "svreg": 0.06014387683942914, "slow": 0.0, "gate": 1.0, "sec": 468}
+{"step": 5600, "pred": 0.12808739226311444, "svreg": 0.06025329489260912, "slow": 0.0, "gate": 1.0, "sec": 473}
+{"step": 5800, "pred": 0.1044980864599347, "svreg": 0.053423986854031685, "slow": 0.0, "gate": 1.0, "sec": 477}
+{"step": 6000, "pred": 0.11185715533792973, "svreg": 0.05223260418511927, "slow": 0.0, "gate": 1.0, "sec": 482}
+{"step": 6200, "pred": 0.1065839310362935, "svreg": 0.047990271393209695, "slow": 0.0, "gate": 1.0, "sec": 486}
+{"step": 6400, "pred": 0.10787148699164391, "svreg": 0.048970499560236934, "slow": 0.0, "gate": 1.0, "sec": 491}
+{"step": 6600, "pred": 0.10018858544528485, "svreg": 0.04537026204168797, "slow": 0.0, "gate": 1.0, "sec": 495}
+{"step": 6800, "pred": 0.099349421299994, "svreg": 0.04508270908147097, "slow": 0.0, "gate": 1.0, "sec": 500}
+{"step": 7000, "pred": 0.09983943250030279, "svreg": 0.042937416401691735, "slow": 0.0, "gate": 1.0, "sec": 504}
+{"step": 7200, "pred": 0.0947365091741085, "svreg": 0.04295985169708729, "slow": 0.0, "gate": 1.0, "sec": 508}
+{"step": 7400, "pred": 0.09397923517972231, "svreg": 0.04129221648909152, "slow": 0.0, "gate": 1.0, "sec": 512}
+{"step": 7600, "pred": 0.0948120379075408, "svreg": 0.03923574119340628, "slow": 0.0, "gate": 1.0, "sec": 516}
+{"step": 7800, "pred": 0.08848487969487906, "svreg": 0.04134099556598812, "slow": 0.0, "gate": 1.0, "sec": 521}
+{"step": 8000, "pred": 0.08891601141542196, "svreg": 0.04024931145831943, "slow": 0.0, "gate": 1.0, "sec": 525}
+{"step": 8200, "pred": 0.09430352229624987, "svreg": 0.037738247881643476, "slow": 0.0, "gate": 1.0, "sec": 529}
+{"step": 8400, "pred": 0.08975381258875131, "svreg": 0.03845153229311109, "slow": 0.0, "gate": 1.0, "sec": 533}
+{"step": 8600, "pred": 0.07928855236619711, "svreg": 0.032608859301544724, "slow": 0.0, "gate": 1.0, "sec": 538}
+{"step": 8800, "pred": 0.08657981494441629, "svreg": 0.03747241417411715, "slow": 0.0, "gate": 1.0, "sec": 542}
+{"step": 9000, "pred": 0.08054203726351261, "svreg": 0.03256519981194288, "slow": 0.0, "gate": 1.0, "sec": 546}
+{"step": 9200, "pred": 0.08394762735813856, "svreg": 0.036520714918151495, "slow": 0.0, "gate": 1.0, "sec": 551}
+{"step": 9400, "pred": 0.0798072706721723, "svreg": 0.034445007853209975, "slow": 0.0, "gate": 1.0, "sec": 555}
+{"step": 9600, "pred": 0.07730711521580816, "svreg": 0.030718185650184752, "slow": 0.0, "gate": 1.0, "sec": 560}
+{"step": 9800, "pred": 0.07925357790663838, "svreg": 0.03096336644142866, "slow": 0.0, "gate": 1.0, "sec": 564}
+{"step": 10000, "pred": 0.07340456053614616, "svreg": 0.029579151165671648, "slow": 0.0, "gate": 1.0, "sec": 569}
+{"step": 10000, "eval": {"readout_r2": {"arm joints": 0.9249727129936218, "gripper": 0.6932152509689331, "bottom burner": 0.7463354468345642, "top burner": 0.7235963940620422, "light switch": 0.9622244238853455, "slide cabinet": 0.9951208829879761, "hinge cabinet": 0.6268110275268555, "microwave": 0.9981432557106018, "kettle pos": 0.8930985331535339, "kettle quat": 0.4849550127983093}, "J": 2.4803140399541053, "rho": 0.5505312886343282, "eff_dim": 14.372614914218719, "n_frames": 8286}}
+done in 9.6 min -> C:\Users\TP130289\Documents\New folder\ask-system2-hjepa\results\kitchen\slow_svreg\vjf_ema05_top16_D384_l1
