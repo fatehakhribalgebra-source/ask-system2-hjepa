@@ -31,7 +31,7 @@ if (-not (Get-Run $A) -and -not $doneA) { $pa = Start-Run $A @('--encoder', 'vje
     '--D', '384', '--lam', '1', '--beta', '1', '--steps', '10000', '--eval-every', '5000', '--workers', '2') }
 $seen = -1
 $logs = "logs/kitchen_$A.log", "logs/kitchen_$B.log", 'logs/kitchen_vjepa_ft_top64_l1_b1_3k.log'
-function Save-IfNew { $n = @(Select-String -Path $logs -Pattern '"eval"' -ErrorAction SilentlyContinue).Count
+function Save-IfNew { $n = @(Select-String -Path @($logs | Where-Object { Test-Path $_ }) -Pattern '"eval"' -ErrorAction SilentlyContinue).Count
     if ($n -ne $script:seen) { $script:seen = $n; Save-Results "Last runs before reset: 3k fine-tune, Slow SVReg EMA head, 1k fine-tune curve ($n map checks)" } }
 while ((Get-Run 'vjepa_ft_top64_l1_b1_3k') -and (Get-Date) -lt $deadline) { Save-IfNew; Start-Sleep 30 }
 Save-IfNew
