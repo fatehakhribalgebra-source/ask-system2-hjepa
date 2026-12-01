@@ -1,0 +1,4 @@
+640 episodes (160 held out), 22846 training windows, frames (32542, 196, 1024)
+params: encoder 109.9M (109.9M trainable), predictor 10.9M, beta 1.0000
+{"step": 200, "pred": 0.07146470509469509, "svreg": 0.873385584950447, "slow": 0.0068189032771624625, "gate": 0.09439623959362507, "sec": 182}
+{"step": 250, "eval": {"readout_r2": {"arm joints": 0.8760619759559631, "gripper": 0.5313063859939575, "bottom burner": 0.6608185768127441, "top burner": 0.6615532636642456, "light switch": 0.9471791386604309, "slide cabinet": 0.9854068160057068, "hinge cabinet": 0.5886677503585815, "microwave": 0.9964750409126282, "kettle pos": 0.7844933867454529, "kettle quat": 0.46215584874153137}, "J": 1.974212411997616, "rho": 0.3122626340106565, "eff_dim": 12.275189219494674, "n_frames": 8286}}
