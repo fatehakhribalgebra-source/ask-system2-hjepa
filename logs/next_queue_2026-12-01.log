@@ -5,3 +5,7 @@ exit 0
 == vjf_ema05_top16_D384_l1 2:36:29 PM
 exit 0
 == vjepa_lora_top64_l1_b1 2:46:09 PM
+exit 0
+== vjepa_ft_top64_l1_b1 5:08:01 PM
+exit -1
+== NEXT DONE 5:08:14 PM

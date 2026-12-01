@@ -1,0 +1,2 @@
+640 episodes (160 held out), 22846 training windows, frames (32542, 196, 1024)
+params: encoder 109.9M (109.9M trainable), predictor 10.9M, beta 1.0000
