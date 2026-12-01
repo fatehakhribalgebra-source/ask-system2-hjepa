@@ -15,3 +15,4 @@ results/kitchen/slow_svreg/*/ckpt.pt
 third_party/
 
 logs/save_before_reset*.log
+logs/final_runs_before_reset*.log
