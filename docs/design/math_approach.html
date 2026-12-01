@@ -86,6 +86,30 @@ ul.tight{padding-left:1.2rem;margin:0 0 1rem;display:grid;gap:.35rem}
 .refs li{margin-bottom:.4rem}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:560px){ body{font-size:16px} .answer{padding:1rem} }
+
+/* Section 14 (place graph v2): v1 = amber (--prior), v2 = teal (--nov) */
+.pg-pair{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.3rem 0 .5rem}
+.pg-pair > div{min-width:0;font-size:.93rem;padding:.6rem .75rem;border-radius:5px;border:1px solid var(--line);background:var(--surface)}
+.pg-pair .was{border-left:3px solid var(--prior)}
+.pg-pair .now{border-left:3px solid var(--nov)}
+.pg-pair b{display:block;font-family:var(--f-display);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:.15rem}
+.pg-pair .was b{color:var(--prior)} .pg-pair .now b{color:var(--nov)}
+.pg-fix h3{margin-top:1.6rem}
+.pg-test{font-size:.9rem;color:var(--muted)}
+.pg-test strong{color:var(--ink)}
+td.pg-o{color:var(--prior)} td.pg-n{color:var(--ink)}
+figure .frame > svg .pg-old{fill:var(--surface);stroke:var(--prior);stroke-width:1.3}
+figure .frame > svg .pg-new{fill:var(--nov);fill-opacity:.1;stroke:var(--nov);stroke-width:1.6}
+figure .frame > svg .pg-band{fill:var(--bg);stroke:none}
+figure .frame > svg .pg-th{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;fill:var(--muted)}
+figure .frame > svg .pg-m{font-family:var(--f-mono);font-size:11.5px}
+figure .frame > svg .pg-to{fill:var(--prior);font-size:11.5px}
+figure .frame > svg .pg-ta{fill:var(--nov);font-size:11.5px}
+figure .frame > svg .pg-tb{font-weight:600}
+figure .frame > svg .pg-ln-o{stroke:var(--prior);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+figure .frame > svg .pg-ln-n{stroke:var(--nov);stroke-width:1.8;fill:none}
+figure .frame > svg .pg-h-o{fill:var(--prior)} figure .frame > svg .pg-h-n{fill:var(--nov)}
+@media (max-width:640px){ .pg-pair{grid-template-columns:1fr} }
 </style>
 
 <script>
@@ -112,6 +136,7 @@ window.MathJax = { tex:{ inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']]
     <li><strong>Action is control as inference.</strong> The reflex minimises a precision-weighted error to the predicted place, using that place's own covariance as the precision.</li>
     <li><strong>Replace H‑JEPA by a pyramid of blocks</strong> (<a href="#tower">section 11</a>). A block is one flat JEPA plus one active‑inference agent. Each block above sees what the JEPA below encoded, and acts only by giving the block below a goal: one of its places.</li>
     <li><strong>Main path, H‑JEPA kept: an RGM for every H‑JEPA level</strong> (<a href="#tower-hjepa">section 12</a>). Places on each \(z_\ell\), linked by renormalisation; goals pass down as preferences.</li>
+    <li><strong>Next step after the hierarchy: the place graph (v2)</strong> (<a href="#placegraph">section 14</a>). The 76 % planner rebuilt: places merged by where they lead, dwell times, regions, Dijkstra on \(-\log \hat P\rho+\lambda\tau\), and separate evidence stores, so the reflex's failures never overwrite the map.</li>
     <li><strong>Earlier option: upper actions as RGM paths</strong> (<a href="#paths">section 13</a>). Discrete episode labels; kept for reference.</li>
   </ol>
 </section>
@@ -1223,6 +1248,249 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <li><strong>Labels inherit place noise.</strong> Paths are only as good as the level‑(ℓ−1) places, so gate A9a comes first.</li>
 <li><strong>Relabelling.</strong> When sleep refits places, keep path ids stable by matching old episodes to new ones. Retraining \(e_u\) is then cheap.</li>
 <li><strong>Library growth.</strong> The library can grow fast in open space. Cap \(U_\ell\), and let model reduction merge paths whose \(\mathbf B\) and \(\mathbf E\) are the same.</li>
+</ul>
+</div>
+
+<h2 id="placegraph"><span class="n">14</span>Place-Graph System 2 (v2), 1 Dec 2026</h2>
+<div class="col">
+<p>A redesign of v1, the RGM over H‑JEPA's \(z_3\) in <code>system2/rgm_paper.py</code>. v1 scored <strong>76.0 ± 4.2 %</strong> on Visual AntMaze (50 tasks × 3 seeds, 20 Nov) and <strong>82.1 ± 2.6 %</strong> on the seeded-pose run (tasks 0–12, 27 Nov). v2 keeps what worked: plan over a map counted from real experience, predict the next <em>real</em> latent, and let H‑JEPA levels 2 and 1 reach it. Most of the rest changes, to fix six problems in v1's planner and in how it is evaluated.</p>
+<p><strong>Where it sits in the plan</strong> (order agreed 1 Dec): adapt V‑JEPA 2.1 with Slow SVReg → Kitchen, {frozen, adapted} × {latent distance, + RGM} → hierarchy at 5 / 10 / 20 env steps → <strong>this design</strong> → the pyramid of section 11. Much of it already exists in pieces (<code>rgm_risk.py</code>: Beta per hop and \(-\ln V\); <code>rgm_curious.py</code>: novelty; <code>rgm_agent.py</code>), so v2 is an upgrade of those, not a rewrite. Nothing here has been run yet. Every change has its own ablation and must earn its place on dev tasks before test tasks are touched.</p>
+<p><strong>Maps.</strong> Both v1 results used a map counted from the <em>validation</em> split. Under the rule of 27 Nov, v2's maps come from the agent's own play or, as a stopgap, the train split. The train-split v1 maps were built on 1 Dec (offline: plans found 100 %, median plan end 0.64–0.66 maze units from the goal); their paired run against gd is queued for 2 Dec.</p>
+</div>
+
+<h3>Where v1 stands: two results</h3>
+<div class="tbl"><table>
+<thead><tr><th>Run</th><th>Tasks</th><th>Start pose</th><th>v1 (RGM)</th><th>gd (H‑JEPA's planner)</th></tr></thead>
+<tbody>
+<tr><td>20 Nov, paper protocol</td><td class="num">0–49 × 3 seeds</td><td>unseeded, random each run</td><td class="num">76.0 ± 4.2 %</td><td class="num">73.3 ± 3.5 % (paper, not re-run)</td></tr>
+<tr><td>27 Nov, E0 paired</td><td class="num">0–12, seed 42, 3 repeats</td><td>seeded, same for both</td><td class="num">82.1 ± 2.6 %</td><td class="num">56.4 ± 5.1 % (same poses)</td></tr>
+</tbody></table></div>
+<div class="col">
+<p><strong>What 27 Nov settled.</strong> The run-to-run noise came from the random actions that settle the ant's start pose, not from the GPU. With the poses seeded, a (task, repeat) pair replays step for step. v1 is also faster: median 46 fewer steps on the 21 pairs both planners solve (sign test p ≈ 0.041), and 60 ± 12 fewer steps when a failure counts as the full 350.</p>
+<p><strong>What it does not settle.</strong></p>
+<ul class="tight">
+<li>Tasks 0–12 are the tasks every v1 variant was tuned on, so 82.1 % is a dev score, not the thesis headline.</li>
+<li>With 13 tasks × 3 repeats, gaps under about 8 points are noise.</li>
+<li>gd scored 56.4 % on these poses against the paper's 73.3 %. The paired run on all 50 tasks × 3 seeds settles both questions at once.</li>
+</ul>
+</div>
+
+<h3>What changes, stage by stage</h3>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 1040 400" role="img" aria-label="Side-by-side pipeline of v1 and v2 across perceive, map, plan, act and learn. v2 changes perceive, map, plan and learn, keeps the reflex, and feeds separate evidence stores back into the map instead of one shared counter.">
+<defs>
+<marker id="pg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="pg-ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-n"/></marker>
+<marker id="pg-aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-o"/></marker>
+</defs>
+<text class="pg-th" x="185" y="22" text-anchor="middle">PERCEIVE</text>
+<text class="pg-th" x="373" y="22" text-anchor="middle">MAP</text>
+<text class="pg-th" x="561" y="22" text-anchor="middle">PLAN</text>
+<text class="pg-th" x="749" y="22" text-anchor="middle">ACT (REFLEX)</text>
+<text class="pg-th" x="937" y="22" text-anchor="middle">LEARN</text>
+<text class="pg-to pg-tb" x="8" y="92">v1</text>
+<text class="sub" x="8" y="110">76% / 82.1%</text>
+<text class="sub" x="8" y="126">rgm_paper.py</text>
+<text class="pg-ta pg-tb" x="8" y="252">v2</text>
+<text class="sub" x="8" y="270">place graph</text>
+
+<rect class="pg-old" x="100" y="40" width="170" height="110" rx="5"/>
+<text x="112" y="66">z3 → PCA-32 whiten</text><text x="112" y="86">k-means, K = 64 fixed</text><text x="112" y="106">clusters by variance,</text><text x="112" y="126">not by reachability</text>
+<rect class="pg-old" x="288" y="40" width="170" height="110" rx="5"/>
+<text x="300" y="66">items = tuples of 1, 2, 4</text><text x="300" y="86">raw states (5,5,5,5)</text><text x="300" y="106">levels counted apart,</text><text x="300" y="126">no top-down link</text>
+<rect class="pg-old" x="476" y="40" width="170" height="110" rx="5"/>
+<text x="488" y="66">BFS on edges with</text><text x="488" y="86">count &gt; max / 16</text><text x="488" y="106">cost = hop count</text><text x="488" y="126">depth ≤ 16</text>
+<rect class="pg-old" x="664" y="40" width="170" height="110" rx="5"/>
+<text x="676" y="66">next state's medoid z3</text><text x="676" y="86">→ H-JEPA L2, L1</text><text x="676" y="106">hold plan 4 steps</text><text x="676" y="126">if state in window</text>
+<rect class="pg-old" x="852" y="40" width="170" height="110" rx="5"/>
+<text x="864" y="66">lr × count added to</text><text x="864" y="86">the same counters</text><text x="864" y="106">no record of reflex</text><text x="864" y="126">failures (lr 10 hurt)</text>
+<line class="ln" x1="270" y1="95" x2="286" y2="95" marker-end="url(#pg-ah)"/>
+<line class="ln" x1="458" y1="95" x2="474" y2="95" marker-end="url(#pg-ah)"/>
+<line class="ln" x1="646" y1="95" x2="662" y2="95" marker-end="url(#pg-ah)"/>
+<line class="ln" x1="834" y1="95" x2="850" y2="95" marker-end="url(#pg-ah)"/>
+<path class="pg-ln-o" d="M937,150 V168 H373 V152" marker-end="url(#pg-aho)"/>
+<text class="pg-to" x="655" y="182" text-anchor="middle">overwrites dataset counts</text>
+
+<rect class="pg-new" x="100" y="200" width="170" height="130" rx="5"/>
+<text x="112" y="226">fine k-means, K₀ = 256</text><text x="112" y="246">merge clusters whose</text><text x="112" y="266">transitions match (BMR)</text><text x="112" y="286">→ K* places</text><text class="pg-ta" x="112" y="314">fixes C</text>
+<rect class="pg-new" x="288" y="200" width="170" height="130" rx="5"/>
+<text x="300" y="226">runs collapsed: place</text><text x="300" y="246">+ dwell time τ</text><text x="300" y="266">regions = communities;</text><text x="300" y="286">region → entry/exit place</text><text class="pg-ta" x="300" y="314">fixes B, hierarchy</text>
+<rect class="pg-new" x="476" y="200" width="170" height="130" rx="5"/>
+<text x="488" y="226">Dijkstra, cost</text><text class="pg-m" x="488" y="246">−log P̂·ρ + λτ</text><text x="488" y="266">region route → exit</text><text x="488" y="286">place → place route</text><text class="pg-ta" x="488" y="314">fixes A, D</text>
+<rect class="box" x="664" y="200" width="170" height="130" rx="5"/>
+<text x="676" y="226">next place's medoid z3</text><text x="676" y="246">→ H-JEPA L2, L1</text><text x="676" y="266">hold while</text><text class="pg-m" x="676" y="286">q(on plan) &gt; θ</text><text class="sub" x="676" y="314">kept, new hold rule</text>
+<rect class="pg-new" x="852" y="200" width="170" height="130" rx="5"/>
+<text x="864" y="226">separate stores:</text><text x="864" y="246">data · lived · dreamt</text><text x="864" y="266">+ reflex success per edge</text><text x="864" y="286">+ novelty W from counts</text><text class="pg-ta" x="864" y="314">fixes D, E</text>
+<line class="pg-ln-n" x1="270" y1="265" x2="286" y2="265" marker-end="url(#pg-ahn)"/>
+<line class="pg-ln-n" x1="458" y1="265" x2="474" y2="265" marker-end="url(#pg-ahn)"/>
+<line class="pg-ln-n" x1="646" y1="265" x2="662" y2="265" marker-end="url(#pg-ahn)"/>
+<line class="pg-ln-n" x1="834" y1="265" x2="850" y2="265" marker-end="url(#pg-ahn)"/>
+<path class="pg-ln-n" d="M937,330 V362 H561 V332" marker-end="url(#pg-ahn)"/>
+<path class="pg-ln-n" d="M561,362 H373 V332" marker-end="url(#pg-ahn)"/>
+<text class="pg-ta" x="749" y="380" text-anchor="middle">edge costs + novelty, weighted by source</text>
+</svg>
+</div>
+<figcaption>Amber row: v1 as in <code>system2/rgm_paper.py</code>, the planner behind both the 76 % and 82 % results. Teal row: v2; teal boxes change, the plain box is kept. The reflex (predict a real exemplar latent, let H‑JEPA reach it) stays, because it is what moved the dev score from 10/13 to 13/13. Learning feeds the map and the planner, but no longer overwrites the dataset counts.</figcaption>
+</figure>
+
+<h3>How v2 runs, one \(z_3\) step at a time</h3>
+<p class="col">Each \(z_3\) step is 20 env steps. System 2 reads where it is, decides whether the current plan still holds and, if not, plans again: first between regions, then between places inside the route. It hands H‑JEPA one real latent to reach next.</p>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 1040 540" role="img" aria-label="Runtime loop of v2: H-JEPA encoders give z3, System 2 infers the place, keeps or replans the route over regions then places using edge costs from four evidence stores, and passes the next place's real exemplar latent to H-JEPA levels 2 and 1, which act in the environment.">
+<defs>
+<marker id="pg-bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="pg-bhn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-n"/></marker>
+</defs>
+<rect class="pg-band" x="20" y="50" width="1000" height="130" rx="6"/><text class="pg-th" x="32" y="70">SYSTEM 2 · PLACE GRAPH</text>
+<rect class="pg-band" x="20" y="200" width="1000" height="110" rx="6"/><text class="pg-th" x="32" y="220">EVIDENCE · FOUR STORES</text>
+<rect class="pg-band" x="20" y="330" width="1000" height="110" rx="6"/><text class="pg-th" x="32" y="350">SYSTEM 1 · H-JEPA (FROZEN)</text>
+<path class="ln" d="M330,88 V36 H900 V86" marker-end="url(#pg-bh)"/>
+<text class="sub" x="615" y="30" text-anchor="middle">on plan: keep the route, move the pointer</text>
+
+<rect class="box" x="40" y="88" width="160" height="78" rx="5"/>
+<text class="pg-tb" x="120" y="112" text-anchor="middle">Place posterior</text><text class="pg-m" x="120" y="134" text-anchor="middle">q(s | z3)</text><text class="sub" x="120" y="154" text-anchor="middle">+ region r(s)</text>
+<rect class="pg-new" x="250" y="88" width="160" height="78" rx="5"/>
+<text class="pg-tb" x="330" y="112" text-anchor="middle">Still on plan?</text><text class="pg-m" x="330" y="134" text-anchor="middle">Σ q(window) &gt; θ</text><text class="sub" x="330" y="154" text-anchor="middle">and dwell &lt; τ + 2σ</text>
+<rect class="pg-new" x="460" y="88" width="160" height="78" rx="5"/>
+<text class="pg-tb" x="540" y="112" text-anchor="middle">Region planner</text><text class="sub" x="540" y="134" text-anchor="middle">Dijkstra over regions</text><text class="sub" x="540" y="154" text-anchor="middle">→ next region, exit place</text>
+<rect class="pg-new" x="670" y="88" width="160" height="78" rx="5"/>
+<text class="pg-tb" x="750" y="112" text-anchor="middle">Place planner</text><text class="sub" x="750" y="134" text-anchor="middle">Dijkstra to exit place</text><text class="sub" x="750" y="154" text-anchor="middle">inside current region</text>
+<rect class="box" x="870" y="88" width="140" height="78" rx="5"/>
+<text class="pg-tb" x="940" y="112" text-anchor="middle">Exemplar</text><text class="pg-m" x="940" y="134" text-anchor="middle">z3* = medoid</text><text class="sub" x="940" y="154" text-anchor="middle">of next place</text>
+<line class="ln" x1="200" y1="127" x2="248" y2="127" marker-end="url(#pg-bh)"/>
+<line class="pg-ln-n" x1="410" y1="127" x2="458" y2="127" marker-end="url(#pg-bhn)"/>
+<text class="pg-ta" x="434" y="120" text-anchor="middle">no</text>
+<line class="pg-ln-n" x1="620" y1="127" x2="668" y2="127" marker-end="url(#pg-bhn)"/>
+<line class="ln" x1="830" y1="127" x2="868" y2="127" marker-end="url(#pg-bh)"/>
+
+<rect class="pg-new" x="250" y="232" width="600" height="66" rx="5"/>
+<rect class="box" x="262" y="242" width="132" height="46" rx="3"/><text class="pg-m" x="328" y="261" text-anchor="middle">a⁰  data</text><text class="sub" x="328" y="279" text-anchor="middle">frozen prior</text>
+<rect class="box" x="408" y="242" width="132" height="46" rx="3"/><text class="pg-m" x="474" y="261" text-anchor="middle">aᵉ  lived</text><text class="sub" x="474" y="279" text-anchor="middle">weight wₑ</text>
+<rect class="box" x="554" y="242" width="132" height="46" rx="3"/><text class="pg-m" x="620" y="261" text-anchor="middle">aⁱ  dreamt</text><text class="sub" x="620" y="279" text-anchor="middle">F3, gated, wᵢ &lt; wₑ</text>
+<rect class="box" x="700" y="242" width="138" height="46" rx="3"/><text class="pg-m" x="769" y="261" text-anchor="middle">ρ  reflex</text><text class="sub" x="769" y="279" text-anchor="middle">Beta per edge</text>
+<line class="ln" x1="300" y1="166" x2="300" y2="230" marker-end="url(#pg-bh)"/>
+<text class="sub" x="292" y="196" text-anchor="end">i → j seen,</text><text class="sub" x="292" y="210" text-anchor="end">reached or not</text>
+<line class="pg-ln-n" x1="540" y1="232" x2="540" y2="168" marker-end="url(#pg-bhn)"/>
+<line class="pg-ln-n" x1="750" y1="232" x2="750" y2="168" marker-end="url(#pg-bhn)"/>
+<text class="pg-ta" x="548" y="200">c_ij, W_ij</text><text class="pg-ta" x="758" y="200">c_ij, W_ij</text>
+
+<rect class="box" x="40" y="362" width="160" height="66" rx="5"/>
+<text class="pg-tb" x="120" y="388" text-anchor="middle">Encoders</text><text class="pg-m" x="120" y="410" text-anchor="middle">E1 → E2 → E3</text>
+<rect class="box" x="620" y="362" width="170" height="66" rx="5"/>
+<text class="pg-tb" x="705" y="388" text-anchor="middle">L1 planner</text><text class="sub" x="705" y="410" text-anchor="middle">primitive actions</text>
+<rect class="box" x="840" y="362" width="170" height="66" rx="5"/>
+<text class="pg-tb" x="925" y="388" text-anchor="middle">L2 planner</text><text class="pg-m" x="925" y="410" text-anchor="middle">[now, z3*, z3*]</text>
+<line class="ln" x1="940" y1="166" x2="940" y2="360" marker-end="url(#pg-bh)"/>
+<text class="sub" x="948" y="230">subgoal</text>
+<line class="ln" x1="840" y1="395" x2="792" y2="395" marker-end="url(#pg-bh)"/>
+<text class="sub" x="816" y="388" text-anchor="middle">subgoals</text>
+<line class="ln" x1="120" y1="362" x2="120" y2="168" marker-end="url(#pg-bh)"/>
+<text class="sub" x="128" y="270">z3</text>
+<rect class="box" x="40" y="470" width="970" height="46" rx="5"/>
+<text class="pg-tb" x="525" y="498" text-anchor="middle">Visual AntMaze (20 env steps per z3 step, 350-step budget)</text>
+<line class="ln" x1="705" y1="428" x2="705" y2="468" marker-end="url(#pg-bh)"/>
+<text class="sub" x="713" y="452">actions</text>
+<line class="ln" x1="120" y1="470" x2="120" y2="430" marker-end="url(#pg-bh)"/>
+<text class="sub" x="128" y="455">pixels</text>
+</svg>
+</div>
+<figcaption>Teal parts are new. The evidence row holds four stores, each with its own weight. Only \(\rho\) learns from the reflex's failures, so a hard transition makes the planner route around it without changing what the data said happens in the maze.</figcaption>
+</figure>
+
+<h3>The math</h3>
+<div class="col">
+<p>\(K^*\) places \(s\), each with a real exemplar latent. A run of the same place is collapsed into one visit with a dwell time, so the chain is semi-Markov. Transition evidence is one Dirichlet per place \(i\), with the sources kept apart:</p>
+<div class="eq">\[a_{ij}=\alpha_0+n^{0}_{ij}+w_e\,n^{e}_{ij}+w_i\,n^{i}_{ij},\qquad w_i<w_e\le 1,\ \alpha_0\approx 0.1,\qquad \hat P(j\mid i)=\frac{a_{ij}}{a_{i0}},\ a_{i0}=\textstyle\sum_j a_{ij}\]</div>
+<p>Whether H‑JEPA can actually execute \(i\to j\) is a separate Beta, updated only by execution (optimistic prior). Dwell \(\tau_i\) is the expected number of \(z_3\) steps spent in place \(i\) (Gamma posterior):</p>
+<div class="eq">\[\rho_{ij}\sim\mathrm{Beta}(1+\mathrm{succ}_{ij},\,1+\mathrm{fail}_{ij})\]</div>
+<p>The pragmatic edge cost prefers moves that are likely, executable and fast; the epistemic value is the Dirichlet novelty of the RGM paper:</p>
+<div class="eq">\[c_{ij}=-\log\hat P(j\mid i)-\log\mathbb E[\rho_{ij}]+\lambda\,\tau_i,\qquad W_{ij}=\tfrac12\Big(\frac{1}{a_{ij}}-\frac{1}{a_{i0}}\Big)\]</div>
+<p>The expected free energy of a route \(\pi=(s_0,\dots,s_T)\) is risk minus novelty plus ambiguity:</p>
+<div class="eq">\[G(\pi)=\sum_{t}c_{s_t s_{t+1}}-\eta\sum_t W_{s_t s_{t+1}}+\sum_t \mathrm H\big[q(s\mid \bar z_{s_t})\big]\]</div>
+<p>With a goal, \(\eta\) is small and the plan is \(\arg\min G\) to the goal place. With no goal, the target is the frontier place with the most novelty reachable within budget, then the same planner. Counts grow and \(W\) shrinks, so it cannot fixate.</p>
+<p><strong>How this fits sections 4–5.</strong> \(c_{ij}\) is the risk term of section 4, written as a cost per edge; \(W\) is its novelty term. The dreamt store \(a^{i}\) is the prior mass \(\mathbf b^{\text{prior}}\) of section 5 with weight \(w_i\): it can make an edge look possible and interesting, but never makes it look executed, because \(\rho\) only moves on real execution. That is rule R1.</p>
+<p><strong>Regions</strong> are communities of the symmetrised place graph (spectral clustering on \(a_{ij}+a_{ji}\)). A region-level state generates an entry and an exit place in the level below. That is the top-down link v1 lacks: the region planner picks the next region and its exit place, and the place planner only solves a short problem inside one region. Region-to-region costs are the cheapest place-level routes between boundary places.</p>
+<p><strong>Places</strong> start as fine k-means (\(K_0=256\)) in the whitened \(z_3\) space. Two clusters merge when Bayesian model reduction (section 6) says one Dirichlet explains their outgoing rows better than two. Places then follow dynamics, not variance: two latents that differ in pose but lead to the same places become one place, which is the \(z_2\) pose problem.</p>
+</div>
+
+<h3>Each problem and its fix</h3>
+<div class="col pg-fix">
+<h3>A. Plan for likely routes, not possible ones</h3>
+<div class="pg-pair"><div class="was"><b>v1</b>BFS over edges kept if count &gt; max/16. Every kept edge costs one hop. Depth capped at 16.</div><div class="now"><b>v2</b>Dijkstra on \(c_{ij}\). Rare edges are expensive but never cut. No threshold, no depth cap.</div></div>
+<p class="pg-test"><strong>Test:</strong> on held-out episodes, the log-probability of the real route under each planner; dev success with only this change.</p>
+
+<h3>B. Collapse repeated states</h3>
+<div class="pg-pair"><div class="was"><b>v1</b>Items like (5,5,5,5). The self-loop is usually the strongest successor, so the 1/16 cut drops real exits.</div><div class="now"><b>v2</b>Place sequence with dwell \(\tau\). Exits compete only with each other; time is charged through \(\lambda\tau\).</div></div>
+<p class="pg-test"><strong>Test:</strong> distinct exits kept per place; dev success.</p>
+
+<h3>C. Places defined by where they lead</h3>
+<div class="pg-pair"><div class="was"><b>v1</b>K = 64 fixed, k-means on whitened latents. Clusters follow variance, which in \(z_2\) is pose.</div><div class="now"><b>v2</b>\(K_0=256\), then BMR merge on transition rows. \(K^*\) is picked on dev held-out next-place log-likelihood.</div></div>
+<p class="pg-test"><strong>Test:</strong> held-out next-place log-likelihood against K; cluster purity against the true maze cell (xy for diagnosis only); then \(z_2\) again.</p>
+
+<h3>D. Record whether the reflex can execute an edge</h3>
+<div class="pg-pair"><div class="was"><b>v1</b>An edge is trusted if the data contains it. Continual learning (lr 10) adds to the same counts and hurt: 13/13 → 9/13.</div><div class="now"><b>v2</b>\(\rho\) per edge, updated only by execution. A failure is a dwell longer than \(\tau+2\sigma\) or landing outside the plan window. Lived and dreamt counts go into their own weighted stores.</div></div>
+<p class="pg-test"><strong>Test:</strong> repeated runs on the same dev task: does success rise and do steps fall as \(\rho\) learns? Compare with the lr-10 result. Pairs with reflex test-time adaptation: adaptation makes the reflex better at an edge, \(\rho\) tells the planner which edges it still fails. Measure \(\rho\) before and after adaptation.</p>
+
+<h3>E. An epistemic term, so the agent can explore</h3>
+<div class="pg-pair"><div class="was"><b>v1</b>Pragmatic only. With no goal it does nothing.</div><div class="now"><b>v2</b>\(W\) from the Dirichlet counts and ambiguity from \(q(s)\). With no goal, frontier places become self-set goals for the same planner.</div></div>
+<p class="pg-test"><strong>Test:</strong> the exploration experiment below. Free Lunch patterns come back here: they choose which frontier place to aim for.</p>
+
+<h3>F. Hold the plan on evidence, not on a timer</h3>
+<div class="pg-pair"><div class="was"><b>v1</b>Hold for 4 latent steps if the current state is among the next 3 plan states.</div><div class="now"><b>v2</b>Hold while the posterior mass on the plan window is above \(\theta\) and dwell is normal. Region boundaries are the natural commit points.</div></div>
+<p class="pg-test"><strong>Test:</strong> replans per episode and dev success, \(\theta\) swept on dev only.</p>
+</div>
+
+<h3>Side by side</h3>
+<div class="tbl"><table>
+<thead><tr><th>Part</th><th>v1</th><th>v2</th></tr></thead>
+<tbody>
+<tr><td>State</td><td class="pg-o">64 k-means clusters, fixed</td><td class="pg-n">\(K^*\) places from BMR merge, chosen on dev</td></tr>
+<tr><td>Time</td><td class="pg-o">Markov, one step = 20 env steps</td><td class="pg-n">Semi-Markov, dwell \(\tau\) per place</td></tr>
+<tr><td>Hierarchy</td><td class="pg-o">n-gram tuples, levels counted apart</td><td class="pg-n">Regions generate entry/exit places</td></tr>
+<tr><td>Planner</td><td class="pg-o">BFS, 1/16 cut, ≤ 16 hops</td><td class="pg-n">Dijkstra on \(-\log\hat P\rho+\lambda\tau\), two levels</td></tr>
+<tr><td>Goal</td><td class="pg-o">States holding 50 % of the goal posterior</td><td class="pg-n">Same (kept)</td></tr>
+<tr><td>Reflex</td><td class="pg-o">Medoid → H‑JEPA L2/L1</td><td class="pg-n">Same (kept)</td></tr>
+<tr><td>Commitment</td><td class="pg-o">Fixed 4 steps</td><td class="pg-n">Posterior on plan &gt; \(\theta\), dwell check</td></tr>
+<tr><td>Learning</td><td class="pg-o">One counter, lr added</td><td class="pg-n">\(a^0, a^e, a^i, \rho\) kept apart</td></tr>
+<tr><td>Exploration</td><td class="pg-o">None</td><td class="pg-n">Novelty \(W\) + ambiguity (EFE)</td></tr>
+<tr><td>Speed</td><td class="pg-o">Hop count only</td><td class="pg-n">Time charged through \(\lambda\tau\)</td></tr>
+<tr><td>Map data</td><td class="pg-o">Validation split (76 %, 82 %); train split rerun queued 2 Dec</td><td class="pg-n">Own play, or the train split as a stopgap</td></tr>
+<tr><td>Score</td><td class="pg-o num">76.0 ± 4.2 % (50 × 3, unseeded)<br>82.1 ± 2.6 % (tasks 0–12, seeded, dev)</td><td class="pg-n">Not run yet</td></tr>
+</tbody></table></div>
+
+<h3>Evaluation protocol</h3>
+<div class="col">
+<ol class="tight">
+<li><strong>Split dev from test.</strong> Tasks 0–12 are dev; every variant so far was tuned on them. Tasks 13–49 are test. Recompute v1 on 13–49 alone from the per-task JSON in <code>results/antmaze/val_split_map/paper_protocol_76pct/</code>.</li>
+<li><strong>Classify v1's failures first.</strong> For each failed run: no path found, wrong route, reflex stuck on an edge, or out of budget. The split says which of A–F matters most before anything is built.</li>
+<li><strong>Run gd paired, on all 50 tasks.</strong> Same 50 tasks × 3 seeds × 3 seeded repeats for every planner. The paper's 73.3 % stays as a reference line; the claim rests on the paired numbers, for success and speed. Queued for 2 Dec with the train-split v1 maps (<code>scripts/runs_2026-12-01/queue_fair_antmaze.py</code>).</li>
+<li><strong>Seeded repeats (done 27 Nov).</strong> Start poses from \(s=1000\cdot\text{seed}+t+100000\cdot r\), \(r=0,1,2\). Every planner runs on the same poses.</li>
+<li><strong>Paired statistics.</strong> Per-task success averaged over seeds and repeats; paired bootstrap over test tasks (10,000 resamples) for the difference. For speed, the capped time \(\tilde T\) (failure = 350) over all pairs.</li>
+<li><strong>Coverage audit.</strong> For each task, does the map already contain a start → goal route? Report success separately for covered and uncovered tasks.</li>
+<li><strong>Ablation ladder on dev, then freeze.</strong> v1 → +B → +A → +C → +D → +regions → +F, each kept only if dev improves. Run test once, on the frozen design.</li>
+</ol>
+</div>
+
+<h3>The experiment the thesis turns on</h3>
+<div class="col">
+<p>Start v2 with an <strong>empty map</strong>. Explore AntMaze with no goal for a budget of env steps, then run the 50 goal tasks with no retraining. Plot test success against exploration budget.</p>
+<ul class="tight">
+<li>Explorers: random actions; Free Lunch patterns choosing frontier goals (fractal, shuffled, noise); curiosity (\(W\)).</li>
+<li>Each with and without dreamt transitions (store \(a^i\)).</li>
+<li>Ceiling: v2 with the train-split map.</li>
+</ul>
+<p>This asks the Free Lunch question about the quality of the map exploration builds, not coverage alone, where all conditions sat in the same 14–25 % band.</p>
+</div>
+
+<h3>Risks</h3>
+<div class="col">
+<ul class="tight">
+<li>AntMaze medium may be too small for regions to matter. If they add nothing on dev, drop them: places with Dijkstra still fix A–D.</li>
+<li>BMR merging can merge places that differ only in a detail the reflex needs. Watch cluster purity against true xy.</li>
+<li>\(\rho\) needs repeated attempts on the same edge. Within one 350-step episode it barely moves; it matters across tasks and in the exploration experiment.</li>
+<li>\(\lambda\) and \(\theta\) add two hyperparameters, both tuned on dev only.</li>
 </ul>
 </div>
 
