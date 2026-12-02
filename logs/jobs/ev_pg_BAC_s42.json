@@ -1,13 +1,13 @@
 {
   "name": "ev_pg_BAC_s42",
-  "pid": 18420,
-  "watchdog_pid": 25388,
+  "pid": 23980,
+  "watchdog_pid": 14780,
   "command": "python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60",
   "cwd": "C:\\hjepa",
-  "started": "2026-12-02T18:32:57",
+  "started": "2026-12-02T18:34:52",
   "affinity": "0xFF",
-  "stdout": "C:\\hjepa\\logs\\ev_pg_BAC_s42_2026-12-02_183256.out.log",
-  "stderr": "C:\\hjepa\\logs\\ev_pg_BAC_s42_2026-12-02_183256.err.log",
-  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_pg_BAC_s42_2026-12-02_183256.cmd",
-  "stop": "taskkill /T /F /PID 18420"
+  "stdout": "C:\\hjepa\\logs\\ev_pg_BAC_s42_2026-12-02_183451.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_pg_BAC_s42_2026-12-02_183451.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_pg_BAC_s42_2026-12-02_183451.cmd",
+  "stop": "taskkill /T /F /PID 23980"
 }

@@ -1,0 +1,17 @@
+# Dev ladder, PointMaze-medium long-range tasks, 50 tasks, 60 model steps. Dev seeds 42/43 only.
+# running separately as eval_mpc_s42: ev_mpc_s42 | results/pointmaze_ts/s2/mpc_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60
+ev_pg_v1like_s42 | results/pointmaze_ts/s2/pg_v1like_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_v1like --seed 42 --n-evals 50 --budget 60
+ev_pg_B_s42 | results/pointmaze_ts/s2/pg_B_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_B --seed 42 --n-evals 50 --budget 60
+ev_pg_BAC_s42 | results/pointmaze_ts/s2/pg_BAC_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60
+ev_pg_BACD_s42 | results/pointmaze_ts/s2/pg_BACD_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 42 --n-evals 50 --budget 60
+ev_pg_BACDR_s42 | results/pointmaze_ts/s2/pg_BACDR_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDR --seed 42 --n-evals 50 --budget 60
+ev_pg_BACDRF_s42 | results/pointmaze_ts/s2/pg_BACDRF_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDRF --seed 42 --n-evals 50 --budget 60
+ev_mpc_s43 | results/pointmaze_ts/s2/mpc_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 43 --n-evals 50 --budget 60
+ev_v1_s43 | results/pointmaze_ts/s2/v1_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 v1 --seed 43 --n-evals 50 --budget 60
+ev_pg_v1like_s43 | results/pointmaze_ts/s2/pg_v1like_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_v1like --seed 43 --n-evals 50 --budget 60
+ev_pg_B_s43 | results/pointmaze_ts/s2/pg_B_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_B --seed 43 --n-evals 50 --budget 60
+ev_pg_BA_s43 | results/pointmaze_ts/s2/pg_BA_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BA --seed 43 --n-evals 50 --budget 60
+ev_pg_BAC_s43 | results/pointmaze_ts/s2/pg_BAC_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 43 --n-evals 50 --budget 60
+ev_pg_BACD_s43 | results/pointmaze_ts/s2/pg_BACD_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 43 --n-evals 50 --budget 60
+ev_pg_BACDR_s43 | results/pointmaze_ts/s2/pg_BACDR_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDR --seed 43 --n-evals 50 --budget 60
+ev_pg_BACDRF_s43 | results/pointmaze_ts/s2/pg_BACDRF_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDRF --seed 43 --n-evals 50 --budget 60

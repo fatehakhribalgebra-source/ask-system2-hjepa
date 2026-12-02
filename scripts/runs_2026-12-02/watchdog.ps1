@@ -85,10 +85,14 @@ $peak = [ordered]@{ name = $Name; pid = $TargetPid; started = (Get-Date -Format 
 $lastLog = [datetime]::MinValue; $gpuHigh = 0; $warned = $false
 Write-Log ("watchdog started (own pid $PID; warn RAM {0}%, kill RAM {1}%, kill GPU {2}% x{3}, every {4}s, affinity 0x{5:X})" -f $WarnRamPct, $KillRamPct, $GpuKillPct, $GpuSustainChecks, $IntervalSec, $AffinityMask)
 
+# Handle on the target (pid reuse safe): the tree walk below also guards with CreationDate.
+$targetProc = if ($TargetPid) { Get-Process -Id $TargetPid -ErrorAction SilentlyContinue } else { $null }
+if ($targetProc) { [void]$targetProc.Handle }
 while ($true) {
+    if ($targetProc -and $targetProc.HasExited) { Write-Log "target exited"; break }
     # Fast path first (no WMI): kill on RAM before anything that can stall under memory pressure.
     $ram0 = Get-Ram
-    if ($TargetPid -and $ram0.pct -gt $KillRamPct -and (Get-Process -Id $TargetPid -ErrorAction SilentlyContinue)) {
+    if ($TargetPid -and $ram0.pct -gt $KillRamPct -and $targetProc -and -not $targetProc.HasExited) {
         $peak.ram_pct = [math]::Max($peak.ram_pct, [math]::Round($ram0.pct, 1))
         $peak.killed = "RAM {0:N1}% > {1}%" -f $ram0.pct, $KillRamPct; Stop-Tree $TargetPid $peak.killed; break
     }

@@ -16,7 +16,9 @@ $running = @{}
 Write-Q "queue start: $($todo.Count) jobs, parallel $Parallel"
 while ($todo.Count -or $running.Count) {
     foreach ($k in @($running.Keys)) {
-        if (-not (Get-Process -Id $running[$k].pid -ErrorAction SilentlyContinue)) {
+        # a process HANDLE, not the pid: Windows reuses pids quickly (2 Dec: a finished job's pid was reused and
+        # the queue waited on an unrelated process for 30 min)
+        if (-not $running[$k].proc -or $running[$k].proc.HasExited) {
             $killed = Test-Path "C:\hjepa\logs\jobs\$k.killed.txt"
             $ok = Test-Path (Join-Path 'C:\hjepa' $running[$k].done)
             Write-Q "finished $k ok=$ok killed=$killed"
@@ -29,7 +31,9 @@ while ($todo.Count -or $running.Count) {
         try {
             $info = & C:\hjepa\scripts\runs_2026-12-02\run_safe.ps1 -Name $j.name ($j.cmd -split ' ') | ConvertFrom-Json
             [void]$todo.Dequeue()
-            $running[$j.name] = @{ pid = $info.pid; done = $j.done }
+            $proc = Get-Process -Id $info.pid -ErrorAction SilentlyContinue
+            if ($proc) { [void]$proc.Handle }   # open the handle now, so HasExited stays valid after the pid is reused
+            $running[$j.name] = @{ pid = $info.pid; proc = $proc; done = $j.done }
             Write-Q "started $($j.name) pid $($info.pid)"
         } catch { Write-Q "wait ($($j.name)): $($_.Exception.Message)"; break }
     }
