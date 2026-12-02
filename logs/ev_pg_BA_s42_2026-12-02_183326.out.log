@@ -1,0 +1,2 @@
+[Wed 02/12/2026 18:33:27.83] start: python experiments/pointmaze_ts/eval_s2.py --s2 pg_BA --seed 42 --n-evals 50 --budget 60 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}

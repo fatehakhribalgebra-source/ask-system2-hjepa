@@ -1,1 +1,2 @@
 [Wed 02/12/2026 17:50:30.77] start: pwsh -NoProfile -ExecutionPolicy Bypass -File experiments/pointmaze_ts/queue_repro.ps1 
+[Wed 02/12/2026 18:18:49.40] exit code 0 

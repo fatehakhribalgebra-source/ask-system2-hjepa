@@ -1,13 +1,13 @@
 {
   "name": "ev_v1_s42",
-  "pid": 20616,
-  "watchdog_pid": 22228,
+  "pid": 24180,
+  "watchdog_pid": 21556,
   "command": "python experiments/pointmaze_ts/eval_s2.py --s2 v1 --seed 42 --n-evals 50 --budget 60",
   "cwd": "C:\\hjepa",
-  "started": "2026-12-02T18:02:52",
+  "started": "2026-12-02T18:33:26",
   "affinity": "0xFF",
-  "stdout": "C:\\hjepa\\logs\\ev_v1_s42_2026-12-02_180251.out.log",
-  "stderr": "C:\\hjepa\\logs\\ev_v1_s42_2026-12-02_180251.err.log",
-  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_v1_s42_2026-12-02_180251.cmd",
-  "stop": "taskkill /T /F /PID 20616"
+  "stdout": "C:\\hjepa\\logs\\ev_v1_s42_2026-12-02_183325.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_v1_s42_2026-12-02_183325.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_v1_s42_2026-12-02_183325.cmd",
+  "stop": "taskkill /T /F /PID 24180"
 }

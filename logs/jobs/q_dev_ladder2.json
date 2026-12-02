@@ -1,0 +1,13 @@
+{
+  "name": "q_dev_ladder2",
+  "pid": 17300,
+  "watchdog_pid": null,
+  "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-02/jobs_dev_ladder.txt -Parallel 2",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T18:33:25",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\q_dev_ladder2_2026-12-02_183324.out.log",
+  "stderr": "C:\\hjepa\\logs\\q_dev_ladder2_2026-12-02_183324.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\q_dev_ladder2_2026-12-02_183324.cmd",
+  "stop": "taskkill /T /F /PID 17300"
+}

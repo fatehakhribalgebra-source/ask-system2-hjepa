@@ -3,3 +3,12 @@
 18:02:53  started ev_pg_v1like_s42 pid 12128
 18:03:33  finished ev_v1_s42 ok=False killed=False
 18:03:34  started ev_pg_B_s42 pid 23504
+18:32:55  finished ev_pg_v1like_s42 ok=True killed=False
+18:32:55  finished ev_pg_B_s42 ok=True killed=False
+18:32:56  started ev_pg_BA_s42 pid 15404
+18:32:57  started ev_pg_BAC_s42 pid 18420
+18:33:25  queue start: 17 jobs, parallel 2
+18:33:26  started ev_v1_s42 pid 24180
+18:33:26  skip ev_pg_v1like_s42 (done)
+18:33:26  skip ev_pg_B_s42 (done)
+18:33:27  started ev_pg_BA_s42 pid 16036

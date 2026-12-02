@@ -33,6 +33,8 @@ while ($todo.Count -or $running.Count) {
             Write-Q "started $($j.name) pid $($info.pid)"
         } catch { Write-Q "wait ($($j.name)): $($_.Exception.Message)"; break }
     }
+    $beat = ($beat + 1) % 15
+    if ($beat -eq 0) { Write-Q ("heartbeat: running {0}; {1} queued" -f (($running.Keys | Sort-Object) -join ','), $todo.Count) }
     Start-Sleep 20
 }
 Write-Q "queue finished"

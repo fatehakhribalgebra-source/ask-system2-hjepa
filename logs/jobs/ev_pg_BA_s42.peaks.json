@@ -1,0 +1,12 @@
+{
+  "name": "ev_pg_BA_s42",
+  "pid": 16036,
+  "started": "2026-12-02T18:33:28",
+  "ram_pct": 43.2,
+  "ram_used_gb": 13.43,
+  "tree_rss_gb": 0.27,
+  "gpu_mem_mb": 3085.0,
+  "gpu_pct": 18.9,
+  "gpu_temp_c": 68.0,
+  "killed": null
+}

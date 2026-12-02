@@ -41,3 +41,29 @@ it 33/60 success 0.50  950s
 it 34/60 success 0.50  983s
 it 35/60 success 0.50  1015s
 it 36/60 success 0.50  1051s
+it 37/60 success 0.50  1083s
+it 38/60 success 0.50  1114s
+it 39/60 success 0.50  1145s
+it 40/60 success 0.50  1175s
+it 41/60 success 0.50  1206s
+it 42/60 success 0.50  1236s
+it 43/60 success 0.50  1267s
+it 44/60 success 0.50  1298s
+it 45/60 success 0.50  1329s
+it 46/60 success 0.50  1355s
+it 47/60 success 0.50  1381s
+it 48/60 success 0.50  1407s
+it 49/60 success 0.50  1433s
+it 50/60 success 0.50  1459s
+it 51/60 success 0.50  1484s
+it 52/60 success 0.50  1510s
+it 53/60 success 0.50  1535s
+it 54/60 success 0.50  1561s
+it 55/60 success 0.50  1586s
+it 56/60 success 0.50  1612s
+it 57/60 success 0.50  1637s
+it 58/60 success 0.50  1663s
+it 59/60 success 0.50  1689s
+it 60/60 success 0.50  1715s
+RESULT mpc seed 42: 0.500  -> C:\hjepa\results\pointmaze_ts\s2\mpc_s42_n50_b60.json
+[Wed 02/12/2026 18:29:24.72] exit code 0 

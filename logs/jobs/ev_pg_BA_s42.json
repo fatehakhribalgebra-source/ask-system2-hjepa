@@ -1,0 +1,13 @@
+{
+  "name": "ev_pg_BA_s42",
+  "pid": 16036,
+  "watchdog_pid": 3408,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 pg_BA --seed 42 --n-evals 50 --budget 60",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T18:33:27",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_pg_BA_s42_2026-12-02_183326.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_pg_BA_s42_2026-12-02_183326.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_pg_BA_s42_2026-12-02_183326.cmd",
+  "stop": "taskkill /T /F /PID 16036"
+}

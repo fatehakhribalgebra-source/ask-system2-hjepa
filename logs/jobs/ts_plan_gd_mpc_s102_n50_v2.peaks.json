@@ -8,5 +8,6 @@
   "gpu_mem_mb": 7262.0,
   "gpu_pct": 44.5,
   "gpu_temp_c": 69.0,
-  "killed": null
+  "killed": null,
+  "ended": "2026-12-02T18:18:47"
 }
