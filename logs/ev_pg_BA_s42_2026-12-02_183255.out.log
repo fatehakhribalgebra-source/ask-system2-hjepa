@@ -59,3 +59,10 @@ it 51/60 success 0.70  1707s
 it 52/60 success 0.72  1742s
 it 53/60 success 0.76  1776s
 it 54/60 success 0.76  1810s
+it 55/60 success 0.76  1845s
+it 56/60 success 0.76  1879s
+it 57/60 success 0.76  1914s
+it 58/60 success 0.76  1949s
+it 59/60 success 0.76  1983s
+it 60/60 success 0.76  2018s
+RESULT pg_BA seed 42: 0.760  -> C:\hjepa\results\pointmaze_ts\s2\pg_BA_s42_n50_b60.json
