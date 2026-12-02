@@ -75,3 +75,7 @@
 2026-12-02 17:48:11  [test_wd_ram2 pid=24256]   SUCCESS: The process with PID 20232 (child process of PID 24256) has been terminated.
 2026-12-02 17:48:11  [test_wd_ram2 pid=24256]   SUCCESS: The process with PID 24256 (child process of PID 4356) has been terminated.
 2026-12-02 17:48:11  [test_wd_ram2 pid=24256] watchdog done. peaks: RAM 28% tree 0.29 GB GPU 223 MB (1.4%) 36C
+2026-12-02 17:48:36  [ts_plan_gd_s100_n50_v2 pid=19212] watchdog started (own pid 18728; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFFF)
+2026-12-02 17:48:36  [ts_plan_gd_s100_n50_v2 pid=19212] RAM 23.3% (7.3/31.1 GB) tree 0.06 GB | GPU 228/16,303 MB (1.4%) 36C util 0%
+2026-12-02 17:48:56  [ts_plan_gd_s100_n50_v2 pid=19212] target exited
+2026-12-02 17:48:56  [ts_plan_gd_s100_n50_v2 pid=19212] watchdog done. peaks: RAM 29.6% tree 1.97 GB GPU 1534 MB (9.4%) 54C

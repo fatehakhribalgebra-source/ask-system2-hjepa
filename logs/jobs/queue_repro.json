@@ -1,0 +1,13 @@
+{
+  "name": "queue_repro",
+  "pid": 24568,
+  "watchdog_pid": null,
+  "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File experiments/pointmaze_ts/queue_repro.ps1",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T17:50:30",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\queue_repro_2026-12-02_175029.out.log",
+  "stderr": "C:\\hjepa\\logs\\queue_repro_2026-12-02_175029.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\queue_repro_2026-12-02_175029.cmd",
+  "stop": "taskkill /T /F /PID 24568"
+}
