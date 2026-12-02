@@ -18,3 +18,19 @@
   step 3000 {'step': 3000, 'loss': 4.7218, 'pred': 2.5055, 'svreg': 0.0739, 'slow': 0.0} 172s
   step 3200 {'step': 3200, 'loss': 6.02, 'pred': 3.1291, 'svreg': 0.0964, 'slow': 0.0} 184s
   step 3400 {'step': 3400, 'loss': 4.6184, 'pred': 2.6111, 'svreg': 0.0669, 'slow': 0.0} 195s
+  step 3600 {'step': 3600, 'loss': 4.5616, 'pred': 2.2662, 'svreg': 0.0765, 'slow': 0.0} 205s
+  step 3800 {'step': 3800, 'loss': 5.7022, 'pred': 3.035, 'svreg': 0.0889, 'slow': 0.0} 216s
+  step 4000 {'step': 4000, 'loss': 4.4965, 'pred': 2.7204, 'svreg': 0.0592, 'slow': 0.0} 228s
+  step 4200 {'step': 4200, 'loss': 4.9312, 'pred': 2.7991, 'svreg': 0.0711, 'slow': 0.0} 240s
+  step 4400 {'step': 4400, 'loss': 4.4668, 'pred': 2.2215, 'svreg': 0.0748, 'slow': 0.0} 251s
+  step 4600 {'step': 4600, 'loss': 5.506, 'pred': 3.6764, 'svreg': 0.061, 'slow': 0.0} 260s
+  step 4800 {'step': 4800, 'loss': 4.3825, 'pred': 2.1891, 'svreg': 0.0731, 'slow': 0.0} 271s
+  step 5000 {'step': 5000, 'loss': 4.1113, 'pred': 2.4213, 'svreg': 0.0563, 'slow': 0.0} 282s
+  step 5200 {'step': 5200, 'loss': 6.2188, 'pred': 4.2803, 'svreg': 0.0646, 'slow': 0.0} 294s
+  step 5400 {'step': 5400, 'loss': 3.7857, 'pred': 2.0428, 'svreg': 0.0581, 'slow': 0.0} 305s
+  step 5600 {'step': 5600, 'loss': 5.0148, 'pred': 3.0307, 'svreg': 0.0661, 'slow': 0.0} 315s
+  step 5800 {'step': 5800, 'loss': 4.674, 'pred': 3.0062, 'svreg': 0.0556, 'slow': 0.0} 324s
+  step 6000 {'step': 6000, 'loss': 4.5499, 'pred': 2.6134, 'svreg': 0.0645, 'slow': 0.0} 336s
+[safe_runtime] checkpoint saved: C:\hjepa\data\ts_levels\fast_K1_D384_lam30\ckpt.pt
+RESULT fast_K1_D384_lam30 {'r2_xy': 0.998, 'r2_vel': 0.004, 'J': 4.421, 'rho': 0.809, 'PR': 2.7} frozen: {'r2_xy': 0.998, 'r2_vel': -0.001, 'J': 4.701, 'rho': 0.283, 'PR': 2.0}
+[Wed 02/12/2026 18:17:17.87] exit code 0 

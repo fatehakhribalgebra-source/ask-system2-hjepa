@@ -1,0 +1,12 @@
+{
+  "name": "tr_slow_K4",
+  "pid": 8868,
+  "started": "2026-12-02T18:17:28",
+  "ram_pct": 57.3,
+  "ram_used_gb": 17.83,
+  "tree_rss_gb": 0.27,
+  "gpu_mem_mb": 5349.0,
+  "gpu_pct": 32.8,
+  "gpu_temp_c": 70.0,
+  "killed": null
+}

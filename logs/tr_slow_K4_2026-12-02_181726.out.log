@@ -1,0 +1,7 @@
+[Wed 02/12/2026 18:17:27.93] start: python experiments/pointmaze_ts/train_levels.py --level slow --K 4 --steps 6000 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+[slow_K4_D384_lam30] episodes 3600 (dev 360), seq 5, act 40
+  step 200 {'step': 200, 'loss': 23.2804, 'pred': 4.4137, 'svreg': 0.6287, 'slow': 0.1278} 15s
+  step 400 {'step': 400, 'loss': 22.6888, 'pred': 5.0774, 'svreg': 0.5869, 'slow': 0.1137} 30s
+  step 600 {'step': 600, 'loss': 22.3501, 'pred': 5.3212, 'svreg': 0.5675, 'slow': 0.1124} 43s
+  step 800 {'step': 800, 'loss': 20.8442, 'pred': 4.8407, 'svreg': 0.5334, 'slow': 0.0869} 54s

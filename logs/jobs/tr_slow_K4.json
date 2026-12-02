@@ -1,0 +1,13 @@
+{
+  "name": "tr_slow_K4",
+  "pid": 8868,
+  "watchdog_pid": 20600,
+  "command": "python experiments/pointmaze_ts/train_levels.py --level slow --K 4 --steps 6000",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T18:17:27",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\tr_slow_K4_2026-12-02_181726.out.log",
+  "stderr": "C:\\hjepa\\logs\\tr_slow_K4_2026-12-02_181726.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\tr_slow_K4_2026-12-02_181726.cmd",
+  "stop": "taskkill /T /F /PID 8868"
+}

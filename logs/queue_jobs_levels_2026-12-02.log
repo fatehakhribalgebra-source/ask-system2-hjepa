@@ -1,2 +1,4 @@
 18:11:05  queue start: 2 jobs, parallel 1
 18:11:06  started tr_fast pid 18012
+18:17:26  finished tr_fast ok=True killed=False
+18:17:27  started tr_slow_K4 pid 8868

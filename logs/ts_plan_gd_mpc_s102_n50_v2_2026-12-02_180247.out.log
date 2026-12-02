@@ -369,3 +369,95 @@ self.is_success:  [ True False  True  True  True  True  True  True  True  True  
   True False  True  True False  True  True  True  True  True  True  True
   True  True]
 MPC iter 15 Eval ------- 
+Success rate:  0.92
+{'success': array([ True, False,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True, False,
+        True, False,  True,  True, False,  True,  True,  True,  True,
+        True,  True,  True,  True,  True]), 'state_dist': array([ 7.758701  ,  6.49103   ,  5.929652  ,  3.6605062 ,  2.607462  ,
+        3.277728  ,  4.5651097 ,  5.7921476 ,  0.9026317 ,  0.17093503,
+        7.2780256 ,  1.1257175 ,  0.3469676 , 11.2258005 ,  4.9526906 ,
+        2.9359055 ,  1.559505  ,  2.527695  ,  3.067873  ,  4.7648335 ,
+        3.396057  ,  7.4634886 ,  3.6053047 ,  2.7736259 ,  2.1304805 ,
+        3.5499628 ,  3.4152706 ,  2.7768662 ,  3.058067  ,  6.220574  ,
+        0.5034422 ,  5.4157777 ,  3.8285794 ,  2.2659445 ,  1.9460577 ,
+        6.3691797 ,  6.700737  ,  4.75861   ,  2.9489987 ,  4.247988  ,
+        6.9606643 ,  4.5228853 ,  1.6715724 ,  3.2995715 ,  5.469044  ,
+        3.2345583 ,  2.052654  ,  2.059819  ,  3.940454  ,  8.356147  ],
+      dtype=float32)}
+self.is_success:  [ True False  True  True  True  True  True  True  True  True  True  True
+  True  True  True  True  True  True  True  True  True  True  True  True
+  True  True  True  True  True  True  True  True  True  True  True False
+  True False  True  True False  True  True  True  True  True  True  True
+  True  True]
+MPC iter 16 Eval ------- 
+Success rate:  0.92
+{'success': array([ True, False,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True, False,
+        True, False,  True,  True, False,  True,  True,  True,  True,
+        True,  True,  True,  True,  True]), 'state_dist': array([ 7.758701  ,  7.680016  ,  5.929652  ,  3.6605062 ,  2.607462  ,
+        3.277728  ,  4.5651097 ,  5.7921476 ,  0.9026317 ,  0.17093503,
+        7.2780256 ,  1.1257175 ,  0.3469676 , 11.2258005 ,  4.9526906 ,
+        2.9359055 ,  1.559505  ,  2.527695  ,  3.067873  ,  4.7648335 ,
+        3.396057  ,  7.4634886 ,  3.6053047 ,  2.7736259 ,  2.1304805 ,
+        3.5499628 ,  3.4152706 ,  2.7768662 ,  3.058067  ,  6.220574  ,
+        0.5034422 ,  5.4157777 ,  3.8285794 ,  2.2659445 ,  1.9460577 ,
+        9.2168665 ,  6.700737  ,  2.871792  ,  2.9489987 ,  4.247988  ,
+        4.224059  ,  4.5228853 ,  1.6715724 ,  3.2995715 ,  5.469044  ,
+        3.2345583 ,  2.052654  ,  2.059819  ,  3.940454  ,  8.356147  ],
+      dtype=float32)}
+self.is_success:  [ True False  True  True  True  True  True  True  True  True  True  True
+  True  True  True  True  True  True  True  True  True  True  True  True
+  True  True  True  True  True  True  True  True  True  True  True False
+  True False  True  True False  True  True  True  True  True  True  True
+  True  True]
+MPC iter 17 Eval ------- 
+Success rate:  0.92
+{'success': array([ True, False,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True, False,
+        True, False,  True,  True, False,  True,  True,  True,  True,
+        True,  True,  True,  True,  True]), 'state_dist': array([ 7.758701  ,  7.4053907 ,  5.929652  ,  3.6605062 ,  2.607462  ,
+        3.277728  ,  4.5651097 ,  5.7921476 ,  0.9026317 ,  0.17093503,
+        7.2780256 ,  1.1257175 ,  0.3469676 , 11.2258005 ,  4.9526906 ,
+        2.9359055 ,  1.559505  ,  2.527695  ,  3.067873  ,  4.7648335 ,
+        3.396057  ,  7.4634886 ,  3.6053047 ,  2.7736259 ,  2.1304805 ,
+        3.5499628 ,  3.4152706 ,  2.7768662 ,  3.058067  ,  6.220574  ,
+        0.5034422 ,  5.4157777 ,  3.8285794 ,  2.2659445 ,  1.9460577 ,
+        7.568675  ,  6.700737  ,  4.158057  ,  2.9489987 ,  4.247988  ,
+        3.5375254 ,  4.5228853 ,  1.6715724 ,  3.2995715 ,  5.469044  ,
+        3.2345583 ,  2.052654  ,  2.059819  ,  3.940454  ,  8.356147  ],
+      dtype=float32)}
+self.is_success:  [ True False  True  True  True  True  True  True  True  True  True  True
+  True  True  True  True  True  True  True  True  True  True  True  True
+  True  True  True  True  True  True  True  True  True  True  True False
+  True False  True  True False  True  True  True  True  True  True  True
+  True  True]
+MPC iter 18 Eval ------- 
+Success rate:  0.92
+{'success': array([ True, False,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True,  True,
+        True,  True,  True,  True,  True,  True,  True,  True, False,
+        True, False,  True,  True, False,  True,  True,  True,  True,
+        True,  True,  True,  True,  True]), 'state_dist': array([ 7.758701  ,  6.729615  ,  5.929652  ,  3.6605062 ,  2.607462  ,
+        3.277728  ,  4.5651097 ,  5.7921476 ,  0.9026317 ,  0.17093503,
+        7.2780256 ,  1.1257175 ,  0.3469676 , 11.2258005 ,  4.9526906 ,
+        2.9359055 ,  1.559505  ,  2.527695  ,  3.067873  ,  4.7648335 ,
+        3.396057  ,  7.4634886 ,  3.6053047 ,  2.7736259 ,  2.1304805 ,
+        3.5499628 ,  3.4152706 ,  2.7768662 ,  3.058067  ,  6.220574  ,
+        0.5034422 ,  5.4157777 ,  3.8285794 ,  2.2659445 ,  1.9460577 ,
+        6.8291106 ,  6.700737  ,  3.3918552 ,  2.9489987 ,  4.247988  ,
+        7.135638  ,  4.5228853 ,  1.6715724 ,  3.2995715 ,  5.469044  ,
+        3.2345583 ,  2.052654  ,  2.059819  ,  3.940454  ,  8.356147  ],
+      dtype=float32)}
+self.is_success:  [ True False  True  True  True  True  True  True  True  True  True  True
+  True  True  True  True  True  True  True  True  True  True  True  True
+  True  True  True  True  True  True  True  True  True  True  True False
+  True False  True  True False  True  True  True  True  True  True  True
+  True  True]
+MPC iter 19 Eval ------- 

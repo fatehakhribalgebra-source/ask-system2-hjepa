@@ -4,8 +4,8 @@
   "started": "2026-12-02T18:02:48",
   "ram_pct": 64.7,
   "ram_used_gb": 20.12,
-  "tree_rss_gb": 2.96,
-  "gpu_mem_mb": 7256.0,
+  "tree_rss_gb": 3.16,
+  "gpu_mem_mb": 7262.0,
   "gpu_pct": 44.5,
   "gpu_temp_c": 69.0,
   "killed": null
