@@ -54,9 +54,15 @@ def apply_limits(gpu_fraction: float = GPU_FRACTION, verbose: bool = True) -> di
         except RuntimeError:
             pass  # only settable once, before any parallel work
         if torch.cuda.is_available():
+            # Cap by what is actually free now (minus 1 GB headroom), not only 85 % of the card: on Windows an
+            # over-committed GPU spills into system RAM (WDDM), which nearly froze machine B on 2 Dec.
+            fracs = []
             for d in range(torch.cuda.device_count()):
-                torch.cuda.set_per_process_memory_fraction(gpu_fraction, d)
-            info["gpu_fraction"] = gpu_fraction
+                free, total = torch.cuda.mem_get_info(d)
+                f = max(0.05, min(gpu_fraction, (free - 2**30) / total))
+                torch.cuda.set_per_process_memory_fraction(f, d)
+                fracs.append(round(f, 3))
+            info["gpu_fraction"] = fracs[0] if len(fracs) == 1 else fracs
     except ImportError:
         pass
     try:

@@ -1,0 +1,3 @@
+[Wed 02/12/2026 17:40:10.43] start: python plan.py --config-name plan_gd.yaml ckpt_base_path=C:/hjepa/data/ts_ckpts model_name=medium_cos1e-1_projglobal_dim384_hw1_sgTrue_lr1e-6 seed=100 n_evals=10 n_plot_samples=2 hydra/launcher=basic +wandb_logging=false hydra.run.dir=C:/hjepa/results/pointmaze_ts/smoke_gd_s100 
+[safe_runtime] limits: {'threads': 12, 'gpu_fraction': 0.85, 'affinity': 12}
+[Wed 02/12/2026 17:40:14.62] exit code 1 

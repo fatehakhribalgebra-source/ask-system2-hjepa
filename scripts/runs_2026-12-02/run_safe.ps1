@@ -17,12 +17,26 @@ param(
     [double]$KillRamPct = 92,
     [double]$GpuKillPct = 95,
     [int]$FreeCores = 2,
+    [string[]]$SetEnv = @(),   # extra env vars for the job, e.g. -SetEnv TS_STATES_ONLY=1,TS_DATA_PATH=C:\x
+    [double]$MaxStartRamPct = 70,   # refuse to start while the machine is already this full (2 Dec incident:
+    [double]$MaxStartGpuPct = 50,   # four jobs stacked on one GPU, VRAM spilled into RAM)
+    [switch]$Force,
     [Parameter(ValueFromRemainingArguments)] [string[]]$Command
 )
 $ErrorActionPreference = 'Stop'
 if (-not $Command) { throw 'no command given' }
 $cmdLine = $Command -join ' '
 $repo = 'C:\hjepa'
+
+if (-not $Force -and -not $NoWatchdog) {
+    $os = Get-CimInstance Win32_OperatingSystem
+    $ramPct = 100 * (1 - $os.FreePhysicalMemory / $os.TotalVisibleMemorySize)
+    $g = (& nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits | Select-Object -First 1) -split ','
+    $gpuPct = 100 * [double]$g[0] / [double]$g[1]
+    if ($ramPct -gt $MaxStartRamPct -or $gpuPct -gt $MaxStartGpuPct) {
+        throw ("not starting '{0}': RAM {1:N1}% (max {2}) GPU {3:N1}% (max {4}). Wait for running jobs, or -Force." -f $Name, $ramPct, $MaxStartRamPct, $gpuPct, $MaxStartGpuPct)
+    }
+}
 $envDir = "$env:USERPROFILE\Tools\miniforge3\envs\hjepa"
 $jobDir = Join-Path $repo 'logs\jobs'
 New-Item -ItemType Directory -Force $jobDir | Out-Null
@@ -47,6 +61,7 @@ set "PYTHONUTF8=1"
 set "PYTHONUNBUFFERED=1"
 set "HJEPA_SAFE_JOB=$Name"
 set "PATH=$envDir;$envDir\Library\bin;$envDir\Scripts;$env:USERPROFILE\Tools\Git\cmd;$env:USERPROFILE\Tools\gh\bin;C:\Program Files\PowerShell\7;%PATH%"
+$(($SetEnv | ForEach-Object { "set `"$_`"" }) -join "`r`n")
 cd /d "$Cwd"
 echo [%DATE% %TIME%] start: $($cmdLine -replace '%','%%') 1>>"$out"
 $cmdLine 1>>"$out" 2>>"$err"

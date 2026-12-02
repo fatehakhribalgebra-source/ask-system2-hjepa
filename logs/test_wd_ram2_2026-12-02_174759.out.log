@@ -1,0 +1,9 @@
+[Wed 02/12/2026 17:48:00.78] start: python scripts/runs_2026-12-02/test_dummy_alloc.py --ram-gb 2 --hold 60 
+pid 20232 python C:\Users\TP130289\Tools\miniforge3\envs\hjepa\python.exe
+priority 16384 affinity [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+allocated 0.25 GB
+allocated 0.50 GB
+allocated 0.75 GB
+allocated 1.00 GB
+allocated 1.25 GB
+allocated 1.50 GB

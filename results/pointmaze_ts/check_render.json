@@ -1,0 +1,50 @@
+{
+ "output_video_act0.mp4": {
+  "video_shape": [
+   100,
+   224,
+   224,
+   3
+  ],
+  "best_episode": 0,
+  "best_flip": true,
+  "mean_abs_err": 2.18,
+  "err_other_flip": 43.51
+ },
+ "output_video_act1.mp4": {
+  "video_shape": [
+   100,
+   224,
+   224,
+   3
+  ],
+  "best_episode": 1,
+  "best_flip": true,
+  "mean_abs_err": 2.19,
+  "err_other_flip": 43.36
+ },
+ "output_video_act2.mp4": {
+  "video_shape": [
+   100,
+   224,
+   224,
+   3
+  ],
+  "best_episode": 2,
+  "best_flip": true,
+  "mean_abs_err": 2.19,
+  "err_other_flip": 43.5
+ },
+ "output_video_act3.mp4": {
+  "video_shape": [
+   100,
+   224,
+   224,
+   3
+  ],
+  "best_episode": 3,
+  "best_flip": true,
+  "mean_abs_err": 2.19,
+  "err_other_flip": 43.37
+ }
+}

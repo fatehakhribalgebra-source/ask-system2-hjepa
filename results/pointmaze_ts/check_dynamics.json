@@ -1,0 +1,8 @@
+{
+ "one_step_pos_err_median": 5.960464477539063e-08,
+ "pos_err_after_25_median": 0.024942371994256973,
+ "pos_err_after_25_p90": 0.17559713125228882,
+ "pos_err_after_99_median": 0.2708703279495239,
+ "success_radius": 0.5,
+ "episodes": 100
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ts_plan_gd_mpc_s100_n10_smoke",
+  "pid": 19084,
+  "started": "2026-12-02T17:44:35",
+  "ram_pct": 99.1,
+  "ram_used_gb": 30.85,
+  "tree_rss_gb": 2.86,
+  "gpu_mem_mb": 15925.0,
+  "gpu_pct": 97.7,
+  "gpu_temp_c": 59.0,
+  "killed": "RAM 99.1% > 92%",
+  "ended": "2026-12-02T17:45:32"
+}

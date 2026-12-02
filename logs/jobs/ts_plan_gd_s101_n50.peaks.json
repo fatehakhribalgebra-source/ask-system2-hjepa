@@ -1,0 +1,13 @@
+{
+  "name": "ts_plan_gd_s101_n50",
+  "pid": 19992,
+  "started": "2026-12-02T17:44:32",
+  "ram_pct": 94.8,
+  "ram_used_gb": 29.51,
+  "tree_rss_gb": 8.8,
+  "gpu_mem_mb": 15833.0,
+  "gpu_pct": 97.1,
+  "gpu_temp_c": 59.0,
+  "killed": "RAM 94.8% > 92%",
+  "ended": "2026-12-02T17:45:32"
+}

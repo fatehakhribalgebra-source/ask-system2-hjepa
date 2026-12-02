@@ -64,7 +64,7 @@ index 2a79483..e506c7d 100644
  
  STATE_RANGES = np.array([
 diff --git a/plan.py b/plan.py
-index 321141c..b7aaac0 100644
+index 321141c..64c0e47 100644
 --- a/plan.py
 +++ b/plan.py
 @@ -16,6 +16,12 @@ from pathlib import Path
@@ -80,7 +80,28 @@ index 321141c..b7aaac0 100644
  from env.venv import SubprocVectorEnv
  from custom_resolvers import replace_slash
  from preprocessor import Preprocessor
-@@ -481,7 +487,9 @@ def planning_main(cfg_dict):
+@@ -362,7 +368,8 @@ def load_ckpt(snapshot_path, device):
+     from models.dino import DinoV2Encoder
+     _ = DinoV2Encoder('dinov2_vits14', 'x_norm_patchtokens')
+     with snapshot_path.open("rb") as f:
+-        payload = torch.load(f, map_location=device)
++        # torch >= 2.6 defaults to weights_only=True; the released checkpoints pickle whole modules
++        payload = torch.load(f, map_location=device, weights_only=False)
+     loaded_keys = []
+     result = {}
+     for k, v in payload.items():
+@@ -462,7 +469,9 @@ def planning_main(cfg_dict):
+     model_path = os.path.abspath(model_path)
+     with open(os.path.join(model_path, "hydra.yaml"), "r") as f:
+         model_cfg = OmegaConf.load(f)
+-    
++    if os.environ.get("TS_DATA_PATH"):  # machine B: released hydra.yaml has data_path: <path>/...
++        model_cfg.env.dataset.data_path = os.environ["TS_DATA_PATH"]
++
+     seed(cfg_dict["seed"])
+     _, dset = hydra.utils.call(
+         model_cfg.env.dataset,
+@@ -481,7 +490,9 @@ def planning_main(cfg_dict):
      print(f"[timing] setup_model_s={t_after_model - t_start:.3f}", flush=True)
  
      # use dummy vector env for wall and deformable envs

@@ -1,0 +1,13 @@
+{
+  "name": "test_wd_ram2",
+  "pid": 24256,
+  "started": "2026-12-02T17:48:01",
+  "ram_pct": 28.0,
+  "ram_used_gb": 7.48,
+  "tree_rss_gb": 0.29,
+  "gpu_mem_mb": 223.0,
+  "gpu_pct": 1.4,
+  "gpu_temp_c": 36.0,
+  "killed": "RAM 28.0% > 25.3%",
+  "ended": "2026-12-02T17:48:11"
+}

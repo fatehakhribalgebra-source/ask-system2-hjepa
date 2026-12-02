@@ -31,10 +31,23 @@ function Write-Log($msg) {
     for ($i = 0; $i -lt 5; $i++) { try { [IO.File]::AppendAllText($log, $line + "`r`n"); return } catch { Start-Sleep -Milliseconds 50 } }
 }
 
+# GlobalMemoryStatusEx: a direct Win32 call. The WMI query used before stalled for ~19 s under memory pressure
+# (17:45 incident, 2 Dec), exactly when the watchdog is needed.
+Add-Type -TypeDefinition @'
+using System; using System.Runtime.InteropServices;
+public static class MemStat {
+  [StructLayout(LayoutKind.Sequential)] public class MEMORYSTATUSEX {
+    public uint dwLength = (uint)Marshal.SizeOf(typeof(MEMORYSTATUSEX)); public uint dwMemoryLoad;
+    public ulong ullTotalPhys, ullAvailPhys, ullTotalPageFile, ullAvailPageFile, ullTotalVirtual, ullAvailVirtual, ullAvailExtendedVirtual; }
+  [DllImport("kernel32.dll", SetLastError = true)] public static extern bool GlobalMemoryStatusEx([In, Out] MEMORYSTATUSEX m);
+  public static double[] Get() { var m = new MEMORYSTATUSEX(); GlobalMemoryStatusEx(m);
+    return new double[] { m.ullTotalPhys, m.ullAvailPhys }; }
+}
+'@ -ErrorAction SilentlyContinue
+
 function Get-Ram {
-    $os = Get-CimInstance Win32_OperatingSystem
-    $tot = [double]$os.TotalVisibleMemorySize; $free = [double]$os.FreePhysicalMemory
-    [pscustomobject]@{ pct = 100 * ($tot - $free) / $tot; usedGB = ($tot - $free) / 1MB; totGB = $tot / 1MB }
+    $v = [MemStat]::Get(); $tot = $v[0]; $free = $v[1]
+    [pscustomobject]@{ pct = 100 * ($tot - $free) / $tot; usedGB = ($tot - $free) / 1GB; totGB = $tot / 1GB }
 }
 
 function Get-Gpu {
@@ -46,7 +59,7 @@ function Get-Gpu {
 }
 
 function Get-Tree([int]$root) {
-    $all = Get-CimInstance Win32_Process -Property ProcessId, ParentProcessId, WorkingSetSize, CreationDate
+    $all = Get-CimInstance Win32_Process -Property ProcessId, ParentProcessId, WorkingSetSize, CreationDate -OperationTimeoutSec 5
     $byParent = @{}
     foreach ($p in $all) { $k = [int]$p.ParentProcessId; if (-not $byParent[$k]) { $byParent[$k] = @() }; $byParent[$k] += $p }
     $rootP = $all | Where-Object { $_.ProcessId -eq $root }
@@ -73,6 +86,12 @@ $lastLog = [datetime]::MinValue; $gpuHigh = 0; $warned = $false
 Write-Log ("watchdog started (own pid $PID; warn RAM {0}%, kill RAM {1}%, kill GPU {2}% x{3}, every {4}s, affinity 0x{5:X})" -f $WarnRamPct, $KillRamPct, $GpuKillPct, $GpuSustainChecks, $IntervalSec, $AffinityMask)
 
 while ($true) {
+    # Fast path first (no WMI): kill on RAM before anything that can stall under memory pressure.
+    $ram0 = Get-Ram
+    if ($TargetPid -and $ram0.pct -gt $KillRamPct -and (Get-Process -Id $TargetPid -ErrorAction SilentlyContinue)) {
+        $peak.ram_pct = [math]::Max($peak.ram_pct, [math]::Round($ram0.pct, 1))
+        $peak.killed = "RAM {0:N1}% > {1}%" -f $ram0.pct, $KillRamPct; Stop-Tree $TargetPid $peak.killed; break
+    }
     $alive = $true; $treeGB = 0.0
     if ($TargetPid) {
         $tree = @(Get-Tree $TargetPid)
@@ -115,7 +134,9 @@ while ($true) {
     if ($TargetPid -and $gpuHigh -ge $GpuSustainChecks) {
         $peak.killed = "GPU memory {0:N1}% > {1}% for {2} checks" -f $gpu.pct, $GpuKillPct, $gpuHigh; Stop-Tree $TargetPid $peak.killed; break
     }
-    Start-Sleep -Seconds $IntervalSec
+    # Under pressure check every 2 s (RAM went 44 % -> 90 % in ~40 s on 2 Dec).
+    $fast = ($ram.pct -gt 75) -or ($gpu -and $gpu.pct -gt 85)
+    Start-Sleep -Seconds ($(if ($fast) { 2 } else { $IntervalSec }))
 }
 $peak.ended = (Get-Date -Format s)
 $peak | ConvertTo-Json | Set-Content (Join-Path $jobDir "$Name.peaks.json")

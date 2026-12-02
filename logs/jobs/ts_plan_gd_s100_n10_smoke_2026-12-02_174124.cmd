@@ -1,0 +1,13 @@
+@echo off
+set "HJEPA_HOME=C:\hjepa\data"
+set "HOME=C:\Users\TP130289"
+set "USERPROFILE=C:\Users\TP130289"
+set "PYTHONUTF8=1"
+set "PYTHONUNBUFFERED=1"
+set "HJEPA_SAFE_JOB=ts_plan_gd_s100_n10_smoke"
+set "PATH=C:\Users\TP130289\Tools\miniforge3\envs\hjepa;C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Library\bin;C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Scripts;C:\Users\TP130289\Tools\Git\cmd;C:\Users\TP130289\Tools\gh\bin;C:\Program Files\PowerShell\7;%PATH%"
+set "'TS_STATES_ONLY=1',"
+cd /d "C:\hjepa\third_party\temporal-straightening"
+echo [%DATE% %TIME%] start: 'TS_DATA_PATH=C:\hjepa\data\ts_data\point_maze_medium_states' python plan.py --config-name plan_gd.yaml ckpt_base_path=C:/hjepa/data/ts_ckpts model_name=medium_cos1e-1_projglobal_dim384_hw1_sgTrue_lr1e-6 seed=100 n_evals=10 n_plot_samples=2 +wandb_logging=false hydra.run.dir=C:/hjepa/results/pointmaze_ts/ts_plan_gd_s100_n10_smoke 1>>"C:\hjepa\logs\ts_plan_gd_s100_n10_smoke_2026-12-02_174124.out.log"
+'TS_DATA_PATH=C:\hjepa\data\ts_data\point_maze_medium_states' python plan.py --config-name plan_gd.yaml ckpt_base_path=C:/hjepa/data/ts_ckpts model_name=medium_cos1e-1_projglobal_dim384_hw1_sgTrue_lr1e-6 seed=100 n_evals=10 n_plot_samples=2 +wandb_logging=false hydra.run.dir=C:/hjepa/results/pointmaze_ts/ts_plan_gd_s100_n10_smoke 1>>"C:\hjepa\logs\ts_plan_gd_s100_n10_smoke_2026-12-02_174124.out.log" 2>>"C:\hjepa\logs\ts_plan_gd_s100_n10_smoke_2026-12-02_174124.err.log"
+echo [%DATE% %TIME%] exit code %ERRORLEVEL% 1>>"C:\hjepa\logs\ts_plan_gd_s100_n10_smoke_2026-12-02_174124.out.log"
