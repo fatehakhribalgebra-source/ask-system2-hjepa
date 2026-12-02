@@ -61,7 +61,12 @@ def load_map_data(dev_frac=0.1):
 def load_head(level_name):
     """head of a trained level (experiments/pointmaze_ts/train_levels.py) as a numpy function z(384) -> g(z)."""
     from experiments.pointmaze_ts.train_levels import Level
-    st = torch.load(ROOT / "data" / "ts_levels" / level_name / "ckpt.pt", map_location="cpu", weights_only=False)
+    full = ROOT / "data" / "ts_levels" / level_name / "ckpt.pt"
+    if full.exists():
+        st = torch.load(full, map_location="cpu", weights_only=False)
+    else:                                   # committed fp16 copy (checkpoints/ts_levels/<name>.pt), e.g. on a new machine
+        st = torch.load(ROOT / "checkpoints" / "ts_levels" / f"{level_name}.pt", map_location="cpu", weights_only=False)
+        st["model"] = {k: v.float() for k, v in st["model"].items()}
     a = st["args"]
     K = 1 if a["level"] == "fast" else a["K"]
     m = Level(10 * K, D=a["D"], hist=20 if K == 1 else 20 // K, lam=a["lam"])

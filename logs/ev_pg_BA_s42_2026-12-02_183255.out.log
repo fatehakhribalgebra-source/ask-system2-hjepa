@@ -66,3 +66,4 @@ it 58/60 success 0.76  1949s
 it 59/60 success 0.76  1983s
 it 60/60 success 0.76  2018s
 RESULT pg_BA seed 42: 0.760  -> C:\hjepa\results\pointmaze_ts\s2\pg_BA_s42_n50_b60.json
+[Wed 02/12/2026 19:06:39.61] exit code 0 
