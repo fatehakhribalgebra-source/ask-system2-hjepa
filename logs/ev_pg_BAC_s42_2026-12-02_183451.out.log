@@ -61,3 +61,9 @@ it 53/60 success 0.78  1829s
 it 54/60 success 0.78  1864s
 it 55/60 success 0.78  1898s
 it 56/60 success 0.78  1924s
+it 57/60 success 0.78  1950s
+it 58/60 success 0.80  1969s
+it 59/60 success 0.82  1988s
+it 60/60 success 0.82  2007s
+RESULT pg_BAC seed 42: 0.820  -> C:\hjepa\results\pointmaze_ts\s2\pg_BAC_s42_n50_b60.json
+[Wed 02/12/2026 19:08:27.08] exit code 0 

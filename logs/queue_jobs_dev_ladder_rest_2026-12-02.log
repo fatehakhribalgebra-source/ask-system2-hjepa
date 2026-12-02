@@ -8,3 +8,5 @@
 18:54:32  heartbeat: running ev_pg_BAC_s42; 12 queued
 18:59:32  heartbeat: running ev_pg_BAC_s42; 12 queued
 19:04:32  heartbeat: running ev_pg_BAC_s42; 12 queued
+19:08:32  finished ev_pg_BAC_s42 ok=True killed=False
+19:08:34  started ev_pg_BACD_s42 pid 24188

@@ -62,3 +62,8 @@ it 54/60 success 0.54  1919s
 it 55/60 success 0.54  1954s
 it 56/60 success 0.54  1988s
 it 57/60 success 0.54  2015s
+it 58/60 success 0.54  2041s
+it 59/60 success 0.54  2059s
+it 60/60 success 0.56  2082s
+RESULT v1 seed 42: 0.560  -> C:\hjepa\results\pointmaze_ts\s2\v1_s42_n50_b60.json
+[Wed 02/12/2026 19:08:15.51] exit code 0 

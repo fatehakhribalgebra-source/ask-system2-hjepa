@@ -433,3 +433,17 @@
 2026-12-02 19:06:44  [ev_v1_s42 pid=24180] RAM 50.2% (15.6/31.1 GB) tree 2.15 GB | GPU 4,086/16,303 MB (25.1%) 70C util 99%
 2026-12-02 19:06:44  [ev_pg_BA_s42 pid=16036] RAM 49.8% (15.5/31.1 GB) tree 2.14 GB | GPU 4,086/16,303 MB (25.1%) 70C util 99%
 2026-12-02 19:07:08  [ev_pg_BAC_s42 pid=23980] RAM 49.1% (15.3/31.1 GB) tree 2.14 GB | GPU 4,088/16,303 MB (25.1%) 69C util 95%
+2026-12-02 19:07:44  [ev_v1_s42 pid=24180] RAM 43.3% (13.5/31.1 GB) tree 2.15 GB | GPU 2,829/16,303 MB (17.4%) 71C util 99%
+2026-12-02 19:07:45  [ev_pg_BA_s42 pid=16036] target exited
+2026-12-02 19:07:45  [ev_pg_BA_s42 pid=16036] watchdog done. peaks: RAM 55.8% tree 2.14 GB GPU 5412 MB (33.2%) 71C
+2026-12-02 19:07:49  [ev_pg_BAC_s42 pid=15104] watchdog started (own pid 17864; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-02 19:07:50  [ev_pg_BAC_s42 pid=15104] RAM 43.8% (13.6/31.1 GB) tree 0.27 GB | GPU 2,832/16,303 MB (17.4%) 69C util 96%
+2026-12-02 19:08:08  [ev_pg_BAC_s42 pid=23980] RAM 49.1% (15.3/31.1 GB) tree 2.14 GB | GPU 4,107/16,303 MB (25.2%) 70C util 98%
+2026-12-02 19:08:25  [ev_v1_s42 pid=24180] target exited
+2026-12-02 19:08:25  [ev_v1_s42 pid=24180] watchdog done. peaks: RAM 55.8% tree 2.15 GB GPU 5412 MB (33.2%) 71C
+2026-12-02 19:08:28  [ev_pg_BAC_s42 pid=23980] target exited
+2026-12-02 19:08:28  [ev_pg_BAC_s42 pid=23980] watchdog done. peaks: RAM 55.9% tree 2.15 GB GPU 5363 MB (32.9%) 71C
+2026-12-02 19:08:31  [ev_pg_BACD_s42 pid=22080] watchdog started (own pid 12512; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-02 19:08:31  [ev_pg_BACD_s42 pid=22080] RAM 37.3% (11.6/31.1 GB) tree 0.27 GB | GPU 1,593/16,303 MB (9.8%) 71C util 90%
+2026-12-02 19:08:34  [ev_pg_BACD_s42 pid=24188] watchdog started (own pid 15756; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-02 19:08:34  [ev_pg_BACD_s42 pid=24188] RAM 39.5% (12.3/31.1 GB) tree 0.26 GB | GPU 1,819/16,303 MB (11.2%) 70C util 86%
