@@ -1,0 +1,10 @@
+2026-12-02 16:31:47  [test_wd_ram pid=15176] watchdog started (own pid 18996; warn RAM 39%, kill RAM 40.5%, kill GPU 95% x3, every 10s, affinity 0xFFF)
+2026-12-02 16:31:47  [test_wd_ram pid=15176] RAM 38.7% (12.0/31.1 GB) tree 0.28 GB | GPU 485/16,303 MB (3.0%) 36C util 0%
+2026-12-02 16:31:57  [test_wd_ram pid=15176] WARNING: RAM 43.0% > 39%
+2026-12-02 16:31:57  [test_wd_ram pid=15176] KILL: RAM 43.0% > 40.5% -> taskkill /T /F /PID 15176
+2026-12-02 16:31:57  [test_wd_ram pid=15176]   SUCCESS: The process with PID 15272 (child process of PID 15176) has been terminated.
+2026-12-02 16:31:57  [test_wd_ram pid=15176]   SUCCESS: The process with PID 16468 (child process of PID 15176) has been terminated.
+2026-12-02 16:31:57  [test_wd_ram pid=15176]   SUCCESS: The process with PID 15176 (child process of PID 4356) has been terminated.
+2026-12-02 16:31:57  [test_wd_ram pid=15176] watchdog done. peaks: RAM 43% tree 1.53 GB GPU 506 MB (3.1%) 36C
+2026-12-02 16:32:25  [test_detach pid=22384] watchdog started (own pid 21600; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFFF)
+2026-12-02 16:32:26  [test_detach pid=22384] RAM 39.2% (12.2/31.1 GB) tree 0.28 GB | GPU 475/16,303 MB (2.9%) 36C util 0%

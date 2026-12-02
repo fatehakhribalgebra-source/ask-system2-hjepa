@@ -1,0 +1,13 @@
+{
+  "name": "test_detach",
+  "pid": 22384,
+  "watchdog_pid": 21600,
+  "command": "python scripts/runs_2026-12-02/test_dummy_alloc.py --ram-gb 0.25 --hold 60",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T16:32:25",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\test_detach_2026-12-02_163224.out.log",
+  "stderr": "C:\\hjepa\\logs\\test_detach_2026-12-02_163224.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\test_detach_2026-12-02_163224.cmd",
+  "stop": "taskkill /T /F /PID 22384"
+}

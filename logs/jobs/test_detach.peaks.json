@@ -1,0 +1,12 @@
+{
+  "name": "test_detach",
+  "pid": 22384,
+  "started": "2026-12-02T16:32:25",
+  "ram_pct": 39.2,
+  "ram_used_gb": 12.19,
+  "tree_rss_gb": 0.28,
+  "gpu_mem_mb": 475.0,
+  "gpu_pct": 2.9,
+  "gpu_temp_c": 36.0,
+  "killed": null
+}
