@@ -16,8 +16,9 @@ Day log with setup details: `docs/notes/2026-12-02_machine_B_log.md`. Results: `
 3. **Step 2 started**: Place-Graph v2 (`system2/place_graph.py`, every change A-F + regions a switch), eval harness
    `experiments/pointmaze_ts/eval_s2.py` (reflex = lab's MPC-GD unchanged, System 2 hands it the real exemplar of the
    next place). Long-range dev tasks (random cells, lab's `sample_random_init_goal_states`), budget 60 model steps.
-   Dev seed 42 so far: see `results/pointmaze_ts/s2/summary_dev.md` (run the summariser) — MPC 50 %, place graph with
-   v1 rules 64 %, +B 66 %, further rungs in `results/pointmaze_ts/s2/*.json`.
+   Dev seed 42 (50 tasks; seed 43 not run yet): MPC-GD alone 50 %, v1 (PaperRGM K=64) 56 %, place graph with v1
+   rules (K=256) 64 %, +B 66 %, +A (Dijkstra) 76 %, +C (BMR merge, K*=192) 82 %. D, regions, F not run yet.
+   Table: `results/pointmaze_ts/s2/summary_dev.md`.
 4. **Step 3 levels trained** (`experiments/pointmaze_ts/train_levels.py`) on the frozen 40M latent: fast SVReg head
    (rho 0.81) and slow Slow-SVReg head over 4 model steps (rho 0.60); frozen latent rho 0.28; all keep xy (R^2 0.998).
    Weights (fp16, 24 MB each): `checkpoints/ts_levels/{fast_K1,slow_K4}_D384_lam30.pt` (eval_s2 loads them directly).

@@ -7,3 +7,4 @@ Resuming from epoch 20: C:\hjepa\data\ts_ckpts\medium_cos1e-1_projglobal_dim384_
 [s2] pg_BAC fitted in 1.8s {'K': 192, 'merge_curve': [(256, np.float64(-3.022296336953761)), (192, np.float64(-3.009294431464871)), (128, np.float64(-3.031855893956388)), (96, np.float64(-3.082861871752681)), (78, np.float64(-3.1237758237169655))]}
 it 1/60 success 0.00  25s
 it 2/60 success 0.02  36s
+it 3/60 success 0.04  48s
