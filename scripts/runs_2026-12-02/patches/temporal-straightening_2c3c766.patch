@@ -1,0 +1,93 @@
+diff --git a/datasets/point_maze_dset.py b/datasets/point_maze_dset.py
+index d3aeb4e..7563f5c 100644
+--- a/datasets/point_maze_dset.py
++++ b/datasets/point_maze_dset.py
+@@ -1,11 +1,19 @@
++import os
+ import torch
+-import decord
+ import numpy as np
+ from pathlib import Path
+ from einops import rearrange
+ from typing import Callable, Optional
+ from .traj_dset import TrajDataset, get_train_val_sliced
+-decord.bridge.set_bridge("torch")
++try:  # decord is unused here and has no Windows/py3.11 wheel
++    import decord
++    decord.bridge.set_bridge("torch")
++except ImportError:
++    decord = None
++
++# machine B: planning with goal_source=dset only needs states/actions (start and goal frames are rendered
++# by the env), so TS_STATES_ONLY=1 returns tiny placeholder frames instead of loading obses/ into RAM.
++STATES_ONLY = os.environ.get("TS_STATES_ONLY", "0") == "1"
+ 
+ class PointMazeDataset(TrajDataset):
+     def __init__(
+@@ -114,6 +122,8 @@ class PointMazeDataset(TrajDataset):
+         else:
+             frame_indices = list(frame_indices)
+ 
++        if STATES_ONLY:
++            return torch.zeros(len(frame_indices), 3, 1, 1)
+         if self.use_frame_files:
+             raw_visual = self._load_frames_from_frame_files(episode_idx, frame_indices)
+         else:
+diff --git a/env/pointmaze/__init__.py b/env/pointmaze/__init__.py
+index 5ae65b2..feb3334 100644
+--- a/env/pointmaze/__init__.py
++++ b/env/pointmaze/__init__.py
+@@ -1,4 +1,11 @@
+-from .maze_model import MazeEnv, OPEN, U_MAZE, MEDIUM_MAZE, LARGE_MAZE, U_MAZE_EVAL, MEDIUM_MAZE_EVAL, LARGE_MAZE_EVAL
++import os as _os
++if _os.name == "nt" or _os.environ.get("TS_MUJOCO3") == "1":
++    # machine B: MuJoCo 3 port (no mujoco-py / d4rl), see C:\hjepa\system2\ts_compat\maze_model_mj3.py
++    import sys as _sys
++    _sys.path.insert(0, _os.environ.get("HJEPA_REPO", r"C:\hjepa"))
++    from system2.ts_compat.maze_model_mj3 import MazeEnv, OPEN, U_MAZE, MEDIUM_MAZE, LARGE_MAZE, U_MAZE_EVAL, MEDIUM_MAZE_EVAL, LARGE_MAZE_EVAL
++else:
++    from .maze_model import MazeEnv, OPEN, U_MAZE, MEDIUM_MAZE, LARGE_MAZE, U_MAZE_EVAL, MEDIUM_MAZE_EVAL, LARGE_MAZE_EVAL
+ from .point_maze_wrapper import PointMazeWrapper
+ from gym.envs.registration import register
+ 
+diff --git a/env/pointmaze/point_maze_wrapper.py b/env/pointmaze/point_maze_wrapper.py
+index 2a79483..e506c7d 100644
+--- a/env/pointmaze/point_maze_wrapper.py
++++ b/env/pointmaze/point_maze_wrapper.py
+@@ -1,7 +1,7 @@
+ import os
+ import numpy as np
+ import gym
+-from env.pointmaze.maze_model import MazeEnv, U_MAZE, U_MAZE_EVAL
++from env.pointmaze import MazeEnv, U_MAZE, U_MAZE_EVAL
+ from utils import aggregate_dct
+ 
+ STATE_RANGES = np.array([
+diff --git a/plan.py b/plan.py
+index 321141c..b7aaac0 100644
+--- a/plan.py
++++ b/plan.py
+@@ -16,6 +16,12 @@ from pathlib import Path
+ from einops import rearrange
+ from omegaconf import OmegaConf, open_dict
+ 
++# machine B (2 Dec 2026): resource limits before anything heavy (threads, GPU fraction 0.85)
++import sys as _sys
++_sys.path.insert(0, os.environ.get("HJEPA_REPO", r"C:\hjepa"))
++from system2.safe_runtime import apply_limits as _apply_limits
++_apply_limits()
++
+ from env.venv import SubprocVectorEnv
+ from custom_resolvers import replace_slash
+ from preprocessor import Preprocessor
+@@ -481,7 +487,9 @@ def planning_main(cfg_dict):
+     print(f"[timing] setup_model_s={t_after_model - t_start:.3f}", flush=True)
+ 
+     # use dummy vector env for wall and deformable envs
+-    if model_cfg.env.name == "wall" or model_cfg.env.name == "deformable_env":
++    # machine B: on Windows every SubprocVectorEnv worker is a full Python process (n_evals = 50 of them);
++    # run the envs serially in this process instead.
++    if model_cfg.env.name == "wall" or model_cfg.env.name == "deformable_env" or os.name == "nt":
+         from env.serial_vector_env import SerialVectorEnv
+         env = SerialVectorEnv(
+             [

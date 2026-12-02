@@ -1,3 +1,5 @@
 [Wed 02/12/2026 16:32:25.69] start: python scripts/runs_2026-12-02/test_dummy_alloc.py --ram-gb 0.25 --hold 60 
 pid 16940 python C:\Users\TP130289\Tools\miniforge3\envs\hjepa\python.exe
 allocated 0.25 GB
+done, exiting normally
+[Wed 02/12/2026 16:33:27.76] exit code 0 

@@ -8,3 +8,6 @@
 2026-12-02 16:31:57  [test_wd_ram pid=15176] watchdog done. peaks: RAM 43% tree 1.53 GB GPU 506 MB (3.1%) 36C
 2026-12-02 16:32:25  [test_detach pid=22384] watchdog started (own pid 21600; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFFF)
 2026-12-02 16:32:26  [test_detach pid=22384] RAM 39.2% (12.2/31.1 GB) tree 0.28 GB | GPU 475/16,303 MB (2.9%) 36C util 0%
+2026-12-02 16:33:26  [test_detach pid=22384] RAM 38.8% (12.1/31.1 GB) tree 0.28 GB | GPU 487/16,303 MB (3.0%) 36C util 0%
+2026-12-02 16:33:36  [test_detach pid=22384] target exited
+2026-12-02 16:33:36  [test_detach pid=22384] watchdog done. peaks: RAM 39.2% tree 0.28 GB GPU 487 MB (3%) 36C

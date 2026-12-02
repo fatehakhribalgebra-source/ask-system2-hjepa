@@ -5,8 +5,9 @@
   "ram_pct": 39.2,
   "ram_used_gb": 12.19,
   "tree_rss_gb": 0.28,
-  "gpu_mem_mb": 475.0,
-  "gpu_pct": 2.9,
+  "gpu_mem_mb": 487.0,
+  "gpu_pct": 3.0,
   "gpu_temp_c": 36.0,
-  "killed": null
+  "killed": null,
+  "ended": "2026-12-02T16:33:36"
 }
