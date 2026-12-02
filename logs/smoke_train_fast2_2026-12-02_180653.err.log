@@ -1,0 +1,4 @@
+  File "C:\hjepa\experiments\pointmaze_ts\train_levels.py", line 106
+    model = Level(A.shape[-1], D=a.D, hist=Z.shape[1], lam=a.lam,   # hist = position-embedding length (max window) beta=(1 / a.lam if a.level == "slow" else 0.0)).to(dv)
+                 ^
+SyntaxError: '(' was never closed

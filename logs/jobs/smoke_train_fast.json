@@ -1,0 +1,13 @@
+{
+  "name": "smoke_train_fast",
+  "pid": 25228,
+  "watchdog_pid": 2828,
+  "command": "python experiments/pointmaze_ts/train_levels.py --level fast --max-minutes 1.5 --tag _smoke",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T18:04:46",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\smoke_train_fast_2026-12-02_180445.out.log",
+  "stderr": "C:\\hjepa\\logs\\smoke_train_fast_2026-12-02_180445.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\smoke_train_fast_2026-12-02_180445.cmd",
+  "stop": "taskkill /T /F /PID 25228"
+}

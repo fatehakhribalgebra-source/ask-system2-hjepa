@@ -1,0 +1,2 @@
+[Wed 02/12/2026 18:06:54.64] start: python experiments/pointmaze_ts/train_levels.py --level fast --max-minutes 1.5 --tag _smoke 
+[Wed 02/12/2026 18:06:54.67] exit code 1 

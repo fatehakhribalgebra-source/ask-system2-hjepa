@@ -1,0 +1,12 @@
+{
+  "name": "tr_fast",
+  "pid": 18012,
+  "started": "2026-12-02T18:11:06",
+  "ram_pct": 64.0,
+  "ram_used_gb": 19.9,
+  "tree_rss_gb": 1.54,
+  "gpu_mem_mb": 7104.0,
+  "gpu_pct": 43.6,
+  "gpu_temp_c": 69.0,
+  "killed": null
+}

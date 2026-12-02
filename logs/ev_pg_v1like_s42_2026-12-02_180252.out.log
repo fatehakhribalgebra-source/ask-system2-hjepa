@@ -6,3 +6,21 @@ Loaded 4000 rollouts
 Resuming from epoch 20: C:\hjepa\data\ts_ckpts\medium_cos1e-1_projglobal_dim384_hw1_sgTrue_lr1e-6\checkpoints\model_latest.pth
 [s2] pg_v1like fitted in 1.7s {'K': 256, 'merge_curve': None}
 it 1/60 success 0.02  29s
+it 2/60 success 0.06  59s
+it 3/60 success 0.08  93s
+it 4/60 success 0.08  128s
+it 5/60 success 0.08  162s
+it 6/60 success 0.08  196s
+it 7/60 success 0.10  231s
+it 8/60 success 0.10  264s
+it 9/60 success 0.12  298s
+it 10/60 success 0.12  331s
+it 11/60 success 0.12  364s
+it 12/60 success 0.12  407s
+it 13/60 success 0.12  449s
+it 14/60 success 0.14  478s
+it 15/60 success 0.16  516s
+it 16/60 success 0.18  560s
+it 17/60 success 0.20  602s
+it 18/60 success 0.24  643s
+it 19/60 success 0.26  687s

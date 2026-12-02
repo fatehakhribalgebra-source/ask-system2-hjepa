@@ -1,0 +1,20 @@
+[Wed 02/12/2026 18:11:06.55] start: python experiments/pointmaze_ts/train_levels.py --level fast --steps 6000 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+[fast_K1_D384_lam30] episodes 3600 (dev 360), seq 20, act 10
+  step 200 {'step': 200, 'loss': 11.7029, 'pred': 4.6089, 'svreg': 0.2365, 'slow': 0.0} 12s
+  step 400 {'step': 400, 'loss': 12.5192, 'pred': 5.9618, 'svreg': 0.2186, 'slow': 0.0} 23s
+  step 600 {'step': 600, 'loss': 9.0818, 'pred': 3.5265, 'svreg': 0.1852, 'slow': 0.0} 33s
+  step 800 {'step': 800, 'loss': 6.5605, 'pred': 2.6683, 'svreg': 0.1297, 'slow': 0.0} 45s
+  step 1000 {'step': 1000, 'loss': 10.303, 'pred': 5.4987, 'svreg': 0.1601, 'slow': 0.0} 57s
+  step 1200 {'step': 1200, 'loss': 7.1177, 'pred': 3.4587, 'svreg': 0.122, 'slow': 0.0} 69s
+  step 1400 {'step': 1400, 'loss': 6.8843, 'pred': 3.9316, 'svreg': 0.0984, 'slow': 0.0} 79s
+  step 1600 {'step': 1600, 'loss': 6.5232, 'pred': 2.7791, 'svreg': 0.1248, 'slow': 0.0} 90s
+  step 1800 {'step': 1800, 'loss': 5.9713, 'pred': 2.9531, 'svreg': 0.1006, 'slow': 0.0} 103s
+  step 2000 {'step': 2000, 'loss': 6.0487, 'pred': 2.9968, 'svreg': 0.1017, 'slow': 0.0} 115s
+  step 2200 {'step': 2200, 'loss': 5.2201, 'pred': 2.7647, 'svreg': 0.0818, 'slow': 0.0} 127s
+  step 2400 {'step': 2400, 'loss': 4.8992, 'pred': 2.6879, 'svreg': 0.0737, 'slow': 0.0} 137s
+  step 2600 {'step': 2600, 'loss': 5.8838, 'pred': 3.1953, 'svreg': 0.0896, 'slow': 0.0} 148s
+  step 2800 {'step': 2800, 'loss': 5.3099, 'pred': 2.7133, 'svreg': 0.0866, 'slow': 0.0} 160s
+  step 3000 {'step': 3000, 'loss': 4.7218, 'pred': 2.5055, 'svreg': 0.0739, 'slow': 0.0} 172s
+  step 3200 {'step': 3200, 'loss': 6.02, 'pred': 3.1291, 'svreg': 0.0964, 'slow': 0.0} 184s
+  step 3400 {'step': 3400, 'loss': 4.6184, 'pred': 2.6111, 'svreg': 0.0669, 'slow': 0.0} 195s

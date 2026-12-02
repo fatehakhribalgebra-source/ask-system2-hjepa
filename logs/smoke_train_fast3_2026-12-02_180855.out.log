@@ -1,0 +1,14 @@
+[Wed 02/12/2026 18:08:57.00] start: python experiments/pointmaze_ts/train_levels.py --level fast --max-minutes 1.5 --tag _smoke 
+[safe_runtime] limits: {'threads': 12, 'gpu_fraction': 0.85, 'affinity': 12}
+[fast_K1_D384_lam30_smoke] episodes 3600 (dev 360), seq 20, act 10
+  step 200 {'step': 200, 'loss': 11.7029, 'pred': 4.6089, 'svreg': 0.2365, 'slow': 0.0} 12s
+  step 400 {'step': 400, 'loss': 12.5192, 'pred': 5.9618, 'svreg': 0.2186, 'slow': 0.0} 24s
+  step 600 {'step': 600, 'loss': 9.0818, 'pred': 3.5265, 'svreg': 0.1852, 'slow': 0.0} 35s
+  step 800 {'step': 800, 'loss': 6.5605, 'pred': 2.6683, 'svreg': 0.1297, 'slow': 0.0} 46s
+  step 1000 {'step': 1000, 'loss': 10.303, 'pred': 5.4987, 'svreg': 0.1601, 'slow': 0.0} 56s
+  step 1200 {'step': 1200, 'loss': 7.1177, 'pred': 3.4587, 'svreg': 0.122, 'slow': 0.0} 67s
+  step 1400 {'step': 1400, 'loss': 6.8843, 'pred': 3.9316, 'svreg': 0.0984, 'slow': 0.0} 79s
+[smoke] time limit
+[safe_runtime] checkpoint saved: C:\hjepa\data\ts_levels\fast_K1_D384_lam30_smoke\ckpt.pt
+RESULT fast_K1_D384_lam30_smoke {'r2_xy': 0.997, 'r2_vel': 0.002, 'J': 4.542, 'rho': 0.885, 'PR': 2.1} frozen: {'r2_xy': 0.998, 'r2_vel': -0.001, 'J': 4.701, 'rho': 0.283, 'PR': 2.0}
+[Wed 02/12/2026 18:10:47.23] exit code 0 

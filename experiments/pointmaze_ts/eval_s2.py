@@ -58,6 +58,22 @@ def load_map_data(dev_frac=0.1):
     return np.asarray(Z), np.asarray(S), EP, is_dev
 
 
+def load_head(level_name):
+    """head of a trained level (experiments/pointmaze_ts/train_levels.py) as a numpy function z(384) -> g(z)."""
+    from experiments.pointmaze_ts.train_levels import Level
+    st = torch.load(ROOT / "data" / "ts_levels" / level_name / "ckpt.pt", map_location="cpu", weights_only=False)
+    a = st["args"]
+    K = 1 if a["level"] == "fast" else a["K"]
+    m = Level(10 * K, D=a["D"], hist=20 if K == 1 else 20 // K, lam=a["lam"])
+    m.load_state_dict(st["model"]); m.eval()
+
+    @torch.no_grad()
+    def g(z):
+        z = np.asarray(z, np.float32)
+        return np.concatenate([m.encode(torch.as_tensor(z[i:i + 8192])).numpy() for i in range(0, len(z), 8192)])
+    return g, K
+
+
 def build_s2(name, Z, S, EP, is_dev, seed=0):
     if name == "mpc":
         return None
@@ -85,9 +101,11 @@ def main():
     ap.add_argument("--budget", type=int, default=60, help="model steps (x5 env steps)")
     ap.add_argument("--opt-steps", type=int, default=100)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--map-level", default="lab", help="lab | <trained level name> (data/ts_levels/<name>)")
     a = ap.parse_args()
     out = ROOT / "results" / "pointmaze_ts" / "s2"; out.mkdir(parents=True, exist_ok=True)
-    fn = out / f"{a.s2}_s{a.seed}_n{a.n_evals}_b{a.budget}{a.tag}.json"
+    lvl = "" if a.map_level == "lab" else f"_L{a.map_level}"
+    fn = out / f"{a.s2}{lvl}_s{a.seed}_n{a.n_evals}_b{a.budget}{a.tag}.json"
     if fn.exists():
         print("done already:", fn); return
 
@@ -97,12 +115,22 @@ def main():
     from planning.objectives import create_objective_fn
 
     Z, S, EP, is_dev = load_map_data()
+    g, every = (lambda z: np.asarray(z, np.float32)), 1
+    if a.map_level != "lab":                                       # map on a trained level's latent
+        g, every = load_head(a.map_level)
+    Zm, Sm, EPm, devm, keep = g(Z), S, EP, is_dev, np.arange(len(Z))
+    if every > 1:                                                  # slow level: every K-th latent of each episode
+        T = (EP == EP[0]).sum()
+        keep = np.flatnonzero((np.arange(len(Z)) % T) % every == 0)
+        Zm, Sm, EPm, devm = Zm[keep], S[keep], EP[keep], is_dev[keep]
     t0 = time.time()
-    s2 = build_s2(a.s2, Z, S, EP, is_dev, seed=0)
+    s2 = build_s2(a.s2, Zm, Sm, EPm, devm, seed=0)
+    if s2 is not None:
+        s2.ex_idx = keep[s2.ex_idx]                                # exemplar -> index into the full S
     t_fit = time.time() - t0
     fit_info = {}
     if s2 is not None and hasattr(s2, "K"):
-        fit_info = dict(K=int(s2.K), merge_curve=s2.merge_curve)
+        fit_info = dict(K=int(s2.K), merge_curve=getattr(s2, "merge_curve", None))
     print(f"[s2] {a.s2} fitted in {t_fit:.1f}s {fit_info}", flush=True)
 
     planner = GDPlanner(horizon=5, action_noise=0.0, sample_type="zero", lr=0.1, opt_steps=a.opt_steps, eval_every=-1,
@@ -119,7 +147,8 @@ def main():
     for e, sd, s0 in zip(envs, seeds, init):
         e.prepare(sd, s0)
     g_frames = W.render_states(goal)
-    zg = W.encode_frames(g_frames, goal)
+    zg = g(W.encode_frames(g_frames, goal))
+    tgt_state = goal.copy()
     agents = [None if s2 is None else (copy.copy(s2) if not hasattr(s2, "levels") else copy.deepcopy(s2)) for _ in range(n)]
     for ag in agents:
         if ag is not None:
@@ -132,17 +161,17 @@ def main():
     for it in range(a.budget):
         st = np.array([np.concatenate([e.data.qpos, e.data.qvel]) for e in envs])
         fr = W.render_states(st)
-        z = W.encode_frames(fr, st)
-        tgt_state = goal.copy()
-        if s2 is not None:
+        z = g(W.encode_frames(fr, st))
+        if s2 is not None and it % every == 0:                     # System 2 ticks on its own level's clock
             for k, ag in enumerate(agents):
                 if success[k]:
                     continue
                 idx, info = ag.step(z[k], zg[k])
+                if idx is not None and hasattr(ag, "levels"):      # v1 (PaperRGM) returns a state id
+                    idx = int(ag.ex_idx[idx])
                 r = info.get("reason", "target")
                 reasons[k][r] = reasons[k].get(r, 0) + 1
-                if idx is not None:
-                    tgt_state[k] = S[idx]
+                tgt_state[k] = S[idx] if idx is not None else goal[k]
         tf = W.render_states(tgt_state)
         obs0 = {"visual": fr[:, None], "proprio": st[:, None].astype(np.float32)}
         obsg = {"visual": tf[:, None], "proprio": tgt_state[:, None].astype(np.float32)}

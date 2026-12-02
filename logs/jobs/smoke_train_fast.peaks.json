@@ -1,0 +1,13 @@
+{
+  "name": "smoke_train_fast",
+  "pid": 25228,
+  "started": "2026-12-02T18:04:46",
+  "ram_pct": 52.1,
+  "ram_used_gb": 16.2,
+  "tree_rss_gb": 0.28,
+  "gpu_mem_mb": 5363.0,
+  "gpu_pct": 32.9,
+  "gpu_temp_c": 67.0,
+  "killed": null,
+  "ended": "2026-12-02T18:04:56"
+}

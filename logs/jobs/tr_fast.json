@@ -1,0 +1,13 @@
+{
+  "name": "tr_fast",
+  "pid": 18012,
+  "watchdog_pid": 22208,
+  "command": "python experiments/pointmaze_ts/train_levels.py --level fast --steps 6000",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T18:11:06",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\tr_fast_2026-12-02_181105.out.log",
+  "stderr": "C:\\hjepa\\logs\\tr_fast_2026-12-02_181105.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\tr_fast_2026-12-02_181105.cmd",
+  "stop": "taskkill /T /F /PID 18012"
+}

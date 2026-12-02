@@ -2,11 +2,11 @@
   "name": "ev_pg_v1like_s42",
   "pid": 12128,
   "started": "2026-12-02T18:02:53",
-  "ram_pct": 36.8,
-  "ram_used_gb": 11.43,
-  "tree_rss_gb": 0.27,
-  "gpu_mem_mb": 2304.0,
-  "gpu_pct": 14.1,
-  "gpu_temp_c": 67.0,
+  "ram_pct": 64.1,
+  "ram_used_gb": 19.95,
+  "tree_rss_gb": 2.19,
+  "gpu_mem_mb": 7256.0,
+  "gpu_pct": 44.5,
+  "gpu_temp_c": 69.0,
   "killed": null
 }

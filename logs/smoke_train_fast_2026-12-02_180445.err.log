@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\hjepa\experiments\pointmaze_ts\train_levels.py", line 147, in <module>
+    main()
+  File "C:\hjepa\experiments\pointmaze_ts\train_levels.py", line 123, in main
+    loss, parts = model.loss(x, act)
+                  ^^^^^^^^^^^^^^^^^^
+  File "C:\hjepa\experiments\pointmaze_ts\train_levels.py", line 45, in loss
+    zh = self.pred(z[:, :-1], a)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hjepa\system2\slow_svreg.py", line 144, in forward
+    x = self.inp(torch.cat([z, self.act(a)], -1)) + self.pos[:, :T]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (7) must match the size of tensor b (3) at non-singleton dimension 1

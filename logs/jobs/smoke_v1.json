@@ -1,0 +1,13 @@
+{
+  "name": "smoke_v1",
+  "pid": 4800,
+  "watchdog_pid": 8160,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 v1 --seed 42 --n-evals 4 --budget 3 --tag _smoke",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T18:11:42",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\smoke_v1_2026-12-02_181141.out.log",
+  "stderr": "C:\\hjepa\\logs\\smoke_v1_2026-12-02_181141.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\smoke_v1_2026-12-02_181141.cmd",
+  "stop": "taskkill /T /F /PID 4800"
+}

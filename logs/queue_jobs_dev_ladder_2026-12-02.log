@@ -1,3 +1,5 @@
 18:02:50  queue start: 17 jobs, parallel 2
 18:02:52  started ev_v1_s42 pid 20616
 18:02:53  started ev_pg_v1like_s42 pid 12128
+18:03:33  finished ev_v1_s42 ok=False killed=False
+18:03:34  started ev_pg_B_s42 pid 23504

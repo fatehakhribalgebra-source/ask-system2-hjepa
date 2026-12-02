@@ -1,0 +1,4 @@
+[Wed 02/12/2026 18:04:46.21] start: python experiments/pointmaze_ts/train_levels.py --level fast --max-minutes 1.5 --tag _smoke 
+[safe_runtime] limits: {'threads': 12, 'gpu_fraction': 0.85, 'affinity': 12}
+[fast_K1_D384_lam30_smoke] episodes 3600 (dev 360), seq 20, act 10
+[Wed 02/12/2026 18:04:49.83] exit code 1 
