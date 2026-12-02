@@ -12,3 +12,6 @@
 18:33:26  skip ev_pg_v1like_s42 (done)
 18:33:26  skip ev_pg_B_s42 (done)
 18:33:27  started ev_pg_BA_s42 pid 16036
+18:38:07  heartbeat: running ev_pg_BA_s42,ev_v1_s42; 13 queued
+18:43:07  heartbeat: running ev_pg_BA_s42,ev_v1_s42; 13 queued
+18:48:08  heartbeat: running ev_pg_BA_s42,ev_v1_s42; 13 queued

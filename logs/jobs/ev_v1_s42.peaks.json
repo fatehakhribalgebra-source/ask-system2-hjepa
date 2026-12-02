@@ -2,11 +2,11 @@
   "name": "ev_v1_s42",
   "pid": 24180,
   "started": "2026-12-02T18:33:26",
-  "ram_pct": 53.5,
-  "ram_used_gb": 16.64,
+  "ram_pct": 53.9,
+  "ram_used_gb": 16.76,
   "tree_rss_gb": 2.15,
   "gpu_mem_mb": 5412.0,
   "gpu_pct": 33.2,
-  "gpu_temp_c": 70.0,
+  "gpu_temp_c": 71.0,
   "killed": null
 }

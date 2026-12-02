@@ -7,3 +7,26 @@ Resuming from epoch 20: C:\hjepa\data\ts_ckpts\medium_cos1e-1_projglobal_dim384_
 [s2] v1 fitted in 15.3s {'K': 64, 'merge_curve': None}
 it 1/60 success 0.00  59s
 it 2/60 success 0.04  90s
+it 3/60 success 0.06  125s
+it 4/60 success 0.06  161s
+it 5/60 success 0.06  196s
+it 6/60 success 0.10  231s
+it 7/60 success 0.12  266s
+it 8/60 success 0.12  301s
+it 9/60 success 0.12  337s
+it 10/60 success 0.14  372s
+it 11/60 success 0.14  407s
+it 12/60 success 0.14  443s
+it 13/60 success 0.16  479s
+it 14/60 success 0.16  514s
+it 15/60 success 0.20  549s
+it 16/60 success 0.20  584s
+it 17/60 success 0.20  619s
+it 18/60 success 0.22  654s
+it 19/60 success 0.26  689s
+it 20/60 success 0.28  724s
+it 21/60 success 0.30  759s
+it 22/60 success 0.30  794s
+it 23/60 success 0.30  829s
+it 24/60 success 0.32  864s
+it 25/60 success 0.32  900s
