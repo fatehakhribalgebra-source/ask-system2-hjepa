@@ -12,8 +12,8 @@ reflex.
 | | |
 |---|---|
 | Best AntMaze result | RGM 76.0 ± 4.2 % vs H-JEPA's own planner 73.3 ± 3.5 % (50 tasks × 3 seeds); seeded and paired on tasks 0–12, 82.1 % vs 56.4 % and 46 steps faster |
-| Caveat | That map was counted from the **validation split**. Rule since 27 Nov: maps come from the agent's own play (or, as a stopgap, the train split). A fair rerun is next |
-| Next (2 Dec) | Fair AntMaze rerun: map from the train split, paired vs gd, 50 x 3 x 3 seeded poses. Maps built and committed; run with `scripts/runs_2026-12-01/queue_fair_antmaze.py` (see RESTORE.md) |
+| Caveat | That map was counted from the **validation split**. Rule since 27 Nov: maps come from the agent's own play (or, as a stopgap, the train split). The planned fair rerun (train-split map, paired vs gd) was **cancelled on 2 Dec**: do not run it |
+| Next (2 Dec) | Machine B: the ~40M DINO-WM-based model + Place-Graph System 2 (v2), made hierarchical. Plan: [docs/notes/2026-12-02_machine_B_restart_plan.md](docs/notes/2026-12-02_machine_B_restart_plan.md) |
 | Current work | FrankaKitchen with V-JEPA 2.1 + Slow SVReg (map checks first), then the RGM on top |
 | Deadlines | Kitchen 4 Dec · generalise 9–10 Dec · paper 12 Dec |
 | Latest handoff | [docs/notes/2026-11-30_handoff.md](docs/notes/2026-11-30_handoff.md) |
