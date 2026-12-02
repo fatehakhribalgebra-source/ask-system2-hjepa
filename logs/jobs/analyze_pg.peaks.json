@@ -1,0 +1,13 @@
+{
+  "name": "analyze_pg",
+  "pid": 17740,
+  "started": "2026-12-02T17:57:08",
+  "ram_pct": 35.2,
+  "ram_used_gb": 10.96,
+  "tree_rss_gb": 0.27,
+  "gpu_mem_mb": 1522.0,
+  "gpu_pct": 9.3,
+  "gpu_temp_c": 62.0,
+  "killed": null,
+  "ended": "2026-12-02T17:57:18"
+}

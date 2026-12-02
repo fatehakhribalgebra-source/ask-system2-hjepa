@@ -1,0 +1,13 @@
+{
+  "name": "ts_plan_gd_mpc_s100_n50_v2",
+  "pid": 20108,
+  "started": "2026-12-02T17:52:36",
+  "ram_pct": 39.0,
+  "ram_used_gb": 12.15,
+  "tree_rss_gb": 2.63,
+  "gpu_mem_mb": 3190.0,
+  "gpu_pct": 19.6,
+  "gpu_temp_c": 67.0,
+  "killed": null,
+  "ended": "2026-12-02T17:57:48"
+}

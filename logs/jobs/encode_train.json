@@ -1,0 +1,13 @@
+{
+  "name": "encode_train",
+  "pid": 18020,
+  "watchdog_pid": 20828,
+  "command": "python experiments/pointmaze_ts/encode_split.py --split train",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T17:52:54",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\encode_train_2026-12-02_175253.out.log",
+  "stderr": "C:\\hjepa\\logs\\encode_train_2026-12-02_175253.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\encode_train_2026-12-02_175253.cmd",
+  "stop": "taskkill /T /F /PID 18020"
+}

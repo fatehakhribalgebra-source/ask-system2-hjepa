@@ -1,0 +1,11 @@
+17:50:32  started ts_plan_gd_s101_n50_v2 pid 6356
+17:50:52  done ts_plan_gd_s101_n50_v2 : Success rate:  0.2 killed=False
+17:50:53  started ts_plan_gd_s102_n50_v2 pid 13504
+17:51:13  done ts_plan_gd_s102_n50_v2 : Success rate:  0.22 killed=False
+17:51:14  started ts_plan_gd_mpc_s100_n10_smoke2 pid 15172
+17:52:34  done ts_plan_gd_mpc_s100_n10_smoke2 : Success rate:  0.8 killed=False
+17:52:35  started ts_plan_gd_mpc_s100_n50_v2 pid 20108
+17:57:56  done ts_plan_gd_mpc_s100_n50_v2 : Success rate:  0.94 killed=False
+17:57:57  started ts_plan_gd_mpc_s101_n50_v2 pid 13412
+18:02:47  done ts_plan_gd_mpc_s101_n50_v2 : Success rate:  0.96 killed=False
+18:02:48  started ts_plan_gd_mpc_s102_n50_v2 pid 13388

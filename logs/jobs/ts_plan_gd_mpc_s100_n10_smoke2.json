@@ -1,0 +1,13 @@
+{
+  "name": "ts_plan_gd_mpc_s100_n10_smoke2",
+  "pid": 15172,
+  "watchdog_pid": 22388,
+  "command": "python plan.py --config-name plan_gd_mpc.yaml ckpt_base_path=C:/hjepa/data/ts_ckpts model_name=medium_cos1e-1_projglobal_dim384_hw1_sgTrue_lr1e-6 seed=100 n_evals=10 n_plot_samples=2 decode_for_viz=false +wandb_logging=false hydra.run.dir=C:/hjepa/results/pointmaze_ts/ts_plan_gd_mpc_s100_n10_smoke2",
+  "cwd": "C:\\hjepa\\third_party\\temporal-straightening",
+  "started": "2026-12-02T17:51:14",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ts_plan_gd_mpc_s100_n10_smoke2_2026-12-02_175113.out.log",
+  "stderr": "C:\\hjepa\\logs\\ts_plan_gd_mpc_s100_n10_smoke2_2026-12-02_175113.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ts_plan_gd_mpc_s100_n10_smoke2_2026-12-02_175113.cmd",
+  "stop": "taskkill /T /F /PID 15172"
+}

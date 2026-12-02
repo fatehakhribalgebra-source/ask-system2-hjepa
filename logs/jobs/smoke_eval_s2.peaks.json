@@ -1,0 +1,13 @@
+{
+  "name": "smoke_eval_s2",
+  "pid": 24264,
+  "started": "2026-12-02T17:58:51",
+  "ram_pct": 41.9,
+  "ram_used_gb": 13.04,
+  "tree_rss_gb": 2.27,
+  "gpu_mem_mb": 2502.0,
+  "gpu_pct": 15.3,
+  "gpu_temp_c": 65.0,
+  "killed": null,
+  "ended": "2026-12-02T18:00:22"
+}

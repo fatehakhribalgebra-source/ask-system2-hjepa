@@ -1,0 +1,7 @@
+[Wed 02/12/2026 17:57:08.29] start: python experiments/pointmaze_ts/analyze_pg.py 
+{'latent_xy_corr': 0.3018138839587901, 'n_train': 64800, 'n_dev': 7200}
+pg_v1like {'K': 256, 'purity': 0.794, 'exits_mean': 25.9, 'exits_kept_by_planner': 19.91, 'route_found': 1.0, 'route_end_dist_median': 0.142, 'merge_curve': None, 'fit_s': 1.9}
+pg_B {'K': 256, 'purity': 0.794, 'exits_mean': 25.9, 'exits_kept_by_planner': 20.25, 'route_found': 1.0, 'route_end_dist_median': 0.144, 'merge_curve': None, 'fit_s': 1.5}
+pg_BA {'K': 256, 'purity': 0.794, 'exits_mean': 25.9, 'exits_kept_by_planner': 25.9, 'route_found': 1.0, 'route_end_dist_median': 0.149, 'merge_curve': None, 'fit_s': 1.0}
+pg_BAC {'K': 192, 'purity': 0.767, 'exits_mean': 19.37, 'exits_kept_by_planner': 19.37, 'route_found': 1.0, 'route_end_dist_median': 0.175, 'merge_curve': [(256, np.float64(-3.022296336953761)), (192, np.float64(-3.009294431464871)), (128, np.float64(-3.031855893956388)), (96, np.float64(-3.082861871752681)), (78, np.float64(-3.1237758237169655))], 'fit_s': 1.2}
+[Wed 02/12/2026 17:57:16.36] exit code 0 

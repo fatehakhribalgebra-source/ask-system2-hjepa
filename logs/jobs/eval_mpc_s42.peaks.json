@@ -1,0 +1,12 @@
+{
+  "name": "eval_mpc_s42",
+  "pid": 21112,
+  "started": "2026-12-02T18:00:44",
+  "ram_pct": 40.9,
+  "ram_used_gb": 12.73,
+  "tree_rss_gb": 1.81,
+  "gpu_mem_mb": 2796.0,
+  "gpu_pct": 17.2,
+  "gpu_temp_c": 69.0,
+  "killed": null
+}

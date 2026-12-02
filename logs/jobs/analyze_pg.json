@@ -1,0 +1,13 @@
+{
+  "name": "analyze_pg",
+  "pid": 17740,
+  "watchdog_pid": 16404,
+  "command": "python experiments/pointmaze_ts/analyze_pg.py",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-02T17:57:08",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\analyze_pg_2026-12-02_175707.out.log",
+  "stderr": "C:\\hjepa\\logs\\analyze_pg_2026-12-02_175707.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\analyze_pg_2026-12-02_175707.cmd",
+  "stop": "taskkill /T /F /PID 17740"
+}

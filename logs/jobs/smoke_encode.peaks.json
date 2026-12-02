@@ -1,0 +1,13 @@
+{
+  "name": "smoke_encode",
+  "pid": 13512,
+  "started": "2026-12-02T17:51:44",
+  "ram_pct": 30.2,
+  "ram_used_gb": 9.41,
+  "tree_rss_gb": 0.27,
+  "gpu_mem_mb": 1198.0,
+  "gpu_pct": 7.3,
+  "gpu_temp_c": 50.0,
+  "killed": null,
+  "ended": "2026-12-02T17:51:55"
+}
