@@ -27,3 +27,24 @@ Resuming from epoch 20: C:\hjepa\data\ts_ckpts\medium_cos1e-1_projglobal_dim384_
 eval_seed:  [1, 103, 205, 307, 409, 511, 613, 715, 817, 919, 1021, 1123, 1225, 1327, 1429, 1531, 1633, 1735, 1837, 1939, 2041, 2143, 2245, 2347, 2449, 2551, 2653, 2755, 2857, 2959, 3061, 3163, 3265, 3367, 3469, 3571, 3673, 3775, 3877, 3979, 4081, 4183, 4285, 4387, 4489, 4591, 4693, 4795, 4897, 4999]
 Dumped plan targets to C:\hjepa\results\pointmaze_ts\ts_plan_gd_mpc_s102_n50_v2\plan_targets.pkl
 [timing] setup_workspace_s=2.128
+MPC iter 0 Eval ------- 
+Success rate:  0.14
+{'success': array([False, False, False, False, False, False, False, False, False,
+       False, False, False, False, False, False, False, False, False,
+       False, False,  True, False,  True,  True,  True, False, False,
+       False, False,  True,  True, False, False, False, False, False,
+       False, False, False, False, False, False,  True, False, False,
+       False, False, False, False, False]), 'state_dist': array([3.5426025, 9.844995 , 6.013551 , 5.3353505, 5.3473306, 1.4506369,
+       4.507869 , 4.933745 , 2.6250339, 3.9823835, 4.325421 , 5.1751385,
+       2.215141 , 6.628028 , 1.0299658, 3.621412 , 9.734555 , 5.2996926,
+       4.097601 , 6.0471253, 3.396057 , 1.3797474, 3.6053047, 2.7736259,
+       2.1304805, 4.1932435, 3.6567698, 4.2415853, 4.374344 , 6.220574 ,
+       0.5034422, 1.1509395, 6.8277364, 3.6919954, 6.62794  , 3.4942298,
+       4.899473 , 4.572461 , 5.4696865, 4.3786793, 6.333582 , 4.85606  ,
+       1.6715724, 6.027892 , 4.785262 , 1.2085607, 5.797887 , 2.5722733,
+       6.45314  , 3.7514172], dtype=float32)}
+self.is_success:  [False False False False False False False False False False False False
+ False False False False False False False False  True False  True  True
+  True False False False False  True  True False False False False False
+ False False False False False False  True False False False False False
+ False False]

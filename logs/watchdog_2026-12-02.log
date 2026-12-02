@@ -139,3 +139,5 @@
 2026-12-02 18:02:52  [ev_v1_s42 pid=20616] RAM 34.9% (10.9/31.1 GB) tree 0.27 GB | GPU 1,741/16,303 MB (10.7%) 69C util 94%
 2026-12-02 18:02:53  [ev_pg_v1like_s42 pid=12128] watchdog started (own pid 25480; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
 2026-12-02 18:02:53  [ev_pg_v1like_s42 pid=12128] RAM 36.8% (11.4/31.1 GB) tree 0.27 GB | GPU 2,304/16,303 MB (14.1%) 67C util 89%
+2026-12-02 18:03:23  [ev_v1_s42 pid=20616] target exited
+2026-12-02 18:03:23  [ev_v1_s42 pid=20616] watchdog done. peaks: RAM 48.9% tree 1.78 GB GPU 4988 MB (30.6%) 69C
