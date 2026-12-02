@@ -2,11 +2,11 @@
   "name": "ev_pg_BAC_s42",
   "pid": 23980,
   "started": "2026-12-02T18:34:52",
-  "ram_pct": 53.9,
-  "ram_used_gb": 16.76,
+  "ram_pct": 55.9,
+  "ram_used_gb": 17.41,
   "tree_rss_gb": 2.15,
-  "gpu_mem_mb": 5362.0,
+  "gpu_mem_mb": 5363.0,
   "gpu_pct": 32.9,
-  "gpu_temp_c": 70.0,
+  "gpu_temp_c": 71.0,
   "killed": null
 }
