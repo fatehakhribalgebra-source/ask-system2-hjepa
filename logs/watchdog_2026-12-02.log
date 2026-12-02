@@ -11,3 +11,10 @@
 2026-12-02 16:33:26  [test_detach pid=22384] RAM 38.8% (12.1/31.1 GB) tree 0.28 GB | GPU 487/16,303 MB (3.0%) 36C util 0%
 2026-12-02 16:33:36  [test_detach pid=22384] target exited
 2026-12-02 16:33:36  [test_detach pid=22384] watchdog done. peaks: RAM 39.2% tree 0.28 GB GPU 487 MB (3%) 36C
+2026-12-02 17:01:47  [test_wd_gpu pid=5888] watchdog started (own pid 19284; warn RAM 85%, kill RAM 92%, kill GPU 8% x3, every 10s, affinity 0xFFF)
+2026-12-02 17:01:47  [test_wd_gpu pid=5888] RAM 40.6% (12.6/31.1 GB) tree 0.29 GB | GPU 677/16,303 MB (4.2%) 38C util 0%
+2026-12-02 17:02:17  [test_wd_gpu pid=5888] KILL: GPU memory 18.3% > 8% for 3 checks -> taskkill /T /F /PID 5888
+2026-12-02 17:02:17  [test_wd_gpu pid=5888]   SUCCESS: The process with PID 9788 (child process of PID 5888) has been terminated.
+2026-12-02 17:02:17  [test_wd_gpu pid=5888]   SUCCESS: The process with PID 15508 (child process of PID 5888) has been terminated.
+2026-12-02 17:02:17  [test_wd_gpu pid=5888]   SUCCESS: The process with PID 5888 (child process of PID 4356) has been terminated.
+2026-12-02 17:02:17  [test_wd_gpu pid=5888] watchdog done. peaks: RAM 42.4% tree 0.79 GB GPU 2989 MB (18.3%) 39C
