@@ -1,0 +1,13 @@
+{
+  "name": "kitchen_latents",
+  "pid": 23424,
+  "started": "2026-12-03T15:57:47",
+  "ram_pct": 52.8,
+  "ram_used_gb": 16.42,
+  "tree_rss_gb": 4.0,
+  "gpu_mem_mb": 6749.0,
+  "gpu_pct": 41.4,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T15:59:58"
+}

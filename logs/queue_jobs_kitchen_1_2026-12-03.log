@@ -1,0 +1,13 @@
+15:59:56  queue start: 5 jobs, parallel 1
+15:59:58  started kt_steer_near pid 28308
+16:03:58  finished kt_steer_near ok=True killed=False
+16:03:59  started kt_steer_far pid 5940
+16:04:39  heartbeat: running kt_steer_far; 3 queued
+16:07:59  finished kt_steer_far ok=True killed=False
+16:08:00  started kt_oracle25 pid 8540
+16:09:20  finished kt_oracle25 ok=True killed=False
+16:09:21  started kt_flat_far pid 29484
+16:09:41  heartbeat: running kt_flat_far; 1 queued
+16:10:41  finished kt_flat_far ok=True killed=False
+16:10:42  started kt_flat_near pid 19660
+16:12:03  finished kt_flat_near ok=True killed=False

@@ -1,0 +1,13 @@
+{
+  "name": "kt_steer_near",
+  "pid": 28308,
+  "watchdog_pid": 16548,
+  "command": "python experiments/kitchen/steer.py --tag near --hmax 50",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T15:59:58",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kt_steer_near_2026-12-03_155956.out.log",
+  "stderr": "C:\\hjepa\\logs\\kt_steer_near_2026-12-03_155956.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kt_steer_near_2026-12-03_155956.cmd",
+  "stop": "taskkill /T /F /PID 28308"
+}

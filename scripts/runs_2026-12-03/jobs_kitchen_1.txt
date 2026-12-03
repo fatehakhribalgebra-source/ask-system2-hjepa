@@ -1,0 +1,6 @@
+# 3 Dec 2026, Kitchen: steering networks, then the two reference agents
+kt_steer_near | checkpoints/kitchen/steer_near.pt | python experiments/kitchen/steer.py --tag near --hmax 50
+kt_steer_far | checkpoints/kitchen/steer_far.pt | python experiments/kitchen/steer.py --tag far --hmax 0
+kt_oracle25 | results/kitchen/goals/eval/oracle25_near_dev.json | python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer near
+kt_flat_far | results/kitchen/goals/eval/flat_far_dev.json | python experiments/kitchen/eval_goals.py --agent flat --steer far
+kt_flat_near | results/kitchen/goals/eval/flat_near_dev.json | python experiments/kitchen/eval_goals.py --agent flat --steer near

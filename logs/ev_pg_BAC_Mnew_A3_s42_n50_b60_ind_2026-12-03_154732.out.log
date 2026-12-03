@@ -59,3 +59,11 @@ tasks 0-49 it 51/60 success 0.50  502s
 tasks 0-49 it 52/60 success 0.52  519s
 tasks 0-49 it 53/60 success 0.52  536s
 tasks 0-49 it 54/60 success 0.52  553s
+tasks 0-49 it 55/60 success 0.52  570s
+tasks 0-49 it 56/60 success 0.52  588s
+tasks 0-49 it 57/60 success 0.52  601s
+tasks 0-49 it 58/60 success 0.54  609s
+tasks 0-49 it 59/60 success 0.54  620s
+tasks 0-49 it 60/60 success 0.54  636s
+RESULT pg_BAC seed 42: 0.540  -> C:\hjepa\results\pointmaze_ts\s2\pg_BAC_Mnew_A3_s42_n50_b60_ind.json
+[Thu 03/12/2026 15:58:13.58] exit code 0 

@@ -1,0 +1,10 @@
+[Thu 03/12/2026 15:57:46.77] start: python experiments/kitchen/dino_latents.py 
+[safe_runtime] limits: {'threads': 12, 'gpu_fraction': 0.85, 'affinity': 12}
+157181 frames, 621 episodes: 483 train, 60 dev, 60 test, 18 short
+PCA 8x8x384 -> 1024: 0.979 of the variance  15s
+shard 1/4  38s
+shard 2/4  62s
+shard 3/4  92s
+shard 4/4  121s
+CONTENT (R2 on dev episodes) {'arm joints': 0.964, 'gripper': 0.803, 'bottom burner': 0.9, 'top burner': 0.9, 'light switch': 0.981, 'slide cabinet': 0.999, 'hinge cabinet': 0.998, 'microwave': 1.0, 'kettle pos': 0.994, 'kettle quat': 0.82, 'variance_kept': 0.979} 122s
+[Thu 03/12/2026 15:59:50.65] exit code 0 

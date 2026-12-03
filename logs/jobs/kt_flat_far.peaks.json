@@ -1,0 +1,13 @@
+{
+  "name": "kt_flat_far",
+  "pid": 29484,
+  "started": "2026-12-03T16:09:22",
+  "ram_pct": 44.6,
+  "ram_used_gb": 13.87,
+  "tree_rss_gb": 1.69,
+  "gpu_mem_mb": 3597.0,
+  "gpu_pct": 22.1,
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-03T16:10:32"
+}

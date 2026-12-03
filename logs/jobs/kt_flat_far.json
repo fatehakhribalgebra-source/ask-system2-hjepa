@@ -1,0 +1,13 @@
+{
+  "name": "kt_flat_far",
+  "pid": 29484,
+  "watchdog_pid": 29376,
+  "command": "python experiments/kitchen/eval_goals.py --agent flat --steer far",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:09:21",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kt_flat_far_2026-12-03_160920.out.log",
+  "stderr": "C:\\hjepa\\logs\\kt_flat_far_2026-12-03_160920.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kt_flat_far_2026-12-03_160920.cmd",
+  "stop": "taskkill /T /F /PID 29484"
+}

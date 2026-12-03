@@ -1,0 +1,13 @@
+{
+  "name": "kitchen_latents",
+  "pid": 23424,
+  "watchdog_pid": 19756,
+  "command": "python experiments/kitchen/dino_latents.py",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T15:57:46",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\kitchen_latents_2026-12-03_155745.out.log",
+  "stderr": "C:\\hjepa\\logs\\kitchen_latents_2026-12-03_155745.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kitchen_latents_2026-12-03_155745.cmd",
+  "stop": "taskkill /T /F /PID 23424"
+}

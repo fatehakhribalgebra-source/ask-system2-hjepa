@@ -1,0 +1,136 @@
+{
+ "args": {
+  "tag": "near",
+  "hmax": 50,
+  "steps": 40000,
+  "batch": 512,
+  "lr": 0.0003,
+  "drop": 0.1,
+  "seed": 0
+ },
+ "best_step": 4000,
+ "best_dev": 0.04468933865427971,
+ "mean_abs_action": 0.22615864872932434,
+ "history": [
+  {
+   "step": 2000,
+   "train": 0.0583,
+   "dev": 0.0452,
+   "dev_abs_err": 0.0769
+  },
+  {
+   "step": 4000,
+   "train": 0.0316,
+   "dev": 0.0447,
+   "dev_abs_err": 0.0759
+  },
+  {
+   "step": 6000,
+   "train": 0.0263,
+   "dev": 0.0455,
+   "dev_abs_err": 0.0765
+  },
+  {
+   "step": 8000,
+   "train": 0.0228,
+   "dev": 0.0459,
+   "dev_abs_err": 0.0771
+  },
+  {
+   "step": 10000,
+   "train": 0.0201,
+   "dev": 0.0466,
+   "dev_abs_err": 0.0775
+  },
+  {
+   "step": 12000,
+   "train": 0.018,
+   "dev": 0.0471,
+   "dev_abs_err": 0.078
+  },
+  {
+   "step": 14000,
+   "train": 0.016,
+   "dev": 0.0477,
+   "dev_abs_err": 0.0785
+  },
+  {
+   "step": 16000,
+   "train": 0.0143,
+   "dev": 0.048,
+   "dev_abs_err": 0.0786
+  },
+  {
+   "step": 18000,
+   "train": 0.0127,
+   "dev": 0.0481,
+   "dev_abs_err": 0.0787
+  },
+  {
+   "step": 20000,
+   "train": 0.0114,
+   "dev": 0.0485,
+   "dev_abs_err": 0.079
+  },
+  {
+   "step": 22000,
+   "train": 0.0103,
+   "dev": 0.0484,
+   "dev_abs_err": 0.0788
+  },
+  {
+   "step": 24000,
+   "train": 0.0094,
+   "dev": 0.0486,
+   "dev_abs_err": 0.0791
+  },
+  {
+   "step": 26000,
+   "train": 0.0087,
+   "dev": 0.0488,
+   "dev_abs_err": 0.0792
+  },
+  {
+   "step": 28000,
+   "train": 0.0082,
+   "dev": 0.0489,
+   "dev_abs_err": 0.0792
+  },
+  {
+   "step": 30000,
+   "train": 0.0077,
+   "dev": 0.0489,
+   "dev_abs_err": 0.0792
+  },
+  {
+   "step": 32000,
+   "train": 0.0073,
+   "dev": 0.0489,
+   "dev_abs_err": 0.0791
+  },
+  {
+   "step": 34000,
+   "train": 0.0071,
+   "dev": 0.0489,
+   "dev_abs_err": 0.0792
+  },
+  {
+   "step": 36000,
+   "train": 0.0069,
+   "dev": 0.049,
+   "dev_abs_err": 0.0792
+  },
+  {
+   "step": 38000,
+   "train": 0.0068,
+   "dev": 0.049,
+   "dev_abs_err": 0.0791
+  },
+  {
+   "step": 40000,
+   "train": 0.0068,
+   "dev": 0.049,
+   "dev_abs_err": 0.0791
+  }
+ ]
+}

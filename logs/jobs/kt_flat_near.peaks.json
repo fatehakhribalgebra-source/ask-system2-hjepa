@@ -1,0 +1,13 @@
+{
+  "name": "kt_flat_near",
+  "pid": 19660,
+  "started": "2026-12-03T16:10:43",
+  "ram_pct": 44.7,
+  "ram_used_gb": 13.89,
+  "tree_rss_gb": 1.7,
+  "gpu_mem_mb": 3588.0,
+  "gpu_pct": 22.0,
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-03T16:12:04"
+}

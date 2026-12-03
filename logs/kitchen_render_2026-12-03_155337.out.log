@@ -136,3 +136,24 @@ w0 ep 532 frames 33188 197s
 w0 ep 536 frames 33432 199s
 w0 ep 540 frames 33707 200s
 w0 ep 544 frames 33983 202s
+w0 ep 548 frames 34259 204s
+w0 ep 552 frames 34544 205s
+w0 ep 556 frames 34824 207s
+w0 ep 560 frames 35112 209s
+w0 ep 564 frames 35415 210s
+w0 ep 568 frames 35720 212s
+w0 ep 572 frames 36015 214s
+w0 ep 576 frames 36312 216s
+w0 ep 580 frames 36591 217s
+w0 ep 584 frames 36856 219s
+w0 ep 588 frames 37126 221s
+w0 ep 592 frames 37383 222s
+w0 ep 596 frames 37657 224s
+w0 ep 600 frames 37914 225s
+w0 ep 604 frames 38169 227s
+w0 ep 608 frames 38436 228s
+w0 ep 612 frames 38716 230s
+w0 ep 616 frames 38973 231s
+w0 ep 620 frames 39250 233s
+D4RL/kitchen/mixed-v2: 157181 frames in 236s -> C:\hjepa\data\kitchen\frames224
+[Thu 03/12/2026 15:57:35.55] exit code 0 

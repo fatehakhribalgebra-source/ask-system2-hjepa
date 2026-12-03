@@ -1,0 +1,10 @@
+# Kitchen: which steering is best? measured by acting (oracle route), not by the held-out loss
+kt_steer_n0 | checkpoints/kitchen/steer_n0_last.pt | python experiments/kitchen/steer.py --tag n0 --hmax 50 --steps 20000 --noise 0
+kt_oracle25_n0_last_dev | results/kitchen/goals/eval/oracle25_n0_last_dev.json | python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer n0_last
+kt_oracle25_n0_last_x2_dev | results/kitchen/goals/eval/oracle25_n0_last_x2_dev.json | python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer n0_last --exec 2
+kt_steer_n03 | checkpoints/kitchen/steer_n03_last.pt | python experiments/kitchen/steer.py --tag n03 --hmax 50 --steps 20000 --noise 0.3 --drop 0.2
+kt_oracle25_n03_last_dev | results/kitchen/goals/eval/oracle25_n03_last_dev.json | python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer n03_last
+kt_oracle25_n03_last_x2_dev | results/kitchen/goals/eval/oracle25_n03_last_x2_dev.json | python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer n03_last --exec 2
+kt_steer_n1 | checkpoints/kitchen/steer_n1_last.pt | python experiments/kitchen/steer.py --tag n1 --hmax 50 --steps 20000 --noise 1.0 --drop 0.2
+kt_oracle25_n1_last_dev | results/kitchen/goals/eval/oracle25_n1_last_dev.json | python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer n1_last
+kt_oracle25_n1_last_x2_dev | results/kitchen/goals/eval/oracle25_n1_last_x2_dev.json | python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer n1_last --exec 2

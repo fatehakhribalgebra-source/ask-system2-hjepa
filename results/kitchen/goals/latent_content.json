@@ -1,0 +1,13 @@
+{
+ "arm joints": 0.964,
+ "gripper": 0.803,
+ "bottom burner": 0.9,
+ "top burner": 0.9,
+ "light switch": 0.981,
+ "slide cabinet": 0.999,
+ "hinge cabinet": 0.998,
+ "microwave": 1.0,
+ "kettle pos": 0.994,
+ "kettle quat": 0.82,
+ "variance_kept": 0.979
+}

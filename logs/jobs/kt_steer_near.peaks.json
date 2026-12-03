@@ -1,0 +1,13 @@
+{
+  "name": "kt_steer_near",
+  "pid": 28308,
+  "started": "2026-12-03T15:59:58",
+  "ram_pct": 53.7,
+  "ram_used_gb": 16.69,
+  "tree_rss_gb": 1.42,
+  "gpu_mem_mb": 4200.0,
+  "gpu_pct": 25.8,
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-03T16:03:50"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "kt_steer_far",
+  "pid": 5940,
+  "started": "2026-12-03T16:03:59",
+  "ram_pct": 52.4,
+  "ram_used_gb": 16.3,
+  "tree_rss_gb": 1.42,
+  "gpu_mem_mb": 4237.0,
+  "gpu_pct": 26.0,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T16:08:02"
+}

@@ -1,0 +1,24 @@
+[Thu 03/12/2026 15:59:58.03] start: python experiments/kitchen/steer.py --tag near --hmax 50 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+{'step': 2000, 'train': 0.0583, 'dev': 0.0452, 'dev_abs_err': 0.0769} 13s
+{'step': 4000, 'train': 0.0316, 'dev': 0.0447, 'dev_abs_err': 0.0759} 24s
+{'step': 6000, 'train': 0.0263, 'dev': 0.0455, 'dev_abs_err': 0.0765} 35s
+{'step': 8000, 'train': 0.0228, 'dev': 0.0459, 'dev_abs_err': 0.0771} 47s
+{'step': 10000, 'train': 0.0201, 'dev': 0.0466, 'dev_abs_err': 0.0775} 58s
+{'step': 12000, 'train': 0.018, 'dev': 0.0471, 'dev_abs_err': 0.078} 69s
+{'step': 14000, 'train': 0.016, 'dev': 0.0477, 'dev_abs_err': 0.0785} 80s
+{'step': 16000, 'train': 0.0143, 'dev': 0.048, 'dev_abs_err': 0.0786} 92s
+{'step': 18000, 'train': 0.0127, 'dev': 0.0481, 'dev_abs_err': 0.0787} 103s
+{'step': 20000, 'train': 0.0114, 'dev': 0.0485, 'dev_abs_err': 0.079} 114s
+{'step': 22000, 'train': 0.0103, 'dev': 0.0484, 'dev_abs_err': 0.0788} 126s
+{'step': 24000, 'train': 0.0094, 'dev': 0.0486, 'dev_abs_err': 0.0791} 137s
+{'step': 26000, 'train': 0.0087, 'dev': 0.0488, 'dev_abs_err': 0.0792} 150s
+{'step': 28000, 'train': 0.0082, 'dev': 0.0489, 'dev_abs_err': 0.0792} 161s
+{'step': 30000, 'train': 0.0077, 'dev': 0.0489, 'dev_abs_err': 0.0792} 172s
+{'step': 32000, 'train': 0.0073, 'dev': 0.0489, 'dev_abs_err': 0.0791} 183s
+{'step': 34000, 'train': 0.0071, 'dev': 0.0489, 'dev_abs_err': 0.0792} 195s
+{'step': 36000, 'train': 0.0069, 'dev': 0.049, 'dev_abs_err': 0.0792} 206s
+{'step': 38000, 'train': 0.0068, 'dev': 0.049, 'dev_abs_err': 0.0791} 217s
+{'step': 40000, 'train': 0.0068, 'dev': 0.049, 'dev_abs_err': 0.0791} 229s
+RESULT steer near: best dev loss 0.0447 at step 4000; mean |action| 0.226
+[Thu 03/12/2026 16:03:49.44] exit code 0 
