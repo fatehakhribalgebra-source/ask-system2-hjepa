@@ -114,15 +114,15 @@ class MazeMap:
 
     def new_agent(self):
         import copy
-        a = copy.deepcopy(self.m); a.reset(); a.trace = []; rows, v1 = self.rows, self.v1
+        from types import SimpleNamespace
+        a = copy.deepcopy(self.m); a.reset(); rows, v1 = self.rows, self.v1
 
         def target(z, zg):
             i, info = a.step(z, zg)
             if i is not None:
                 i = int(rows[int(a.ex_idx[i]) if v1 else int(i)])
             return i, info.get("reason", "target")
-        a.target = target
-        return a
+        return SimpleNamespace(target=target, trace=None)           # not on the map itself: PlaceGraph has its own field "target"
 
 
 def build_map(agent, name, Z, M, lookahead=1):

@@ -1,0 +1,13 @@
+{
+  "name": "ktw_pg_BAC_A3_far03_last_dev",
+  "pid": 22596,
+  "started": "2026-12-03T17:41:17",
+  "ram_pct": 43.8,
+  "ram_used_gb": 13.63,
+  "tree_rss_gb": 2.63,
+  "gpu_mem_mb": 3490.0,
+  "gpu_pct": 21.4,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T17:42:38"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ktc_train_dict_ho",
+  "pid": 22488,
+  "started": "2026-12-03T17:30:00",
+  "ram_pct": 43.0,
+  "ram_used_gb": 13.37,
+  "tree_rss_gb": 2.02,
+  "gpu_mem_mb": 5455.0,
+  "gpu_pct": 33.5,
+  "gpu_temp_c": 62.0,
+  "killed": null,
+  "ended": "2026-12-03T17:33:42"
+}

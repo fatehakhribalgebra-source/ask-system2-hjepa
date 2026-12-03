@@ -1,0 +1,14 @@
+[Thu 03/12/2026 17:41:17.54] start: python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 3 --steer far03_last --split dev 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+pg_BAC: 256 places from 483 demonstrations
+step 50/400: all done in 0.15 of the tasks  19s
+step 100/400: all done in 0.47 of the tasks  28s
+step 150/400: all done in 0.47 of the tasks  36s
+step 200/400: all done in 0.47 of the tasks  43s
+step 250/400: all done in 0.57 of the tasks  51s
+step 300/400: all done in 0.58 of the tasks  57s
+step 350/400: all done in 0.58 of the tasks  64s
+step 400/400: all done in 0.59 of the tasks  71s
+RESULT pg_BAC_A3_far03_last_dev full: {'n': 60, 'success': 0.233, 'share': 0.614, 'share_se': 0.037, 'done_per_task': 2.42, 'needed': 3.93, 'together': 0.167, 'wrong_objects': 1.12, 'median_steps': 230.0}
+RESULT pg_BAC_A3_far03_last_dev first: {'n': 60, 'success': 0.95, 'share': 0.95, 'share_se': 0.028, 'done_per_task': 0.95, 'needed': 1.0, 'together': 0.95, 'wrong_objects': 0.02, 'median_steps': 55.0}
+[Thu 03/12/2026 17:42:30.63] exit code 0 

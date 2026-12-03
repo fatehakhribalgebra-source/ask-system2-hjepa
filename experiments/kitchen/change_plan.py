@@ -65,7 +65,7 @@ def change_labels(source, Z, M, rows, seed=0):
         d = done_tasks(M["obs"][rows]); B = np.stack([d[k] for k in TASKS], 1).astype(np.int8); names = list(TASKS)
     else:
         from system2.changes import ChangeDictionary
-        h = min((ChangeDictionary(K=10, d_pca=64, seed=s).fit(Z[rows], M["ep"][rows], M["obs"][rows][:, :9]) for s in range(6)), key=lambda h: h.hist[-1]); B = h.done(); names = [f"change {k}" for k in range(h.K)]
+        h = min((ChangeDictionary(K=10, d_pca=64, seed=seed + s).fit(Z[rows], M["ep"][rows], M["obs"][rows][:, :9]) for s in range(6)), key=lambda h: h.hist[-1]); B = h.done(); names = [f"change {k}" for k in range(h.K)]
     e = M["ep"][rows]
     for x in np.unique(e):
         r = np.flatnonzero(e == x); B[r] = np.maximum.accumulate(B[r], 0)
@@ -88,9 +88,10 @@ def main():
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--noise", type=float, default=0.3)
     ap.add_argument("--tag", default="")
-    a = ap.parse_args(); apply_limits(); torch.manual_seed(0); dv = torch.device("cuda")
+    ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args(); apply_limits(); torch.manual_seed(a.seed); dv = torch.device("cuda")
     Z, M = load_data(); Z = np.asarray(Z); ep, sp = M["ep"], M["split"]; combo = combo_split(M)[0]; use = (sp[ep] == "train") & ((combo[ep] == "base") | (not a.holdout)); rows = np.flatnonzero(use)
-    B, names = change_labels(a.source, Z, M, rows); K = B.shape[1]; e = ep[rows]
+    B, names = change_labels(a.source, Z, M, rows, seed=100 * a.seed); K = B.shape[1]; e = ep[rows]
     # next change after each moment; order statistics: how often change i comes before change j in a demonstration that has both
     nxt = np.full(len(rows), -1); before = np.zeros((K, K))
     for x in np.unique(e):

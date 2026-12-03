@@ -76,3 +76,8 @@
 17:26:45  finished ev_pg_B_A3_s43_n50_b60_ind ok=True killed=False
 17:26:47  started ev_pg_BA_A3_s43_n50_b60_ind pid 6108
 17:27:07  heartbeat: running ev_pg_BA_A3_s43_n50_b60_ind; 13 queued
+17:32:07  heartbeat: running ev_pg_BA_A3_s43_n50_b60_ind; 13 queued
+17:37:07  heartbeat: running ev_pg_BA_A3_s43_n50_b60_ind; 13 queued
+17:38:07  finished ev_pg_BA_A3_s43_n50_b60_ind ok=True killed=False
+17:38:08  started ev_pg_BACD_A3_s43_n50_b60_ind pid 26872
+17:42:08  heartbeat: running ev_pg_BACD_A3_s43_n50_b60_ind; 12 queued

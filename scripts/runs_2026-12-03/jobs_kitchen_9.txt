@@ -1,0 +1,11 @@
+# Kitchen: v2 after the name clash; second training seed of the three main systems
+ktw_pg_BAC_A1_far03_last_dev | results/kitchen/goals/eval/pg_BAC_A1_far03_last_dev.json | python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 1 --steer far03_last --split dev
+ktw_pg_BAC_A3_far03_last_dev | results/kitchen/goals/eval/pg_BAC_A3_far03_last_dev.json | python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 3 --steer far03_last --split dev
+ktw_pg_BAC_A1_far03_ho_last_newdev | results/kitchen/goals/eval/pg_BAC_A1_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 1 --steer far03_ho_last --split newdev --holdout
+ktw_pg_BAC_A3_far03_ho_last_newdev | results/kitchen/goals/eval/pg_BAC_A3_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 3 --steer far03_ho_last --split newdev --holdout
+kt_steer_far03_ho_s1 | checkpoints/kitchen/steer_far03_ho_s1_last.pt | python experiments/kitchen/steer.py --tag far03_ho_s1 --hmax 0 --steps 20000 --noise 0.3 --drop 0.2 --holdout --seed 1
+ktw_flat_s1 | results/kitchen/goals/eval/flat_far03_ho_s1_last_newdev.json | python experiments/kitchen/eval_goals.py --agent flat --steer far03_ho_s1_last --split newdev
+ktw_train_labels_s1 | checkpoints/kitchen/change_labels_ho_s1.pt | python experiments/kitchen/change_plan.py --source labels --holdout --seed 1 --tag _s1
+ktw_chg_skill_labels_ho_s1_far03_ho_s1_last_newdev | results/kitchen/goals/eval/chg_skill_labels_ho_s1_far03_ho_s1_last_newdev.json | python experiments/kitchen/eval_goals.py --agent chg_skill --map labels_ho_s1 --steer far03_ho_s1_last --split newdev
+ktw_train_dict_s1 | checkpoints/kitchen/change_dict_ho_s1.pt | python experiments/kitchen/change_plan.py --source dict --holdout --seed 1 --tag _s1
+ktw_chg_skill_dict_ho_s1_far03_ho_s1_last_newdev | results/kitchen/goals/eval/chg_skill_dict_ho_s1_far03_ho_s1_last_newdev.json | python experiments/kitchen/eval_goals.py --agent chg_skill --map dict_ho_s1 --steer far03_ho_s1_last --split newdev

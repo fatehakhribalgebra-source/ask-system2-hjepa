@@ -1,0 +1,13 @@
+[Thu 03/12/2026 17:37:44.71] start: python experiments/kitchen/eval_goals.py --agent chg_img --map dict_ho --steer far03_ho_last --split dev 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+step 50/400: all done in 0.20 of the tasks  13s
+step 100/400: all done in 0.50 of the tasks  19s
+step 150/400: all done in 0.50 of the tasks  25s
+step 200/400: all done in 0.51 of the tasks  33s
+step 250/400: all done in 0.60 of the tasks  40s
+step 300/400: all done in 0.63 of the tasks  47s
+step 350/400: all done in 0.63 of the tasks  53s
+step 400/400: all done in 0.66 of the tasks  59s
+RESULT chg_img_dict_ho_far03_ho_last_dev full: {'n': 60, 'success': 0.317, 'share': 0.747, 'share_se': 0.028, 'done_per_task': 2.93, 'needed': 3.93, 'together': 0.3, 'wrong_objects': 0.6, 'median_steps': 235.0}
+RESULT chg_img_dict_ho_far03_ho_last_dev first: {'n': 60, 'success': 1.0, 'share': 1.0, 'share_se': 0.0, 'done_per_task': 1.0, 'needed': 1.0, 'together': 1.0, 'wrong_objects': 0.0, 'median_steps': 55.0}
+[Thu 03/12/2026 17:38:45.68] exit code 0 

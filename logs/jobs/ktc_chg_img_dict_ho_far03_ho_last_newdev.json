@@ -1,0 +1,13 @@
+{
+  "name": "ktc_chg_img_dict_ho_far03_ho_last_newdev",
+  "pid": 22088,
+  "watchdog_pid": 7268,
+  "command": "python experiments/kitchen/eval_goals.py --agent chg_img --map dict_ho --steer far03_ho_last --split newdev",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T17:36:23",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktc_chg_img_dict_ho_far03_ho_last_newdev_2026-12-03_173622.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktc_chg_img_dict_ho_far03_ho_last_newdev_2026-12-03_173622.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktc_chg_img_dict_ho_far03_ho_last_newdev_2026-12-03_173622.cmd",
+  "stop": "taskkill /T /F /PID 22088"
+}

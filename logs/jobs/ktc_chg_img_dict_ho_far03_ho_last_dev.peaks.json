@@ -1,0 +1,13 @@
+{
+  "name": "ktc_chg_img_dict_ho_far03_ho_last_dev",
+  "pid": 14344,
+  "started": "2026-12-03T17:37:45",
+  "ram_pct": 40.7,
+  "ram_used_gb": 12.67,
+  "tree_rss_gb": 1.72,
+  "gpu_mem_mb": 3510.0,
+  "gpu_pct": 21.5,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T17:38:55"
+}
