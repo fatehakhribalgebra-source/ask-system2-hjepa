@@ -1,13 +1,13 @@
 {
   "name": "autopush",
-  "pid": 12276,
+  "pid": 26780,
   "watchdog_pid": null,
-  "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/runs_2026-12-02/autopush.ps1",
+  "command": "pwsh -NoProfile -File scripts/runs_2026-12-02/autopush.ps1 -Branch machine-b-2026-12-03",
   "cwd": "C:\\hjepa",
-  "started": "2026-12-02T16:32:54",
+  "started": "2026-12-03T09:40:49",
   "affinity": "0xFFF",
-  "stdout": "C:\\hjepa\\logs\\autopush_2026-12-02_163252.out.log",
-  "stderr": "C:\\hjepa\\logs\\autopush_2026-12-02_163252.err.log",
-  "wrapper": "C:\\hjepa\\logs\\jobs\\autopush_2026-12-02_163252.cmd",
-  "stop": "taskkill /T /F /PID 12276"
+  "stdout": "C:\\hjepa\\logs\\autopush_2026-12-03_094048.out.log",
+  "stderr": "C:\\hjepa\\logs\\autopush_2026-12-03_094048.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\autopush_2026-12-03_094048.cmd",
+  "stop": "taskkill /T /F /PID 26780"
 }
