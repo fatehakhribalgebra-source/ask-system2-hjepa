@@ -1,0 +1,13 @@
+{
+  "name": "wait_old_eval",
+  "pid": 17076,
+  "watchdog_pid": 15096,
+  "command": "pwsh -NoProfile -Command Wait-Process -Id 15368 -ErrorAction SilentlyContinue",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T14:26:59",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\wait_old_eval_2026-12-03_142658.out.log",
+  "stderr": "C:\\hjepa\\logs\\wait_old_eval_2026-12-03_142658.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\wait_old_eval_2026-12-03_142658.cmd",
+  "stop": "taskkill /T /F /PID 17076"
+}

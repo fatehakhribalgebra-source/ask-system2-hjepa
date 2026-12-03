@@ -1,0 +1,7 @@
+14:26:58  queue start: 34 jobs, parallel 1
+14:26:59  started wait_old_eval pid 17076
+14:31:39  heartbeat: running wait_old_eval; 33 queued
+14:34:59  finished wait_old_eval ok=True killed=False
+14:35:01  started ev_pg_BAC_A3_s43_n50_b60_ind pid 22564
+14:36:41  heartbeat: running ev_pg_BAC_A3_s43_n50_b60_ind; 32 queued
+14:41:41  heartbeat: running ev_pg_BAC_A3_s43_n50_b60_ind; 32 queued

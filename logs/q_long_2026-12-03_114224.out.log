@@ -1,1 +1,2 @@
 [Thu 03/12/2026 11:42:25.16] start: pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-03/jobs_long_first.txt -Parallel 1 
+[Thu 03/12/2026 14:26:57.23] exit code -1 

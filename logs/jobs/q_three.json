@@ -1,0 +1,13 @@
+{
+  "name": "q_three",
+  "pid": 4928,
+  "watchdog_pid": null,
+  "command": "pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-03/jobs_three_ahead.txt -Parallel 1",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T14:26:58",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\q_three_2026-12-03_142657.out.log",
+  "stderr": "C:\\hjepa\\logs\\q_three_2026-12-03_142657.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\q_three_2026-12-03_142657.cmd",
+  "stop": "taskkill /T /F /PID 4928"
+}

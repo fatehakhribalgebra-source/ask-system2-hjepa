@@ -1,0 +1,13 @@
+{
+  "name": "wait_old_eval",
+  "pid": 17076,
+  "started": "2026-12-03T14:27:00",
+  "ram_pct": 47.2,
+  "ram_used_gb": 14.7,
+  "tree_rss_gb": 0.12,
+  "gpu_mem_mb": 6228.0,
+  "gpu_pct": 38.2,
+  "gpu_temp_c": 66.0,
+  "killed": null,
+  "ended": "2026-12-03T14:34:54"
+}
