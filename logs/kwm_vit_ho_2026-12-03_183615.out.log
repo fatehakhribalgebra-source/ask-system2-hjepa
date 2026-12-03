@@ -1,0 +1,4 @@
+[Thu 03/12/2026 18:36:17.10] start: python experiments/kitchen/world_model.py --net vit --width 384 --holdout --tag vit_ho --steps 30000 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+77033 training windows, 7.4M parameters
+[Thu 03/12/2026 18:38:14.75] exit code 1 

@@ -1093,3 +1093,16 @@
 2026-12-03 18:27:29  [ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid=26364] watchdog done. peaks: RAM 44.7% tree 2.36 GB GPU 4111 MB (25.2%) 67C
 2026-12-03 18:27:35  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] watchdog started (own pid 6780; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
 2026-12-03 18:27:36  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 30.0% (9.3/31.1 GB) tree 0.27 GB | GPU 885/16,303 MB (5.4%) 47C util 0%
+2026-12-03 18:28:36  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 35.9% (11.2/31.1 GB) tree 2.12 GB | GPU 2,108/16,303 MB (12.9%) 54C util 61%
+2026-12-03 18:29:37  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 35.9% (11.2/31.1 GB) tree 2.13 GB | GPU 2,108/16,303 MB (12.9%) 54C util 69%
+2026-12-03 18:30:37  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 35.8% (11.2/31.1 GB) tree 2.13 GB | GPU 2,088/16,303 MB (12.8%) 57C util 64%
+2026-12-03 18:31:38  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 34.9% (10.9/31.1 GB) tree 2.13 GB | GPU 2,088/16,303 MB (12.8%) 56C util 65%
+2026-12-03 18:32:38  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 34.8% (10.8/31.1 GB) tree 2.14 GB | GPU 2,084/16,303 MB (12.8%) 53C util 58%
+2026-12-03 18:33:39  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 35.0% (10.9/31.1 GB) tree 2.14 GB | GPU 2,111/16,303 MB (12.9%) 53C util 59%
+2026-12-03 18:34:40  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 34.9% (10.9/31.1 GB) tree 2.14 GB | GPU 2,093/16,303 MB (12.8%) 52C util 45%
+2026-12-03 18:35:40  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 39.7% (12.4/31.1 GB) tree 2.15 GB | GPU 6,177/16,303 MB (37.9%) 62C util 97%
+2026-12-03 18:36:17  [kwm_vit_ho pid=16156] watchdog started (own pid 5204; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 18:36:17  [kwm_vit_ho pid=16156] RAM 36.3% (11.3/31.1 GB) tree 0.26 GB | GPU 2,119/16,303 MB (13.0%) 55C util 52%
+2026-12-03 18:36:41  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 40.2% (12.5/31.1 GB) tree 2.15 GB | GPU 6,207/16,303 MB (38.1%) 60C util 96%
+2026-12-03 18:37:18  [kwm_vit_ho pid=16156] RAM 40.4% (12.6/31.1 GB) tree 1.56 GB | GPU 6,207/16,303 MB (38.1%) 60C util 96%
+2026-12-03 18:37:41  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 40.4% (12.6/31.1 GB) tree 2.15 GB | GPU 6,215/16,303 MB (38.1%) 60C util 96%

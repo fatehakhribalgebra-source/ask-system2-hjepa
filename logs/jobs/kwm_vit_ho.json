@@ -1,0 +1,13 @@
+{
+  "name": "kwm_vit_ho",
+  "pid": 16156,
+  "watchdog_pid": 5204,
+  "command": "python experiments/kitchen/world_model.py --net vit --width 384 --holdout --tag vit_ho --steps 30000",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T18:36:17",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kwm_vit_ho_2026-12-03_183615.out.log",
+  "stderr": "C:\\hjepa\\logs\\kwm_vit_ho_2026-12-03_183615.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kwm_vit_ho_2026-12-03_183615.cmd",
+  "stop": "taskkill /T /F /PID 16156"
+}
