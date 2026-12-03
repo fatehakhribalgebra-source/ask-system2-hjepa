@@ -1,0 +1,13 @@
+{
+  "name": "q_memory",
+  "pid": 12420,
+  "watchdog_pid": null,
+  "command": "pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-03/jobs_memory.txt -Parallel 1",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T10:09:35",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\q_memory_2026-12-03_100934.out.log",
+  "stderr": "C:\\hjepa\\logs\\q_memory_2026-12-03_100934.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\q_memory_2026-12-03_100934.cmd",
+  "stop": "taskkill /T /F /PID 12420"
+}
