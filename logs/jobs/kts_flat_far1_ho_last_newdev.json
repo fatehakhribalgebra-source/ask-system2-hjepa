@@ -1,0 +1,13 @@
+{
+  "name": "kts_flat_far1_ho_last_newdev",
+  "pid": 27264,
+  "watchdog_pid": 27464,
+  "command": "python experiments/kitchen/eval_goals.py --agent flat --steer far1_ho_last --split newdev",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:59:52",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kts_flat_far1_ho_last_newdev_2026-12-03_165951.out.log",
+  "stderr": "C:\\hjepa\\logs\\kts_flat_far1_ho_last_newdev_2026-12-03_165951.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kts_flat_far1_ho_last_newdev_2026-12-03_165951.cmd",
+  "stop": "taskkill /T /F /PID 27264"
+}

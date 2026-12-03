@@ -62,3 +62,10 @@
 16:49:21  started ev_pg_BACDR_A3_s42_n50_b60_ind pid 2604
 16:52:01  heartbeat: running ev_pg_BACDR_A3_s42_n50_b60_ind; 17 queued
 16:57:01  heartbeat: running ev_pg_BACDR_A3_s42_n50_b60_ind; 17 queued
+17:01:01  finished ev_pg_BACDR_A3_s42_n50_b60_ind ok=True killed=False
+17:01:03  started ev_pg_BACDRF_A3_s42_n50_b60_ind pid 22508
+17:02:03  heartbeat: running ev_pg_BACDRF_A3_s42_n50_b60_ind; 16 queued
+17:07:03  heartbeat: running ev_pg_BACDRF_A3_s42_n50_b60_ind; 16 queued
+17:10:23  finished ev_pg_BACDRF_A3_s42_n50_b60_ind ok=True killed=False
+17:10:24  started ev_pg_v1like_A3_s43_n50_b60_ind pid 29076
+17:12:04  heartbeat: running ev_pg_v1like_A3_s43_n50_b60_ind; 15 queued

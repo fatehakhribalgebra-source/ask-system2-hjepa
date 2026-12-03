@@ -1,0 +1,13 @@
+{
+  "name": "kts_slow_n1_ho_last_newdev",
+  "pid": 29120,
+  "started": "2026-12-03T17:03:16",
+  "ram_pct": 42.2,
+  "ram_used_gb": 13.14,
+  "tree_rss_gb": 2.14,
+  "gpu_mem_mb": 3299.0,
+  "gpu_pct": 20.2,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T17:04:26"
+}

@@ -9,3 +9,17 @@
 16:55:09  heartbeat: running kt_steer_n1_ho; 6 queued
 16:57:29  finished kt_steer_n1_ho ok=True killed=False
 16:57:31  started kt_steer_far1_ho pid 7220
+16:59:51  finished kt_steer_far1_ho ok=True killed=False
+16:59:52  started kts_flat_far1_ho_last_newdev pid 27264
+17:00:12  heartbeat: running kts_flat_far1_ho_last_newdev; 4 queued
+17:01:12  finished kts_flat_far1_ho_last_newdev ok=True killed=False
+17:01:13  started kts_okey_n1_ho_last_newdev pid 5220
+17:02:13  finished kts_okey_n1_ho_last_newdev ok=True killed=False
+17:02:14  started kts_okey_far1_ho_last_newdev pid 24032
+17:03:14  finished kts_okey_far1_ho_last_newdev ok=True killed=False
+17:03:15  started kts_slow_n1_ho_last_newdev pid 29120
+17:04:35  finished kts_slow_n1_ho_last_newdev ok=True killed=False
+17:04:37  started kts_slow_far1_ho_last_newdev pid 15724
+17:05:17  heartbeat: running kts_slow_far1_ho_last_newdev; 0 queued
+17:05:57  finished kts_slow_far1_ho_last_newdev ok=True killed=False
+17:06:17  queue finished

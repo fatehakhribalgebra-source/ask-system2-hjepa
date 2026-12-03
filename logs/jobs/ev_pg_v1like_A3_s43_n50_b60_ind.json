@@ -1,0 +1,13 @@
+{
+  "name": "ev_pg_v1like_A3_s43_n50_b60_ind",
+  "pid": 29076,
+  "watchdog_pid": 24148,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 pg_v1like --seed 43 --n-evals 50 --budget 60 --lookahead 3",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T17:10:24",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_pg_v1like_A3_s43_n50_b60_ind_2026-12-03_171023.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_pg_v1like_A3_s43_n50_b60_ind_2026-12-03_171023.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_pg_v1like_A3_s43_n50_b60_ind_2026-12-03_171023.cmd",
+  "stop": "taskkill /T /F /PID 29076"
+}

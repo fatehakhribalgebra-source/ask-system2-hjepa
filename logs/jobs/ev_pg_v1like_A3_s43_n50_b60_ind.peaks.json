@@ -1,0 +1,12 @@
+{
+  "name": "ev_pg_v1like_A3_s43_n50_b60_ind",
+  "pid": 29076,
+  "started": "2026-12-03T17:10:24",
+  "ram_pct": 37.0,
+  "ram_used_gb": 11.51,
+  "tree_rss_gb": 2.34,
+  "gpu_mem_mb": 2190.0,
+  "gpu_pct": 13.4,
+  "gpu_temp_c": 64.0,
+  "killed": null
+}

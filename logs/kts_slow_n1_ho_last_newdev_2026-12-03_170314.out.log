@@ -1,0 +1,13 @@
+[Thu 03/12/2026 17:03:15.87] start: python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer n1_ho_last --split newdev --holdout 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+slow graph: 96 states, 181 connections, usual time in a state 36 env steps
+step 50/400: all done in 0.00 of the tasks  12s
+step 100/400: all done in 0.00 of the tasks  20s
+step 150/400: all done in 0.00 of the tasks  28s
+step 200/400: all done in 0.00 of the tasks  36s
+step 250/400: all done in 0.00 of the tasks  44s
+step 300/400: all done in 0.00 of the tasks  53s
+step 350/400: all done in 0.00 of the tasks  61s
+step 400/400: all done in 0.00 of the tasks  69s
+RESULT slow_K=96_A1_n1_ho_last_newdev full: {'n': 60, 'success': 0.0, 'share': 0.486, 'share_se': 0.028, 'done_per_task': 1.93, 'needed': 3.97, 'together': 0.0, 'wrong_objects': 0.58, 'median_steps': None}
+[Thu 03/12/2026 17:04:26.87] exit code 0 
