@@ -1,12 +1,13 @@
 {
   "name": "ev_pg_BACD_s42",
-  "pid": 24188,
-  "started": "2026-12-02T19:08:34",
-  "ram_pct": 39.5,
-  "ram_used_gb": 12.29,
-  "tree_rss_gb": 0.26,
-  "gpu_mem_mb": 1819.0,
-  "gpu_pct": 11.2,
-  "gpu_temp_c": 70.0,
-  "killed": null
+  "pid": 28996,
+  "started": "2026-12-03T09:58:15",
+  "ram_pct": 46.7,
+  "ram_used_gb": 14.52,
+  "tree_rss_gb": 2.26,
+  "gpu_mem_mb": 2053.0,
+  "gpu_pct": 12.6,
+  "gpu_temp_c": 65.0,
+  "killed": null,
+  "ended": "2026-12-03T09:59:46"
 }

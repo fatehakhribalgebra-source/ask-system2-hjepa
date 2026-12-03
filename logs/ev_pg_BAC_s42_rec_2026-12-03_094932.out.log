@@ -47,3 +47,23 @@ it 39/60 success 0.64  336s
 it 40/60 success 0.66  345s
 it 41/60 success 0.68  353s
 it 42/60 success 0.72  361s
+it 43/60 success 0.72  370s
+it 44/60 success 0.72  378s
+it 45/60 success 0.72  387s
+it 46/60 success 0.72  395s
+it 47/60 success 0.72  404s
+it 48/60 success 0.72  413s
+it 49/60 success 0.72  421s
+it 50/60 success 0.74  430s
+it 51/60 success 0.74  438s
+it 52/60 success 0.74  447s
+it 53/60 success 0.78  455s
+it 54/60 success 0.78  463s
+it 55/60 success 0.78  472s
+it 56/60 success 0.78  480s
+it 57/60 success 0.78  489s
+it 58/60 success 0.80  497s
+it 59/60 success 0.82  506s
+it 60/60 success 0.82  514s
+RESULT pg_BAC seed 42: 0.820  -> C:\hjepa\results\pointmaze_ts\s2\pg_BAC_s42_n50_b60_rec.json
+[Thu 03/12/2026  9:58:13.53] exit code 0 

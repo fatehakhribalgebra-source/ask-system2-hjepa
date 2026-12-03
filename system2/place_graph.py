@@ -389,7 +389,11 @@ class PlaceGraph:
             if self.cur is not None and learn:
                 self.ne[self.cur, s] += 1                           # lived store
                 if self.target is not None and self.src == self.cur:
-                    self._record_edge(self.cur, self.target, s == self.target)
+                    # one outcome per attempt, as designed: landing on the plan window is a success (the ball often
+                    # skips the next place within one model step), outside it a failure. Until 3 Dec anything but the
+                    # exact target counted as a failure, and most were counted twice (1 success : 94 failures).
+                    window = self.plan[self.ptr:self.ptr + 3] if self.plan is not None else [self.target]
+                    self._record_edge(self.cur, self.target, s in window)
             self.cur, self.cur_dwell = s, 1
         if s in goals:
             return None, dict(reason="at_goal", s=s)
@@ -413,8 +417,6 @@ class PlaceGraph:
                 self.ptr += window.index(s)
             elif keep:                                              # posterior on plan but argmax off: keep pointer
                 pass
-            if not keep and self.target is not None and s != self.src and s != self.target:
-                self._record_edge(self.src, self.target, False)     # landed outside the plan window
         if not keep:
             r = self._route(s, goals)
             if r is None:

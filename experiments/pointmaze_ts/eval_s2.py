@@ -8,6 +8,16 @@ Tasks: long-range, start and goal in random maze cells (the lab's sample_random_
 task = seed * n + 1 as in plan.py). Success: within 0.5 of the goal xy at any model step within the budget.
 Dev seeds 42/43; test seeds 100/101/102 only on the frozen design.
 
+Memory (place graphs only: lived moves and reflex successes / failures; the data counts never change):
+  independent  (default) every task starts from the map fitted on the data                          -> suffix _ind
+               (_ind<G> with --group G: the batch size changes GPU rounding and so the paths; compare lifelong with
+               independent at the SAME group size)
+  lifelong     tasks run in groups of --group; inside a group every task has its own copy, after the group what all
+               of them lived through (failed tasks too) is added to the memory the next group starts from. The memory
+               is saved, and --memory-from <result stem> starts from another run's final memory      -> suffix _life<G>
+  shared       what all runs before 3 Dec did by accident: the parallel tasks write into ONE store while they run, so
+               a task's result depends on the tasks beside it. Kept only to reproduce those numbers  -> no suffix
+
 python experiments/pointmaze_ts/eval_s2.py --s2 v1 --seed 42 [--n-evals 50 --budget 60]
 -> results/pointmaze_ts/s2/<s2>_s<seed>_n<n>_b<budget>.json
 """
@@ -107,10 +117,18 @@ def main():
     ap.add_argument("--opt-steps", type=int, default=100)
     ap.add_argument("--tag", default="")
     ap.add_argument("--map-level", default="lab", help="lab | <trained level name> (data/ts_levels/<name>)")
+    ap.add_argument("--memory", choices=["independent", "lifelong", "shared"], default="independent")
+    ap.add_argument("--group", type=int, default=0, help="tasks run in parallel (0 = all; lifelong default 10)")
+    ap.add_argument("--memory-from", default="", help="lifelong: result stem whose final memory to start from")
     a = ap.parse_args()
+    G = a.group or (10 if a.memory == "lifelong" else a.n_evals)
+    is_pg = a.s2.startswith("pg_")
+    if a.memory_from and a.memory != "lifelong":
+        ap.error("--memory-from needs --memory lifelong")
+    mem_sfx = "" if not is_pg else {"shared": "", "independent": "_ind" if G >= a.n_evals else f"_ind{G}", "lifelong": f"_life{G}"}[a.memory]
     out = ROOT / "results" / "pointmaze_ts" / "s2"; out.mkdir(parents=True, exist_ok=True)
     lvl = "" if a.map_level == "lab" else f"_L{a.map_level}"
-    fn = out / f"{a.s2}{lvl}_s{a.seed}_n{a.n_evals}_b{a.budget}{a.tag}.json"
+    fn = out / f"{a.s2}{lvl}_s{a.seed}_n{a.n_evals}_b{a.budget}{mem_sfx}{a.tag}.json"
     if fn.exists():
         print("done already:", fn); return
 
@@ -154,14 +172,16 @@ def main():
     g_frames = W.render_states(goal)
     zg = g(W.encode_frames(g_frames, goal))
     tgt_state = goal.copy()
-    agents = [None if s2 is None else (copy.copy(s2) if not hasattr(s2, "levels") else copy.deepcopy(s2)) for _ in range(n)]
-    for ag in agents:
-        if ag is not None:
-            ag.reset()
+    MEM = ("ne", "succ", "fail")                                   # lived moves, reflex successes, reflex failures
+    if a.memory_from:
+        with np.load(out / "memory" / f"{a.memory_from}.npz") as m:
+            assert m["ne"].shape == s2.ne.shape and np.array_equal(m["n0"], s2.n0), "memory of a different map"
+            for key in MEM:
+                setattr(s2, key, m[key].copy())
+    agents = [None] * n
 
     success = np.zeros(n, bool); t_succ = np.full(n, -1)
     reasons = [dict() for _ in range(n)]
-    memo = None
     # replay record (does not touch the rollout): ball path per env step, target and planned route per model step.
     # NaN = episode already over / no route. Drawn by experiments/pointmaze_ts/make_replays.py
     MAX_ROUTE = 48
@@ -169,49 +189,74 @@ def main():
     rec_tgt = np.full((n, a.budget, 2), np.nan, np.float32)
     rec_route = np.full((n, a.budget, MAX_ROUTE, 2), np.nan, np.float32)
     meter = StepMeter(ROOT / "logs" / "jobs" / f"eval_s2_{fn.stem}.meter.json")
-    for it in range(a.budget):
-        st = np.array([np.concatenate([e.data.qpos, e.data.qvel]) for e in envs])
-        fr = W.render_states(st)
-        z = g(W.encode_frames(fr, st))
-        if s2 is not None and it % every == 0:                     # System 2 ticks on its own level's clock
-            for k, ag in enumerate(agents):
+    lived = []                                                     # memory size before each group
+    for g0 in range(0, n, G):
+        grp = np.arange(g0, min(g0 + G, n))                        # global task ids; b = position in the batch
+        for k in grp:
+            if s2 is None:
+                continue
+            agents[k] = copy.deepcopy(s2) if hasattr(s2, "levels") else copy.copy(s2)
+            agents[k].reset()
+            if is_pg and a.memory != "shared":
+                for key in MEM:                                    # copy.copy shares the arrays: give each task its own
+                    setattr(agents[k], key, getattr(s2, key).copy())
+        if is_pg:
+            lived.append({key: float(getattr(s2, key).sum()) for key in MEM})
+        memo = None
+        for it in range(a.budget):
+            st = np.array([np.concatenate([envs[k].data.qpos, envs[k].data.qvel]) for k in grp])
+            fr = W.render_states(st)
+            z = g(W.encode_frames(fr, st))
+            if s2 is not None and it % every == 0:                 # System 2 ticks on its own level's clock
+                for b, k in enumerate(grp):
+                    if success[k]:
+                        continue
+                    ag = agents[k]
+                    idx, info = ag.step(z[b], zg[k])
+                    if idx is not None and hasattr(ag, "levels"):  # v1 (PaperRGM) returns a state id
+                        idx = int(ag.ex_idx[idx])
+                    r = info.get("reason", "target")
+                    reasons[k][r] = reasons[k].get(r, 0) + 1
+                    tgt_state[k] = S[idx] if idx is not None else goal[k]
+            for k in grp:
                 if success[k]:
                     continue
-                idx, info = ag.step(z[k], zg[k])
-                if idx is not None and hasattr(ag, "levels"):      # v1 (PaperRGM) returns a state id
-                    idx = int(ag.ex_idx[idx])
-                r = info.get("reason", "target")
-                reasons[k][r] = reasons[k].get(r, 0) + 1
-                tgt_state[k] = S[idx] if idx is not None else goal[k]
-        for k, ag in enumerate(agents):
-            if success[k]:
-                continue
-            rec_tgt[k, it] = tgt_state[k, :2]
-            if ag is not None and ag.plan is not None:
-                r = [int(ag.ex_idx[p]) for p in ag.plan[ag.ptr:]][:MAX_ROUTE]
-                rec_route[k, it, :len(r)] = S[r, :2]
-        tf = W.render_states(tgt_state)
-        obs0 = {"visual": fr[:, None], "proprio": st[:, None].astype(np.float32)}
-        obsg = {"visual": tf[:, None], "proprio": tgt_state[:, None].astype(np.float32)}
-        acts, _ = planner.plan(obs0, obsg, actions=memo)
-        acts = acts.detach()
-        memo = acts[:, 1:]
-        a1 = rearrange(acts[:, :1].cpu(), "b t (f d) -> b (t f) d", f=5)
-        a1 = W.pre.denormalize_actions(a1).numpy()
-        for k, e in enumerate(envs):
-            if success[k]:
-                continue
-            for j, act in enumerate(a1[k]):
-                e.step(act)
-                rec_pos[k, it * 5 + j + 1] = e.data.qpos[:2]
-            if np.linalg.norm(e.data.qpos[:2] - goal[k, :2]) < 0.5:
-                success[k] = True; t_succ[k] = it + 1
-        meter.step()
-        print(f"it {it + 1}/{a.budget} success {success.mean():.2f}  {time.time() - t0:.0f}s", flush=True)
-        if success.all():
-            break
+                ag = agents[k]
+                rec_tgt[k, it] = tgt_state[k, :2]
+                if ag is not None and ag.plan is not None:
+                    r = [int(ag.ex_idx[p]) for p in ag.plan[ag.ptr:]][:MAX_ROUTE]
+                    rec_route[k, it, :len(r)] = S[r, :2]
+            tf = W.render_states(tgt_state[grp])
+            obs0 = {"visual": fr[:, None], "proprio": st[:, None].astype(np.float32)}
+            obsg = {"visual": tf[:, None], "proprio": tgt_state[grp][:, None].astype(np.float32)}
+            acts, _ = planner.plan(obs0, obsg, actions=memo)
+            acts = acts.detach()
+            memo = acts[:, 1:]
+            a1 = rearrange(acts[:, :1].cpu(), "b t (f d) -> b (t f) d", f=5)
+            a1 = W.pre.denormalize_actions(a1).numpy()
+            for b, k in enumerate(grp):
+                if success[k]:
+                    continue
+                e = envs[k]
+                for j, act in enumerate(a1[b]):
+                    e.step(act)
+                    rec_pos[k, it * 5 + j + 1] = e.data.qpos[:2]
+                if np.linalg.norm(e.data.qpos[:2] - goal[k, :2]) < 0.5:
+                    success[k] = True; t_succ[k] = it + 1
+            meter.step()
+            print(f"tasks {grp[0]}-{grp[-1]} it {it + 1}/{a.budget} success {success[grp].mean():.2f}  {time.time() - t0:.0f}s", flush=True)
+            if success[grp].all():
+                break
+        if is_pg and a.memory == "lifelong":                       # everything the group lived through, failures included
+            for key in MEM:
+                base = getattr(s2, key)
+                setattr(s2, key, base + sum(getattr(agents[k], key) - base for k in grp))
+    if is_pg and a.memory == "lifelong":
+        (out / "memory").mkdir(exist_ok=True)
+        np.savez_compressed(out / "memory" / f"{fn.stem}.npz", n0=s2.n0, **{key: getattr(s2, key) for key in MEM})
     dist0 = np.linalg.norm(init[:, :2] - goal[:, :2], axis=1)
     res = dict(s2=a.s2, seed=a.seed, n_evals=n, budget=a.budget, opt_steps=a.opt_steps,
+               memory=a.memory if is_pg else None, group=G, memory_from=a.memory_from, lived_before_group=lived,
                success_rate=float(success.mean()), success=success.tolist(), t_success=t_succ.tolist(),
                start_goal_dist=dist0.round(3).tolist(), fit=fit_info, fit_s=round(t_fit, 1),
                wall_s=round(time.time() - t0, 1), meter=meter.write(), reasons=reasons,

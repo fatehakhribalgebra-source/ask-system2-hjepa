@@ -72,7 +72,7 @@ def main():
             art.append((route, tgt, path, ball, ax.set_title(lab + "\n ", fontsize=12)))   # two lines, so the layout leaves room
         fig.text(0.5, 0.02, "star: goal   square: start   X: target given to MPC-GD   orange line: planned route",
                  ha="center", fontsize=9)
-        fig.tight_layout(rect=(0, 0.05, 1, 1))
+        fig.tight_layout(rect=(0, 0.05, 1, 0.92))
         tag = "_".join("ok" if d["success"][k] else "fail" for d in D)
         fn = out / f"task{k:02d}_{tag}.mp4"
         # 960x540-like even sizes keep H.264 happy
