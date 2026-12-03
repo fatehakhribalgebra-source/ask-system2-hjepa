@@ -1,0 +1,13 @@
+{
+  "name": "kitchen_render",
+  "pid": 16352,
+  "watchdog_pid": 8180,
+  "command": "python experiments/kitchen/render_dataset.py --datasets D4RL/kitchen/mixed-v2 --size 224 --workers 4",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T15:53:39",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\kitchen_render_2026-12-03_155337.out.log",
+  "stderr": "C:\\hjepa\\logs\\kitchen_render_2026-12-03_155337.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kitchen_render_2026-12-03_155337.cmd",
+  "stop": "taskkill /T /F /PID 16352"
+}
