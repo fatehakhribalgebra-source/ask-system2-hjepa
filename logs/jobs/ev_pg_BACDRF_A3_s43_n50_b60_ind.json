@@ -1,0 +1,13 @@
+{
+  "name": "ev_pg_BACDRF_A3_s43_n50_b60_ind",
+  "pid": 28860,
+  "watchdog_pid": 26636,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDRF --seed 43 --n-evals 50 --budget 60 --lookahead 3",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T18:00:31",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_pg_BACDRF_A3_s43_n50_b60_ind_2026-12-03_180030.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_pg_BACDRF_A3_s43_n50_b60_ind_2026-12-03_180030.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_pg_BACDRF_A3_s43_n50_b60_ind_2026-12-03_180030.cmd",
+  "stop": "taskkill /T /F /PID 28860"
+}

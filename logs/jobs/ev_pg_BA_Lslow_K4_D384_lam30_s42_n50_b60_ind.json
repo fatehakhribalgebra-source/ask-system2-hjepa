@@ -1,0 +1,13 @@
+{
+  "name": "ev_pg_BA_Lslow_K4_D384_lam30_s42_n50_b60_ind",
+  "pid": 20424,
+  "watchdog_pid": 22176,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 pg_BA --seed 42 --n-evals 50 --budget 60 --map-level slow_K4_D384_lam30",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T18:09:12",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_pg_BA_Lslow_K4_D384_lam30_s42_n50_b60_ind_2026-12-03_180911.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_pg_BA_Lslow_K4_D384_lam30_s42_n50_b60_ind_2026-12-03_180911.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_pg_BA_Lslow_K4_D384_lam30_s42_n50_b60_ind_2026-12-03_180911.cmd",
+  "stop": "taskkill /T /F /PID 20424"
+}

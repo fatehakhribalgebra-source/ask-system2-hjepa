@@ -45,3 +45,25 @@ tasks 0-49 it 37/60 success 0.74  488s
 tasks 0-49 it 38/60 success 0.74  497s
 tasks 0-49 it 39/60 success 0.76  505s
 tasks 0-49 it 40/60 success 0.78  513s
+tasks 0-49 it 41/60 success 0.82  522s
+tasks 0-49 it 42/60 success 0.84  530s
+tasks 0-49 it 43/60 success 0.84  538s
+tasks 0-49 it 44/60 success 0.84  547s
+tasks 0-49 it 45/60 success 0.84  555s
+tasks 0-49 it 46/60 success 0.84  564s
+tasks 0-49 it 47/60 success 0.84  573s
+tasks 0-49 it 48/60 success 0.86  581s
+tasks 0-49 it 49/60 success 0.90  590s
+tasks 0-49 it 50/60 success 0.90  598s
+tasks 0-49 it 51/60 success 0.92  606s
+tasks 0-49 it 52/60 success 0.92  615s
+tasks 0-49 it 53/60 success 0.92  623s
+tasks 0-49 it 54/60 success 0.94  631s
+tasks 0-49 it 55/60 success 0.94  639s
+tasks 0-49 it 56/60 success 0.94  648s
+tasks 0-49 it 57/60 success 0.94  656s
+tasks 0-49 it 58/60 success 0.94  665s
+tasks 0-49 it 59/60 success 0.94  673s
+tasks 0-49 it 60/60 success 0.94  682s
+RESULT pg_BACDR seed 43: 0.940  -> C:\hjepa\results\pointmaze_ts\s2\pg_BACDR_A3_s43_n50_b60_ind.json
+[Thu 03/12/2026 18:00:17.76] exit code 0 
