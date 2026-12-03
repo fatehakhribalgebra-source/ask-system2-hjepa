@@ -14,3 +14,8 @@
 14:55:23  finished ev_pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s43_n50_b60_ind ok=True killed=False
 14:55:25  started ev_mpc_Mclosed_s42_n50_b60 pid 26816
 14:56:45  heartbeat: running ev_mpc_Mclosed_s42_n50_b60; 29 queued
+15:01:45  heartbeat: running ev_mpc_Mclosed_s42_n50_b60; 29 queued
+15:04:05  finished ev_mpc_Mclosed_s42_n50_b60 ok=True killed=False
+15:04:06  started ev_mpc_Rfast_Mclosed_s42_n50_b60 pid 17480
+15:06:46  heartbeat: running ev_mpc_Rfast_Mclosed_s42_n50_b60; 28 queued
+15:11:46  heartbeat: running ev_mpc_Rfast_Mclosed_s42_n50_b60; 28 queued

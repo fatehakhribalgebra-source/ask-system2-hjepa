@@ -1,0 +1,1 @@
+[Thu 03/12/2026 15:04:06.43] start: python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --reflex-level fast_K1_D384_lam30 --maze closed 

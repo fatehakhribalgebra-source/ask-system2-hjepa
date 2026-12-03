@@ -1,0 +1,12 @@
+{
+  "name": "ev_mpc_Rfast_Mclosed_s42_n50_b60",
+  "pid": 17480,
+  "started": "2026-12-03T15:04:06",
+  "ram_pct": 34.4,
+  "ram_used_gb": 10.69,
+  "tree_rss_gb": 1.8,
+  "gpu_mem_mb": 2043.0,
+  "gpu_pct": 12.5,
+  "gpu_temp_c": 66.0,
+  "killed": null
+}
