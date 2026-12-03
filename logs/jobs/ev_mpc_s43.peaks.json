@@ -1,0 +1,12 @@
+{
+  "name": "ev_mpc_s43",
+  "pid": 17212,
+  "started": "2026-12-03T10:18:18",
+  "ram_pct": 42.8,
+  "ram_used_gb": 13.3,
+  "tree_rss_gb": 1.8,
+  "gpu_mem_mb": 2022.0,
+  "gpu_pct": 12.4,
+  "gpu_temp_c": 66.0,
+  "killed": null
+}

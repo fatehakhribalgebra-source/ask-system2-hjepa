@@ -1,0 +1,13 @@
+{
+  "name": "ev_mpc_s43",
+  "pid": 17212,
+  "watchdog_pid": 11484,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 43 --n-evals 50 --budget 60",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T10:18:18",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_mpc_s43_2026-12-03_101816.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_mpc_s43_2026-12-03_101816.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_mpc_s43_2026-12-03_101816.cmd",
+  "stop": "taskkill /T /F /PID 17212"
+}
