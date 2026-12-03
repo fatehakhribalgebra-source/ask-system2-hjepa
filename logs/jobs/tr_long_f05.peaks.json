@@ -1,0 +1,12 @@
+{
+  "name": "tr_long_f05",
+  "pid": 24732,
+  "started": "2026-12-03T11:42:26",
+  "ram_pct": 49.0,
+  "ram_used_gb": 15.24,
+  "tree_rss_gb": 2.75,
+  "gpu_mem_mb": 7747.0,
+  "gpu_pct": 47.5,
+  "gpu_temp_c": 64.0,
+  "killed": null
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ev_pg_BAC_Lfast_Rfast_s42",
+  "pid": 16256,
+  "started": "2026-12-03T11:54:16",
+  "ram_pct": 48.8,
+  "ram_used_gb": 15.18,
+  "tree_rss_gb": 2.35,
+  "gpu_mem_mb": 7737.0,
+  "gpu_pct": 47.5,
+  "gpu_temp_c": 63.0,
+  "killed": null
+}

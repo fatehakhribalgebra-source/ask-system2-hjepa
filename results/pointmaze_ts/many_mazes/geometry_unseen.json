@@ -1,0 +1,112 @@
+{
+ "original": {
+  "straight": {
+   "all": 0.92,
+   "detour": 0.83,
+   "detour_share": 0.11
+  },
+  "lab latent": {
+   "all": 0.18,
+   "detour": -0.22,
+   "detour_share": 0.11
+  },
+  "fast level": {
+   "all": 0.91,
+   "detour": 0.92,
+   "detour_share": 0.11
+  },
+  "many-maze model (short_f05, 10 min)": {
+   "all": 0.9,
+   "detour": 0.8,
+   "detour_share": 0.11
+  }
+ },
+ "closed": {
+  "straight": {
+   "all": 0.77,
+   "detour": 0.67,
+   "detour_share": 0.36
+  },
+  "lab latent": {
+   "all": 0.1,
+   "detour": 0.01,
+   "detour_share": 0.36
+  },
+  "fast level": {
+   "all": 0.83,
+   "detour": 0.5,
+   "detour_share": 0.36
+  },
+  "many-maze model (short_f05, 10 min)": {
+   "all": 0.71,
+   "detour": 0.38,
+   "detour_share": 0.36
+  }
+ },
+ "shortcut": {
+  "straight": {
+   "all": 0.96,
+   "detour": 0.88,
+   "detour_share": 0.06
+  },
+  "lab latent": {
+   "all": 0.01,
+   "detour": -0.18,
+   "detour_share": 0.06
+  },
+  "fast level": {
+   "all": 0.86,
+   "detour": 0.73,
+   "detour_share": 0.06
+  },
+  "many-maze model (short_f05, 10 min)": {
+   "all": 0.94,
+   "detour": 0.87,
+   "detour_share": 0.06
+  }
+ },
+ "new": {
+  "straight": {
+   "all": 0.81,
+   "detour": 0.43,
+   "detour_share": 0.18
+  },
+  "lab latent": {
+   "all": -0.01,
+   "detour": -0.33,
+   "detour_share": 0.18
+  },
+  "fast level": {
+   "all": 0.66,
+   "detour": 0.2,
+   "detour_share": 0.18
+  },
+  "many-maze model (short_f05, 10 min)": {
+   "all": 0.87,
+   "detour": 0.4,
+   "detour_share": 0.18
+  }
+ },
+ "random (40 mazes)": {
+  "straight": {
+   "all": 0.83,
+   "detour": 0.54,
+   "detour_share": 0.17
+  },
+  "lab latent": {
+   "all": 0.14,
+   "detour": -0.11,
+   "detour_share": 0.17
+  },
+  "fast level": {
+   "all": 0.62,
+   "detour": 0.21,
+   "detour_share": 0.17
+  },
+  "many-maze model (short_f05, 10 min)": {
+   "all": 0.83,
+   "detour": 0.47,
+   "detour_share": 0.17
+  }
+ }
+}

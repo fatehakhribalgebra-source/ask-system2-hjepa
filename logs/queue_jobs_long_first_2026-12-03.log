@@ -1,0 +1,4 @@
+11:42:25  queue start: 36 jobs, parallel 1
+11:42:26  started tr_long_f05 pid 24732
+11:47:06  heartbeat: running tr_long_f05; 35 queued
+11:52:06  heartbeat: running tr_long_f05; 35 queued
