@@ -1,0 +1,95 @@
+{
+ "released model": {
+  "linear": {
+   "where": {
+    "median": 0.743,
+    "wrong": 0.495
+   },
+   "end_seen": {
+    "median": 0.757,
+    "wrong": 0.505
+   },
+   "end_predicted_5_steps": {
+    "median": 2.901,
+    "wrong": 0.962
+   }
+  },
+  "mlp": {
+   "where": {
+    "median": 0.379,
+    "wrong": 0.115
+   },
+   "end_seen": {
+    "median": 0.381,
+    "wrong": 0.108
+   },
+   "end_predicted_5_steps": {
+    "median": 1.664,
+    "wrong": 0.797
+   }
+  },
+  "stay_put_error": 1.841
+ },
+ "short_f05 (step 7400)": {
+  "linear": {
+   "where": {
+    "median": 0.223,
+    "wrong": 0.003
+   },
+   "end_seen": {
+    "median": 0.22,
+    "wrong": 0.002
+   },
+   "end_predicted_5_steps": {
+    "median": 0.976,
+    "wrong": 0.62
+   }
+  },
+  "mlp": {
+   "where": {
+    "median": 0.134,
+    "wrong": 0.0
+   },
+   "end_seen": {
+    "median": 0.135,
+    "wrong": 0.001
+   },
+   "end_predicted_5_steps": {
+    "median": 0.949,
+    "wrong": 0.604
+   }
+  },
+  "stay_put_error": 1.841
+ },
+ "long_f05 (step 100000)": {
+  "linear": {
+   "where": {
+    "median": 0.436,
+    "wrong": 0.144
+   },
+   "end_seen": {
+    "median": 0.437,
+    "wrong": 0.155
+   },
+   "end_predicted_5_steps": {
+    "median": 0.711,
+    "wrong": 0.474
+   }
+  },
+  "mlp": {
+   "where": {
+    "median": 0.291,
+    "wrong": 0.025
+   },
+   "end_seen": {
+    "median": 0.291,
+    "wrong": 0.022
+   },
+   "end_predicted_5_steps": {
+    "median": 0.655,
+    "wrong": 0.438
+   }
+  },
+  "stay_put_error": 1.841
+ }
+}
