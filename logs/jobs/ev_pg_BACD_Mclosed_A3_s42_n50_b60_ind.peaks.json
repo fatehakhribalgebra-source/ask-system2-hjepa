@@ -2,11 +2,12 @@
   "name": "ev_pg_BACD_Mclosed_A3_s42_n50_b60_ind",
   "pid": 22940,
   "started": "2026-12-03T15:21:29",
-  "ram_pct": 36.1,
-  "ram_used_gb": 11.24,
+  "ram_pct": 37.4,
+  "ram_used_gb": 11.64,
   "tree_rss_gb": 2.35,
-  "gpu_mem_mb": 2043.0,
-  "gpu_pct": 12.5,
+  "gpu_mem_mb": 2139.0,
+  "gpu_pct": 13.1,
   "gpu_temp_c": 66.0,
-  "killed": null
+  "killed": null,
+  "ended": "2026-12-03T15:30:04"
 }

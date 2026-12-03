@@ -26,3 +26,10 @@
 15:21:29  started ev_pg_BACD_Mclosed_A3_s42_n50_b60_ind pid 22940
 15:21:49  heartbeat: running ev_pg_BACD_Mclosed_A3_s42_n50_b60_ind; 26 queued
 15:26:49  heartbeat: running ev_pg_BACD_Mclosed_A3_s42_n50_b60_ind; 26 queued
+15:30:09  finished ev_pg_BACD_Mclosed_A3_s42_n50_b60_ind ok=True killed=False
+15:30:10  started ev_mpc_Mnew_s42_n50_b60 pid 26048
+15:31:50  heartbeat: running ev_mpc_Mnew_s42_n50_b60; 25 queued
+15:36:50  heartbeat: running ev_mpc_Mnew_s42_n50_b60; 25 queued
+15:38:50  finished ev_mpc_Mnew_s42_n50_b60 ok=True killed=False
+15:38:51  started ev_mpc_Rfast_Mnew_s42_n50_b60 pid 25428
+15:41:51  heartbeat: running ev_mpc_Rfast_Mnew_s42_n50_b60; 24 queued

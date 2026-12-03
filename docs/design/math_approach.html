@@ -1553,11 +1553,13 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <p>Section 14 made complete. H‑JEPA keeps its three levels, and its gradient planners at levels 2 and 1 stay as the reflex. System 2 replaces the level‑3 planner. The main change from v2 is that the action is now <strong>"go to place \(g\)"</strong>, and the agent learns where that command really takes it. This is a proposal; only the place map, the merge and the reflex contract have been run.</p>
 </div>
 <figure><div class="frame">
-<svg viewBox="0 0 1040 1220" role="img" aria-label="Design 1 in three phases. Train: H-JEPA is trained on the agent’s own play with Slow SVReg, places are stored as Hopfield patterns and a kernel prior is built. Inference: encoders give z3, Hopfield recall finds the place, expected cost is computed, a Boltzmann choice picks the next place, and H-JEPA levels 2 and 1 reach it by gradient descent. Continual learning: awake, real hops are counted; asleep, places are rebuilt and dreams enter the prior only.">
+<svg viewBox="0 0 1040 1386" role="img" aria-label="Design 1 in three phases. Train: H-JEPA is trained on the agent’s own play with Slow SVReg, places are stored as Hopfield patterns and a kernel prior is built. Then the agent practises: it asks its reflex for nearby places and counts where it lands. Inference: encoders give z3, Hopfield recall finds the place, expected cost is computed, a Boltzmann choice picks the next place, and H-JEPA levels 2 and 1 reach it by gradient descent. Continual learning: awake, real hops are counted; asleep, places are rebuilt and dreams enter the prior only.">
 <defs><marker id="u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker><marker id="u1n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-n"/></marker><marker id="u1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker><marker id="u1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-o"/></marker></defs>
-<rect class="pg-band" x="16" y="12" width="1000" height="300" rx="8"/><text class="u-ph" x="32" y="38">1 · TRAIN</text>
+<rect class="pg-band" x="16" y="12" width="1000" height="466" rx="8"/><text class="u-ph" x="32" y="38">1 · TRAIN, THEN PRACTISE</text>
+<g transform="translate(0,166)">
 <rect class="pg-band" x="16" y="352" width="1000" height="470" rx="8"/><text class="u-ph" x="32" y="378">2 · INFERENCE (every tick)</text>
 <rect class="pg-band" x="16" y="864" width="1000" height="342" rx="8"/><text class="u-ph" x="32" y="890">3 · CONTINUAL LEARNING</text>
+</g>
 <path class="ln" d="M192,181 H234" marker-end="url(#u1)"/>
 <path class="ln" d="M341,160 V150" marker-end="url(#u1)"/>
 <path class="ln" d="M341,106 V96" marker-end="url(#u1)"/>
@@ -1565,6 +1567,12 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <path class="u-lh" d="M446,73 H488" marker-end="url(#u1h)"/>
 <path class="pg-ln-n" d="M720,118 H762" marker-end="url(#u1n)"/>
 <path class="ln" d="M706,260 H762" marker-end="url(#u1)"/>
+<path class="ln" d="M882,298 V318 H236 V354" marker-end="url(#u1)"/>
+<path class="u-lb" d="M256,402 H278" marker-end="url(#u1b)"/>
+<path class="ln" d="M504,402 H526" marker-end="url(#u1)"/>
+<path class="u-lh" d="M752,402 H774" marker-end="url(#u1h)"/>
+<path class="pg-ln-n" d="M888,448 V466 H144 V450" marker-end="url(#u1n)"/>
+<g transform="translate(0,166)">
 <path class="ln" d="M520,312 V350" marker-end="url(#u1)"/>
 <path class="u-lh" d="M258,452 H288" marker-end="url(#u1h)"/>
 <path class="pg-ln-n" d="M526,452 H556" marker-end="url(#u1n)"/>
@@ -1596,6 +1604,7 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <path class="u-lb" d="M504,1125 H526" marker-end="url(#u1b)"/>
 <path class="u-lh" d="M392,1018 V1040 H200 V1068" marker-end="url(#u1h)"/>
 <path class="pg-ln-n" d="M1016,1035 H1030 V587 H1018" marker-end="url(#u1n)"/>
+</g>
 <g class="bx"><rect class="box" x="32" y="156" width="160" height="96" rx="5"/><text class="pg-tb" x="112" y="189" text-anchor="middle">Experience</text><text class="sub" x="112" y="208" text-anchor="middle">frames + torques</text><text class="sub" x="112" y="227" text-anchor="middle">from the agent’s own play</text></g>
 <g class="bx"><rect class="box" x="236" y="52" width="210" height="42" rx="5"/><text class="pg-tb" x="341" y="67.5" text-anchor="middle">Level 3: E₃, F₃</text><text class="sub" x="341" y="86.5" text-anchor="middle">tick = 20 env steps</text></g>
 <g class="bx"><rect class="box" x="236" y="106" width="210" height="42" rx="5"/><text class="pg-tb" x="341" y="121.5" text-anchor="middle">Level 2: E₂, F₂</text><text class="sub" x="341" y="140.5" text-anchor="middle">tick = 10 env steps</text></g>
@@ -1604,7 +1613,13 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <g class="bx"><rect class="u-hop" x="490" y="60" width="230" height="116" rx="5"/><text class="pg-tb" x="605" y="93.5" text-anchor="middle">Store places as Hopfield patterns</text><text class="sub" x="605" y="112.5" text-anchor="middle">k-means on real z₃, merged by BMR</text><text class="pg-m" x="605" y="131.5" text-anchor="middle">μ_s, Σ_s</text><text class="sub" x="605" y="150.5" text-anchor="middle">+ one real example per place</text></g>
 <g class="bx"><rect class="pg-new" x="764" y="60" width="236" height="116" rx="5"/><text class="pg-tb" x="882" y="93.5" text-anchor="middle">Kernel prior</text><text class="pg-m" x="882" y="112.5" text-anchor="middle">b⁰ = ω[ r·1(s′=g)</text><text class="pg-m" x="882" y="131.5" text-anchor="middle">+ (1−r)·P̂(s′|s) ]</text><text class="sub" x="882" y="150.5" text-anchor="middle">r = starting trust in the reflex</text></g>
 <g class="bx"><rect class="box" x="764" y="222" width="236" height="76" rx="5"/><text class="pg-tb" x="882" y="245" text-anchor="middle">Freeze the encoders</text><text class="sub" x="882" y="264" text-anchor="middle">the places must not move</text><text class="sub" x="882" y="283" text-anchor="middle">while the agent is awake</text></g>
-<text class="sub" x="532" y="336" text-anchor="start">world model, places, kernel</text>
+<text class="pg-th" x="32" y="344" text-anchor="start">PRACTICE: before any test</text>
+<g class="bx"><rect class="u-bol" x="32" y="356" width="224" height="92" rx="5"/><text class="pg-tb" x="144" y="387" text-anchor="middle">Ask for a nearby place</text><text class="sub" x="144" y="406" text-anchor="middle">Boltzmann choice, no goal,</text><text class="sub" x="144" y="425" text-anchor="middle">least-tried moves first</text></g>
+<g class="bx"><rect class="box" x="280" y="356" width="224" height="92" rx="5"/><text class="pg-tb" x="392" y="387" text-anchor="middle">The reflex tries</text><text class="sub" x="392" y="406" text-anchor="middle">GD at levels 2 and 1, until</text><text class="sub" x="392" y="425" text-anchor="middle">it arrives or times out</text></g>
+<g class="bx"><rect class="u-hop" x="528" y="356" width="224" height="92" rx="5"/><text class="pg-tb" x="640" y="387" text-anchor="middle">Where did it land?</text><text class="sub" x="640" y="406" text-anchor="middle">Hopfield recall gives s′</text><text class="sub" x="640" y="425" text-anchor="middle">a timeout counts too</text></g>
+<g class="bx"><rect class="pg-new" x="776" y="356" width="224" height="92" rx="5"/><text class="pg-tb" x="888" y="387" text-anchor="middle">Count the landing</text><text class="pg-m" x="888" y="406" text-anchor="middle">b(s′|s,g) += 1</text><text class="sub" x="888" y="425" text-anchor="middle">hits and misses</text></g>
+<g transform="translate(0,166)">
+<text class="sub" x="532" y="336" text-anchor="start">world model, places, landing counts</text>
 <g class="bx"><rect class="u-hop" x="32" y="396" width="226" height="112" rx="5"/><text class="pg-tb" x="145" y="427.5" text-anchor="middle">Where am I? Hopfield recall</text><text class="pg-m" x="145" y="446.5" text-anchor="middle">q(s) ∝ e^(−½‖z₃−μ_s‖²)·prior</text><text class="sub" x="145" y="465.5" text-anchor="middle">prior = last hop pushed through θ</text><text class="pg-m" x="145" y="484.5" text-anchor="middle">energy E(z) = surprise</text></g>
 <g class="bx"><rect class="pg-new" x="290" y="396" width="236" height="112" rx="5"/><text class="pg-tb" x="408" y="427.5" text-anchor="middle">What would each move cost?</text><text class="pg-m" x="408" y="446.5" text-anchor="middle">Q(s,g) = τ − η·W</text><text class="pg-m" x="408" y="465.5" text-anchor="middle">+ Σ θ(s′|s,g) · V(s′)</text><text class="sub" x="408" y="484.5" text-anchor="middle">time − novelty + what remains</text></g>
 <g class="bx"><rect class="u-bol" x="558" y="396" width="222" height="112" rx="5"/><text class="pg-tb" x="669" y="427.5" text-anchor="middle">Where next? Boltzmann choice</text><text class="pg-m" x="669" y="446.5" text-anchor="middle">π(g|s) ∝ e^(−Q(s,g)/T)</text><text class="sub" x="669" y="465.5" text-anchor="middle">places within one hop, plus one</text><text class="sub" x="669" y="484.5" text-anchor="middle">option: H-JEPA’s own level 3 GD</text></g>
@@ -1630,7 +1645,7 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <text class="lab" x="690" y="654" text-anchor="middle">goal</text>
 <text class="sub" x="560" y="570" text-anchor="start">The map. Amber: the move it chose.</text>
 <text class="sub" x="560" y="588" text-anchor="start">Dashed: where it can also land.</text>
-<text class="sub" x="560" y="606" text-anchor="start">Every landing has a V, so no replanning.</text>
+<text class="sub" x="560" y="606" text-anchor="start">Every landing has a V: misses are priced.</text>
 <text class="sub" x="532" y="846" text-anchor="start">each finished hop (s, g, s′) and every real z</text>
 <text class="pg-th" x="32" y="914" text-anchor="start">AWAKE: after every hop</text>
 <g class="bx"><rect class="pg-new" x="32" y="926" width="224" height="92" rx="5"/><text class="pg-tb" x="144" y="957" text-anchor="middle">Count where it landed</text><text class="pg-m" x="144" y="976" text-anchor="middle">b(s′|s,g) += 1</text><text class="sub" x="144" y="995" text-anchor="middle">real hops only</text></g>
@@ -1642,6 +1657,7 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <g class="bx"><rect class="u-bol" x="280" y="1070" width="224" height="110" rx="5"/><text class="pg-tb" x="392" y="1110" text-anchor="middle">Dream</text><text class="sub" x="392" y="1129" text-anchor="middle">F₃ imagines untried moves,</text><text class="sub" x="392" y="1148" text-anchor="middle">sampled from π at high T</text></g>
 <g class="bx"><rect class="pg-new" x="528" y="1070" width="224" height="110" rx="5"/><text class="pg-tb" x="640" y="1110" text-anchor="middle">Dreams go in the prior</text><text class="pg-m" x="640" y="1129" text-anchor="middle">b⁰ only, with small mass ω</text><text class="sub" x="640" y="1148" text-anchor="middle">never counted as a real hop</text></g>
 <g class="bx"><rect class="box" x="776" y="1070" width="224" height="110" rx="5"/><text class="pg-tb" x="888" y="1110" text-anchor="middle">Protect old worlds</text><text class="sub" x="888" y="1129" text-anchor="middle">E(z) stays high: open a new map,</text><text class="sub" x="888" y="1148" text-anchor="middle">keep the old one, share F</text></g>
+</g>
 </svg>
 </div><figcaption><span class="key" style="background:var(--surface);border:1px solid currentColor"></span>JEPA and planners &nbsp; <span class="key" style="background:var(--nov)"></span>active inference &nbsp; <span class="key" style="background:var(--accent)"></span>Hopfield memory &nbsp; <span class="key" style="background:var(--prior)"></span>Boltzmann choice. The green line on the right carries the updated map, kernel and reflex back into inference.</figcaption></figure>
 <div class="col">
@@ -1659,6 +1675,14 @@ V(s)=-T\ln\sum_g e^{-Q(s,g)/T}
 \]</div>
 <div class="col">
 <p>\(V=0\) at the goal places. With a goal, \(\eta\) is near 0. With no goal, novelty \(W\) (section 4's \(I_{\mathrm{Dir}}\)) drives exploration. Keep \(T\ln|\mathcal N(s)|\) below the smallest hop time, or having many options makes wandering look free.</p>
+<p><strong>Practice: where the first counts come from.</strong> The train split shows movement, but never "I asked for \(g\) and landed in \(s'\)", so it holds no failed requests. Before any test the agent therefore plays in the maze with no task goal. It uses the same choice rule with novelty \(W\) switched on and a short look‑ahead, and carries on from wherever it lands. A hop ends when it reaches \(g\) or times out, and the place it is in then is \(s'\). The kernel adds three sources:</p></div>
+<div class="eq">\[
+\bar\theta(s'\mid s,g)=\frac{b^0(s'\mid s,g)+n_{\text{practice}}(s,g,s')+n_{\text{live}}(s,g,s')}{\sum_{j}\big[b^0(j\mid s,g)+n_{\text{practice}}(s,g,j)+n_{\text{live}}(s,g,j)\big]}
+\]</div>
+<div class="col">
+<p>Practice hops are real, so they are counts, and rule R1 holds. The prior \(b^0\) has small mass and mostly matters for moves never tried. The raw practice stream is kept, so sleep can recount it when places change.</p>
+<p><strong>Cost.</strong> \(K^*\) places × \(k\) neighbours × \(m\) tries. With \(K^*=192\), and assuming \(k=6\), \(m=5\) and 4 model steps per hop, that is 5,760 hops or 23,040 model steps. One 50‑task evaluation is at most 3,000, so practice costs roughly 8 evaluations.</p>
+<p><strong>Keep the test fair.</strong> Practice never uses the test starts or goals, and its steps are reported. v2 must get the same practice data, to learn its \(\rho\). Otherwise a gain could come from the extra data and not from \(\theta\).</p>
 <p><strong>What replaces what in v2:</strong> \(\bar\theta(s'\mid s,g)\) replaces both \(\hat P\) and \(\rho\). \(V\) replaces the single Dijkstra route and the hold rule F.</p>
 </div>
 
@@ -1774,8 +1798,8 @@ M^{\uparrow}_\ell(g_\ell)=\sum_{g_{\ell-1}}e^{\left(J_\ell(g_\ell,g_{\ell-1})-G_
 <tr><td>Hopfield</td><td>One memory, on \(z_3\)</td><td>One memory per block</td></tr>
 <tr><td>Boltzmann</td><td>Chooses the next place</td><td>Joins all levels, and learns the couplings</td></tr>
 <tr><td>Can a lower level refuse?</td><td>Only after a failed hop, through \(\theta\)</td><td>Yes, before moving, through \(J\)</td></tr>
-<tr><td>Main risk</td><td>Few real tries per pair \((s,g)\), so the prior decides early on</td><td>Upper blocks need live data, and the lower ones must work first</td></tr>
-<tr><td>First test</td><td>v2 + \(\theta\) and \(V\) against v2 (B + A + C), same PointMaze tasks, two dev seeds</td><td>Two blocks with joint settling against the same two blocks with goals passed down only</td></tr>
+<tr><td>Main risk</td><td>Few real tries per pair \((s,g)\), so practice must cover the moves that matter</td><td>Upper blocks need live data, and the lower ones must work first</td></tr>
+<tr><td>First test</td><td>v2 + \(\theta\) and \(V\) against v2 (B + A + C, and D for \(\rho\)), same practice data, same PointMaze tasks, two dev seeds</td><td>Two blocks with joint settling against the same two blocks with goals passed down only</td></tr>
 </tbody></table></div>
 <!-- ult:end -->
 <h2>Sources</h2>

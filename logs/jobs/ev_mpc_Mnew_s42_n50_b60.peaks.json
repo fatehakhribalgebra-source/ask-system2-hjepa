@@ -1,0 +1,13 @@
+{
+  "name": "ev_mpc_Mnew_s42_n50_b60",
+  "pid": 26048,
+  "started": "2026-12-03T15:30:10",
+  "ram_pct": 35.8,
+  "ram_used_gb": 11.14,
+  "tree_rss_gb": 1.81,
+  "gpu_mem_mb": 2154.0,
+  "gpu_pct": 13.2,
+  "gpu_temp_c": 66.0,
+  "killed": null,
+  "ended": "2026-12-03T15:38:45"
+}
