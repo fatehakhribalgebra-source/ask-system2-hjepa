@@ -1,0 +1,13 @@
+{
+  "name": "ev_mpc_s42_rec",
+  "pid": 21816,
+  "started": "2026-12-03T09:40:52",
+  "ram_pct": 48.2,
+  "ram_used_gb": 15.0,
+  "tree_rss_gb": 1.8,
+  "gpu_mem_mb": 2253.0,
+  "gpu_pct": 13.8,
+  "gpu_temp_c": 66.0,
+  "killed": null,
+  "ended": "2026-12-03T09:49:27"
+}

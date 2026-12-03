@@ -1,0 +1,12 @@
+{
+  "name": "ev_pg_BAC_s42_rec",
+  "pid": 15140,
+  "started": "2026-12-03T09:49:33",
+  "ram_pct": 46.2,
+  "ram_used_gb": 14.36,
+  "tree_rss_gb": 2.26,
+  "gpu_mem_mb": 1960.0,
+  "gpu_pct": 12.0,
+  "gpu_temp_c": 65.0,
+  "killed": null
+}

@@ -1254,7 +1254,7 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <h2 id="placegraph"><span class="n">14</span>Place-Graph System 2 (v2), 1 Dec 2026</h2>
 <div class="col">
 <p>A redesign of v1, the RGM over H‑JEPA's \(z_3\) in <code>system2/rgm_paper.py</code>. v1 scored <strong>76.0 ± 4.2 %</strong> on Visual AntMaze (50 tasks × 3 seeds, 20 Nov) and <strong>82.1 ± 2.6 %</strong> on the seeded-pose run (tasks 0–12, 27 Nov). v2 keeps what worked: plan over a map counted from real experience, predict the next <em>real</em> latent, and let H‑JEPA levels 2 and 1 reach it. Most of the rest changes, to fix six problems in v1's planner and in how it is evaluated.</p>
-<p><strong>Where it sits in the plan</strong> (order agreed 1 Dec): adapt V‑JEPA 2.1 with Slow SVReg → Kitchen, {frozen, adapted} × {latent distance, + RGM} → hierarchy at 5 / 10 / 20 env steps → <strong>this design</strong> → the pyramid of section 11. Much of it already exists in pieces (<code>rgm_risk.py</code>: Beta per hop and \(-\ln V\); <code>rgm_curious.py</code>: novelty; <code>rgm_agent.py</code>), so v2 is an upgrade of those, not a rewrite. Nothing here has been run yet. Every change has its own ablation and must earn its place on dev tasks before test tasks are touched.</p>
+<p><strong>Where it sits in the plan</strong> (order agreed 1 Dec): adapt V‑JEPA 2.1 with Slow SVReg → Kitchen, {frozen, adapted} × {latent distance, + RGM} → hierarchy at 5 / 10 / 20 env steps → <strong>this design</strong> → the pyramid of section 11. Much of it already exists in pieces (<code>rgm_risk.py</code>: Beta per hop and \(-\ln V\); <code>rgm_curious.py</code>: novelty; <code>rgm_agent.py</code>), so v2 is an upgrade of those, not a rewrite. A first version (B + A + C) ran on 2 Dec, on a different world model: see <a href="#v2-ran">what actually ran</a>. Every change has its own ablation and must earn its place on dev tasks before test tasks are touched.</p>
 <p><strong>Maps.</strong> Both v1 results used a map counted from the <em>validation</em> split. Under the rule of 27 Nov, v2's maps come from the agent's own play or, as a stopgap, the train split. The train-split v1 maps were built on 1 Dec (offline: plans found 100 %, median plan end 0.64–0.66 maze units from the goal); their paired run against gd is queued for 2 Dec.</p>
 </div>
 
@@ -1399,6 +1399,51 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <figcaption>Teal parts are new. The evidence row holds four stores, each with its own weight. Only \(\rho\) learns from the reflex's failures, so a hard transition makes the planner route around it without changing what the data said happens in the maze.</figcaption>
 </figure>
 
+<h3 id="v2-ran">What actually ran: the 82 % model (2 Dec)</h3>
+<p class="col">The first v2 run is not on H‑JEPA. It sits on the lab's released ~40M world model (<code>temporal-straightening</code>, DINOv2 + global projector) in PointMaze-medium, with long-range tasks. On dev seed 42 (50 tasks, 60 model steps) the lab's MPC alone solves 50 %, and with this System 2 it solves <strong>82 %</strong>. One model step is 5 env steps.</p>
+<figure>
+<div class="frame">
+<svg viewBox="0 0 1040 634" role="img" aria-label="The system that scored 82 percent. A camera frame passes through frozen DINOv2 and a global projector to a 384-number latent. System 2 whitens it to 32 dimensions, finds one of 192 places, runs Dijkstra and picks a real state as the next target. The reflex optimises five actions with Adam through a 6-layer ViT predictor and runs the first. The model was trained with a stop-gradient prediction loss and a straightening loss.">
+<defs>
+<marker id="pg-ch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="pg-chn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-n"/></marker>
+</defs>
+<rect class="pg-band" x="20" y="24" width="972" height="130" rx="6"/><text class="pg-th" x="32" y="44">ENCODER · LAB</text>
+<rect class="pg-band" x="20" y="180" width="972" height="130" rx="6"/><text class="pg-th" x="32" y="200">SYSTEM 2 · PLACE GRAPH, B + A + C ON</text>
+<rect class="pg-band" x="20" y="336" width="972" height="130" rx="6"/><text class="pg-th" x="32" y="356">REFLEX · LAB MPC-GD</text>
+<rect class="pg-band" x="20" y="492" width="972" height="130" rx="6"/><text class="pg-th" x="32" y="512">TRAINING LOSSES · LAB, 20 EPOCHS</text>
+<rect class="box" x="36" y="56" width="212" height="84" rx="5"/><text class="pg-tb" x="142" y="80" text-anchor="middle">Camera frame</text><text class="sub" x="142" y="102" text-anchor="middle">top-down maze view</text><text class="pg-m" x="142" y="123" text-anchor="middle">224 × 224 × 3</text>
+<rect class="box" x="278" y="56" width="212" height="84" rx="5"/><text class="pg-tb" x="384" y="80" text-anchor="middle">DINOv2 ViT-S/14</text><text class="sub" x="384" y="102" text-anchor="middle">pretrained, never trained here</text><text class="pg-m" x="384" y="123" text-anchor="middle">14 × 14 × 384</text>
+<rect class="box" x="520" y="56" width="212" height="84" rx="5"/><text class="pg-tb" x="626" y="80" text-anchor="middle">Global projector</text><text class="sub" x="626" y="102" text-anchor="middle">1×1 conv, 3 stride-2 convs,</text><text class="sub" x="626" y="123" text-anchor="middle">average pool, 1×1 conv, LayerNorm</text>
+<rect class="box" x="762" y="56" width="212" height="84" rx="5"/><text class="pg-tb" x="868" y="80" text-anchor="middle">Latent z</text><text class="sub" x="868" y="102" text-anchor="middle">one token per frame</text><text class="pg-m" x="868" y="123" text-anchor="middle">1 × 384</text>
+<line class="ln" x1="248" y1="98" x2="276" y2="98" marker-end="url(#pg-ch)"/>
+<line class="ln" x1="490" y1="98" x2="518" y2="98" marker-end="url(#pg-ch)"/>
+<line class="ln" x1="732" y1="98" x2="760" y2="98" marker-end="url(#pg-ch)"/>
+<line class="ln" x1="868" y1="140" x2="868" y2="210" marker-end="url(#pg-ch)"/>
+<rect class="pg-new" x="762" y="212" width="212" height="84" rx="5"/><text class="pg-tb" x="868" y="236" text-anchor="middle">PCA whitening</text><text class="sub" x="868" y="258" text-anchor="middle">32 directions, unit variance</text><text class="pg-m" x="868" y="279" text-anchor="middle">384 → 32</text>
+<rect class="pg-new" x="520" y="212" width="212" height="84" rx="5"/><text class="pg-tb" x="626" y="236" text-anchor="middle">Find the place</text><text class="sub" x="626" y="258" text-anchor="middle">k-means 256, merged by BMR to 192</text><text class="pg-m" x="626" y="279" text-anchor="middle">q(s|z) ∝ exp(−d²/τ_fit)</text>
+<rect class="pg-new" x="278" y="212" width="212" height="84" rx="5"/><text class="pg-tb" x="384" y="236" text-anchor="middle">Dijkstra route</text><text class="sub" x="384" y="258" text-anchor="middle">hold 4 ticks if in next 3 places</text><text class="pg-m" x="384" y="279" text-anchor="middle">−log P̂(j|i) + 0.5 τ_i</text>
+<rect class="pg-new" x="36" y="212" width="212" height="84" rx="5"/><text class="pg-tb" x="142" y="236" text-anchor="middle">Next place</text><text class="sub" x="142" y="258" text-anchor="middle">its medoid: one real state</text><text class="sub" x="142" y="279" text-anchor="middle">from the training data</text>
+<line class="pg-ln-n" x1="762" y1="254" x2="734" y2="254" marker-end="url(#pg-chn)"/>
+<line class="pg-ln-n" x1="520" y1="254" x2="492" y2="254" marker-end="url(#pg-chn)"/>
+<line class="pg-ln-n" x1="278" y1="254" x2="250" y2="254" marker-end="url(#pg-chn)"/>
+<line class="pg-ln-n" x1="225" y1="296" x2="225" y2="366" marker-end="url(#pg-chn)"/>
+<rect class="box" x="36" y="368" width="212" height="84" rx="5"/><text class="pg-tb" x="142" y="392" text-anchor="middle">Target z*</text><text class="sub" x="142" y="414" text-anchor="middle">render that state,</text><text class="sub" x="142" y="435" text-anchor="middle">same encoder → 1 × 384</text>
+<rect class="box" x="278" y="368" width="212" height="84" rx="5"/><text class="pg-tb" x="384" y="392" text-anchor="middle">Predictor: ViT, 6 layers</text><text class="sub" x="384" y="414" text-anchor="middle">16 heads, up to 3 frames</text><text class="pg-m" x="384" y="435" text-anchor="middle">z 384 + state 10 + action 10</text>
+<rect class="box" x="520" y="368" width="212" height="84" rx="5"/><text class="pg-tb" x="626" y="392" text-anchor="middle">Adam on 5 actions</text><text class="sub" x="626" y="414" text-anchor="middle">100 steps, lr 0.1</text><text class="pg-m" x="626" y="435" text-anchor="middle">min ‖ẑ₅ − z*‖²</text>
+<rect class="box" x="762" y="368" width="212" height="84" rx="5"/><text class="pg-tb" x="868" y="392" text-anchor="middle">Act</text><text class="sub" x="868" y="414" text-anchor="middle">run the first action only</text><text class="sub" x="868" y="435" text-anchor="middle">5 env steps, then replan</text>
+<line class="ln" x1="248" y1="410" x2="276" y2="410" marker-end="url(#pg-ch)"/>
+<line class="ln" x1="492" y1="410" x2="518" y2="410" marker-end="url(#pg-ch)" marker-start="url(#pg-ch)"/>
+<line class="ln" x1="732" y1="410" x2="760" y2="410" marker-end="url(#pg-ch)"/>
+<path class="ln" d="M974,410 H1014 V8 H190 V54" marker-end="url(#pg-ch)"/>
+<rect class="box" x="36" y="524" width="296" height="84" rx="5"/><text class="pg-tb" x="184" y="548" text-anchor="middle">Prediction</text><text class="sub" x="184" y="570" text-anchor="middle">trains projector, predictor, embeddings</text><text class="pg-m" x="184" y="591" text-anchor="middle">MSE(ẑ, sg[z])</text>
+<rect class="box" x="357" y="524" width="296" height="84" rx="5"/><text class="pg-tb" x="505" y="548" text-anchor="middle">Straightening (the only regularizer)</text><text class="sub" x="505" y="570" text-anchor="middle">v = step between consecutive latents</text><text class="pg-m" x="505" y="591" text-anchor="middle">0.1 · (1 − cos(v₁, v₂))</text>
+<rect class="pg-old" stroke-dasharray="5 4" x="678" y="524" width="296" height="84" rx="5"/><text class="pg-tb" x="826" y="548" text-anchor="middle">Not in this run</text><text class="sub" x="826" y="570" text-anchor="middle">SVReg · Slow SVReg · SIGReg · VCReg</text><text class="sub" x="826" y="591" text-anchor="middle">our trained fast and slow levels</text>
+</svg>
+</div>
+<figcaption>Teal boxes are ours; plain boxes are the lab's model and planner, used unchanged. The map is counted from the train split. D (ρ), regions and F are off. The state input is the true position and velocity: the predictor gets it, System 2 does not. The lab also trains an image decoder, but its loss does not reach the encoder or the predictor. Config: <code>medium_cos1e-1_projglobal_dim384_hw1_sgTrue_lr1e-6</code>; result: <code>results/pointmaze_ts/s2/pg_BAC_s42_n50_b60.json</code>. One dev seed only.</figcaption>
+</figure>
+
 <h3>The math</h3>
 <div class="col">
 <p>\(K^*\) places \(s\), each with a real exemplar latent. A run of the same place is collapsed into one visit with a dwell time, so the chain is semi-Markov. Transition evidence is one Dirichlet per place \(i\), with the sources kept apart:</p>
@@ -1457,7 +1502,7 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <tr><td>Exploration</td><td class="pg-o">None</td><td class="pg-n">Novelty \(W\) + ambiguity (EFE)</td></tr>
 <tr><td>Speed</td><td class="pg-o">Hop count only</td><td class="pg-n">Time charged through \(\lambda\tau\)</td></tr>
 <tr><td>Map data</td><td class="pg-o">Validation split (76 %, 82 %); train split rerun queued 2 Dec</td><td class="pg-n">Own play, or the train split as a stopgap</td></tr>
-<tr><td>Score</td><td class="pg-o num">76.0 ± 4.2 % (50 × 3, unseeded)<br>82.1 ± 2.6 % (tasks 0–12, seeded, dev)</td><td class="pg-n">Not run yet</td></tr>
+<tr><td>Score</td><td class="pg-o num">76.0 ± 4.2 % (50 × 3, unseeded)<br>82.1 ± 2.6 % (tasks 0–12, seeded, dev)</td><td class="pg-n">AntMaze: not run yet. PointMaze dev, seed 42: 82 % (MPC alone 50 %)</td></tr>
 </tbody></table></div>
 
 <h3>Evaluation protocol</h3>

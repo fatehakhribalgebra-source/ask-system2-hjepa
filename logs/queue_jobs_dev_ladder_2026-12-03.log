@@ -1,0 +1,7 @@
+09:40:51  queue start: 14 jobs, parallel 1
+09:40:52  started ev_mpc_s42_rec pid 21816
+09:45:32  heartbeat: running ev_mpc_s42_rec; 13 queued
+09:49:32  finished ev_mpc_s42_rec ok=True killed=False
+09:49:33  started ev_pg_BAC_s42_rec pid 15140
+09:50:33  heartbeat: running ev_pg_BAC_s42_rec; 12 queued
+09:55:33  heartbeat: running ev_pg_BAC_s42_rec; 12 queued

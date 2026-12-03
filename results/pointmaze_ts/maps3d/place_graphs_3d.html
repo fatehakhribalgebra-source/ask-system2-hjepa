@@ -127,7 +127,10 @@ $('map').onchange=e=>load(+e.target.value);
 $('lay').onclick=e=>{const l=e.target.dataset.l;if(l){layout=l;describe();move(true)}};
 $('edges').onchange=()=>dirty=true;addEventListener('resize',()=>dirty=true);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',colors);
-colors();$('map').value=1;load(1);frame();
+// #map=0..3&layout=lat|route|maze&yaw=..&pitch=..  opens a given view (used for screenshots)
+const q=new URLSearchParams(location.hash.slice(1)),m0=+(q.get('map')??1);if(['lat','route','maze'].includes(q.get('layout')))layout=q.get('layout');
+yaw=+(q.get('yaw')??yaw);pitch=+(q.get('pitch')??pitch);
+colors();$('map').value=m0;load(m0);frame();
 </script>
 </body>
 </html>
