@@ -7,7 +7,7 @@ python experiments/pointmaze_ts/closed_test.py [--lives 60 --tasks 10 --train-ma
 
 A life = one agent in one maze with the ORIGINAL maze's map, --tasks tasks in a row, keeping what it learned. Tasks:
 the shortest way in the original maze leads through the cell that is now walled (3, 3). Same tasks in three worlds:
-Agents: the three beliefs of level2.py, and 'told' (the map without the blocked connections) as the ceiling.
+Agents: the three beliefs of level2.py, and 'told' (the learned rule on a map without the blocked connections) as the ceiling.
   closed     that cell is a wall            original   nothing changed (the price of doubting a correct map)
 The learned rule is fitted on lives in other mazes (30 % unchanged, 40 % with 1-3 changed cells, 30 % random), never one
 where only that cell differs, and never the held-out mazes.
@@ -43,10 +43,10 @@ def cell_dist(w, a):
 
 
 def blocked(p, q, w):
-    """does the straight line p -> q pass through a wall block (more than 0.1 deep)? For the report only."""
+    """would the ball (radius 0.1) touch a wall block (half width 0.5) on the straight line p -> q? For the report and 'told'."""
     x = p + np.linspace(0, 1, 41)[:, None] * (q - p)
     c = np.clip(np.round(x).astype(int), 0, 7)
-    return bool((w[c[:, 0], c[:, 1]] & (np.abs(x - c).max(1) < 0.4)).any())
+    return bool((w[c[:, 0], c[:, 1]] & (np.abs(x - c).max(1) < 0.59)).any())
 
 
 class Body:
@@ -77,7 +77,7 @@ def life(ag, body, w, tasks, ex, budget, rng):
                 ok = True; break
         new = ag.log[n0:]
         out.append(dict(ok=ok, steps=t, fails=sum(not l[1] for l in new),
-                        wall_tries=sum((not l[1]) and blocked(ex[l[2]], ex[l[3]], w) and not blocked(ex[l[2]], ex[l[3]], ORIG) for l in new)))
+                        wall_tries=sum((not l[1]) and blocked(ex[l[2]], ex[l[3]], w & ~ORIG) for l in new)))
     return out
 
 
@@ -141,7 +141,7 @@ def main():
     for n, g in (("closed", CLOSED), ("original", ORIG)):
         wall_edge[n] = np.zeros((pg.K, pg.K), bool)
         for i, j in E:
-            wall_edge[n][i, j] = blocked(ex[i], ex[j], g) and not blocked(ex[i], ex[j], ORIG)
+            wall_edge[n][i, j] = blocked(ex[i], ex[j], g & ~ORIG)
     print(f"map connections: {len(E)}, blocked by the closed cell: {int(wall_edge['closed'].sum())}", flush=True)
     for world, g in (("closed", CLOSED), ("original", ORIG)):
         for b in ("fixed", "counts", "learned", "told"):
@@ -149,7 +149,7 @@ def main():
             L = []
             for _ in range(a.lives):
                 T = [pairs[i] for i in r.integers(len(pairs), size=a.tasks)]
-                ag = Level2(pg, "fixed" if b == "told" else b, w)
+                ag = Level2(pg, "learned" if b == "told" else b, w)
                 if b == "told":                                     # ceiling: the map without the connections this maze blocks
                     ag.base = np.where(wall_edge[world], np.inf, ag.base)
                 L.append(life(ag, body, g, T, ex, a.budget, np.random.default_rng(int(r.integers(1 << 31)))))
