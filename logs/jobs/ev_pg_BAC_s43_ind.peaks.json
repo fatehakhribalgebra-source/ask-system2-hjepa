@@ -2,11 +2,12 @@
   "name": "ev_pg_BAC_s43_ind",
   "pid": 26300,
   "started": "2026-12-03T10:37:41",
-  "ram_pct": 38.2,
-  "ram_used_gb": 11.88,
-  "tree_rss_gb": 0.27,
-  "gpu_mem_mb": 783.0,
-  "gpu_pct": 4.8,
-  "gpu_temp_c": 48.0,
-  "killed": null
+  "ram_pct": 44.7,
+  "ram_used_gb": 13.9,
+  "tree_rss_gb": 2.3,
+  "gpu_mem_mb": 2055.0,
+  "gpu_pct": 12.6,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T10:38:21"
 }

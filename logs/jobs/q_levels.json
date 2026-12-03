@@ -1,13 +1,13 @@
 {
   "name": "q_levels",
-  "pid": 10352,
+  "pid": 16608,
   "watchdog_pid": null,
-  "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-02/jobs_levels.txt -Parallel 1",
+  "command": "pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-03/jobs_levels_first.txt -Parallel 1",
   "cwd": "C:\\hjepa",
-  "started": "2026-12-02T18:11:05",
+  "started": "2026-12-03T10:38:20",
   "affinity": "0xFFF",
-  "stdout": "C:\\hjepa\\logs\\q_levels_2026-12-02_181103.out.log",
-  "stderr": "C:\\hjepa\\logs\\q_levels_2026-12-02_181103.err.log",
-  "wrapper": "C:\\hjepa\\logs\\jobs\\q_levels_2026-12-02_181103.cmd",
-  "stop": "taskkill /T /F /PID 10352"
+  "stdout": "C:\\hjepa\\logs\\q_levels_2026-12-03_103819.out.log",
+  "stderr": "C:\\hjepa\\logs\\q_levels_2026-12-03_103819.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\q_levels_2026-12-03_103819.cmd",
+  "stop": "taskkill /T /F /PID 16608"
 }

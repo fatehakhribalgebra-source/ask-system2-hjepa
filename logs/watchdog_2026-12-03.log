@@ -67,3 +67,9 @@
 2026-12-03 10:37:41  [ev_pg_BAC_s43_ind pid=26300] RAM 38.2% (11.9/31.1 GB) tree 0.27 GB | GPU 783/16,303 MB (4.8%) 48C util 0%
 2026-12-03 10:37:45  [ev_v1_s43 pid=25736] target exited
 2026-12-03 10:37:45  [ev_v1_s43 pid=25736] watchdog done. peaks: RAM 50.4% tree 2.15 GB GPU 3681 MB (22.6%) 65C
+2026-12-03 10:38:21  [ev_pg_BAC_s43_ind pid=26300] target exited
+2026-12-03 10:38:21  [ev_pg_BAC_s43_ind pid=26300] watchdog done. peaks: RAM 44.7% tree 2.3 GB GPU 2055 MB (12.6%) 63C
+2026-12-03 10:38:21  [ev_mpc_Rfast_s42_n50_b60 pid=29560] watchdog started (own pid 22344; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 10:38:22  [ev_mpc_Rfast_s42_n50_b60 pid=29560] RAM 38.5% (12.0/31.1 GB) tree 0.27 GB | GPU 780/16,303 MB (4.8%) 45C util 0%
+2026-12-03 10:39:22  [ev_mpc_Rfast_s42_n50_b60 pid=29560] RAM 42.9% (13.4/31.1 GB) tree 1.67 GB | GPU 1,997/16,303 MB (12.2%) 64C util 95%
+2026-12-03 10:40:23  [ev_mpc_Rfast_s42_n50_b60 pid=29560] RAM 42.4% (13.2/31.1 GB) tree 1.67 GB | GPU 1,975/16,303 MB (12.1%) 65C util 96%
