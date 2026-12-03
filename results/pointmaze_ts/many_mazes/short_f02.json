@@ -1,16 +1,16 @@
 {
  "args": {
-  "tag": "short_lab",
+  "tag": "short_f02",
   "steps": 100000,
   "max_minutes": 10.0,
   "eval_every": 1000000,
   "mazes": 16,
   "wins": 4,
   "lr": 0.0002,
-  "enc_lr": 1e-06,
-  "reg": 0.0,
-  "floor": 0.5,
-  "floor_within": 0.25
+  "enc_lr": 0.0001,
+  "reg": 1.0,
+  "floor": 0.2,
+  "floor_within": 0.1
  },
  "step_ms": 0.0,
  "history": [

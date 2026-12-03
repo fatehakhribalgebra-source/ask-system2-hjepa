@@ -5,3 +5,8 @@
 10:43:02  heartbeat: running ev_pg_BAC_Rfast_s42_n50_b60_ind; 33 queued
 10:48:03  heartbeat: running ev_pg_BAC_Rfast_s42_n50_b60_ind; 33 queued
 10:53:03  heartbeat: running ev_pg_BAC_Rfast_s42_n50_b60_ind; 33 queued
+10:58:03  heartbeat: running ev_pg_BAC_Rfast_s42_n50_b60_ind; 33 queued
+10:59:43  finished ev_pg_BAC_Rfast_s42_n50_b60_ind ok=False killed=True
+10:59:43  wait (ev_pg_BAC_s43_n50_b60_ind): not starting 'ev_pg_BAC_s43_n50_b60_ind': RAM 97.3% (max 70) GPU 5.5% (max 50). Wait for running jobs, or -Force.
+11:00:03  wait (ev_pg_BAC_s43_n50_b60_ind): not starting 'ev_pg_BAC_s43_n50_b60_ind': RAM 99.1% (max 70) GPU 5.4% (max 50). Wait for running jobs, or -Force.
+11:00:24  started ev_pg_BAC_s43_n50_b60_ind pid 19136

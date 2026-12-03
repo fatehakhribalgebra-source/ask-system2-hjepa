@@ -1,0 +1,13 @@
+{
+  "name": "tr_short_f02",
+  "pid": 15868,
+  "watchdog_pid": 15368,
+  "command": "python experiments/pointmaze_ts/train_many.py --max-minutes 10 --eval-every 1000000 --tag short_f02 --floor 0.2 --floor-within 0.1",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T11:00:55",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\tr_short_f02_2026-12-03_110054.out.log",
+  "stderr": "C:\\hjepa\\logs\\tr_short_f02_2026-12-03_110054.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\tr_short_f02_2026-12-03_110054.cmd",
+  "stop": "taskkill /T /F /PID 15868"
+}
