@@ -1,0 +1,13 @@
+{
+  "name": "ev_mpc_Rfast_s43_n50_b60",
+  "pid": 25044,
+  "watchdog_pid": 19056,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 43 --n-evals 50 --budget 60 --reflex-level fast_K1_D384_lam30",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T14:43:02",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_mpc_Rfast_s43_n50_b60_2026-12-03_144301.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_mpc_Rfast_s43_n50_b60_2026-12-03_144301.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_mpc_Rfast_s43_n50_b60_2026-12-03_144301.cmd",
+  "stop": "taskkill /T /F /PID 25044"
+}

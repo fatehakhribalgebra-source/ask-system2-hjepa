@@ -1,0 +1,13 @@
+{
+  "name": "ev_mpc_Rfast_s43_n50_b60",
+  "pid": 25044,
+  "started": "2026-12-03T14:43:02",
+  "ram_pct": 36.4,
+  "ram_used_gb": 11.31,
+  "tree_rss_gb": 1.79,
+  "gpu_mem_mb": 2043.0,
+  "gpu_pct": 12.5,
+  "gpu_temp_c": 66.0,
+  "killed": null,
+  "ended": "2026-12-03T14:51:27"
+}

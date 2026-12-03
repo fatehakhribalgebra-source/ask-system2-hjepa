@@ -1,0 +1,13 @@
+{
+  "name": "ev_pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s43_n50_b60_ind",
+  "pid": 24456,
+  "started": "2026-12-03T14:51:24",
+  "ram_pct": 38.5,
+  "ram_used_gb": 11.99,
+  "tree_rss_gb": 2.48,
+  "gpu_mem_mb": 2043.0,
+  "gpu_pct": 12.5,
+  "gpu_temp_c": 65.0,
+  "killed": null,
+  "ended": "2026-12-03T14:55:16"
+}
