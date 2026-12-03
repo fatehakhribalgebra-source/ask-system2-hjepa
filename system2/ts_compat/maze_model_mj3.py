@@ -102,6 +102,8 @@ def _xml(maze_spec) -> str:
 LARGE_MAZE = "############\\#OOOO#OOOOO#\\#O##O#O#O#O#\\#OOOOOO#OOO#\\#O####O###O#\\#OO#O#OOOOO#\\##O#O#O#O###\\#OO#OOO#OGO#\\############"
 LARGE_MAZE_EVAL = "############\\#OO#OOO#OGO#\\##O###O#O#O#\\#OO#O#OOOOO#\\#O##O#OO##O#\\#OOOOOO#OOO#\\#O##O#O#O###\\#OOOO#OOOOO#\\############"
 MEDIUM_MAZE = '########\\#OO##OO#\\#OO#OOO#\\##OOO###\\#OO#OOO#\\#O#OO#O#\\#OOO#OG#\\########'
+ORIGINAL_MEDIUM = MEDIUM_MAZE
+MEDIUM_MAZE = os.environ.get("TS_MAZE_MEDIUM", MEDIUM_MAZE)   # changed mazes: experiments/pointmaze_ts/mazes.py
 MEDIUM_MAZE_EVAL = '########\\#OOOOOG#\\#O#O##O#\\#OOOO#O#\\###OO###\\#OOOOOO#\\#OO##OO#\\########'
 SMALL_MAZE = "######\\#OOOO#\\#O##O#\\#OOOO#\\######"
 U_MAZE = "#####\\#GOO#\\###O#\\#OOO#\\#####"
@@ -276,6 +278,9 @@ class MazeEnv(gym.Env):
         # mujoco-py MjRenderContext._init_camera: lookat = median(geom_xpos), distance = stat.extent;
         # mjv_defaultCamera gives azimuth 90 / elevation -45 for that first frame.
         self._cam_lookat = np.median(self.data.geom_xpos, axis=0).copy()
+        if self.str_maze_spec == MEDIUM_MAZE != ORIGINAL_MEDIUM:       # changed maze: the camera must not move with it
+            m = _shared_model(ORIGINAL_MEDIUM); d = mujoco.MjData(m); d.qpos[:] = self.data.qpos; mujoco.mj_forward(m, d)
+            self._cam_lookat = np.median(d.geom_xpos, axis=0).copy()
 
     def _render(self, azimuth, elevation, h=224, w=224):
         r, cam = self._renderer(h, w)

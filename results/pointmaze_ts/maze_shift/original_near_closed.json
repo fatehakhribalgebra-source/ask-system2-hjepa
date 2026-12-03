@@ -1,0 +1,23 @@
+{
+ "maze": "original",
+ "where": {
+  "readout_err_p50_p90": [
+   0.062,
+   0.126
+  ],
+  "place_err_p50_p90": [
+   0.172,
+   0.354
+  ],
+  "place_wrong_over_0p75": 0.002
+ },
+ "predict": {
+  "starts": "closed",
+  "err_p50_p90": [
+   0.595,
+   1.759
+  ],
+  "real_move_p50": 3.17,
+  "change_matters": 0
+ }
+}

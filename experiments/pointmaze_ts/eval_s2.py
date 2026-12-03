@@ -89,6 +89,20 @@ def load_head(level_name):
     return g, K
 
 
+def level_objective(level_name, device):
+    """MPC-GD's objective in a trained level's latent: |head(predicted lab latent) - head(target lab latent)|^2, last
+    step only, as the lab's own objective. The lab's predictor is unchanged; the fast head is laid out like the maze."""
+    from experiments.pointmaze_ts.train_levels import Level
+    st = torch.load(ROOT / "checkpoints" / "ts_levels" / f"{level_name}.pt", map_location="cpu", weights_only=False)
+    sd = {k[5:]: v.float() for k, v in st["model"].items() if k.startswith("head.")}
+    head = Level(10, D=st["args"]["D"], hist=2).head
+    head.load_state_dict(sd); head.to(device).eval().requires_grad_(False)
+
+    def f(pred, tgt, step=None):
+        return (head(pred["visual"][:, -1].flatten(1)) - head(tgt["visual"][:, -1].flatten(1))).pow(2).mean(1)
+    return f
+
+
 def build_s2(name, Z, S, EP, is_dev, seed=0):
     if name == "mpc":
         return None
@@ -120,7 +134,11 @@ def main():
     ap.add_argument("--memory", choices=["independent", "lifelong", "shared"], default="independent")
     ap.add_argument("--group", type=int, default=0, help="tasks run in parallel (0 = all; lifelong default 10)")
     ap.add_argument("--memory-from", default="", help="lifelong: result stem whose final memory to start from")
+    ap.add_argument("--reflex-level", default="lab", help="lab | trained level whose latent MPC-GD is scored in")
+    ap.add_argument("--maze", default="original", help="original | closed | shortcut | new (mazes.py); the map is always the original's")
     a = ap.parse_args()
+    from experiments.pointmaze_ts.mazes import set_maze
+    set_maze(a.maze)                                               # before World()
     G = a.group or (10 if a.memory == "lifelong" else a.n_evals)
     is_pg = a.s2.startswith("pg_")
     if a.memory_from and a.memory != "lifelong":
@@ -128,6 +146,8 @@ def main():
     mem_sfx = "" if not is_pg else {"shared": "", "independent": "_ind" if G >= a.n_evals else f"_ind{G}", "lifelong": f"_life{G}"}[a.memory]
     out = ROOT / "results" / "pointmaze_ts" / "s2"; out.mkdir(parents=True, exist_ok=True)
     lvl = "" if a.map_level == "lab" else f"_L{a.map_level}"
+    lvl += "" if a.reflex_level == "lab" else f"_R{a.reflex_level.split('_')[0]}"
+    lvl += "" if a.maze == "original" else f"_M{a.maze}"
     fn = out / f"{a.s2}{lvl}_s{a.seed}_n{a.n_evals}_b{a.budget}{mem_sfx}{a.tag}.json"
     if fn.exists():
         print("done already:", fn); return
@@ -157,7 +177,8 @@ def main():
     print(f"[s2] {a.s2} fitted in {t_fit:.1f}s {fit_info}", flush=True)
 
     planner = GDPlanner(horizon=5, action_noise=0.0, sample_type="zero", lr=0.1, opt_steps=a.opt_steps, eval_every=-1,
-                        wm=W.wm, action_dim=10, objective_fn=create_objective_fn(alpha=0, base=2, mode="last"),
+                        wm=W.wm, action_dim=10, objective_fn=create_objective_fn(alpha=0, base=2, mode="last")
+                        if a.reflex_level == "lab" else level_objective(a.reflex_level, W.device),
                         preprocessor=W.pre, evaluator=_EvalStub(), wandb_run=_Dummy(), log_filename=None)
     planner.device = W.device
 
@@ -256,7 +277,7 @@ def main():
         np.savez_compressed(out / "memory" / f"{fn.stem}.npz", n0=s2.n0, **{key: getattr(s2, key) for key in MEM})
     dist0 = np.linalg.norm(init[:, :2] - goal[:, :2], axis=1)
     res = dict(s2=a.s2, seed=a.seed, n_evals=n, budget=a.budget, opt_steps=a.opt_steps,
-               memory=a.memory if is_pg else None, group=G, memory_from=a.memory_from, lived_before_group=lived,
+               memory=a.memory if is_pg else None, reflex_level=a.reflex_level, maze=a.maze, group=G, memory_from=a.memory_from, lived_before_group=lived,
                success_rate=float(success.mean()), success=success.tolist(), t_success=t_succ.tolist(),
                start_goal_dist=dist0.round(3).tolist(), fit=fit_info, fit_s=round(t_fit, 1),
                wall_s=round(time.time() - t0, 1), meter=meter.write(), reasons=reasons,

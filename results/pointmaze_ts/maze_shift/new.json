@@ -1,0 +1,28 @@
+{
+ "maze": "new",
+ "where": {
+  "readout_err_p50_p90": [
+   1.512,
+   2.932
+  ],
+  "place_err_p50_p90": [
+   3.417,
+   4.575
+  ],
+  "place_wrong_over_0p75": 0.991
+ },
+ "predict": {
+  "starts": "anywhere",
+  "err_p50_p90": [
+   1.314,
+   3.16
+  ],
+  "real_move_p50": 1.46,
+  "change_matters": 1079,
+  "when_it_matters": {
+   "err_to_new_truth_p50": 1.629,
+   "err_to_old_truth_p50": 0.665,
+   "nearer_new_truth": 0.184
+  }
+ }
+}

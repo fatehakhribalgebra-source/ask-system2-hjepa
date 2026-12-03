@@ -1,0 +1,28 @@
+{
+ "maze": "closed",
+ "where": {
+  "readout_err_p50_p90": [
+   0.523,
+   0.856
+  ],
+  "place_err_p50_p90": [
+   0.581,
+   4.083
+  ],
+  "place_wrong_over_0p75": 0.416
+ },
+ "predict": {
+  "starts": "closed",
+  "err_p50_p90": [
+   2.486,
+   3.497
+  ],
+  "real_move_p50": 1.44,
+  "change_matters": 1104,
+  "when_it_matters": {
+   "err_to_new_truth_p50": 2.952,
+   "err_to_old_truth_p50": 0.655,
+   "nearer_new_truth": 0.072
+  }
+ }
+}
