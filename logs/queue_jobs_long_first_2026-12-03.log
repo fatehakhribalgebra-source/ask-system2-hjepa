@@ -29,3 +29,10 @@
 13:57:10  heartbeat: running tr_long_f05; 35 queued
 14:02:10  heartbeat: running tr_long_f05; 35 queued
 14:07:10  heartbeat: running tr_long_f05; 35 queued
+14:12:10  heartbeat: running tr_long_f05; 35 queued
+14:17:10  heartbeat: running tr_long_f05; 35 queued
+14:22:10  heartbeat: running tr_long_f05; 35 queued
+14:24:10  finished tr_long_f05 ok=True killed=False
+14:24:10  skip ev_mpc_Rfast_s42_n50_b60 (done)
+14:24:10  skip ev_pg_BAC_Rfast_s42_n50_b60_ind (done)
+14:24:11  started ev_pg_BAC_s43_n50_b60_ind pid 15368

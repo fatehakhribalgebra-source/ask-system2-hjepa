@@ -1,0 +1,39 @@
+# 3 Dec 2026, 14:40. Replaces jobs_long_first.txt: place graphs aim 3 places ahead (1 was too near, see docs/notes/2026-12-03.md).
+# Part 1 seed 43: does 3 ahead hold on the second dev seed?
+ev_pg_BAC_A3_s43_n50_b60_ind | results/pointmaze_ts/s2/pg_BAC_A3_s43_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 43 --n-evals 50 --budget 60 --lookahead 3
+ev_mpc_Rfast_s43_n50_b60 | results/pointmaze_ts/s2/mpc_Rfast_s43_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 43 --n-evals 50 --budget 60 --reflex-level fast_K1_D384_lam30
+ev_pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s43_n50_b60_ind | results/pointmaze_ts/s2/pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s43_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 43 --n-evals 50 --budget 60 --map-level fast_K1_D384_lam30 --reflex-level fast_K1_D384_lam30 --lookahead 3
+# Part 2 changed mazes, map and models of the original
+ev_mpc_Mclosed_s42_n50_b60 | results/pointmaze_ts/s2/mpc_Mclosed_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --maze closed
+ev_mpc_Rfast_Mclosed_s42_n50_b60 | results/pointmaze_ts/s2/mpc_Rfast_Mclosed_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --reflex-level fast_K1_D384_lam30 --maze closed
+ev_pg_BAC_Mclosed_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BAC_Mclosed_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60 --maze closed --lookahead 3
+ev_pg_BACD_Mclosed_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BACD_Mclosed_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 42 --n-evals 50 --budget 60 --maze closed --lookahead 3
+ev_mpc_Mnew_s42_n50_b60 | results/pointmaze_ts/s2/mpc_Mnew_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --maze new
+ev_mpc_Rfast_Mnew_s42_n50_b60 | results/pointmaze_ts/s2/mpc_Rfast_Mnew_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --reflex-level fast_K1_D384_lam30 --maze new
+ev_pg_BAC_Mnew_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BAC_Mnew_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60 --maze new --lookahead 3
+ev_pg_BACD_Mnew_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BACD_Mnew_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 42 --n-evals 50 --budget 60 --maze new --lookahead 3
+# Part 3 the ladder
+ev_pg_v1like_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_v1like_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_v1like --seed 42 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_B_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_B_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_B --seed 42 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_BA_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BA_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BA --seed 42 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_BACD_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BACD_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 42 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_BACDR_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BACDR_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDR --seed 42 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_BACDRF_A3_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BACDRF_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDRF --seed 42 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_v1like_A3_s43_n50_b60_ind | results/pointmaze_ts/s2/pg_v1like_A3_s43_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_v1like --seed 43 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_B_A3_s43_n50_b60_ind | results/pointmaze_ts/s2/pg_B_A3_s43_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_B --seed 43 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_BA_A3_s43_n50_b60_ind | results/pointmaze_ts/s2/pg_BA_A3_s43_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BA --seed 43 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_BACD_A3_s43_n50_b60_ind | results/pointmaze_ts/s2/pg_BACD_A3_s43_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 43 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_BACDR_A3_s43_n50_b60_ind | results/pointmaze_ts/s2/pg_BACDR_A3_s43_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDR --seed 43 --n-evals 50 --budget 60 --lookahead 3
+ev_pg_BACDRF_A3_s43_n50_b60_ind | results/pointmaze_ts/s2/pg_BACDRF_A3_s43_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACDRF --seed 43 --n-evals 50 --budget 60 --lookahead 3
+# Part 4 slow map (one place ahead: its places are 4 steps apart already)
+ev_pg_BA_L43_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BA_L43_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BA --seed 42 --n-evals 50 --budget 60 --map-level 43
+ev_pg_BA_L43_Rfast_s42_n50_b60_ind | results/pointmaze_ts/s2/pg_BA_L43_Rfast_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BA --seed 42 --n-evals 50 --budget 60 --map-level 43 --reflex-level fast_K1_D384_lam30
+# Part 5 independent vs lifelong, groups of 10; seed 43 lifelong continues the seed 42 life
+ev_pg_BAC_A3_s42_n50_b60_ind10 | results/pointmaze_ts/s2/pg_BAC_A3_s42_n50_b60_ind10.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60 --lookahead 3 --memory independent --group 10
+ev_pg_BAC_A3_s43_n50_b60_ind10 | results/pointmaze_ts/s2/pg_BAC_A3_s43_n50_b60_ind10.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 43 --n-evals 50 --budget 60 --lookahead 3 --memory independent --group 10
+ev_pg_BAC_A3_s42_n50_b60_life10 | results/pointmaze_ts/s2/pg_BAC_A3_s42_n50_b60_life10.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60 --lookahead 3 --memory lifelong --group 10
+ev_pg_BAC_A3_s43_n50_b60_life10 | results/pointmaze_ts/s2/pg_BAC_A3_s43_n50_b60_life10.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 43 --n-evals 50 --budget 60 --lookahead 3 --memory lifelong --group 10 --memory-from pg_BAC_A3_s42_n50_b60_life10
+ev_pg_BACD_A3_s42_n50_b60_ind10 | results/pointmaze_ts/s2/pg_BACD_A3_s42_n50_b60_ind10.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 42 --n-evals 50 --budget 60 --lookahead 3 --memory independent --group 10
+ev_pg_BACD_A3_s43_n50_b60_ind10 | results/pointmaze_ts/s2/pg_BACD_A3_s43_n50_b60_ind10.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 43 --n-evals 50 --budget 60 --lookahead 3 --memory independent --group 10
+ev_pg_BACD_A3_s42_n50_b60_life10 | results/pointmaze_ts/s2/pg_BACD_A3_s42_n50_b60_life10.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 42 --n-evals 50 --budget 60 --lookahead 3 --memory lifelong --group 10
+ev_pg_BACD_A3_s43_n50_b60_life10 | results/pointmaze_ts/s2/pg_BACD_A3_s43_n50_b60_life10.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BACD --seed 43 --n-evals 50 --budget 60 --lookahead 3 --memory lifelong --group 10 --memory-from pg_BACD_A3_s42_n50_b60_life10
