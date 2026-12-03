@@ -61,9 +61,15 @@ class Bodies:
         return np.stack(out)
 
 
-def make_tasks(M, split, kinds=("full", "first")):
-    ep, sp = M["ep"], M["split"]; T = []
-    for e in np.flatnonzero(sp == split):
+def make_tasks(M, split, kinds=("full", "first"), cap=60):
+    ep, sp = M["ep"], M["split"]; T = []; E = np.flatnonzero(sp == split)
+    if split.startswith("new"):                                     # combinations never trained on, same number of tasks from each
+        from experiments.kitchen.kitchen_world import combo_split
+        c, D, Te = combo_split(M); E = np.flatnonzero(c == split); d = done_tasks(M["obs"]); rng = np.random.default_rng(0); by = {}
+        for e in rng.permutation(E):
+            r = np.flatnonzero(ep == e); by.setdefault(tuple(k for k in TASKS if d[k][r].any()), []).append(e)
+        E = np.sort(np.concatenate([v[: cap // len(by)] for v in by.values()]))
+    for e in E:
         r = np.flatnonzero(ep == e); o = M["obs"][r]; d = done_tasks(o); new = {k: int(v.argmax()) for k, v in d.items() if v.any() and not v[0]}
         if not new:
             continue
@@ -80,6 +86,7 @@ def main():
     ap.add_argument("--agent", default="flat")
     ap.add_argument("--steer", default="far")
     ap.add_argument("--split", default="dev")
+    ap.add_argument("--holdout", action="store_true", help="slow: build the map without the held-out combinations")
     ap.add_argument("--budget", type=int, default=400, help="env steps (the demonstrations: median 256)")
     ap.add_argument("--ahead", type=int, default=25, help="oracle: env steps ahead")
     ap.add_argument("--kinds", nargs="+", default=["full", "first"])
@@ -88,6 +95,9 @@ def main():
     ap.add_argument("--map", default="", help="slow: settings of kitchen_map.SlowGraph, e.g. K=96,delta=5")
     ap.add_argument("--lookahead", type=int, default=1)
     a = ap.parse_args()
+    if a.split.startswith("new"):
+        a.kinds = ["full"]
+        assert "_ho" in a.steer, "new combinations need a steering trained with --holdout (tag *_ho)"
     name = a.agent + (f"{a.ahead}" if a.agent == "oracle" else "") + (f"_{a.map}" if a.map else "") + (f"_A{a.lookahead}" if a.agent == "slow" else "") + f"_{a.steer}" + (f"_x{a.n_exec}" if a.n_exec != CHUNK else "") + f"_{a.split}{a.tag}"; X = a.n_exec
     out = ROOT / "results" / "kitchen" / "goals" / "eval"; out.mkdir(parents=True, exist_ok=True); fn = out / f"{name}.json"
     if fn.exists():
@@ -100,6 +110,9 @@ def main():
     agents = None
     if a.agent == "slow":
         from experiments.kitchen.kitchen_map import build_map
+        if a.holdout:
+            from experiments.kitchen.kitchen_world import combo_split
+            M = dict(M, split=np.where(combo_split(M)[0] == "base", M["split"], "held"))
         mp = build_map(a.agent, a.map, Z, M, lookahead=a.lookahead)
         agents = [mp.new_agent() for _ in tasks]
     keys = []                                                       # okey: (row of the image 5 steps after the object was done, object)

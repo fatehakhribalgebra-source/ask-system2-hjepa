@@ -1,0 +1,78 @@
+{
+ "args": {
+  "tag": "far03",
+  "hmax": 0,
+  "steps": 20000,
+  "batch": 512,
+  "lr": 0.0003,
+  "drop": 0.2,
+  "noise": 0.3,
+  "width": 1024,
+  "seed": 0
+ },
+ "best_step": 18000,
+ "best_dev": 0.0422840379178524,
+ "mean_abs_action": 0.22615864872932434,
+ "history": [
+  {
+   "step": 2000,
+   "train": 0.0671,
+   "dev": 0.0467,
+   "dev_abs_err": 0.079
+  },
+  {
+   "step": 4000,
+   "train": 0.039,
+   "dev": 0.0448,
+   "dev_abs_err": 0.0759
+  },
+  {
+   "step": 6000,
+   "train": 0.0344,
+   "dev": 0.0442,
+   "dev_abs_err": 0.075
+  },
+  {
+   "step": 8000,
+   "train": 0.0314,
+   "dev": 0.0438,
+   "dev_abs_err": 0.0744
+  },
+  {
+   "step": 10000,
+   "train": 0.029,
+   "dev": 0.0433,
+   "dev_abs_err": 0.0736
+  },
+  {
+   "step": 12000,
+   "train": 0.0271,
+   "dev": 0.043,
+   "dev_abs_err": 0.0731
+  },
+  {
+   "step": 14000,
+   "train": 0.0256,
+   "dev": 0.0427,
+   "dev_abs_err": 0.0727
+  },
+  {
+   "step": 16000,
+   "train": 0.0245,
+   "dev": 0.0425,
+   "dev_abs_err": 0.0723
+  },
+  {
+   "step": 18000,
+   "train": 0.0239,
+   "dev": 0.0423,
+   "dev_abs_err": 0.072
+  },
+  {
+   "step": 20000,
+   "train": 0.0235,
+   "dev": 0.0423,
+   "dev_abs_err": 0.072
+  }
+ ]
+}

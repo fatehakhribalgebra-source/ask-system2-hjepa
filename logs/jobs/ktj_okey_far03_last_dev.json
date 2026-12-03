@@ -1,0 +1,13 @@
+{
+  "name": "ktj_okey_far03_last_dev",
+  "pid": 26676,
+  "watchdog_pid": 26440,
+  "command": "python experiments/kitchen/eval_goals.py --agent okey --steer far03_last",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:34:36",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktj_okey_far03_last_dev_2026-12-03_163435.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktj_okey_far03_last_dev_2026-12-03_163435.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktj_okey_far03_last_dev_2026-12-03_163435.cmd",
+  "stop": "taskkill /T /F /PID 26676"
+}

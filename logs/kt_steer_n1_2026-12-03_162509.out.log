@@ -1,3 +1,14 @@
 [Thu 03/12/2026 16:25:10.21] start: python experiments/kitchen/steer.py --tag n1 --hmax 50 --steps 20000 --noise 1.0 --drop 0.2 
 [safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
 {'step': 2000, 'train': 0.0773, 'dev': 0.0515, 'dev_abs_err': 0.0849} 16s
+{'step': 4000, 'train': 0.0472, 'dev': 0.0494, 'dev_abs_err': 0.0817} 30s
+{'step': 6000, 'train': 0.0431, 'dev': 0.0497, 'dev_abs_err': 0.082} 44s
+{'step': 8000, 'train': 0.0403, 'dev': 0.0479, 'dev_abs_err': 0.0796} 57s
+{'step': 10000, 'train': 0.038, 'dev': 0.0477, 'dev_abs_err': 0.0793} 70s
+{'step': 12000, 'train': 0.0361, 'dev': 0.0463, 'dev_abs_err': 0.0778} 83s
+{'step': 14000, 'train': 0.0345, 'dev': 0.0462, 'dev_abs_err': 0.0775} 96s
+{'step': 16000, 'train': 0.0334, 'dev': 0.0458, 'dev_abs_err': 0.0771} 109s
+{'step': 18000, 'train': 0.0326, 'dev': 0.0456, 'dev_abs_err': 0.0768} 122s
+{'step': 20000, 'train': 0.0323, 'dev': 0.0457, 'dev_abs_err': 0.0768} 135s
+RESULT steer n1: best dev loss 0.0456 at step 18000; mean |action| 0.226
+[Thu 03/12/2026 16:27:27.37] exit code 0 

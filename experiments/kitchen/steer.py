@@ -66,6 +66,7 @@ def main():
     ap.add_argument("--drop", type=float, default=0.1)
     ap.add_argument("--noise", type=float, default=0.0, help="noise on the latents (x their overall std) and on the joints (x 0.1 of their std) while training")
     ap.add_argument("--width", type=int, default=1024)
+    ap.add_argument("--holdout", action="store_true", help="leave out whole combinations of objects (kitchen_world.combo_split)")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     apply_limits(); torch.manual_seed(a.seed); dv = torch.device("cuda"); t0 = time.time()
@@ -74,6 +75,10 @@ def main():
     Q = torch.as_tensor(M["obs"][:, :9], device=dv); A = torch.as_tensor(M["act"], device=dv)
     last = torch.as_tensor(np.flatnonzero(np.r_[ep[1:] != ep[:-1], True])[ep], device=dv)    # row of the episode's final frame
     rows = {s: torch.as_tensor(np.flatnonzero((sp[ep] == s) & (t + CHUNK <= np.bincount(ep)[ep] - 1)), device=dv) for s in ("train", "dev")}
+    if a.holdout:
+        from experiments.kitchen.kitchen_world import combo_split
+        c, D, T = combo_split(M); base = torch.as_tensor(c[ep] == "base", device=dv); rows = {k: r[base[r]] for k, r in rows.items()}
+        print(f"held-out combinations: dev {D}  test {T}; {len(rows['train'])} training moments left", flush=True)
     net = dict(drop=a.drop, width=a.width); m = Steer(**net).to(dv)
     r = rows["train"]; m.zs.copy_(Z[r].std().view(1)); m.qm.copy_(Q[r].mean(0)); m.qs.copy_(Q[r].std(0) + 1e-3)
     opt = torch.optim.AdamW(m.parameters(), a.lr, weight_decay=1e-2)

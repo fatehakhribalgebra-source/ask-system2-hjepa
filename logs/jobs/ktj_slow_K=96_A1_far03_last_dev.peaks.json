@@ -1,0 +1,13 @@
+{
+  "name": "ktj_slow_K=96_A1_far03_last_dev",
+  "pid": 9948,
+  "started": "2026-12-03T16:35:38",
+  "ram_pct": 0.0,
+  "ram_used_gb": 0.0,
+  "tree_rss_gb": 0.0,
+  "gpu_mem_mb": 0.0,
+  "gpu_pct": 0.0,
+  "gpu_temp_c": 0.0,
+  "killed": null,
+  "ended": "2026-12-03T16:35:38"
+}

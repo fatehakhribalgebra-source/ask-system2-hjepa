@@ -675,3 +675,76 @@
 2026-12-03 16:26:20  [ev_pg_B_A3_s42_n50_b60_ind pid=23796] RAM 41.8% (13.0/31.1 GB) tree 2.21 GB | GPU 3,847/16,303 MB (23.6%) 62C util 95%
 2026-12-03 16:27:11  [kt_steer_n1 pid=28920] RAM 40.1% (12.5/31.1 GB) tree 1.42 GB | GPU 3,830/16,303 MB (23.5%) 62C util 95%
 2026-12-03 16:27:20  [ev_pg_B_A3_s42_n50_b60_ind pid=23796] RAM 40.1% (12.5/31.1 GB) tree 2.21 GB | GPU 3,813/16,303 MB (23.4%) 62C util 95%
+2026-12-03 16:27:31  [kt_oracle25_n1_last_dev pid=24372] watchdog started (own pid 26684; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:27:31  [kt_oracle25_n1_last_dev pid=24372] RAM 37.2% (11.6/31.1 GB) tree 0.27 GB | GPU 2,242/16,303 MB (13.8%) 61C util 84%
+2026-12-03 16:27:31  [kt_steer_n1 pid=28920] target exited
+2026-12-03 16:27:31  [kt_steer_n1 pid=28920] watchdog done. peaks: RAM 49.1% tree 1.42 GB GPU 5348 MB (32.8%) 62C
+2026-12-03 16:28:21  [ev_pg_B_A3_s42_n50_b60_ind pid=23796] RAM 40.3% (12.6/31.1 GB) tree 2.21 GB | GPU 3,653/16,303 MB (22.4%) 62C util 87%
+2026-12-03 16:28:32  [kt_oracle25_n1_last_dev pid=24372] target exited
+2026-12-03 16:28:32  [kt_oracle25_n1_last_dev pid=24372] watchdog done. peaks: RAM 40.9% tree 1.71 GB GPU 3653 MB (22.4%) 61C
+2026-12-03 16:28:32  [kt_oracle25_n1_last_x2_dev pid=11572] watchdog started (own pid 24868; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:28:33  [kt_oracle25_n1_last_x2_dev pid=11572] RAM 36.4% (11.3/31.1 GB) tree 0.21 GB | GPU 2,229/16,303 MB (13.7%) 59C util 79%
+2026-12-03 16:29:21  [ev_pg_B_A3_s42_n50_b60_ind pid=23796] RAM 40.7% (12.7/31.1 GB) tree 2.21 GB | GPU 3,663/16,303 MB (22.5%) 63C util 88%
+2026-12-03 16:29:33  [kt_oracle25_n1_last_x2_dev pid=11572] RAM 40.5% (12.6/31.1 GB) tree 1.55 GB | GPU 3,663/16,303 MB (22.5%) 61C util 96%
+2026-12-03 16:30:13  [kt_oracle25_n1_last_x2_dev pid=11572] target exited
+2026-12-03 16:30:13  [kt_oracle25_n1_last_x2_dev pid=11572] watchdog done. peaks: RAM 40.9% tree 1.72 GB GPU 3665 MB (22.5%) 63C
+2026-12-03 16:30:22  [ev_pg_B_A3_s42_n50_b60_ind pid=23796] RAM 35.9% (11.2/31.1 GB) tree 2.21 GB | GPU 2,230/16,303 MB (13.7%) 64C util 91%
+2026-12-03 16:30:33  [kt_steer_far03 pid=24492] watchdog started (own pid 26312; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:30:33  [kt_steer_far03 pid=24492] RAM 36.6% (11.4/31.1 GB) tree 0.28 GB | GPU 2,235/16,303 MB (13.7%) 64C util 91%
+2026-12-03 16:31:23  [ev_pg_B_A3_s42_n50_b60_ind pid=23796] RAM 40.1% (12.5/31.1 GB) tree 2.21 GB | GPU 3,781/16,303 MB (23.2%) 62C util 95%
+2026-12-03 16:31:34  [kt_steer_far03 pid=24492] RAM 40.0% (12.4/31.1 GB) tree 1.42 GB | GPU 3,784/16,303 MB (23.2%) 63C util 98%
+2026-12-03 16:32:03  [ev_pg_B_A3_s42_n50_b60_ind pid=23796] target exited
+2026-12-03 16:32:03  [ev_pg_B_A3_s42_n50_b60_ind pid=23796] watchdog done. peaks: RAM 51.2% tree 2.21 GB GPU 6371 MB (39.1%) 64C
+2026-12-03 16:32:19  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] watchdog started (own pid 14496; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:32:19  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] RAM 33.8% (10.5/31.1 GB) tree 0.27 GB | GPU 2,525/16,303 MB (15.5%) 60C util 88%
+2026-12-03 16:32:24  [kt_steer_far03 pid=24492] target exited
+2026-12-03 16:32:24  [kt_steer_far03 pid=24492] watchdog done. peaks: RAM 40.2% tree 1.42 GB GPU 3789 MB (23.2%) 64C
+2026-12-03 16:32:34  [ktj_flat_far03_last_dev pid=4384] watchdog started (own pid 25012; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:32:34  [ktj_flat_far03_last_dev pid=4384] RAM 36.5% (11.3/31.1 GB) tree 0.29 GB | GPU 2,249/16,303 MB (13.8%) 61C util 83%
+2026-12-03 16:33:20  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] RAM 40.5% (12.6/31.1 GB) tree 2.22 GB | GPU 3,676/16,303 MB (22.5%) 59C util 87%
+2026-12-03 16:33:35  [ktj_flat_far03_last_dev pid=4384] target exited
+2026-12-03 16:33:35  [ktj_flat_far03_last_dev pid=4384] watchdog done. peaks: RAM 40.7% tree 1.69 GB GPU 3683 MB (22.6%) 63C
+2026-12-03 16:33:35  [ktj_oracle25_n03_last_dev pid=26320] watchdog started (own pid 6684; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:33:35  [ktj_oracle25_n03_last_dev pid=26320] RAM 36.6% (11.4/31.1 GB) tree 0.27 GB | GPU 2,247/16,303 MB (13.8%) 63C util 92%
+2026-12-03 16:34:20  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] RAM 40.4% (12.6/31.1 GB) tree 2.22 GB | GPU 3,587/16,303 MB (22.0%) 61C util 86%
+2026-12-03 16:34:26  [ktj_oracle25_n03_last_dev pid=26320] target exited
+2026-12-03 16:34:26  [ktj_oracle25_n03_last_dev pid=26320] watchdog done. peaks: RAM 41% tree 1.71 GB GPU 3675 MB (22.5%) 63C
+2026-12-03 16:34:36  [ktj_okey_far03_last_dev pid=26676] watchdog started (own pid 26440; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:34:37  [ktj_okey_far03_last_dev pid=26676] RAM 36.7% (11.4/31.1 GB) tree 0.26 GB | GPU 2,166/16,303 MB (13.3%) 63C util 85%
+2026-12-03 16:35:21  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] RAM 40.4% (12.6/31.1 GB) tree 2.22 GB | GPU 3,614/16,303 MB (22.2%) 63C util 92%
+2026-12-03 16:35:37  [ktj_okey_far03_last_dev pid=26676] target exited
+2026-12-03 16:35:37  [ktj_okey_far03_last_dev pid=26676] watchdog done. peaks: RAM 41% tree 1.7 GB GPU 3606 MB (22.1%) 63C
+2026-12-03 16:35:38  [ktj_slow_K=96_A1_far03_last_dev pid=9948] watchdog started (own pid 17208; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:35:38  [ktj_slow_K=96_A1_far03_last_dev pid=9948] target exited
+2026-12-03 16:35:38  [ktj_slow_K=96_A1_far03_last_dev pid=9948] watchdog done. peaks: RAM 0% tree 0 GB GPU 0 MB (0%) 0C
+2026-12-03 16:35:59  [ktj_slow_K=96_A2_far03_last_dev pid=18020] watchdog started (own pid 3904; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:35:59  [ktj_slow_K=96_A2_far03_last_dev pid=18020] target exited
+2026-12-03 16:35:59  [ktj_slow_K=96_A2_far03_last_dev pid=18020] watchdog done. peaks: RAM 0% tree 0 GB GPU 0 MB (0%) 0C
+2026-12-03 16:36:20  [ktj_flat_n03_last_dev pid=20328] watchdog started (own pid 15128; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:36:20  [ktj_flat_n03_last_dev pid=20328] RAM 36.7% (11.4/31.1 GB) tree 0.27 GB | GPU 2,143/16,303 MB (13.1%) 62C util 81%
+2026-12-03 16:36:21  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] RAM 37.7% (11.7/31.1 GB) tree 2.22 GB | GPU 2,364/16,303 MB (14.5%) 62C util 83%
+2026-12-03 16:37:21  [ktj_flat_n03_last_dev pid=20328] RAM 40.4% (12.6/31.1 GB) tree 1.51 GB | GPU 3,565/16,303 MB (21.9%) 62C util 83%
+2026-12-03 16:37:22  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] RAM 40.4% (12.6/31.1 GB) tree 2.22 GB | GPU 3,565/16,303 MB (21.9%) 62C util 93%
+2026-12-03 16:37:31  [ktj_flat_n03_last_dev pid=20328] target exited
+2026-12-03 16:37:31  [ktj_flat_n03_last_dev pid=20328] watchdog done. peaks: RAM 41% tree 1.71 GB GPU 3567 MB (21.9%) 63C
+2026-12-03 16:37:41  [ktj_flat_far_dev pid=26424] watchdog started (own pid 19380; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:37:41  [ktj_flat_far_dev pid=26424] RAM 36.7% (11.4/31.1 GB) tree 0.27 GB | GPU 2,145/16,303 MB (13.2%) 64C util 94%
+2026-12-03 16:38:22  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] RAM 40.2% (12.5/31.1 GB) tree 2.22 GB | GPU 3,570/16,303 MB (21.9%) 62C util 81%
+2026-12-03 16:38:42  [ktj_flat_far_dev pid=26424] RAM 40.2% (12.5/31.1 GB) tree 1.48 GB | GPU 3,570/16,303 MB (21.9%) 61C util 82%
+2026-12-03 16:38:52  [ktj_flat_far_dev pid=26424] target exited
+2026-12-03 16:38:52  [ktj_flat_far_dev pid=26424] watchdog done. peaks: RAM 41% tree 1.68 GB GPU 3570 MB (21.9%) 64C
+2026-12-03 16:39:23  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] RAM 35.6% (11.1/31.1 GB) tree 2.22 GB | GPU 2,141/16,303 MB (13.1%) 63C util 67%
+2026-12-03 16:39:41  [kt_steer_far03_ho pid=27764] watchdog started (own pid 28876; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:39:41  [kt_steer_far03_ho pid=27764] RAM 36.6% (11.4/31.1 GB) tree 0.28 GB | GPU 2,157/16,303 MB (13.2%) 63C util 84%
+2026-12-03 16:40:00  [ev_pg_BACD_A3_s42_n50_b60_ind pid=1556] watchdog started (own pid 16556; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:40:00  [ev_pg_BACD_A3_s42_n50_b60_ind pid=1556] RAM 34.7% (10.8/31.1 GB) tree 0.28 GB | GPU 2,442/16,303 MB (15.0%) 61C util 88%
+2026-12-03 16:40:03  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] target exited
+2026-12-03 16:40:03  [ev_pg_BA_A3_s42_n50_b60_ind pid=12680] watchdog done. peaks: RAM 41% tree 2.33 GB GPU 3683 MB (22.6%) 64C
+2026-12-03 16:40:41  [kt_steer_far03_ho pid=27764] RAM 40.4% (12.6/31.1 GB) tree 1.49 GB | GPU 3,776/16,303 MB (23.2%) 62C util 96%
+2026-12-03 16:41:01  [ev_pg_BACD_A3_s42_n50_b60_ind pid=1556] RAM 43.6% (13.6/31.1 GB) tree 2.23 GB | GPU 5,462/16,303 MB (33.5%) 61C util 95%
+2026-12-03 16:41:42  [kt_steer_far03_ho pid=27764] RAM 49.1% (15.3/31.1 GB) tree 1.49 GB | GPU 5,802/16,303 MB (35.6%) 62C util 97%
+2026-12-03 16:42:02  [ev_pg_BACD_A3_s42_n50_b60_ind pid=1556] RAM 41.7% (13.0/31.1 GB) tree 2.23 GB | GPU 4,196/16,303 MB (25.7%) 60C util 81%
+2026-12-03 16:42:02  [kt_steer_n03_ho pid=28284] watchdog started (own pid 26184; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 16:42:02  [kt_steer_far03_ho pid=27764] target exited
+2026-12-03 16:42:02  [kt_steer_far03_ho pid=27764] watchdog done. peaks: RAM 49.1% tree 1.49 GB GPU 5819 MB (35.7%) 63C
+2026-12-03 16:42:02  [kt_steer_n03_ho pid=28284] RAM 42.6% (13.2/31.1 GB) tree 0.26 GB | GPU 4,199/16,303 MB (25.8%) 63C util 81%

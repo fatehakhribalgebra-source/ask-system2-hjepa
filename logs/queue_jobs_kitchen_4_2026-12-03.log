@@ -1,0 +1,19 @@
+16:30:31  queue start: 8 jobs, parallel 1
+16:30:32  started kt_steer_far03 pid 24492
+16:32:33  finished kt_steer_far03 ok=True killed=False
+16:32:34  started ktj_flat_far03_last_dev pid 4384
+16:33:34  finished ktj_flat_far03_last_dev ok=True killed=False
+16:33:35  started ktj_oracle25_n03_last_dev pid 26320
+16:34:35  finished ktj_oracle25_n03_last_dev ok=True killed=False
+16:34:36  started ktj_okey_far03_last_dev pid 26676
+16:35:16  heartbeat: running ktj_okey_far03_last_dev; 4 queued
+16:35:36  finished ktj_okey_far03_last_dev ok=True killed=False
+16:35:37  started ktj_slow_K=96_A1_far03_last_dev pid 9948
+16:35:57  finished ktj_slow_K=96_A1_far03_last_dev ok=False killed=False
+16:35:58  started ktj_slow_K=96_A2_far03_last_dev pid 18020
+16:36:18  finished ktj_slow_K=96_A2_far03_last_dev ok=False killed=False
+16:36:20  started ktj_flat_n03_last_dev pid 20328
+16:37:40  finished ktj_flat_n03_last_dev ok=True killed=False
+16:37:41  started ktj_flat_far_dev pid 26424
+16:39:01  finished ktj_flat_far_dev ok=True killed=False
+16:39:21  queue finished

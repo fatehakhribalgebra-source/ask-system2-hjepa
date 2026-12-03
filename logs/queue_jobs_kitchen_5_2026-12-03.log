@@ -1,0 +1,4 @@
+16:39:39  queue start: 7 jobs, parallel 1
+16:39:40  started kt_steer_far03_ho pid 27764
+16:42:00  finished kt_steer_far03_ho ok=True killed=False
+16:42:02  started kt_steer_n03_ho pid 28284

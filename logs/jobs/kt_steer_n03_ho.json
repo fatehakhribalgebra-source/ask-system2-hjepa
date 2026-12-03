@@ -1,0 +1,13 @@
+{
+  "name": "kt_steer_n03_ho",
+  "pid": 28284,
+  "watchdog_pid": 26184,
+  "command": "python experiments/kitchen/steer.py --tag n03_ho --hmax 50 --steps 20000 --noise 0.3 --drop 0.2 --holdout",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:42:02",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kt_steer_n03_ho_2026-12-03_164200.out.log",
+  "stderr": "C:\\hjepa\\logs\\kt_steer_n03_ho_2026-12-03_164200.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kt_steer_n03_ho_2026-12-03_164200.cmd",
+  "stop": "taskkill /T /F /PID 28284"
+}

@@ -1,0 +1,13 @@
+[Thu 03/12/2026 16:28:32.58] start: python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer n1_last --exec 2 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+step 50/400: all done in 0.12 of the tasks  24s
+step 100/400: all done in 0.49 of the tasks  37s
+step 150/400: all done in 0.49 of the tasks  49s
+step 200/400: all done in 0.52 of the tasks  59s
+step 250/400: all done in 0.62 of the tasks  70s
+step 300/400: all done in 0.67 of the tasks  77s
+step 350/400: all done in 0.67 of the tasks  85s
+step 400/400: all done in 0.67 of the tasks  92s
+RESULT oracle25_n1_last_x2_dev full: {'n': 60, 'success': 0.333, 'share': 0.718, 'share_se': 0.031, 'done_per_task': 2.82, 'needed': 3.93, 'together': 0.25, 'wrong_objects': 0.18, 'median_steps': 242.0}
+RESULT oracle25_n1_last_x2_dev first: {'n': 60, 'success': 1.0, 'share': 1.0, 'share_se': 0.0, 'done_per_task': 1.0, 'needed': 1.0, 'together': 1.0, 'wrong_objects': 0.0, 'median_steps': 56.0}
+[Thu 03/12/2026 16:30:06.97] exit code 0 

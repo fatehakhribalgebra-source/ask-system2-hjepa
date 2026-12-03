@@ -1,0 +1,14 @@
+[Thu 03/12/2026 16:30:32.96] start: python experiments/kitchen/steer.py --tag far03 --hmax 0 --steps 20000 --noise 0.3 --drop 0.2 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+{'step': 2000, 'train': 0.0671, 'dev': 0.0467, 'dev_abs_err': 0.079} 14s
+{'step': 4000, 'train': 0.039, 'dev': 0.0448, 'dev_abs_err': 0.0759} 27s
+{'step': 6000, 'train': 0.0344, 'dev': 0.0442, 'dev_abs_err': 0.075} 40s
+{'step': 8000, 'train': 0.0314, 'dev': 0.0438, 'dev_abs_err': 0.0744} 53s
+{'step': 10000, 'train': 0.029, 'dev': 0.0433, 'dev_abs_err': 0.0736} 66s
+{'step': 12000, 'train': 0.0271, 'dev': 0.043, 'dev_abs_err': 0.0731} 78s
+{'step': 14000, 'train': 0.0256, 'dev': 0.0427, 'dev_abs_err': 0.0727} 87s
+{'step': 16000, 'train': 0.0245, 'dev': 0.0425, 'dev_abs_err': 0.0723} 93s
+{'step': 18000, 'train': 0.0239, 'dev': 0.0423, 'dev_abs_err': 0.072} 99s
+{'step': 20000, 'train': 0.0235, 'dev': 0.0423, 'dev_abs_err': 0.072} 105s
+RESULT steer far03: best dev loss 0.0423 at step 18000; mean |action| 0.226
+[Thu 03/12/2026 16:32:20.32] exit code 0 

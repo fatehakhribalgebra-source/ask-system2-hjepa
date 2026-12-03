@@ -1,0 +1,13 @@
+{
+  "name": "ktj_flat_n03_last_dev",
+  "pid": 20328,
+  "watchdog_pid": 15128,
+  "command": "python experiments/kitchen/eval_goals.py --agent flat --steer n03_last",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:36:20",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktj_flat_n03_last_dev_2026-12-03_163619.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktj_flat_n03_last_dev_2026-12-03_163619.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktj_flat_n03_last_dev_2026-12-03_163619.cmd",
+  "stop": "taskkill /T /F /PID 20328"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ktj_flat_n03_last_dev",
+  "pid": 20328,
+  "started": "2026-12-03T16:36:20",
+  "ram_pct": 41.0,
+  "ram_used_gb": 12.77,
+  "tree_rss_gb": 1.71,
+  "gpu_mem_mb": 3567.0,
+  "gpu_pct": 21.9,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T16:37:31"
+}
