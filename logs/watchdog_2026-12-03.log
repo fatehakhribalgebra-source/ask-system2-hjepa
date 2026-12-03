@@ -1087,3 +1087,9 @@
 2026-12-03 18:22:57  [ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid=26364] RAM 43.1% (13.4/31.1 GB) tree 2.19 GB | GPU 4,072/16,303 MB (25.0%) 65C util 98%
 2026-12-03 18:23:57  [ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid=26364] RAM 44.4% (13.8/31.1 GB) tree 2.19 GB | GPU 4,089/16,303 MB (25.1%) 65C util 100%
 2026-12-03 18:24:58  [ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid=26364] RAM 36.3% (11.3/31.1 GB) tree 2.19 GB | GPU 2,133/16,303 MB (13.1%) 66C util 84%
+2026-12-03 18:25:58  [ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid=26364] RAM 36.2% (11.3/31.1 GB) tree 2.19 GB | GPU 2,133/16,303 MB (13.1%) 66C util 97%
+2026-12-03 18:26:59  [ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid=26364] RAM 36.2% (11.3/31.1 GB) tree 2.19 GB | GPU 2,139/16,303 MB (13.1%) 67C util 97%
+2026-12-03 18:27:29  [ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid=26364] target exited
+2026-12-03 18:27:29  [ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid=26364] watchdog done. peaks: RAM 44.7% tree 2.36 GB GPU 4111 MB (25.2%) 67C
+2026-12-03 18:27:35  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] watchdog started (own pid 6780; warn RAM 85%, kill RAM 92%, kill GPU 95% x3, every 10s, affinity 0xFF)
+2026-12-03 18:27:36  [ev_pg_BAC_A3_s42_n50_b60_ind10 pid=29324] RAM 30.0% (9.3/31.1 GB) tree 0.27 GB | GPU 885/16,303 MB (5.4%) 47C util 0%

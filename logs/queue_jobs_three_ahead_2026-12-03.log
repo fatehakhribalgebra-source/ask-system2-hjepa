@@ -97,3 +97,6 @@
 18:17:53  finished ev_pg_BA_Lslow_K4_D384_lam30_s42_n50_b60_ind ok=True killed=False
 18:17:54  started ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind pid 26364
 18:22:14  heartbeat: running ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind; 8 queued
+18:27:14  heartbeat: running ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind; 8 queued
+18:27:34  finished ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind ok=True killed=False
+18:27:35  started ev_pg_BAC_A3_s42_n50_b60_ind10 pid 29324
