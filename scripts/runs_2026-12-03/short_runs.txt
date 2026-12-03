@@ -1,0 +1,3 @@
+python experiments/pointmaze_ts/train_many.py --max-minutes 10 --eval-every 1000000 --tag short_lab --reg 0 --enc-lr 1e-6
+python experiments/pointmaze_ts/train_many.py --max-minutes 10 --eval-every 1000000 --tag short_f02 --floor 0.2 --floor-within 0.1
+python experiments/pointmaze_ts/train_many.py --max-minutes 10 --eval-every 1000000 --tag short_f05 --floor 0.5 --floor-within 0.25
