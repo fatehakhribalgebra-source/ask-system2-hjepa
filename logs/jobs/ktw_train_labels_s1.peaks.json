@@ -1,0 +1,13 @@
+{
+  "name": "ktw_train_labels_s1",
+  "pid": 26600,
+  "started": "2026-12-03T17:48:43",
+  "ram_pct": 41.9,
+  "ram_used_gb": 13.03,
+  "tree_rss_gb": 1.88,
+  "gpu_mem_mb": 2911.0,
+  "gpu_pct": 17.9,
+  "gpu_temp_c": 61.0,
+  "killed": null,
+  "ended": "2026-12-03T17:50:24"
+}

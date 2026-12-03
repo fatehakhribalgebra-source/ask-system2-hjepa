@@ -1,0 +1,13 @@
+{
+  "name": "ktw_chg_skill_dict_ho_s1_far03_ho_s1_last_newdev",
+  "pid": 14752,
+  "started": "2026-12-03T17:55:27",
+  "ram_pct": 40.5,
+  "ram_used_gb": 12.59,
+  "tree_rss_gb": 1.69,
+  "gpu_mem_mb": 3206.0,
+  "gpu_pct": 19.7,
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-03T17:56:38"
+}

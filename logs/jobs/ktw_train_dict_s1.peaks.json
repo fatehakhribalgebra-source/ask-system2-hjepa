@@ -1,0 +1,13 @@
+{
+  "name": "ktw_train_dict_s1",
+  "pid": 12840,
+  "started": "2026-12-03T17:51:46",
+  "ram_pct": 41.7,
+  "ram_used_gb": 12.99,
+  "tree_rss_gb": 2.02,
+  "gpu_mem_mb": 5455.0,
+  "gpu_pct": 33.5,
+  "gpu_temp_c": 62.0,
+  "killed": null,
+  "ended": "2026-12-03T17:55:18"
+}

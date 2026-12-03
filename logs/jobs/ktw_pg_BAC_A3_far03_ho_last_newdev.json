@@ -1,0 +1,13 @@
+{
+  "name": "ktw_pg_BAC_A3_far03_ho_last_newdev",
+  "pid": 25464,
+  "watchdog_pid": 1136,
+  "command": "python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 3 --steer far03_ho_last --split newdev --holdout",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T17:43:59",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktw_pg_BAC_A3_far03_ho_last_newdev_2026-12-03_174358.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktw_pg_BAC_A3_far03_ho_last_newdev_2026-12-03_174358.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktw_pg_BAC_A3_far03_ho_last_newdev_2026-12-03_174358.cmd",
+  "stop": "taskkill /T /F /PID 25464"
+}

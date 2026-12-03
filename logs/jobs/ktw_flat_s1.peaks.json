@@ -1,0 +1,13 @@
+{
+  "name": "ktw_flat_s1",
+  "pid": 7144,
+  "started": "2026-12-03T17:47:42",
+  "ram_pct": 40.8,
+  "ram_used_gb": 12.71,
+  "tree_rss_gb": 1.69,
+  "gpu_mem_mb": 3204.0,
+  "gpu_pct": 19.7,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T17:48:43"
+}

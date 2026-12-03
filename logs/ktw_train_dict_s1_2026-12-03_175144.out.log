@@ -1,0 +1,14 @@
+[Thu 03/12/2026 17:51:45.96] start: python experiments/kitchen/change_plan.py --source dict --holdout --seed 1 --tag _s1 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+recognise step 1600 loss 0.0598  5s
+recognise step 3200 loss 0.0019  10s
+recognise step 4800 loss 0.0012  15s
+recognise step 6400 loss 0.0009  20s
+recognise step 8000 loss 0.0008  25s
+skill step 4000 loss 0.0453  18s
+skill step 8000 loss 0.0251  35s
+skill step 12000 loss 0.0201  52s
+skill step 16000 loss 0.0171  70s
+skill step 20000 loss 0.0157  87s
+RESULT change_dict_ho_s1 
+[Thu 03/12/2026 17:55:15.39] exit code 0 

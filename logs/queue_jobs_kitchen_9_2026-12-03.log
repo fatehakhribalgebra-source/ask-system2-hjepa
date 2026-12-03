@@ -4,3 +4,22 @@
 17:41:17  started ktw_pg_BAC_A3_far03_last_dev pid 22596
 17:42:37  finished ktw_pg_BAC_A3_far03_last_dev ok=True killed=False
 17:42:38  started ktw_pg_BAC_A1_far03_ho_last_newdev pid 26272
+17:43:58  finished ktw_pg_BAC_A1_far03_ho_last_newdev ok=True killed=False
+17:43:59  started ktw_pg_BAC_A3_far03_ho_last_newdev pid 25464
+17:44:19  heartbeat: running ktw_pg_BAC_A3_far03_ho_last_newdev; 6 queued
+17:45:19  finished ktw_pg_BAC_A3_far03_ho_last_newdev ok=True killed=False
+17:45:21  started kt_steer_far03_ho_s1 pid 28044
+17:47:41  finished kt_steer_far03_ho_s1 ok=True killed=False
+17:47:42  started ktw_flat_s1 pid 7144
+17:48:42  finished ktw_flat_s1 ok=True killed=False
+17:48:43  started ktw_train_labels_s1 pid 26600
+17:49:23  heartbeat: running ktw_train_labels_s1; 3 queued
+17:50:43  finished ktw_train_labels_s1 ok=True killed=False
+17:50:44  started ktw_chg_skill_labels_ho_s1_far03_ho_s1_last_newdev pid 23164
+17:51:44  finished ktw_chg_skill_labels_ho_s1_far03_ho_s1_last_newdev ok=True killed=False
+17:51:45  started ktw_train_dict_s1 pid 12840
+17:54:26  heartbeat: running ktw_train_dict_s1; 1 queued
+17:55:26  finished ktw_train_dict_s1 ok=True killed=False
+17:55:27  started ktw_chg_skill_dict_ho_s1_far03_ho_s1_last_newdev pid 14752
+17:56:47  finished ktw_chg_skill_dict_ho_s1_far03_ho_s1_last_newdev ok=True killed=False
+17:57:07  queue finished

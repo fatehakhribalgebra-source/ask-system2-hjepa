@@ -1,0 +1,15 @@
+[Thu 03/12/2026 17:45:21.18] start: python experiments/kitchen/steer.py --tag far03_ho_s1 --hmax 0 --steps 20000 --noise 0.3 --drop 0.2 --holdout --seed 1 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+held-out combinations: dev [('microwave', 'kettle', 'light switch', 'hinge cabinet'), ('kettle', 'bottom burner', 'light switch', 'slide cabinet'), ('microwave', 'bottom burner', 'top burner', 'light switch'), ('bottom burner', 'top burner', 'slide cabinet', 'hinge cabinet')]  test [('kettle', 'bottom burner', 'light switch', 'hinge cabinet'), ('microwave', 'bottom burner', 'top burner', 'hinge cabinet'), ('microwave', 'bottom burner', 'slide cabinet', 'hinge cabinet'), ('kettle', 'bottom burner', 'top burner', 'slide cabinet')]; 81923 training moments left
+{'step': 2000, 'train': 0.0647, 'dev': 0.046, 'dev_abs_err': 0.0779} 14s
+{'step': 4000, 'train': 0.0359, 'dev': 0.0438, 'dev_abs_err': 0.0749} 27s
+{'step': 6000, 'train': 0.031, 'dev': 0.0441, 'dev_abs_err': 0.0749} 40s
+{'step': 8000, 'train': 0.0279, 'dev': 0.044, 'dev_abs_err': 0.0748} 52s
+{'step': 10000, 'train': 0.0256, 'dev': 0.0436, 'dev_abs_err': 0.0738} 65s
+{'step': 12000, 'train': 0.0237, 'dev': 0.0431, 'dev_abs_err': 0.0732} 77s
+{'step': 14000, 'train': 0.0222, 'dev': 0.0425, 'dev_abs_err': 0.0723} 90s
+{'step': 16000, 'train': 0.0211, 'dev': 0.0424, 'dev_abs_err': 0.072} 103s
+{'step': 18000, 'train': 0.0205, 'dev': 0.0422, 'dev_abs_err': 0.0717} 115s
+{'step': 20000, 'train': 0.0202, 'dev': 0.0422, 'dev_abs_err': 0.0717} 128s
+RESULT steer far03_ho_s1: best dev loss 0.0422 at step 20000; mean |action| 0.228
+[Thu 03/12/2026 17:47:30.93] exit code 0 

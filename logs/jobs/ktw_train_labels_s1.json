@@ -1,0 +1,13 @@
+{
+  "name": "ktw_train_labels_s1",
+  "pid": 26600,
+  "watchdog_pid": 17124,
+  "command": "python experiments/kitchen/change_plan.py --source labels --holdout --seed 1 --tag _s1",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T17:48:43",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktw_train_labels_s1_2026-12-03_174842.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktw_train_labels_s1_2026-12-03_174842.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktw_train_labels_s1_2026-12-03_174842.cmd",
+  "stop": "taskkill /T /F /PID 26600"
+}
