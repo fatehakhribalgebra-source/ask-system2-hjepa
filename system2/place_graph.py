@@ -366,7 +366,7 @@ class PlaceGraph:
     # ========================================================================= acting (one instance per episode)
     def reset(self):
         self.plan, self.ptr, self.since = None, 0, 0
-        self.cur, self.cur_dwell, self.src, self.target = None, 0, None, None
+        self.cur, self.cur_dwell, self.src, self.target, self.hop = None, 0, None, None, None
         self.stats = dict(replans=0, kept=0, no_path=0, rho_succ=0, rho_fail=0)
 
     def _record_edge(self, i, j, ok):
@@ -392,14 +392,15 @@ class PlaceGraph:
                     # one outcome per attempt, as designed: landing on the plan window is a success (the ball often
                     # skips the next place within one model step), outside it a failure. Until 3 Dec anything but the
                     # exact target counted as a failure, and most were counted twice (1 success : 94 failures).
-                    window = self.plan[self.ptr:self.ptr + 3] if self.plan is not None else [self.target]
-                    self._record_edge(self.cur, self.target, s in window)
+                    # With lookahead > 1 the outcome belongs to the route's next link (hop): cur -> target is often no link.
+                    window = self.plan[self.ptr:self.ptr + 2 + self.lookahead] if self.plan is not None else [self.target]
+                    self._record_edge(self.cur, self.hop, s in window)
             self.cur, self.cur_dwell = s, 1
         if s in goals:
             return None, dict(reason="at_goal", s=s)
         overdue = self.cur_dwell > self.tau_d[s] + 2 * self.sig_d[s] + 1
         if overdue and self.target is not None and self.src == s:
-            self._record_edge(s, self.target, False)
+            self._record_edge(s, self.hop, False)
             self.plan = None
         # ---- keep or replan (F)
         keep = False
@@ -432,7 +433,7 @@ class PlaceGraph:
             self.plan = None
             return None, dict(reason="plan_end", s=s)
         t = ahead[min(self.lookahead, len(ahead)) - 1]
-        self.src, self.target = s, t
+        self.src, self.target, self.hop = s, t, ahead[0]
         return int(self.ex_idx[t]), dict(s=s, target=t, plan_len=len(self.plan), kept=keep)
 
     def explore(self, s, budget=32):
