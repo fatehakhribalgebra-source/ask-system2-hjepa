@@ -11,7 +11,7 @@ param(
     [switch]$Once
 )
 $ErrorActionPreference = 'Continue'
-$env:Path = "$env:USERPROFILE\Tools\Git\cmd;$env:USERPROFILE\Tools\gh\bin;$env:Path"
+$env:Path = "C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;$env:USERPROFILE\Tools\Git\cmd;$env:USERPROFILE\Tools\gh\bin;$env:Path"
 if (-not $env:HOME) { $env:HOME = $env:USERPROFILE }
 Set-Location $Repo
 $dirs = @('logs', 'results', 'scripts', 'system2', 'experiments', 'docs')

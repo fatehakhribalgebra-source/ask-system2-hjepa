@@ -162,6 +162,12 @@ def main():
     success = np.zeros(n, bool); t_succ = np.full(n, -1)
     reasons = [dict() for _ in range(n)]
     memo = None
+    # replay record (does not touch the rollout): ball path per env step, target and planned route per model step.
+    # NaN = episode already over / no route. Drawn by experiments/pointmaze_ts/make_replays.py
+    MAX_ROUTE = 48
+    rec_pos = np.full((n, a.budget * 5 + 1, 2), np.nan, np.float32); rec_pos[:, 0] = init[:, :2]
+    rec_tgt = np.full((n, a.budget, 2), np.nan, np.float32)
+    rec_route = np.full((n, a.budget, MAX_ROUTE, 2), np.nan, np.float32)
     meter = StepMeter(ROOT / "logs" / "jobs" / f"eval_s2_{fn.stem}.meter.json")
     for it in range(a.budget):
         st = np.array([np.concatenate([e.data.qpos, e.data.qvel]) for e in envs])
@@ -177,6 +183,13 @@ def main():
                 r = info.get("reason", "target")
                 reasons[k][r] = reasons[k].get(r, 0) + 1
                 tgt_state[k] = S[idx] if idx is not None else goal[k]
+        for k, ag in enumerate(agents):
+            if success[k]:
+                continue
+            rec_tgt[k, it] = tgt_state[k, :2]
+            if ag is not None and ag.plan is not None:
+                r = [int(ag.ex_idx[p]) for p in ag.plan[ag.ptr:]][:MAX_ROUTE]
+                rec_route[k, it, :len(r)] = S[r, :2]
         tf = W.render_states(tgt_state)
         obs0 = {"visual": fr[:, None], "proprio": st[:, None].astype(np.float32)}
         obsg = {"visual": tf[:, None], "proprio": tgt_state[:, None].astype(np.float32)}
@@ -188,8 +201,9 @@ def main():
         for k, e in enumerate(envs):
             if success[k]:
                 continue
-            for act in a1[k]:
+            for j, act in enumerate(a1[k]):
                 e.step(act)
+                rec_pos[k, it * 5 + j + 1] = e.data.qpos[:2]
             if np.linalg.norm(e.data.qpos[:2] - goal[k, :2]) < 0.5:
                 success[k] = True; t_succ[k] = it + 1
         meter.step()
@@ -202,6 +216,9 @@ def main():
                start_goal_dist=dist0.round(3).tolist(), fit=fit_info, fit_s=round(t_fit, 1),
                wall_s=round(time.time() - t0, 1), meter=meter.write(), reasons=reasons,
                stats=[ag.stats for ag in agents] if s2 is not None and hasattr(s2, "stats") else None)
+    (out / "traj").mkdir(exist_ok=True)
+    np.savez_compressed(out / "traj" / f"{fn.stem}.npz", pos=rec_pos, target=rec_tgt, route=rec_route, goal=goal[:, :2],
+                        success=success, t_success=t_succ, maze=envs[0].str_maze_spec)
     fn.write_text(json.dumps(res, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o)))
     print(f"RESULT {a.s2} seed {a.seed}: {success.mean():.3f}  -> {fn}", flush=True)
 

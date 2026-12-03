@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Lab latent, 256 places (before merging)",
+  "K": 256,
+  "var3": 0.931,
+  "reach": 1.0,
+  "rho_latent": 0.16,
+  "rho_route": 0.98,
+  "rho_maze": 0.88,
+  "spread": 0.13,
+  "n_edges": 6631,
+  "tick": 1
+ },
+ {
+  "title": "Lab latent, merged (the 82 % planner)",
+  "K": 192,
+  "var3": 0.931,
+  "reach": 1.0,
+  "rho_latent": 0.17,
+  "rho_route": 0.98,
+  "rho_maze": 0.88,
+  "spread": 0.14,
+  "n_edges": 3719,
+  "tick": 1
+ },
+ {
+  "title": "Fast level, merged",
+  "K": 192,
+  "var3": 0.976,
+  "reach": 1.0,
+  "rho_latent": 0.93,
+  "rho_route": 0.99,
+  "rho_maze": 0.88,
+  "spread": 0.14,
+  "n_edges": 3823,
+  "tick": 1
+ },
+ {
+  "title": "Slow level, merged",
+  "K": 32,
+  "var3": 0.999,
+  "reach": 1.0,
+  "rho_latent": 0.32,
+  "rho_route": 0.67,
+  "rho_maze": 0.27,
+  "spread": 0.17,
+  "n_edges": 466,
+  "tick": 4
+ }
+]
