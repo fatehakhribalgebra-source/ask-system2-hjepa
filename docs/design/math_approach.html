@@ -110,6 +110,13 @@ figure .frame > svg .pg-ln-o{stroke:var(--prior);stroke-width:1.4;fill:none;stro
 figure .frame > svg .pg-ln-n{stroke:var(--nov);stroke-width:1.8;fill:none}
 figure .frame > svg .pg-h-o{fill:var(--prior)} figure .frame > svg .pg-h-n{fill:var(--nov)}
 @media (max-width:640px){ .pg-pair{grid-template-columns:1fr} }
+/* ult:css */
+figure .frame > svg .u-ph{font-size:13px;font-weight:700;letter-spacing:.06em}
+figure .frame > svg .u-hop{fill:var(--accent);fill-opacity:.1;stroke:var(--accent);stroke-width:1.6}
+figure .frame > svg .u-bol{fill:var(--prior);fill-opacity:.13;stroke:var(--prior);stroke-width:1.6}
+figure .frame > svg .u-lh{stroke:var(--accent);stroke-width:1.8;fill:none}
+figure .frame > svg .u-lb{stroke:var(--prior);stroke-width:1.8;fill:none}
+/* ult:cssend */
 </style>
 
 <script>
@@ -138,6 +145,7 @@ window.MathJax = { tex:{ inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']]
     <li><strong>Main path, H‑JEPA kept: an RGM for every H‑JEPA level</strong> (<a href="#tower-hjepa">section 12</a>). Places on each \(z_\ell\), linked by renormalisation; goals pass down as preferences.</li>
     <li><strong>Next step after the hierarchy: the place graph (v2)</strong> (<a href="#placegraph">section 14</a>). The 76 % planner rebuilt: places merged by where they lead, dwell times, regions, Dijkstra on \(-\log \hat P\rho+\lambda\tau\), and separate evidence stores, so the reflex's failures never overwrite the map.</li>
     <li><strong>Earlier option: upper actions as RGM paths</strong> (<a href="#paths">section 13</a>). Discrete episode labels; kept for reference.</li>
+    <!-- ult:li --><li><strong>The two complete designs</strong>: active inference on H‑JEPA (<a href="#ultimate1">section 15</a>) and the Hopfield–Boltzmann pyramid (<a href="#ultimate2">section 16</a>). Each has one figure covering training, inference and continual learning.</li><!-- ult:liend -->
   </ol>
 </section>
 
@@ -1539,6 +1547,237 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 </ul>
 </div>
 
+<!-- ult:start -->
+<h2 id="ultimate1"><span class="n">15</span>Design 1: active inference on H‑JEPA, complete</h2>
+<div class="col">
+<p>Section 14 made complete. H‑JEPA keeps its three levels, and its gradient planners at levels 2 and 1 stay as the reflex. System 2 replaces the level‑3 planner. The main change from v2 is that the action is now <strong>"go to place \(g\)"</strong>, and the agent learns where that command really takes it. This is a proposal; only the place map, the merge and the reflex contract have been run.</p>
+</div>
+<figure><div class="frame">
+<svg viewBox="0 0 1040 1220" role="img" aria-label="Design 1 in three phases. Train: H-JEPA is trained on the agent’s own play with Slow SVReg, places are stored as Hopfield patterns and a kernel prior is built. Inference: encoders give z3, Hopfield recall finds the place, expected cost is computed, a Boltzmann choice picks the next place, and H-JEPA levels 2 and 1 reach it by gradient descent. Continual learning: awake, real hops are counted; asleep, places are rebuilt and dreams enter the prior only.">
+<defs><marker id="u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker><marker id="u1n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-n"/></marker><marker id="u1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker><marker id="u1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-o"/></marker></defs>
+<rect class="pg-band" x="16" y="12" width="1000" height="300" rx="8"/><text class="u-ph" x="32" y="38">1 · TRAIN</text>
+<rect class="pg-band" x="16" y="352" width="1000" height="470" rx="8"/><text class="u-ph" x="32" y="378">2 · INFERENCE (every tick)</text>
+<rect class="pg-band" x="16" y="864" width="1000" height="342" rx="8"/><text class="u-ph" x="32" y="890">3 · CONTINUAL LEARNING</text>
+<path class="ln" d="M192,181 H234" marker-end="url(#u1)"/>
+<path class="ln" d="M341,160 V150" marker-end="url(#u1)"/>
+<path class="ln" d="M341,106 V96" marker-end="url(#u1)"/>
+<path class="ln" d="M420,222 V204" marker-end="url(#u1)"/>
+<path class="u-lh" d="M446,73 H488" marker-end="url(#u1h)"/>
+<path class="pg-ln-n" d="M720,118 H762" marker-end="url(#u1n)"/>
+<path class="ln" d="M706,260 H762" marker-end="url(#u1)"/>
+<path class="ln" d="M520,312 V350" marker-end="url(#u1)"/>
+<path class="u-lh" d="M258,452 H288" marker-end="url(#u1h)"/>
+<path class="pg-ln-n" d="M526,452 H556" marker-end="url(#u1n)"/>
+<path class="u-lb" d="M780,452 H810" marker-end="url(#u1b)"/>
+<path class="ln" d="M112,548 V510" marker-end="url(#u1)"/>
+<path class="ln" d="M112,612 V596" marker-end="url(#u1)"/>
+<path class="ln" d="M112,676 V660" marker-end="url(#u1)"/>
+<path class="ln" d="M112,754 V724" marker-end="url(#u1)"/>
+<path class="ln" d="M906,508 V546" marker-end="url(#u1)"/>
+<path class="ln" d="M906,624 V646" marker-end="url(#u1)"/>
+<path class="ln" d="M906,722 V754" marker-end="url(#u1)"/>
+<path class="ln" d="M408,548 V510" marker-end="url(#u1)"/>
+<line x1="300" y1="690" x2="372" y2="650" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="300" y1="690" x2="385" y2="722" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="372" y1="650" x2="462" y2="676" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="385" y1="722" x2="462" y2="676" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="462" y1="676" x2="540" y2="640" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="462" y1="676" x2="530" y2="722" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="540" y1="640" x2="612" y2="676" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="530" y1="722" x2="612" y2="676" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="612" y1="676" x2="690" y2="650" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="385" y1="722" x2="372" y2="650" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<line x1="540" y1="640" x2="690" y2="650" stroke="currentColor" stroke-width="1" opacity=".3"/>
+<path class="u-lb" d="M315,682 L356,659" marker-end="url(#u1b)"/>
+<path class="pg-ln-n" d="M314,696 L369,716" marker-end="url(#u1n)" stroke-dasharray="5 4"/>
+<path class="ln" d="M520,822 V862" marker-end="url(#u1)"/>
+<path class="u-lh" d="M144,1018 V1068" marker-end="url(#u1h)"/>
+<path class="u-lh" d="M256,1125 H278" marker-end="url(#u1h)"/>
+<path class="u-lb" d="M504,1125 H526" marker-end="url(#u1b)"/>
+<path class="u-lh" d="M392,1018 V1040 H200 V1068" marker-end="url(#u1h)"/>
+<path class="pg-ln-n" d="M1016,1035 H1030 V587 H1018" marker-end="url(#u1n)"/>
+<g class="bx"><rect class="box" x="32" y="156" width="160" height="96" rx="5"/><text class="pg-tb" x="112" y="189" text-anchor="middle">Experience</text><text class="sub" x="112" y="208" text-anchor="middle">frames + torques</text><text class="sub" x="112" y="227" text-anchor="middle">from the agent’s own play</text></g>
+<g class="bx"><rect class="box" x="236" y="52" width="210" height="42" rx="5"/><text class="pg-tb" x="341" y="67.5" text-anchor="middle">Level 3: E₃, F₃</text><text class="sub" x="341" y="86.5" text-anchor="middle">tick = 20 env steps</text></g>
+<g class="bx"><rect class="box" x="236" y="106" width="210" height="42" rx="5"/><text class="pg-tb" x="341" y="121.5" text-anchor="middle">Level 2: E₂, F₂</text><text class="sub" x="341" y="140.5" text-anchor="middle">tick = 10 env steps</text></g>
+<g class="bx"><rect class="box" x="236" y="160" width="210" height="42" rx="5"/><text class="pg-tb" x="341" y="175.5" text-anchor="middle">Level 1: E₁, F₁</text><text class="sub" x="341" y="194.5" text-anchor="middle">tick = 5 env steps</text></g>
+<g class="bx"><rect class="box" x="236" y="222" width="470" height="76" rx="5"/><text class="pg-tb" x="471" y="245" text-anchor="middle">H-JEPA loss, summed over levels, no stop-gradient</text><text class="pg-m" x="471" y="264" text-anchor="middle">‖F(z,a) − z′‖² + λ·SVReg + β·‖Δz_slow‖²</text><text class="sub" x="471" y="283" text-anchor="middle">slow term on levels 2 and 3 only (Slow SVReg)</text></g>
+<g class="bx"><rect class="u-hop" x="490" y="60" width="230" height="116" rx="5"/><text class="pg-tb" x="605" y="93.5" text-anchor="middle">Store places as Hopfield patterns</text><text class="sub" x="605" y="112.5" text-anchor="middle">k-means on real z₃, merged by BMR</text><text class="pg-m" x="605" y="131.5" text-anchor="middle">μ_s, Σ_s</text><text class="sub" x="605" y="150.5" text-anchor="middle">+ one real example per place</text></g>
+<g class="bx"><rect class="pg-new" x="764" y="60" width="236" height="116" rx="5"/><text class="pg-tb" x="882" y="93.5" text-anchor="middle">Kernel prior</text><text class="pg-m" x="882" y="112.5" text-anchor="middle">b⁰ = ω[ r·1(s′=g)</text><text class="pg-m" x="882" y="131.5" text-anchor="middle">+ (1−r)·P̂(s′|s) ]</text><text class="sub" x="882" y="150.5" text-anchor="middle">r = starting trust in the reflex</text></g>
+<g class="bx"><rect class="box" x="764" y="222" width="236" height="76" rx="5"/><text class="pg-tb" x="882" y="245" text-anchor="middle">Freeze the encoders</text><text class="sub" x="882" y="264" text-anchor="middle">the places must not move</text><text class="sub" x="882" y="283" text-anchor="middle">while the agent is awake</text></g>
+<text class="sub" x="532" y="336" text-anchor="start">world model, places, kernel</text>
+<g class="bx"><rect class="u-hop" x="32" y="396" width="226" height="112" rx="5"/><text class="pg-tb" x="145" y="427.5" text-anchor="middle">Where am I? Hopfield recall</text><text class="pg-m" x="145" y="446.5" text-anchor="middle">q(s) ∝ e^(−½‖z₃−μ_s‖²)·prior</text><text class="sub" x="145" y="465.5" text-anchor="middle">prior = last hop pushed through θ</text><text class="pg-m" x="145" y="484.5" text-anchor="middle">energy E(z) = surprise</text></g>
+<g class="bx"><rect class="pg-new" x="290" y="396" width="236" height="112" rx="5"/><text class="pg-tb" x="408" y="427.5" text-anchor="middle">What would each move cost?</text><text class="pg-m" x="408" y="446.5" text-anchor="middle">Q(s,g) = τ − η·W</text><text class="pg-m" x="408" y="465.5" text-anchor="middle">+ Σ θ(s′|s,g) · V(s′)</text><text class="sub" x="408" y="484.5" text-anchor="middle">time − novelty + what remains</text></g>
+<g class="bx"><rect class="u-bol" x="558" y="396" width="222" height="112" rx="5"/><text class="pg-tb" x="669" y="427.5" text-anchor="middle">Where next? Boltzmann choice</text><text class="pg-m" x="669" y="446.5" text-anchor="middle">π(g|s) ∝ e^(−Q(s,g)/T)</text><text class="sub" x="669" y="465.5" text-anchor="middle">places within one hop, plus one</text><text class="sub" x="669" y="484.5" text-anchor="middle">option: H-JEPA’s own level 3 GD</text></g>
+<g class="bx"><rect class="pg-new" x="812" y="396" width="188" height="112" rx="5"/><text class="pg-tb" x="906" y="427.5" text-anchor="middle">Target z₃*</text><text class="sub" x="906" y="446.5" text-anchor="middle">real example of place g</text><text class="sub" x="906" y="465.5" text-anchor="middle">held until the hop lands</text><text class="sub" x="906" y="484.5" text-anchor="middle">or times out</text></g>
+<g class="bx"><rect class="box" x="32" y="548" width="160" height="46" rx="5"/><text class="pg-tb" x="112" y="565.5" text-anchor="middle">Encoder E₃</text><text class="sub" x="112" y="584.5" text-anchor="middle">z₃</text></g>
+<g class="bx"><rect class="box" x="32" y="612" width="160" height="46" rx="5"/><text class="pg-tb" x="112" y="629.5" text-anchor="middle">Encoder E₂</text><text class="sub" x="112" y="648.5" text-anchor="middle">z₂</text></g>
+<g class="bx"><rect class="box" x="32" y="676" width="160" height="46" rx="5"/><text class="pg-tb" x="112" y="693.5" text-anchor="middle">Encoder E₁</text><text class="sub" x="112" y="712.5" text-anchor="middle">z₁</text></g>
+<g class="bx"><rect class="box" x="812" y="548" width="188" height="76" rx="5"/><text class="pg-tb" x="906" y="571" text-anchor="middle">Level 2 planner: GD</text><text class="pg-m" x="906" y="590" text-anchor="middle">min ‖ẑ₃ − z₃*‖²</text><text class="sub" x="906" y="609" text-anchor="middle">gives z₂*</text></g>
+<g class="bx"><rect class="box" x="812" y="648" width="188" height="74" rx="5"/><text class="pg-tb" x="906" y="670" text-anchor="middle">Level 1 planner: GD</text><text class="pg-m" x="906" y="689" text-anchor="middle">min ‖ẑ₂ − z₂*‖²</text><text class="sub" x="906" y="708" text-anchor="middle">gives torques</text></g>
+<g class="bx"><rect class="box" x="32" y="756" width="968" height="48" rx="5"/><text class="pg-tb" x="516" y="774.5" text-anchor="middle">World</text><text class="sub" x="516" y="793.5" text-anchor="middle">run the torques, see the next frame</text></g>
+<g class="bx"><rect class="box" x="290" y="548" width="236" height="60" rx="5"/><text class="pg-tb" x="408" y="572.5" text-anchor="middle">Goal image</text><text class="sub" x="408" y="591.5" text-anchor="middle">same encoders → goal places, V = 0</text></g>
+<circle class="place" cx="300" cy="690" r="15"/>
+<circle class="place" cx="372" cy="650" r="15"/>
+<circle class="place" cx="385" cy="722" r="15"/>
+<circle class="place" cx="462" cy="676" r="15"/>
+<circle class="place" cx="540" cy="640" r="15"/>
+<circle class="place" cx="612" cy="676" r="15"/>
+<circle class="place" cx="530" cy="722" r="15"/>
+<circle class="place-goal" cx="690" cy="650" r="15"/>
+<text class="" x="300" y="695" text-anchor="middle">s</text>
+<text class="" x="372" y="655" text-anchor="middle">g</text>
+<text class="" x="385" y="727" text-anchor="middle">s′</text>
+<text class="lab" x="690" y="654" text-anchor="middle">goal</text>
+<text class="sub" x="560" y="570" text-anchor="start">The map. Amber: the move it chose.</text>
+<text class="sub" x="560" y="588" text-anchor="start">Dashed: where it can also land.</text>
+<text class="sub" x="560" y="606" text-anchor="start">Every landing has a V, so no replanning.</text>
+<text class="sub" x="532" y="846" text-anchor="start">each finished hop (s, g, s′) and every real z</text>
+<text class="pg-th" x="32" y="914" text-anchor="start">AWAKE: after every hop</text>
+<g class="bx"><rect class="pg-new" x="32" y="926" width="224" height="92" rx="5"/><text class="pg-tb" x="144" y="957" text-anchor="middle">Count where it landed</text><text class="pg-m" x="144" y="976" text-anchor="middle">b(s′|s,g) += 1</text><text class="sub" x="144" y="995" text-anchor="middle">real hops only</text></g>
+<g class="bx"><rect class="u-hop" x="280" y="926" width="224" height="92" rx="5"/><text class="pg-tb" x="392" y="957" text-anchor="middle">New place?</text><text class="pg-m" x="392" y="976" text-anchor="middle">E(z) &gt; ε</text><text class="sub" x="392" y="995" text-anchor="middle">keep z in a buffer until sleep</text></g>
+<g class="bx"><rect class="u-bol" x="528" y="926" width="224" height="92" rx="5"/><text class="pg-tb" x="640" y="957" text-anchor="middle">Set the temperature</text><text class="sub" x="640" y="976" text-anchor="middle">hops land as planned: T falls</text><text class="sub" x="640" y="995" text-anchor="middle">hops fail: T rises, explore more</text></g>
+<g class="bx"><rect class="box" x="776" y="926" width="224" height="92" rx="5"/><text class="pg-tb" x="888" y="957" text-anchor="middle">Adapt the reflex</text><text class="sub" x="888" y="976" text-anchor="middle">one gradient step on F₁ and F₂</text><text class="sub" x="888" y="995" text-anchor="middle">encoders stay frozen</text></g>
+<text class="pg-th" x="32" y="1058" text-anchor="start">ASLEEP</text>
+<g class="bx"><rect class="u-hop" x="32" y="1070" width="224" height="110" rx="5"/><text class="pg-tb" x="144" y="1110" text-anchor="middle">Rebuild the places</text><text class="sub" x="144" y="1129" text-anchor="middle">add the buffer, merge by BMR,</text><text class="sub" x="144" y="1148" text-anchor="middle">recount b from the real stream</text></g>
+<g class="bx"><rect class="u-bol" x="280" y="1070" width="224" height="110" rx="5"/><text class="pg-tb" x="392" y="1110" text-anchor="middle">Dream</text><text class="sub" x="392" y="1129" text-anchor="middle">F₃ imagines untried moves,</text><text class="sub" x="392" y="1148" text-anchor="middle">sampled from π at high T</text></g>
+<g class="bx"><rect class="pg-new" x="528" y="1070" width="224" height="110" rx="5"/><text class="pg-tb" x="640" y="1110" text-anchor="middle">Dreams go in the prior</text><text class="pg-m" x="640" y="1129" text-anchor="middle">b⁰ only, with small mass ω</text><text class="sub" x="640" y="1148" text-anchor="middle">never counted as a real hop</text></g>
+<g class="bx"><rect class="box" x="776" y="1070" width="224" height="110" rx="5"/><text class="pg-tb" x="888" y="1110" text-anchor="middle">Protect old worlds</text><text class="sub" x="888" y="1129" text-anchor="middle">E(z) stays high: open a new map,</text><text class="sub" x="888" y="1148" text-anchor="middle">keep the old one, share F</text></g>
+</svg>
+</div><figcaption><span class="key" style="background:var(--surface);border:1px solid currentColor"></span>JEPA and planners &nbsp; <span class="key" style="background:var(--nov)"></span>active inference &nbsp; <span class="key" style="background:var(--accent)"></span>Hopfield memory &nbsp; <span class="key" style="background:var(--prior)"></span>Boltzmann choice. The green line on the right carries the updated map, kernel and reflex back into inference.</figcaption></figure>
+<div class="col">
+<p><strong>Hopfield: where am I?</strong> A modern Hopfield network stores the places as patterns, and recall is a softmax over distance. v2's place posterior is already this step with one shared width. Design 1 adds a width per place, a prior from the last hop, and uses the energy as surprise:</p></div>
+<div class="eq">\[
+q(s\mid z)=\frac{\pi_s\,\mathcal N(z;\mu_s,\Sigma_s)}{\sum_j\pi_j\,\mathcal N(z;\mu_j,\Sigma_j)},\qquad
+E(z)=-\ln\sum_s\pi_s\,\mathcal N(z;\mu_s,\Sigma_s),\qquad
+\pi_s=\sum_{s^-}\bar\theta(s\mid s^-,g^-)\,q(s^-)
+\]</div>
+<div class="col"><p><strong>Boltzmann: where next?</strong> The choice is a Boltzmann distribution over the places one hop away. Its free energy is the value:</p></div>
+<div class="eq">\[
+Q(s,g)=\tau(s,g)-\eta\,W(s,g)+\sum_{s'}\bar\theta(s'\mid s,g)\,V(s'),\qquad
+\pi(g\mid s)=\frac{e^{-Q(s,g)/T}}{\sum_{g'}e^{-Q(s,g')/T}},\qquad
+V(s)=-T\ln\sum_g e^{-Q(s,g)/T}
+\]</div>
+<div class="col">
+<p>\(V=0\) at the goal places. With a goal, \(\eta\) is near 0. With no goal, novelty \(W\) (section 4's \(I_{\mathrm{Dir}}\)) drives exploration. Keep \(T\ln|\mathcal N(s)|\) below the smallest hop time, or having many options makes wandering look free.</p>
+<p><strong>What replaces what in v2:</strong> \(\bar\theta(s'\mid s,g)\) replaces both \(\hat P\) and \(\rho\). \(V\) replaces the single Dijkstra route and the hold rule F.</p>
+</div>
+
+<h2 id="ultimate2"><span class="n">16</span>Design 2: the Hopfield–Boltzmann pyramid, complete</h2>
+<div class="col">
+<p>The pyramid of section 11, with gradient descent kept only at level 1, where the actions are torques. Above it, an action is a place of the block below, so there is a finite list to choose from. The new part is that <strong>the levels decide together</strong>. In section 11 a goal only goes down. Here a lower block can push back when it cannot do what it is asked. Nothing of this has been run.</p>
+</div>
+<figure><div class="frame">
+<svg viewBox="0 0 1040 1298" role="img" aria-label="Design 2 in three phases. Train: three JEPA blocks are trained bottom-up, each with a Hopfield memory, and couplings join neighbouring blocks. Inference: every block recalls its place and computes its cost, three Boltzmann units settle together, and only level 1 uses gradient descent on torques. Continual learning: awake, the positive phase records real hits; asleep, the negative phase lets the units run free and the couplings are corrected by the difference.">
+<defs><marker id="u2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker><marker id="u2n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-n"/></marker><marker id="u2h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker><marker id="u2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-o"/></marker></defs>
+<rect class="pg-band" x="16" y="12" width="1000" height="352" rx="8"/><text class="u-ph" x="32" y="38">1 · TRAIN, BOTTOM-UP: ONE BLOCK AT A TIME</text>
+<rect class="pg-band" x="16" y="404" width="1000" height="492" rx="8"/><text class="u-ph" x="32" y="430">2 · INFERENCE (every tick)</text>
+<rect class="pg-band" x="16" y="936" width="1000" height="348" rx="8"/><text class="u-ph" x="32" y="962">3 · CONTINUAL LEARNING</text>
+<path class="u-lh" d="M184,170 V192" marker-end="url(#u2h)"/>
+<path class="u-lh" d="M516,170 V192" marker-end="url(#u2h)"/>
+<path class="u-lh" d="M848,170 V192" marker-end="url(#u2h)"/>
+<path class="ln" d="M336,111 H362" marker-end="url(#u2)"/>
+<path class="ln" d="M668,111 H694" marker-end="url(#u2)"/>
+<path class="u-lb" d="M260,250 V280" marker-end="url(#u2b)"/>
+<path class="u-lb" d="M440,250 V280" marker-end="url(#u2b)"/>
+<path class="u-lb" d="M600,250 V280" marker-end="url(#u2b)"/>
+<path class="u-lb" d="M800,250 V280" marker-end="url(#u2b)"/>
+<path class="ln" d="M520,364 V402" marker-end="url(#u2)"/>
+<path class="ln" d="M192,547 H222" marker-end="url(#u2)"/>
+<path class="u-lh" d="M442,547 H472" marker-end="url(#u2h)"/>
+<path class="pg-ln-n" d="M696,547 H738" marker-end="url(#u2n)"/>
+<path class="ln" d="M192,647 H222" marker-end="url(#u2)"/>
+<path class="u-lh" d="M442,647 H472" marker-end="url(#u2h)"/>
+<path class="pg-ln-n" d="M696,647 H738" marker-end="url(#u2n)"/>
+<path class="ln" d="M192,747 H222" marker-end="url(#u2)"/>
+<path class="u-lh" d="M442,747 H472" marker-end="url(#u2h)"/>
+<path class="pg-ln-n" d="M696,747 H738" marker-end="url(#u2n)"/>
+<path class="ln" d="M112,612 V584" marker-end="url(#u2)"/>
+<path class="ln" d="M112,712 V684" marker-end="url(#u2)"/>
+<path class="ln" d="M112,822 V784" marker-end="url(#u2)"/>
+<path class="ln" d="M585,484 V510" marker-end="url(#u2)"/>
+<path class="u-lb" d="M850,584 V610" marker-end="url(#u2b)" marker-start="url(#u2b)"/>
+<path class="u-lb" d="M850,684 V710" marker-end="url(#u2b)" marker-start="url(#u2b)"/>
+<path class="u-lb" d="M870,782 V822" marker-end="url(#u2b)"/>
+<path class="ln" d="M740,851 H698" marker-end="url(#u2)"/>
+<path class="ln" d="M520,896 V934" marker-end="url(#u2)"/>
+<path class="u-lb" d="M256,1203 H278" marker-end="url(#u2b)"/>
+<path class="u-lb" d="M392,1094 V1142" marker-end="url(#u2b)"/>
+<path class="u-lh" d="M640,1094 V1142" marker-end="url(#u2h)"/>
+<path class="pg-ln-n" d="M1016,1110 H1030 V647 H1018" marker-end="url(#u2n)"/>
+<g class="bx"><rect class="box" x="32" y="52" width="304" height="118" rx="5"/><text class="pg-tb" x="184" y="77" text-anchor="middle">Block 1: the body</text><text class="sub" x="184" y="96" text-anchor="middle">E₁: 3 frames → z₁</text><text class="pg-m" x="184" y="115" text-anchor="middle">F₁(z₁, torques) → ẑ₁</text><text class="sub" x="184" y="134" text-anchor="middle">SVReg</text><text class="sub" x="184" y="153" text-anchor="middle">data: the agent’s own play</text></g>
+<g class="bx"><rect class="box" x="364" y="52" width="304" height="118" rx="5"/><text class="pg-tb" x="516" y="77" text-anchor="middle">Block 2: short moves</text><text class="sub" x="516" y="96" text-anchor="middle">E₂: 4 steps of z₁ → z₂</text><text class="pg-m" x="516" y="115" text-anchor="middle">F₂(z₂, g₁) → ẑ₂</text><text class="sub" x="516" y="134" text-anchor="middle">Slow SVReg</text><text class="sub" x="516" y="153" text-anchor="middle">data: real tries, hits and misses</text></g>
+<g class="bx"><rect class="box" x="696" y="52" width="304" height="118" rx="5"/><text class="pg-tb" x="848" y="77" text-anchor="middle">Block 3: long moves</text><text class="sub" x="848" y="96" text-anchor="middle">E₃: 4 steps of z₂ → z₃</text><text class="pg-m" x="848" y="115" text-anchor="middle">F₃(z₃, g₂) → ẑ₃</text><text class="sub" x="848" y="134" text-anchor="middle">Slow SVReg</text><text class="sub" x="848" y="153" text-anchor="middle">data: real tries, hits and misses</text></g>
+<g class="bx"><rect class="u-hop" x="32" y="194" width="304" height="56" rx="5"/><text class="pg-tb" x="184" y="216.5" text-anchor="middle">Hopfield memory 1</text><text class="pg-m" x="184" y="235.5" text-anchor="middle">patterns μ¹: places of z₁</text></g>
+<g class="bx"><rect class="u-hop" x="364" y="194" width="304" height="56" rx="5"/><text class="pg-tb" x="516" y="216.5" text-anchor="middle">Hopfield memory 2</text><text class="pg-m" x="516" y="235.5" text-anchor="middle">patterns μ²: places of z₂</text></g>
+<g class="bx"><rect class="u-hop" x="696" y="194" width="304" height="56" rx="5"/><text class="pg-tb" x="848" y="216.5" text-anchor="middle">Hopfield memory 3</text><text class="pg-m" x="848" y="235.5" text-anchor="middle">patterns μ³: places of z₃</text></g>
+<g class="bx"><rect class="u-bol" x="174" y="282" width="352" height="66" rx="5"/><text class="pg-tb" x="350" y="309.5" text-anchor="middle">Coupling J₂: which g₁ leads to which g₂</text><text class="pg-m" x="350" y="328.5" text-anchor="middle">J₂ = −½‖F₂(z₂,g₁) − μ²(g₂)‖² + W₂</text></g>
+<g class="bx"><rect class="u-bol" x="550" y="282" width="352" height="66" rx="5"/><text class="pg-tb" x="726" y="309.5" text-anchor="middle">Coupling J₃: which g₂ leads to which g₃</text><text class="pg-m" x="726" y="328.5" text-anchor="middle">J₃ = −½‖F₃(z₃,g₂) − μ³(g₃)‖² + W₃</text></g>
+<text class="sub" x="532" y="388" text-anchor="start">three blocks and the couplings between them</text>
+<g class="bx"><rect class="box" x="474" y="444" width="222" height="40" rx="5"/><text class="pg-tb" x="585" y="458.5" text-anchor="middle">Goal image</text><text class="sub" x="585" y="477.5" text-anchor="middle">encoded by every block</text></g>
+<g class="bx"><rect class="box" x="32" y="512" width="160" height="70" rx="5"/><text class="pg-tb" x="112" y="541.5" text-anchor="middle">Encoder E₃</text><text class="sub" x="112" y="560.5" text-anchor="middle">16 block-1 steps</text></g>
+<g class="bx"><rect class="u-hop" x="224" y="512" width="218" height="70" rx="5"/><text class="pg-tb" x="333" y="541.5" text-anchor="middle">Recall: where am I?</text><text class="pg-m" x="333" y="560.5" text-anchor="middle">q₃(s) ∝ e^(−½‖z₃−μ³‖²)</text></g>
+<g class="bx"><rect class="pg-new" x="474" y="512" width="222" height="70" rx="5"/><text class="pg-tb" x="585" y="541.5" text-anchor="middle">Cost G₃(g₃)</text><text class="pg-m" x="585" y="560.5" text-anchor="middle">τ − ηW + Σθ₃·V₃</text></g>
+<g class="bx"><rect class="u-bol" x="740" y="512" width="260" height="70" rx="5"/><text class="pg-tb" x="870" y="541.5" text-anchor="middle">Boltzmann unit g₃</text><text class="sub" x="870" y="560.5" text-anchor="middle">next long move</text></g>
+<g class="bx"><rect class="box" x="32" y="612" width="160" height="70" rx="5"/><text class="pg-tb" x="112" y="641.5" text-anchor="middle">Encoder E₂</text><text class="sub" x="112" y="660.5" text-anchor="middle">4 block-1 steps</text></g>
+<g class="bx"><rect class="u-hop" x="224" y="612" width="218" height="70" rx="5"/><text class="pg-tb" x="333" y="641.5" text-anchor="middle">Recall: where am I?</text><text class="pg-m" x="333" y="660.5" text-anchor="middle">q₂(s) ∝ e^(−½‖z₂−μ²‖²)</text></g>
+<g class="bx"><rect class="pg-new" x="474" y="612" width="222" height="70" rx="5"/><text class="pg-tb" x="585" y="641.5" text-anchor="middle">Cost G₂(g₂)</text><text class="pg-m" x="585" y="660.5" text-anchor="middle">τ − ηW + Σθ₂·V₂</text></g>
+<g class="bx"><rect class="u-bol" x="740" y="612" width="260" height="70" rx="5"/><text class="pg-tb" x="870" y="641.5" text-anchor="middle">Boltzmann unit g₂</text><text class="sub" x="870" y="660.5" text-anchor="middle">next short move</text></g>
+<g class="bx"><rect class="box" x="32" y="712" width="160" height="70" rx="5"/><text class="pg-tb" x="112" y="741.5" text-anchor="middle">Encoder E₁</text><text class="sub" x="112" y="760.5" text-anchor="middle">every step</text></g>
+<g class="bx"><rect class="u-hop" x="224" y="712" width="218" height="70" rx="5"/><text class="pg-tb" x="333" y="741.5" text-anchor="middle">Recall: where am I?</text><text class="pg-m" x="333" y="760.5" text-anchor="middle">q₁(s) ∝ e^(−½‖z₁−μ¹‖²)</text></g>
+<g class="bx"><rect class="pg-new" x="474" y="712" width="222" height="70" rx="5"/><text class="pg-tb" x="585" y="741.5" text-anchor="middle">Reach cost G₁(g₁)</text><text class="sub" x="585" y="760.5" text-anchor="middle">can the body get there?</text></g>
+<g class="bx"><rect class="u-bol" x="740" y="712" width="260" height="70" rx="5"/><text class="pg-tb" x="870" y="741.5" text-anchor="middle">Boltzmann unit g₁</text><text class="sub" x="870" y="760.5" text-anchor="middle">next place for the body</text></g>
+<text class="pg-to" x="862" y="601" text-anchor="start">J₃</text>
+<text class="pg-to" x="862" y="701" text-anchor="start">J₂</text>
+<text class="sub" x="740" y="448" text-anchor="start">All three units settle together:</text>
+<text class="pg-m" x="740" y="468" text-anchor="start">P(g₁,g₂,g₃) ∝ e^(−E/T)</text>
+<text class="sub" x="740" y="488" text-anchor="start">one sweep down, one sweep up</text>
+<g class="bx"><rect class="box" x="740" y="824" width="260" height="54" rx="5"/><text class="pg-tb" x="870" y="845.5" text-anchor="middle">MPC-GD, level 1 only</text><text class="pg-m" x="870" y="864.5" text-anchor="middle">min ‖ẑ₁ − z₁*(g₁)‖² → torques</text></g>
+<g class="bx"><rect class="box" x="32" y="824" width="664" height="54" rx="5"/><text class="pg-tb" x="364" y="845.5" text-anchor="middle">World</text><text class="sub" x="364" y="864.5" text-anchor="middle">run the torques, see the next frames</text></g>
+<text class="sub" x="532" y="920" text-anchor="start">asked for g, landed in s′: a hit or a miss at every level</text>
+<text class="pg-th" x="32" y="986" text-anchor="start">AWAKE: learn from what really happened</text>
+<g class="bx"><rect class="pg-new" x="32" y="998" width="224" height="96" rx="5"/><text class="pg-tb" x="144" y="1031" text-anchor="middle">Count, at every level</text><text class="pg-m" x="144" y="1050" text-anchor="middle">b_ℓ(s′|s,g) += 1</text><text class="sub" x="144" y="1069" text-anchor="middle">real hops only</text></g>
+<g class="bx"><rect class="u-bol" x="280" y="998" width="224" height="96" rx="5"/><text class="pg-tb" x="392" y="1031" text-anchor="middle">Positive phase</text><text class="sub" x="392" y="1050" text-anchor="middle">which lower place really</text><text class="pg-m" x="392" y="1069" text-anchor="middle">led to which upper: P⁺</text></g>
+<g class="bx"><rect class="u-hop" x="528" y="998" width="224" height="96" rx="5"/><text class="pg-tb" x="640" y="1031" text-anchor="middle">New pattern?</text><text class="pg-m" x="640" y="1050" text-anchor="middle">E_ℓ(z_ℓ) &gt; ε</text><text class="sub" x="640" y="1069" text-anchor="middle">keep z in a buffer until sleep</text></g>
+<g class="bx"><rect class="box" x="776" y="998" width="224" height="96" rx="5"/><text class="pg-tb" x="888" y="1031" text-anchor="middle">Adapt the predictors</text><text class="sub" x="888" y="1050" text-anchor="middle">F₁ on torques, F₂ and F₃</text><text class="sub" x="888" y="1069" text-anchor="middle">on hits and misses</text></g>
+<text class="pg-th" x="32" y="1132" text-anchor="start">ASLEEP: settle with no world attached</text>
+<g class="bx"><rect class="u-bol" x="32" y="1144" width="224" height="118" rx="5"/><text class="pg-tb" x="144" y="1178.5" text-anchor="middle">Negative phase</text><text class="sub" x="144" y="1197.5" text-anchor="middle">let the units settle freely:</text><text class="sub" x="144" y="1216.5" text-anchor="middle">what the model expects</text><text class="pg-m" x="144" y="1235.5" text-anchor="middle">P⁻</text></g>
+<g class="bx"><rect class="u-bol" x="280" y="1144" width="224" height="118" rx="5"/><text class="pg-tb" x="392" y="1178.5" text-anchor="middle">Fix the couplings</text><text class="pg-m" x="392" y="1197.5" text-anchor="middle">ΔW = κ·(P⁺ − P⁻)</text><text class="sub" x="392" y="1216.5" text-anchor="middle">strengthens what happened,</text><text class="sub" x="392" y="1235.5" text-anchor="middle">unlearns what it only dreamed</text></g>
+<g class="bx"><rect class="u-hop" x="528" y="1144" width="224" height="118" rx="5"/><text class="pg-tb" x="640" y="1178.5" text-anchor="middle">Rebuild the places</text><text class="sub" x="640" y="1197.5" text-anchor="middle">block 1 first, then 2, then 3</text><text class="sub" x="640" y="1216.5" text-anchor="middle">merge by BMR</text><text class="sub" x="640" y="1235.5" text-anchor="middle">recount b from real hops</text></g>
+<g class="bx"><rect class="box" x="776" y="1144" width="224" height="118" rx="5"/><text class="pg-tb" x="888" y="1178.5" text-anchor="middle">Protect old worlds</text><text class="sub" x="888" y="1197.5" text-anchor="middle">E stays high: open a new map,</text><text class="sub" x="888" y="1216.5" text-anchor="middle">keep the old patterns,</text><text class="sub" x="888" y="1235.5" text-anchor="middle">share E and F</text></g>
+</svg>
+</div><figcaption><span class="key" style="background:var(--surface);border:1px solid currentColor"></span>JEPA and planners &nbsp; <span class="key" style="background:var(--nov)"></span>active inference &nbsp; <span class="key" style="background:var(--accent)"></span>Hopfield memory &nbsp; <span class="key" style="background:var(--prior)"></span>Boltzmann choice. Amber double arrows are the couplings: the upper unit asks, the lower unit can refuse. The green line on the right carries the updated memories, counts and couplings back into inference.</figcaption></figure>
+<div class="col"><p><strong>One energy for the whole pyramid.</strong> Each block contributes its own cost, and each pair of neighbours a coupling. The JEPA predictor gives the coupling its starting value, and \(W_\ell\) is what experience corrects:</p></div>
+<div class="eq">\[
+E(g_1,g_2,g_3)=\sum_{\ell=1}^{3}G_\ell(s_\ell,g_\ell)-\sum_{\ell=2}^{3}J_\ell(g_\ell,g_{\ell-1}),\qquad P(g_1,g_2,g_3)\propto e^{-E/T}
+\]
+\[
+J_\ell(g_\ell,g_{\ell-1})=-\tfrac12\big\lVert F_\ell(z_\ell,g_{\ell-1})-\mu^\ell_{g_\ell}\big\rVert^2_{\Sigma^{-1}}+W_\ell[g_\ell,g_{\ell-1}]
+\]</div>
+<div class="col"><p>The units form a chain, so no slow sampling is needed. One sweep of messages down and one up gives the exact answer. \(M^\downarrow\) is what the block above wants, and \(M^\uparrow\) is what the block below can do:</p></div>
+<div class="eq">\[
+P(g_\ell)\propto e^{-G_\ell(g_\ell)/T}\;M^{\downarrow}_\ell(g_\ell)\;M^{\uparrow}_\ell(g_\ell),\qquad
+M^{\uparrow}_\ell(g_\ell)=\sum_{g_{\ell-1}}e^{\left(J_\ell(g_\ell,g_{\ell-1})-G_{\ell-1}(g_{\ell-1})\right)/T}\,M^{\uparrow}_{\ell-1}(g_{\ell-1}),\quad M^\uparrow_1=1
+\]</div>
+<div class="col"><p><strong>Learning is the Boltzmann machine rule:</strong> what really happened, minus what the model expects by itself in the same situation.</p></div>
+<div class="eq">\[
+\Delta W_\ell[g_\ell,g_{\ell-1}]=\kappa\,\Big(P^{+}_{\text{awake}}(g_\ell,g_{\ell-1})-P^{-}_{\text{asleep}}(g_\ell,g_{\ell-1})\Big)
+\]</div>
+<div class="col"><p>This fits rule R1. Dreams are never counted as experience; here they are <em>subtracted</em>. The positive phase uses the places really reached, not the ones asked for.</p></div>
+
+<h3>The two designs side by side</h3>
+<div class="tbl"><table>
+<thead><tr><th>Part</th><th>Design 1: on H‑JEPA</th><th>Design 2: pyramid</th></tr></thead>
+<tbody>
+<tr><td>World model</td><td>H‑JEPA, three levels trained together</td><td>Three JEPA blocks, trained bottom‑up</td></tr>
+<tr><td>Gradient descent</td><td>Levels 1 and 2</td><td>Level 1 only</td></tr>
+<tr><td>Upper action</td><td>Place \(g\) at level 3; H‑JEPA's 4‑d codes at level 2</td><td>A place of the block below, at every upper level</td></tr>
+<tr><td>Hopfield</td><td>One memory, on \(z_3\)</td><td>One memory per block</td></tr>
+<tr><td>Boltzmann</td><td>Chooses the next place</td><td>Joins all levels, and learns the couplings</td></tr>
+<tr><td>Can a lower level refuse?</td><td>Only after a failed hop, through \(\theta\)</td><td>Yes, before moving, through \(J\)</td></tr>
+<tr><td>Main risk</td><td>Few real tries per pair \((s,g)\), so the prior decides early on</td><td>Upper blocks need live data, and the lower ones must work first</td></tr>
+<tr><td>First test</td><td>v2 + \(\theta\) and \(V\) against v2 (B + A + C), same PointMaze tasks, two dev seeds</td><td>Two blocks with joint settling against the same two blocks with goals passed down only</td></tr>
+</tbody></table></div>
+<!-- ult:end -->
 <h2>Sources</h2>
 <ol class="refs col">
 <li>M. Ren, Y. Wang, C. Hoang, Y. Kuang, Y. LeCun. <em>The Content–Geometry Tradeoff in World Models: When JEPA Learns Latent Maps.</em> AGL‑TR‑2026‑04. Theorem 2.1, SVReg (Eq. 1), slowness (Eq. 2), gated residual predictor (Eq. 3), jaggedness (Eq. 4), Tables 1–2.</li>
@@ -1557,5 +1796,8 @@ F_\ell:\quad &\hat z_{\ell,\tau+1}=F_\ell\big(z_{\ell,\tau},\,e_{u}\big), &&e_u\
 <li>E. Littwin et al. <em>How JEPA avoids noisy features.</em> NeurIPS 2024 (arXiv:2407.03475). Deep linear JEPAs prefer high‑influence features.</li>
 <li>R. Balestriero, Y. LeCun. <em>LeJEPA.</em> arXiv:2511.08544, 2025. SIGReg, the sliced Gaussian regulariser behind your SIGReg‑BN.</li>
 <li>R. Neal. <em>Markov chain sampling methods for Dirichlet process mixture models.</em> JCGS 9(2), 2000. The CRP rule for new places. Also: D. George et al., <em>Clone‑structured cognitive graphs</em>, Nature Communications 2021; D. de Tinguy, T. Verbelen, B. Dhoedt, <em>Learning dynamic cognitive map with autonomous navigation</em>, Frontiers in Computational Neuroscience 2024 (an active‑inference map that grows online); S. Levine, <em>RL and control as probabilistic inference</em>, arXiv:1805.00909, 2018.</li>
+<!-- ult:refs --><li>H. Ramsauer et al. <em>Hopfield Networks is All You Need.</em> arXiv:2008.02217, 2020. Modern Hopfield recall as a softmax over stored patterns.</li>
+<li>D. Ackley, G. Hinton, T. Sejnowski. <em>A learning algorithm for Boltzmann machines.</em> Cognitive Science 9(1):147–169, 1985. The positive and negative phases.</li>
+<li>J. Hopfield, D. Feinstein, R. Palmer. <em>'Unlearning' has a stabilizing effect in collective memories.</em> Nature 304:158–159, 1983.</li><!-- ult:refsend -->
 </ol>
 </main>

@@ -1,3 +1,8 @@
 12:36:45  queue start: 2 jobs, parallel 1
 12:36:46  started ev_A3_fastfast pid 3160
 12:41:26  heartbeat: running ev_A3_fastfast; 1 queued
+12:46:26  heartbeat: running ev_A3_fastfast; 1 queued
+12:50:26  finished ev_A3_fastfast ok=True killed=False
+12:50:28  started ev_A3_lablab pid 29276
+12:51:28  heartbeat: running ev_A3_lablab; 0 queued
+12:56:28  heartbeat: running ev_A3_lablab; 0 queued
