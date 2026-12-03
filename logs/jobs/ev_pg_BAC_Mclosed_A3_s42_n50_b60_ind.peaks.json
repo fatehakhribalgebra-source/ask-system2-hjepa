@@ -1,0 +1,13 @@
+{
+  "name": "ev_pg_BAC_Mclosed_A3_s42_n50_b60_ind",
+  "pid": 25880,
+  "started": "2026-12-03T15:12:48",
+  "ram_pct": 36.0,
+  "ram_used_gb": 11.2,
+  "tree_rss_gb": 2.31,
+  "gpu_mem_mb": 2043.0,
+  "gpu_pct": 12.5,
+  "gpu_temp_c": 66.0,
+  "killed": null,
+  "ended": "2026-12-03T15:21:22"
+}
