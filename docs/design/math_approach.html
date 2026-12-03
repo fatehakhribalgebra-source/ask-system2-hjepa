@@ -145,7 +145,7 @@ window.MathJax = { tex:{ inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']]
     <li><strong>Main path, H‑JEPA kept: an RGM for every H‑JEPA level</strong> (<a href="#tower-hjepa">section 12</a>). Places on each \(z_\ell\), linked by renormalisation; goals pass down as preferences.</li>
     <li><strong>Next step after the hierarchy: the place graph (v2)</strong> (<a href="#placegraph">section 14</a>). The 76 % planner rebuilt: places merged by where they lead, dwell times, regions, Dijkstra on \(-\log \hat P\rho+\lambda\tau\), and separate evidence stores, so the reflex's failures never overwrite the map.</li>
     <li><strong>Earlier option: upper actions as RGM paths</strong> (<a href="#paths">section 13</a>). Discrete episode labels; kept for reference.</li>
-    <!-- ult:li --><li><strong>The two complete designs</strong>: active inference on H‑JEPA (<a href="#ultimate1">section 15</a>) and the Hopfield–Boltzmann pyramid (<a href="#ultimate2">section 16</a>). Each has one figure covering training, inference and continual learning.</li><!-- ult:liend -->
+    <!-- ult:li --><li><strong>The three complete designs</strong>: active inference on H‑JEPA (<a href="#ultimate1">section 15</a>), the Hopfield–Boltzmann pyramid (<a href="#ultimate2">section 16</a>), and many maps with curiosity for mazes never seen before (<a href="#ultimate3">section 17</a>). Each has one figure covering training, inference and continual learning.</li><!-- ult:liend -->
   </ol>
 </section>
 
@@ -1847,7 +1847,7 @@ M^{\uparrow}_\ell(g_\ell)=\sum_{g_{\ell-1}}e^{\left(J_\ell(g_\ell,g_{\ell-1})-G_
 \]</div>
 <div class="col"><p>This fits rule R1. Dreams are never counted as experience; here they are <em>subtracted</em>. The positive phase uses the places really reached, not the ones asked for.</p></div>
 
-<h3>The two designs side by side</h3>
+<h3>Designs 1 and 2 side by side</h3>
 <div class="tbl"><table>
 <thead><tr><th>Part</th><th>Design 1: on H‑JEPA</th><th>Design 2: pyramid</th></tr></thead>
 <tbody>
@@ -1860,6 +1860,168 @@ M^{\uparrow}_\ell(g_\ell)=\sum_{g_{\ell-1}}e^{\left(J_\ell(g_\ell,g_{\ell-1})-G_
 <tr><td>Main risk</td><td>Few real tries per pair \((s,g)\), so practice must cover the moves that matter</td><td>Upper blocks need live data, and the lower ones must work first</td></tr>
 <tr><td>First test</td><td><a href="#u1-first">Step 1a</a>: v2 + trust against v2 and v2 + D, no practice. Then step 1b: Design 1 with and without trust, against v2, v2 + D and v2 + trust, with the same practice data. Closed maze, two dev seeds</td><td>Two blocks with joint settling against the same two blocks with goals passed down only</td></tr>
 </tbody></table></div>
+
+<h2 id="ultimate3"><span class="n">17</span>Design 3: many maps and curiosity</h2>
+<div class="col">
+<p>Designs 1 and 2 start from a map. Design 3 starts in a maze it has never seen, with <strong>no map</strong>. It keeps many possible maps at once, like a ball where every map is still possible. Each try removes the maps that were wrong. Curiosity picks the try that should remove the most. Nothing of this has been run.</p>
+</div>
+<figure><div class="frame">
+<svg viewBox="0 0 1040 872" role="img" aria-label="Design 3 in three phases. Train across many mazes: a world model, a list of places shared by all mazes, and general rules about how mazes are built. In a new maze: start with every map possible, keep about a thousand whole maps with weights, compute what each try would teach, choose by Boltzmann, let the reflex try it, and reweight the maps by what happened. Continual learning: store the finished map, learn the general rules from real maps while asleep, dream new mazes for practice only, and start again when the maze has changed.">
+<defs><marker id="u3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker><marker id="u3n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-n"/></marker><marker id="u3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-acc"/></marker><marker id="u3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="pg-h-o"/></marker></defs>
+<rect class="pg-band" x="16" y="12" width="1000" height="172" rx="8"/><text class="u-ph" x="32" y="38">1 · TRAIN, ACROSS MANY MAZES</text>
+<rect class="pg-band" x="16" y="224" width="1000" height="424" rx="8"/><text class="u-ph" x="32" y="250">2 · IN A NEW MAZE: PLAY AND FIND THE MAP</text>
+<rect class="pg-band" x="16" y="688" width="1000" height="172" rx="8"/><text class="u-ph" x="32" y="714">3 · CONTINUAL LEARNING</text>
+<path class="ln" d="M256,96 H278" marker-end="url(#u3)"/>
+<path class="u-lh" d="M504,96 H526" marker-end="url(#u3h)"/>
+<path class="pg-ln-n" d="M144,140 V164 H888 V142" marker-end="url(#u3n)"/>
+<path class="ln" d="M520,184 V222" marker-end="url(#u3)"/>
+<path class="pg-ln-n" d="M256,314 H278" marker-end="url(#u3n)"/>
+<path class="pg-ln-n" d="M504,314 H526" marker-end="url(#u3n)"/>
+<path class="pg-ln-n" d="M752,314 H774" marker-end="url(#u3n)"/>
+<path class="u-lh" d="M144,408 V364" marker-end="url(#u3h)"/>
+<path class="u-lb" d="M888,362 V406" marker-end="url(#u3b)"/>
+<path class="ln" d="M888,500 V538" marker-end="url(#u3)"/>
+<path class="ln" d="M776,586 H754" marker-end="url(#u3)"/>
+<path class="u-lh" d="M528,586 H506" marker-end="url(#u3h)"/>
+<path class="u-lb" d="M280,586 H258" marker-end="url(#u3b)" marker-start="url(#u3b)"/>
+<path class="pg-ln-n" d="M330,540 V364" marker-end="url(#u3n)"/>
+<path class="ln" d="M520,648 V686" marker-end="url(#u3)"/>
+<path class="u-lh" d="M256,782 H278" marker-end="url(#u3h)"/>
+<path class="pg-ln-n" d="M504,782 H526" marker-end="url(#u3n)"/>
+<path class="pg-ln-n" d="M1016,774 H1030 V436 H1018" marker-end="url(#u3n)"/>
+<g class="bx"><rect class="box" x="32" y="52" width="224" height="88" rx="5"/><text class="pg-tb" x="144" y="81" text-anchor="middle">Many mazes</text><text class="sub" x="144" y="100" text-anchor="middle">the agent’s own play</text><text class="sub" x="144" y="119" text-anchor="middle">in a different maze each time</text></g>
+<g class="bx"><rect class="box" x="280" y="52" width="224" height="88" rx="5"/><text class="pg-tb" x="392" y="81" text-anchor="middle">Level 1: the world model</text><text class="sub" x="392" y="100" text-anchor="middle">encoder + predictor, then frozen</text><text class="sub" x="392" y="119" text-anchor="middle">one latent, no h</text></g>
+<g class="bx"><rect class="u-hop" x="528" y="52" width="224" height="88" rx="5"/><text class="pg-tb" x="640" y="81" text-anchor="middle">Shared places</text><text class="sub" x="640" y="100" text-anchor="middle">the same list in every maze</text><text class="sub" x="640" y="119" text-anchor="middle">readout z → place</text></g>
+<g class="bx"><rect class="pg-new" x="776" y="52" width="224" height="88" rx="5"/><text class="pg-tb" x="888" y="81" text-anchor="middle">Level 3: general rules</text><text class="pg-m" x="888" y="100" text-anchor="middle">p_φ(m)</text><text class="sub" x="888" y="119" text-anchor="middle">how mazes are usually built</text></g>
+<text class="sub" x="532" y="208" text-anchor="start">world model, places, general rules</text>
+<g class="bx"><rect class="pg-new" x="32" y="266" width="224" height="96" rx="5"/><text class="pg-tb" x="144" y="289.5" text-anchor="middle">Start: the ball</text><text class="pg-m" x="144" y="308.5" text-anchor="middle">p(m) = (1−ε)·p_φ(m) + ε·flat</text><text class="sub" x="144" y="327.5" text-anchor="middle">every map is possible,</text><text class="sub" x="144" y="346.5" text-anchor="middle">usual ones weigh more</text></g>
+<g class="bx"><rect class="pg-new" x="280" y="266" width="224" height="96" rx="5"/><text class="pg-tb" x="392" y="299" text-anchor="middle">Level 2: many maps at once</text><text class="pg-m" x="392" y="318" text-anchor="middle">m₁ … m_N, weights w₁ … w_N</text><text class="sub" x="392" y="337" text-anchor="middle">about 1,000 whole maps</text></g>
+<g class="bx"><rect class="pg-new" x="528" y="266" width="224" height="96" rx="5"/><text class="pg-tb" x="640" y="299" text-anchor="middle">What would each try teach?</text><text class="pg-m" x="640" y="318" text-anchor="middle">I(g) = H[mix] − mean H</text><text class="sub" x="640" y="337" text-anchor="middle">large where the maps disagree</text></g>
+<g class="bx"><rect class="u-bol" x="776" y="266" width="224" height="96" rx="5"/><text class="pg-tb" x="888" y="289.5" text-anchor="middle">Where next? Boltzmann choice</text><text class="pg-m" x="888" y="308.5" text-anchor="middle">π(g) ∝ e^(−G/T)</text><text class="pg-m" x="888" y="327.5" text-anchor="middle">G = travel + τ − η·I</text><text class="sub" x="888" y="346.5" text-anchor="middle">with a goal: the cheapest route</text></g>
+<g class="bx"><rect class="u-hop" x="32" y="408" width="224" height="92" rx="5"/><text class="pg-tb" x="144" y="439" text-anchor="middle">Seen this maze before?</text><text class="sub" x="144" y="458" text-anchor="middle">Hopfield recall of stored maps</text><text class="sub" x="144" y="477" text-anchor="middle">that fit the play so far</text></g>
+<g class="bx"><rect class="box" x="776" y="408" width="224" height="92" rx="5"/><text class="pg-tb" x="888" y="439" text-anchor="middle">Level 1 reflex: MPC‑GD</text><text class="sub" x="888" y="458" text-anchor="middle">steer to place g</text><text class="sub" x="888" y="477" text-anchor="middle">until it lands or times out</text></g>
+<rect x="414" y="392" width="84" height="84" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<rect x="442" y="392" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="414" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="456" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="470" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="456" y="434" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="428" y="448" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="470" y="462" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="456" y="406" width="14" height="14" fill="none" stroke="var(--prior)" stroke-width="3"/>
+<text class="sub" x="456" y="494" text-anchor="middle">w = 0.5</text>
+<rect x="526" y="392" width="84" height="84" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<rect x="554" y="392" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="568" y="406" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="526" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="568" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="582" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="568" y="434" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="540" y="448" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="582" y="448" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="582" y="462" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="568" y="406" width="14" height="14" fill="none" stroke="var(--prior)" stroke-width="3"/>
+<text class="sub" x="568" y="494" text-anchor="middle">w = 0.3</text>
+<rect x="638" y="392" width="84" height="84" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+<rect x="666" y="392" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="680" y="406" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="638" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="680" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="694" y="420" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="652" y="434" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="680" y="434" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="652" y="448" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="694" y="462" width="14" height="14" fill="currentColor" opacity=".55"/>
+<rect x="680" y="406" width="14" height="14" fill="none" stroke="var(--prior)" stroke-width="3"/>
+<text class="sub" x="680" y="494" text-anchor="middle">w = 0.2</text>
+<text class="sub" x="568" y="516" text-anchor="middle">a sketch: try the amber square, the maps disagree there</text>
+<g class="bx"><rect class="u-bol" x="32" y="540" width="224" height="92" rx="5"/><text class="pg-tb" x="144" y="571" text-anchor="middle">Too few good maps left?</text><text class="sub" x="144" y="590" text-anchor="middle">copy good ones, change a cell,</text><text class="sub" x="144" y="609" text-anchor="middle">keep what fits all the play</text></g>
+<g class="bx"><rect class="pg-new" x="280" y="540" width="224" height="92" rx="5"/><text class="pg-tb" x="392" y="571" text-anchor="middle">Reweight the maps</text><text class="pg-m" x="392" y="590" text-anchor="middle">w_n ∝ w_n · p(o | m_n)</text><text class="sub" x="392" y="609" text-anchor="middle">a wrong map fades, never to 0</text></g>
+<g class="bx"><rect class="u-hop" x="528" y="540" width="224" height="92" rx="5"/><text class="pg-tb" x="640" y="571" text-anchor="middle">Where did it land?</text><text class="sub" x="640" y="590" text-anchor="middle">readout gives the place</text><text class="pg-m" x="640" y="609" text-anchor="middle">o = through or blocked</text></g>
+<g class="bx"><rect class="box" x="776" y="540" width="224" height="92" rx="5"/><text class="pg-tb" x="888" y="571" text-anchor="middle">World</text><text class="sub" x="888" y="590" text-anchor="middle">run the torques,</text><text class="sub" x="888" y="609" text-anchor="middle">see the next frame</text></g>
+<text class="sub" x="532" y="672" text-anchor="start">the map it ended with, and all real tries</text>
+<g class="bx"><rect class="u-hop" x="32" y="730" width="224" height="104" rx="5"/><text class="pg-tb" x="144" y="767" text-anchor="middle">Store the finished map</text><text class="sub" x="144" y="786" text-anchor="middle">one Hopfield pattern per world</text><text class="sub" x="144" y="805" text-anchor="middle">known cells only</text></g>
+<g class="bx"><rect class="pg-new" x="280" y="730" width="224" height="104" rx="5"/><text class="pg-tb" x="392" y="767" text-anchor="middle">Asleep: learn the rules</text><text class="sub" x="392" y="786" text-anchor="middle">update p_φ from stored real maps</text><text class="sub" x="392" y="805" text-anchor="middle">slowly, over many worlds</text></g>
+<g class="bx"><rect class="u-bol" x="528" y="730" width="224" height="104" rx="5"/><text class="pg-tb" x="640" y="767" text-anchor="middle">Asleep: dream new mazes</text><text class="sub" x="640" y="786" text-anchor="middle">sample m from p_φ</text><text class="sub" x="640" y="805" text-anchor="middle">practise choosing, never counted</text></g>
+<g class="bx"><rect class="box" x="776" y="730" width="224" height="104" rx="5"/><text class="pg-tb" x="888" y="767" text-anchor="middle">Did the maze change?</text><text class="sub" x="888" y="786" text-anchor="middle">all maps fit badly: new ball</text><text class="sub" x="888" y="805" text-anchor="middle">and keep the old map</text></g>
+</svg>
+</div><figcaption><span class="key" style="background:var(--surface);border:1px solid currentColor"></span>JEPA and planners &nbsp; <span class="key" style="background:var(--nov)"></span>active inference &nbsp; <span class="key" style="background:var(--accent)"></span>Hopfield memory &nbsp; <span class="key" style="background:var(--prior)"></span>Boltzmann choice. The green line on the right carries the stored maps and the better rules into the next maze. The weights in the three small maps are made up.</figcaption></figure>
+<div class="col">
+<p><strong>Three speeds.</strong> Level 1 learns how the body moves, once. Level 2 learns <em>this</em> maze, in a few tries. Level 3 learns how mazes are usually built, slowly, over many mazes. (These are not H‑JEPA's three levels.) The reflex uses the world model's own latent: no \(h\), because \(h\) stores one maze inside the latent, and the maze is level 2's job.</p>
+<p><strong>The ball.</strong> A map \(m\) says open or wall for each place. Our mazes have 36 inner cells, so there are \(2^{36}\), about 69 billion maps. The start mixes the general rules with a flat part:</p></div>
+<div class="eq">\[
+p(m)=(1-\varepsilon)\,p_\varphi(m)+\varepsilon\,2^{-36},\qquad
+p(m\mid o_{1:t})\propto p(m)\prod_{i=1}^{t}p(o_i\mid m,s_i,g_i)
+\]</div>
+<div class="col">
+<p>The rules make it fast. The flat part keeps it open: a maze that breaks the rules can still win. The outcome \(o\) is "through" or "blocked". The error rates of \(p(o\mid m,s,g)\) must be measured with the real reflex, because a failed try can also be bad steering or a wrongly recognised place.</p>
+<p><strong>Curiosity is not "make the biggest map".</strong> It is a competition between maps. A try is worth as much as the maps disagree about it:</p></div>
+<div class="eq">\[
+I(g)=H\Big[\sum_n w_n\,p(o\mid m_n,g)\Big]-\sum_n w_n\,H\big[p(o\mid m_n,g)\big]
+\]</div>
+<div class="tbl"><table>
+<thead><tr><th>Share of map weight that says "open"</th><th>One try teaches (5 % error both ways)</th></tr></thead>
+<tbody><tr><td>50 %</td><td>0.71 bits</td></tr><tr><td>80 %</td><td>0.49 bits</td></tr><tr><td>95 %</td><td>0.17 bits</td></tr><tr><td>100 %</td><td>0 bits</td></tr></tbody></table></div>
+<div class="col">
+<p>So curiosity stops by itself when the maps agree. Learning all 36 cells from a flat ball takes, on average, at least \(36/0.71\approx 50\) tries. A task with a goal needs much less, only the cells that decide the route.</p>
+<p><strong>Expected free energy does not need a ready map.</strong> It needs a <em>belief</em> about the map. The belief gives both the expected cost and the expected learning:</p></div>
+<div class="eq">\[
+G(g)=\underbrace{\text{travel}(s\to g)+\tau(g)}_{\text{time}}-\eta\,\underbrace{I(g)}_{\text{what it teaches about the map}},\qquad
+\pi(g)\propto e^{-G(g)/T},\qquad
+\text{cost}(s,g)=\frac{\tau(s,g)}{\bar p(s,g)},\quad \bar p=\sum_n w_n\,[\,m_n\text{ says open}\,]
+\]</div>
+<div class="col">
+<p>Travel is included so that the agent goes to far places at the edge of what it knows. Our AntMaze agent in November stayed within about 3 units of home. With a goal, the agent follows the cheapest route, and \(\bar p\) does the job of the trust \(p\) in <a href="#u1-trust">Design 1</a>. The difference is that \(\bar p\) can also <em>add</em> a connection that was never in the map. The trust rule can only remove one.</p></div>
+<h3>The same idea as the three‑ball game</h3>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Three balls (Friston et al., arXiv:2512.21129; its equations are in section 6)</th><th>Design 3</th></tr></thead>
+<tbody>
+<tr><td>Hidden now</td><td>The colours of the balls</td><td>The walls of this maze</td></tr>
+<tr><td>Hidden rule, the same every time</td><td>Which ball gives the answer (81 possible rules)</td><td>How mazes are built</td></tr>
+<tr><td>One action</td><td>Look at one ball</td><td>Try one move</td></tr>
+<tr><td>Curiosity</td><td>Look where the rules disagree</td><td>Try where the maps disagree</td></tr>
+<tr><td>Insight</td><td>One rule is left, so it commits</td><td>One map has nearly all the weight, so it stops exploring</td></tr>
+<tr><td>What is easier there</td><td>The 81 rules are given and can all be checked</td><td>Too many maps to list, so we keep a sample</td></tr>
+</tbody></table></div>
+<h3>How the maps are kept</h3>
+<div class="col"><ul>
+<li><strong>First version:</strong> about 1,000 whole maps with weights. When few good ones are left, copy them, change one or two cells, and accept the change with the usual Metropolis rule on all the play so far. Without this step the sample dies out, because 1,000 maps is almost nothing out of 69 billion.</li>
+<li><strong>Hopfield:</strong> finished maps are stored as patterns. In a new maze, the ones that fit the play so far join the sample. A maze seen before should then come back after a few tries.</li>
+<li><strong>Later:</strong> a network that completes a partly known map, trained on many real mazes.</li>
+</ul>
+<p><strong>When whole maps are really needed.</strong> With a flat ball, and tries that test one cell each, the cells are independent. Then one probability per cell gives exactly the same answer, and 1,000 maps are wasted work. Whole maps pay off in two cases: the mazes have structure, so one wall tells about others; or one try crosses several cells, as when v2 aims 3 places ahead, so the blame must be shared. "One number per cell" is therefore the baseline to beat.</p></div>
+<h3 id="u3-prior">A warning about our mazes</h3>
+<div class="col"><p>I measured how much structure the 2,000 training mazes have. <strong>Almost none between neighbours.</strong> Our generator drops walls at random and only keeps the free space connected.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Measured on the 2,000 training mazes</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Uncertainty of one cell, alone</td><td>0.915 bits</td></tr>
+<tr><td>The same, when three neighbours are known</td><td>0.886 bits</td></tr>
+<tr><td>All 36 cells, flat ball</td><td>36 bits</td></tr>
+<tr><td>All 36 cells, knowing how often each is a wall</td><td>33 bits</td></tr>
+</tbody></table></div>
+<div class="col"><p>So here "corridors continue" is a nearly useless rule, and knowing how often each cell is a wall saves only about 4 of the 50 tries. That the free space is connected, and that there are 8 to 16 walls, adds something more that I have not measured. To show much value, level 3 needs mazes with corridors and rooms.</p></div>
+<h3 id="u3-test">First test: logic only</h3>
+<div class="col"><p>No vision and no MPC‑GD: the agent is told its place and uses the simple controller, as in the trust test. This shows whether the idea is worth connecting to the world model.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Question</th><th>Compare</th><th>Measure</th></tr></thead>
+<tbody>
+<tr><td>Does curiosity find the map faster? (no goal)</td><td>Random play; go to the nearest untried place; \(I\) with one number per cell; \(I\) with whole maps</td><td>Moves until 95 % of the reachable cells are right</td></tr>
+<tr><td>Does it help with goals?</td><td>v2; v2 + trust; Design 3. Ten tasks in a row</td><td>Success per task, 1 to 10</td></tr>
+<tr><td>Do general rules help?</td><td>Flat ball; rules from many mazes; the rules of the wrong kind of maze</td><td>Both of the above</td></tr>
+<tr><td>Where</td><td colspan="2">The 40 unseen random mazes, closed and new. Then a second set with corridors and rooms, split into training and unseen mazes</td></tr>
+<tr><td>Go on if</td><td colspan="2">Design 3 beats v2 + trust on tasks in unseen mazes, and \(I\) beats "nearest untried place" with no goal</td></tr>
+<tr><td>If not</td><td colspan="2">If "nearest untried place" is as fast, use it: it is simpler. If one number per cell is as good, drop the whole maps. If the rules do not help even with corridors and rooms, drop level 3</td></tr>
+</tbody></table></div>
+<div class="col"><p>The numbers to beat, v2 + trust in the same kind of logic test: 73 % in closed, 47 % in new, and 49 % and 55 % in two random mazes.</p>
+<p><strong>What is not solved:</strong></p>
+<ul>
+<li><strong>The camera sees the whole maze.</strong> A network could perhaps read the walls from one image, and then there is little left to explore. Curiosity matters most when the agent sees only what is near it, or when its vision cannot be trusted in a new maze.</li>
+<li><strong>Shared places.</strong> A map can only be compared between mazes if place 17 means the same spot in each. The many‑maze model allows this with 2.5 % of places wrong, but that readout was fitted on true positions.</li>
+<li><strong>The reflex.</strong> Nobody has steered with the many‑maze model yet.</li>
+<li><strong>A grid of cells is a gift.</strong> In the kitchen there are no cells. There a "map" would be a list of which changes are possible from which state.</li>
+<li><strong>Curiosity has failed us before.</strong> In November, in AntMaze, it was not clearly better than random play. About 70 % of the hops failed at first, so most tries taught nothing. A reflex that works comes first.</li>
+</ul></div>
 <!-- ult:end -->
 <h2>Sources</h2>
 <ol class="refs col">
@@ -1881,6 +2043,7 @@ M^{\uparrow}_\ell(g_\ell)=\sum_{g_{\ell-1}}e^{\left(J_\ell(g_\ell,g_{\ell-1})-G_
 <li>R. Neal. <em>Markov chain sampling methods for Dirichlet process mixture models.</em> JCGS 9(2), 2000. The CRP rule for new places. Also: D. George et al., <em>Clone‑structured cognitive graphs</em>, Nature Communications 2021; D. de Tinguy, T. Verbelen, B. Dhoedt, <em>Learning dynamic cognitive map with autonomous navigation</em>, Frontiers in Computational Neuroscience 2024 (an active‑inference map that grows online); S. Levine, <em>RL and control as probabilistic inference</em>, arXiv:1805.00909, 2018.</li>
 <!-- ult:refs --><li>H. Ramsauer et al. <em>Hopfield Networks is All You Need.</em> arXiv:2008.02217, 2020. Modern Hopfield recall as a softmax over stored patterns.</li>
 <li>D. Ackley, G. Hinton, T. Sejnowski. <em>A learning algorithm for Boltzmann machines.</em> Cognitive Science 9(1):147–169, 1985. The positive and negative phases.</li>
-<li>J. Hopfield, D. Feinstein, R. Palmer. <em>'Unlearning' has a stabilizing effect in collective memories.</em> Nature 304:158–159, 1983.</li><!-- ult:refsend -->
+<li>J. Hopfield, D. Feinstein, R. Palmer. <em>'Unlearning' has a stabilizing effect in collective memories.</em> Nature 304:158–159, 1983.</li>
+<li>K. Friston et al. <em>Active Inference, Curiosity and Insight.</em> Neural Computation 29(10):2633–2683, 2017. The three-ball game: curiosity about hidden rules.</li><!-- ult:refsend -->
 </ol>
 </main>

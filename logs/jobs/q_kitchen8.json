@@ -1,0 +1,13 @@
+{
+  "name": "q_kitchen8",
+  "pid": 26260,
+  "watchdog_pid": null,
+  "command": "pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-03/jobs_kitchen_8.txt -Parallel 1",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T17:22:52",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\q_kitchen8_2026-12-03_172251.out.log",
+  "stderr": "C:\\hjepa\\logs\\q_kitchen8_2026-12-03_172251.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\q_kitchen8_2026-12-03_172251.cmd",
+  "stop": "taskkill /T /F /PID 26260"
+}

@@ -1,0 +1,7 @@
+# Kitchen: the maze System 2 (v1, v2) unchanged, on known combinations (dev) and on new ones
+ktv_v1_far03_last_dev | results/kitchen/goals/eval/v1_far03_last_dev.json | python experiments/kitchen/eval_goals.py --agent v1 --lookahead 1 --steer far03_last --split dev
+ktv_pg_BAC_A1_far03_last_dev | results/kitchen/goals/eval/pg_BAC_A1_far03_last_dev.json | python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 1 --steer far03_last --split dev
+ktv_pg_BAC_A3_far03_last_dev | results/kitchen/goals/eval/pg_BAC_A3_far03_last_dev.json | python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 3 --steer far03_last --split dev
+ktv_v1_far03_ho_last_newdev | results/kitchen/goals/eval/v1_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent v1 --lookahead 1 --steer far03_ho_last --split newdev --holdout
+ktv_pg_BAC_A1_far03_ho_last_newdev | results/kitchen/goals/eval/pg_BAC_A1_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 1 --steer far03_ho_last --split newdev --holdout
+ktv_pg_BAC_A3_far03_ho_last_newdev | results/kitchen/goals/eval/pg_BAC_A3_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 3 --steer far03_ho_last --split newdev --holdout

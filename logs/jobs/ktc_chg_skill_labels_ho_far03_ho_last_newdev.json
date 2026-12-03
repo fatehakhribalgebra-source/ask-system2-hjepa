@@ -1,0 +1,13 @@
+{
+  "name": "ktc_chg_skill_labels_ho_far03_ho_last_newdev",
+  "pid": 19520,
+  "watchdog_pid": 24980,
+  "command": "python experiments/kitchen/eval_goals.py --agent chg_skill --map labels_ho --steer far03_ho_last --split newdev",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T17:25:15",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktc_chg_skill_labels_ho_far03_ho_last_newdev_2026-12-03_172514.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktc_chg_skill_labels_ho_far03_ho_last_newdev_2026-12-03_172514.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktc_chg_skill_labels_ho_far03_ho_last_newdev_2026-12-03_172514.cmd",
+  "stop": "taskkill /T /F /PID 19520"
+}

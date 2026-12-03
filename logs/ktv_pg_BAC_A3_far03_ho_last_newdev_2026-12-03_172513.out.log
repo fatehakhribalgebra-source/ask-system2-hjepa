@@ -1,0 +1,4 @@
+[Thu 03/12/2026 17:25:14.68] start: python experiments/kitchen/eval_goals.py --agent pg_BAC --lookahead 3 --steer far03_ho_last --split newdev --holdout 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+pg_BAC: 256 places from 326 demonstrations
+[Thu 03/12/2026 17:25:21.91] exit code 1 

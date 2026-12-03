@@ -1,0 +1,14 @@
+[Thu 03/12/2026 17:20:28.73] start: python experiments/kitchen/eval_goals.py --agent v1 --lookahead 1 --steer far03_last --split dev 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+v1: 64 places from 483 demonstrations
+step 50/400: all done in 0.00 of the tasks  30s
+step 100/400: all done in 0.32 of the tasks  42s
+step 150/400: all done in 0.38 of the tasks  52s
+step 200/400: all done in 0.39 of the tasks  63s
+step 250/400: all done in 0.42 of the tasks  72s
+step 300/400: all done in 0.42 of the tasks  82s
+step 350/400: all done in 0.43 of the tasks  91s
+step 400/400: all done in 0.43 of the tasks  101s
+RESULT v1_far03_last_dev full: {'n': 60, 'success': 0.083, 'share': 0.435, 'share_se': 0.038, 'done_per_task': 1.7, 'needed': 3.93, 'together': 0.067, 'wrong_objects': 0.97, 'median_steps': 250.0}
+RESULT v1_far03_last_dev first: {'n': 60, 'success': 0.783, 'share': 0.783, 'share_se': 0.053, 'done_per_task': 0.78, 'needed': 1.0, 'together': 0.783, 'wrong_objects': 0.37, 'median_steps': 55.0}
+[Thu 03/12/2026 17:22:11.86] exit code 0 

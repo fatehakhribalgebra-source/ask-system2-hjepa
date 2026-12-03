@@ -1,0 +1,15 @@
+17:20:27  queue start: 6 jobs, parallel 1
+17:20:28  started ktv_v1_far03_last_dev pid 17280
+17:22:28  finished ktv_v1_far03_last_dev ok=True killed=False
+17:22:29  started ktv_pg_BAC_A1_far03_last_dev pid 5008
+17:22:49  finished ktv_pg_BAC_A1_far03_last_dev ok=False killed=False
+17:22:51  started ktv_pg_BAC_A3_far03_last_dev pid 27876
+17:23:11  finished ktv_pg_BAC_A3_far03_last_dev ok=False killed=False
+17:23:12  started ktv_v1_far03_ho_last_newdev pid 25300
+17:24:52  finished ktv_v1_far03_ho_last_newdev ok=True killed=False
+17:24:53  started ktv_pg_BAC_A1_far03_ho_last_newdev pid 28592
+17:25:13  finished ktv_pg_BAC_A1_far03_ho_last_newdev ok=False killed=False
+17:25:14  started ktv_pg_BAC_A3_far03_ho_last_newdev pid 23532
+17:25:14  heartbeat: running ktv_pg_BAC_A3_far03_ho_last_newdev; 0 queued
+17:25:34  finished ktv_pg_BAC_A3_far03_ho_last_newdev ok=False killed=False
+17:25:54  queue finished

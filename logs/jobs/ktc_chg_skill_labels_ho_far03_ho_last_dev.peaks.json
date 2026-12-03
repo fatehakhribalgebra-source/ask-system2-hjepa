@@ -1,0 +1,13 @@
+{
+  "name": "ktc_chg_skill_labels_ho_far03_ho_last_dev",
+  "pid": 25596,
+  "started": "2026-12-03T17:26:16",
+  "ram_pct": 42.1,
+  "ram_used_gb": 13.1,
+  "tree_rss_gb": 1.69,
+  "gpu_mem_mb": 3510.0,
+  "gpu_pct": 21.5,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T17:27:17"
+}

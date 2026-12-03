@@ -99,6 +99,34 @@ class Agent:
         return int(self.img), "map"
 
 
+class MazeMap:
+    """The maze's System 2 unchanged (v1 = PaperRGM, pg_* = place graph v2), on every 5th frame of the training demonstrations:
+    one tick = 5 env steps, as in the maze."""
+
+    def __init__(self, name, Z, M, lookahead):
+        from experiments.pointmaze_ts.eval_s2 import build_s2
+        ep = M["ep"]; rows = np.flatnonzero((M["split"][ep] == "train") & (M["t"] % 5 == 0)); E = ep[rows]; eps = np.unique(E)
+        dev = np.isin(E, np.random.default_rng(0).choice(eps, len(eps) // 10, replace=False)); self.v1 = name == "v1"
+        self.m = build_s2(name, np.asarray(Z[rows], np.float32), None, E, dev, seed=0); self.rows = rows
+        if not self.v1:
+            self.m.lookahead = lookahead
+        print(f"{name}: {getattr(self.m, 'K', '?')} places from {len(eps)} demonstrations", flush=True)
+
+    def new_agent(self):
+        import copy
+        a = copy.deepcopy(self.m); a.reset(); a.trace = []; rows, v1 = self.rows, self.v1
+
+        def target(z, zg):
+            i, info = a.step(z, zg)
+            if i is not None:
+                i = int(rows[int(a.ex_idx[i]) if v1 else int(i)])
+            return i, info.get("reason", "target")
+        a.target = target
+        return a
+
+
 def build_map(agent, name, Z, M, lookahead=1):
+    if agent != "slow":
+        return MazeMap(agent, Z, M, lookahead)
     kw = dict(x.split("=") for x in name.split(",")) if name else {}
     return SlowGraph(Z, M, lookahead=lookahead, **{k: (float(v) if "." in v else int(v)) for k, v in kw.items()})

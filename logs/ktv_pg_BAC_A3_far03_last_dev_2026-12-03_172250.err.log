@@ -1,0 +1,15 @@
+AdroitHandRelocateDense-v1, AdroitHandHammerDense-v1, AdroitHandDoorDense-v1 environment's reward functions were updated in v1.2.1 without an environment version update. Therefore, use gymnasium-robotics==1.2.0 for v1 reproducibility or use v2 in gymnasium-robotics>=1.4.3. See https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220 for more details
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Traceback (most recent call last):
+  File "C:\hjepa\experiments\kitchen\eval_goals.py", line 178, in <module>
+    print(f"RESULT {name} {kind}: {R['kinds'][kind]}", flush=True)
+^^^^^^
+  File "C:\hjepa\experiments\kitchen\eval_goals.py", line 138, in main
+    ptr[k] += int(((Z[w] - z[b]) ** 2).sum(1).argmin()); tgt[b] = Z[r[min(len(r) - 1, ptr[k] + a.ahead)]]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not callable

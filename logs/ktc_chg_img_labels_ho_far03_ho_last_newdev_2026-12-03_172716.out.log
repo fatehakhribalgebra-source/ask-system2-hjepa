@@ -1,0 +1,1 @@
+[Thu 03/12/2026 17:27:17.52] start: python experiments/kitchen/eval_goals.py --agent chg_img --map labels_ho --steer far03_ho_last --split newdev 

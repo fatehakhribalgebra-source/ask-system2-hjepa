@@ -1,0 +1,11 @@
+# Kitchen: System 2 with changes that can be combined; labels = the seven objects given as a prior, dict = found without labels
+ktc_train_labels_ho | checkpoints/kitchen/change_labels_ho.pt | python experiments/kitchen/change_plan.py --source labels --holdout
+ktc_chg_skill_labels_ho_far03_ho_last_newdev | results/kitchen/goals/eval/chg_skill_labels_ho_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent chg_skill --map labels_ho --steer far03_ho_last --split newdev
+ktc_chg_skill_labels_ho_far03_ho_last_dev | results/kitchen/goals/eval/chg_skill_labels_ho_far03_ho_last_dev.json | python experiments/kitchen/eval_goals.py --agent chg_skill --map labels_ho --steer far03_ho_last --split dev
+ktc_chg_img_labels_ho_far03_ho_last_newdev | results/kitchen/goals/eval/chg_img_labels_ho_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent chg_img --map labels_ho --steer far03_ho_last --split newdev
+ktc_chg_img_labels_ho_far03_ho_last_dev | results/kitchen/goals/eval/chg_img_labels_ho_far03_ho_last_dev.json | python experiments/kitchen/eval_goals.py --agent chg_img --map labels_ho --steer far03_ho_last --split dev
+ktc_train_dict_ho | checkpoints/kitchen/change_dict_ho.pt | python experiments/kitchen/change_plan.py --source dict --holdout
+ktc_chg_skill_dict_ho_far03_ho_last_newdev | results/kitchen/goals/eval/chg_skill_dict_ho_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent chg_skill --map dict_ho --steer far03_ho_last --split newdev
+ktc_chg_skill_dict_ho_far03_ho_last_dev | results/kitchen/goals/eval/chg_skill_dict_ho_far03_ho_last_dev.json | python experiments/kitchen/eval_goals.py --agent chg_skill --map dict_ho --steer far03_ho_last --split dev
+ktc_chg_img_dict_ho_far03_ho_last_newdev | results/kitchen/goals/eval/chg_img_dict_ho_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent chg_img --map dict_ho --steer far03_ho_last --split newdev
+ktc_chg_img_dict_ho_far03_ho_last_dev | results/kitchen/goals/eval/chg_img_dict_ho_far03_ho_last_dev.json | python experiments/kitchen/eval_goals.py --agent chg_img --map dict_ho --steer far03_ho_last --split dev

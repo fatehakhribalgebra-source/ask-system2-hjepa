@@ -1,0 +1,13 @@
+{
+  "name": "ktv_v1_far03_ho_last_newdev",
+  "pid": 25300,
+  "started": "2026-12-03T17:23:12",
+  "ram_pct": 49.1,
+  "ram_used_gb": 15.28,
+  "tree_rss_gb": 1.95,
+  "gpu_mem_mb": 4036.0,
+  "gpu_pct": 24.8,
+  "gpu_temp_c": 61.0,
+  "killed": null,
+  "ended": "2026-12-03T17:24:43"
+}

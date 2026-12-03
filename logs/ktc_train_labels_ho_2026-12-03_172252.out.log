@@ -1,0 +1,14 @@
+[Thu 03/12/2026 17:22:53.93] start: python experiments/kitchen/change_plan.py --source labels --holdout 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+recognise step 1600 loss 0.0656 {'dev, known': {'all_right': 0.958, 'each': [0.972, 0.983, 0.998, 1.0, 1.0, 1.0, 0.996]}, 'new combinations': {'all_right': 0.889, 'each': [0.938, 0.957, 0.996, 1.0, 1.0, 1.0, 0.998]}} 5s
+recognise step 3200 loss 0.0031 {'dev, known': {'all_right': 0.959, 'each': [0.973, 0.984, 0.999, 1.0, 1.0, 1.0, 0.995]}, 'new combinations': {'all_right': 0.894, 'each': [0.94, 0.959, 0.997, 1.0, 1.0, 1.0, 0.998]}} 11s
+recognise step 4800 loss 0.0020 {'dev, known': {'all_right': 0.959, 'each': [0.973, 0.984, 0.998, 1.0, 1.0, 1.0, 0.996]}, 'new combinations': {'all_right': 0.891, 'each': [0.938, 0.957, 0.997, 1.0, 1.0, 1.0, 0.998]}} 16s
+recognise step 6400 loss 0.0015 {'dev, known': {'all_right': 0.959, 'each': [0.972, 0.984, 0.999, 1.0, 1.0, 1.0, 0.996]}, 'new combinations': {'all_right': 0.892, 'each': [0.941, 0.956, 0.998, 1.0, 1.0, 1.0, 0.997]}} 21s
+recognise step 8000 loss 0.0013 {'dev, known': {'all_right': 0.959, 'each': [0.972, 0.984, 0.998, 1.0, 1.0, 1.0, 0.996]}, 'new combinations': {'all_right': 0.892, 'each': [0.941, 0.955, 0.997, 1.0, 1.0, 1.0, 0.997]}} 26s
+skill step 4000 loss 0.0485  19s
+skill step 8000 loss 0.0283  38s
+skill step 12000 loss 0.0234  57s
+skill step 16000 loss 0.0204  76s
+skill step 20000 loss 0.0191  94s
+RESULT change_labels_ho {'dev, known': {'all_right': 0.959, 'each': [0.972, 0.984, 0.998, 1.0, 1.0, 1.0, 0.996]}, 'new combinations': {'all_right': 0.892, 'each': [0.941, 0.955, 0.997, 1.0, 1.0, 1.0, 0.997]}}
+[Thu 03/12/2026 17:24:58.09] exit code 0 

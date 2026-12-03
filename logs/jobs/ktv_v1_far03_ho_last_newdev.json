@@ -1,0 +1,13 @@
+{
+  "name": "ktv_v1_far03_ho_last_newdev",
+  "pid": 25300,
+  "watchdog_pid": 8172,
+  "command": "python experiments/kitchen/eval_goals.py --agent v1 --lookahead 1 --steer far03_ho_last --split newdev --holdout",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T17:23:12",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktv_v1_far03_ho_last_newdev_2026-12-03_172311.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktv_v1_far03_ho_last_newdev_2026-12-03_172311.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktv_v1_far03_ho_last_newdev_2026-12-03_172311.cmd",
+  "stop": "taskkill /T /F /PID 25300"
+}

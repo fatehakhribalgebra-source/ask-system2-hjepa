@@ -1,0 +1,9 @@
+17:22:52  queue start: 10 jobs, parallel 1
+17:22:53  started ktc_train_labels_ho pid 22284
+17:25:14  finished ktc_train_labels_ho ok=True killed=False
+17:25:15  started ktc_chg_skill_labels_ho_far03_ho_last_newdev pid 19520
+17:26:15  finished ktc_chg_skill_labels_ho_far03_ho_last_newdev ok=True killed=False
+17:26:16  started ktc_chg_skill_labels_ho_far03_ho_last_dev pid 25596
+17:27:16  finished ktc_chg_skill_labels_ho_far03_ho_last_dev ok=True killed=False
+17:27:17  started ktc_chg_img_labels_ho_far03_ho_last_newdev pid 27620
+17:27:37  heartbeat: running ktc_chg_img_labels_ho_far03_ho_last_newdev; 6 queued

@@ -12,6 +12,9 @@ Agents (--agent)
           not a method: it is told the route)
   okey    ceiling for System 2: the held-out demonstration's OWN image 5 steps after the next object it changed; when an
           object counts as done is told by the simulator
+  chg_skill, chg_img  System 2 with changes that can be combined (change_plan.py, --map labels_ho ...): the next change is
+          carried out by the skill steering, or by the image steering aimed at a remembered image
+  v1, pg_* the maze's System 2 (v1, and v2 = the place graph) unchanged
   slow    System 2: a graph of slow states from the training demonstrations picks a remembered image (kitchen_map.py)
 python experiments/kitchen/eval_goals.py --agent flat --steer far [--split dev --budget 400]
 -> results/kitchen/goals/eval/<agent>_<steer>..._<split>.json
@@ -98,7 +101,7 @@ def main():
     if a.split.startswith("new"):
         a.kinds = ["full"]
         assert "_ho" in a.steer, "new combinations need a steering trained with --holdout (tag *_ho)"
-    name = a.agent + (f"{a.ahead}" if a.agent == "oracle" else "") + (f"_{a.map}" if a.map else "") + (f"_A{a.lookahead}" if a.agent == "slow" else "") + f"_{a.steer}" + (f"_x{a.n_exec}" if a.n_exec != CHUNK else "") + f"_{a.split}{a.tag}"; X = a.n_exec
+    name = a.agent + (f"{a.ahead}" if a.agent == "oracle" else "") + (f"_{a.map}" if a.map else "") + (f"_A{a.lookahead}" if a.agent == "slow" or a.agent.startswith("pg_") else "") + f"_{a.steer}" + (f"_x{a.n_exec}" if a.n_exec != CHUNK else "") + f"_{a.split}{a.tag}"; X = a.n_exec
     out = ROOT / "results" / "kitchen" / "goals" / "eval"; out.mkdir(parents=True, exist_ok=True); fn = out / f"{name}.json"
     if fn.exists():
         print("done already:", fn); return
@@ -108,7 +111,7 @@ def main():
     B = Bodies([M["obs"][k["start"]] for k in tasks])
     zg = E(np.stack([render_goal(B, M["obs"][k["goal"]]) for k in tasks])).cpu().numpy()      # the goal as the robot would see it
     agents = None
-    if a.agent == "slow":
+    if a.agent in ("slow", "v1") or a.agent.startswith("pg_"):
         from experiments.kitchen.kitchen_map import build_map
         if a.holdout:
             from experiments.kitchen.kitchen_world import combo_split
@@ -118,6 +121,10 @@ def main():
     keys = []                                                       # okey: (row of the image 5 steps after the object was done, object)
     for k in tasks:
         d = done_tasks(M["obs"][k["start"]:k["goal"] + 1]); keys.append(sorted((k["start"] + int(d[x].argmax()) + 5, x) for x in k["need"]))
+    if a.agent.startswith("chg_"):
+        from experiments.kitchen.change_plan import ChangePlan
+        assert not a.split.startswith("new") or "_ho" in a.map, "new combinations need --map ..._ho"
+        mp = ChangePlan(a.map, Z); agents = [mp.new_agent() for _ in tasks]
     ever = [dict() for _ in tasks]; together = np.full(n, -1); stop = np.full(n, -1); ptr = np.zeros(n, int); why = [dict() for _ in tasks]
     P = [[B.obs[k]] for k in range(n)]
     for it in range(a.budget // X):
@@ -141,6 +148,11 @@ def main():
         q = np.stack([B.obs[k][:9] for k in live])
         with torch.no_grad():
             A = net(*(torch.as_tensor(x, device=dv).float() for x in (z, q, tgt))).cpu().numpy()
+        if a.agent == "chg_skill":
+            j = [b for b, k in enumerate(live) if agents[k].k is not None]
+            if j:
+                with torch.no_grad():
+                    A[j] = mp.S(torch.as_tensor(z[j], device=dv).float(), torch.as_tensor(q[j], device=dv).float(), torch.as_tensor([agents[live[b]].k for b in j], device=dv)).cpu().numpy()
         for b, k in enumerate(live):
             s = B.act(k, A[b][:X]); P[k].append(s[-1]); d = done_tasks(s); need = tasks[k]["need"]
             for x in TASKS:
