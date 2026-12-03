@@ -2,3 +2,10 @@
 11:00:55  started tr_short_f02 pid 15868
 11:05:35  heartbeat: running tr_short_f02; 37 queued
 11:10:35  heartbeat: running tr_short_f02; 37 queued
+11:11:55  finished tr_short_f02 ok=True killed=False
+11:11:56  started tr_short_f05 pid 27108
+11:15:36  heartbeat: running tr_short_f05; 36 queued
+11:20:37  heartbeat: running tr_short_f05; 36 queued
+11:22:37  finished tr_short_f05 ok=True killed=False
+11:22:38  started tr_short_lab pid 16336
+11:25:38  heartbeat: running tr_short_lab; 35 queued

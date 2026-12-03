@@ -45,8 +45,8 @@ def cell_dist(w, a):
 def blocked(p, q, w):
     """would the ball (radius 0.1) touch a wall block (half width 0.5) on the straight line p -> q? For the report and 'told'."""
     x = p + np.linspace(0, 1, 41)[:, None] * (q - p)
-    c = np.clip(np.round(x).astype(int), 0, 7)
-    return bool((w[c[:, 0], c[:, 1]] & (np.abs(x - c).max(1) < 0.59)).any())
+    c = np.clip(np.round(x + 0.2).astype(int), 0, 7)               # in qpos, wall (w, h) is centred on (w - 0.2, h - 0.2)
+    return bool((w[c[:, 0], c[:, 1]] & (np.abs(x - (c - 0.2)).max(1) < 0.59)).any())
 
 
 class Body:

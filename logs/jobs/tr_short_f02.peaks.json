@@ -7,6 +7,7 @@
   "tree_rss_gb": 2.75,
   "gpu_mem_mb": 4671.0,
   "gpu_pct": 28.7,
-  "gpu_temp_c": 63.0,
-  "killed": null
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-03T11:11:41"
 }

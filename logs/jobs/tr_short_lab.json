@@ -1,0 +1,13 @@
+{
+  "name": "tr_short_lab",
+  "pid": 16336,
+  "watchdog_pid": 27300,
+  "command": "python experiments/pointmaze_ts/train_many.py --max-minutes 10 --eval-every 1000000 --tag short_lab --reg 0 --enc-lr 1e-6",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T11:22:38",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\tr_short_lab_2026-12-03_112237.out.log",
+  "stderr": "C:\\hjepa\\logs\\tr_short_lab_2026-12-03_112237.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\tr_short_lab_2026-12-03_112237.cmd",
+  "stop": "taskkill /T /F /PID 16336"
+}

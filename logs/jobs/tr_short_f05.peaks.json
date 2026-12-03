@@ -1,0 +1,13 @@
+{
+  "name": "tr_short_f05",
+  "pid": 27108,
+  "started": "2026-12-03T11:11:57",
+  "ram_pct": 39.3,
+  "ram_used_gb": 12.23,
+  "tree_rss_gb": 2.75,
+  "gpu_mem_mb": 4703.0,
+  "gpu_pct": 28.8,
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-03T11:22:42"
+}

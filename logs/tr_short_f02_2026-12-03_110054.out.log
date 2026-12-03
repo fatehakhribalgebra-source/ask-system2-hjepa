@@ -46,3 +46,16 @@ EVAL step 0 (0.0 min)
   step 6400 {'pred': 0.0171, 'curv': 0.574, 'reg': 0.0004, 'std_all': 0.741, 'std_in': 0.5826} 83 ms/step
   step 6600 {'pred': 0.0165, 'curv': 0.5774, 'reg': 0.0003, 'std_all': 0.7438, 'std_in': 0.585} 83 ms/step
   step 6800 {'pred': 0.0162, 'curv': 0.5646, 'reg': 0.0004, 'std_all': 0.7507, 'std_in': 0.593} 83 ms/step
+  step 7000 {'pred': 0.0164, 'curv': 0.5645, 'reg': 0.0004, 'std_all': 0.7531, 'std_in': 0.593} 83 ms/step
+  step 7200 {'pred': 0.0159, 'curv': 0.5686, 'reg': 0.0003, 'std_all': 0.7507, 'std_in': 0.592} 83 ms/step
+  step 7400 {'pred': 0.0151, 'curv': 0.5585, 'reg': 0.0003, 'std_all': 0.7581, 'std_in': 0.5982} 83 ms/step
+EVAL step 7400 (10.18 min) 
+   random    {'where_p50': 0.255, 'where_wrong': 0.004, 'pred_p50': 1.066, 'n_walls': 1159, 'pred_p50_walls': 1.239, 'nearer_truth_than_no_walls': 0.687, 'n_changed': 851, 'nearer_truth_than_original': 0.588}
+   original  {'where_p50': 0.206, 'where_wrong': 0.0, 'pred_p50': 1.462, 'n_walls': 27, 'pred_p50_walls': 1.488, 'nearer_truth_than_no_walls': 0.667}
+   closed    {'where_p50': 0.207, 'where_wrong': 0.007, 'pred_p50': 1.024, 'n_walls': 30, 'pred_p50_walls': 1.129, 'nearer_truth_than_no_walls': 0.767, 'n_changed': 3, 'nearer_truth_than_original': 1.0}
+   shortcut  {'where_p50': 0.17, 'where_wrong': 0.003, 'pred_p50': 1.0, 'n_walls': 27, 'pred_p50_walls': 1.23, 'nearer_truth_than_no_walls': 0.63, 'n_changed': 6, 'nearer_truth_than_original': 0.667}
+   new       {'where_p50': 0.215, 'where_wrong': 0.0, 'pred_p50': 1.408, 'n_walls': 33, 'pred_p50_walls': 1.509, 'nearer_truth_than_no_walls': 0.667, 'n_changed': 21, 'nearer_truth_than_original': 0.524}
+   latent    {'std_all': 0.789, 'std_within_maze': 0.757}
+[safe_runtime] checkpoint saved: C:\hjepa\data\many_mazes\runs\short_f02\ckpt.pt
+RESULT {"steps": 7400, "elapsed_s": 622.6, "peak_rss_gb": 2.73, "step_s_median": 0.0819, "step_s_mean": 0.0825, "gpu_peak_alloc_gb": 2.89, "gpu_peak_reserved_gb": 3.24}
+[Thu 03/12/2026 11:11:36.21] exit code 0 
