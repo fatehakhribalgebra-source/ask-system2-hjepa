@@ -1,0 +1,3 @@
+# Kitchen world model: patch version, then the flat one for comparison (both without the held-out combinations)
+kwm_vit_ho | results/kitchen/world_model/wm_vit_ho.json | python experiments/kitchen/world_model.py --net vit --width 384 --holdout --tag vit_ho --steps 30000
+kwm_mlp_ho | results/kitchen/world_model/wm_mlp_ho.json | python experiments/kitchen/world_model.py --net mlp --width 1536 --holdout --tag mlp_ho --steps 30000
