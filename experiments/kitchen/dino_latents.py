@@ -46,7 +46,8 @@ class Encoder:
         self.net = torch.hub.load("facebookresearch/dinov2", "dinov2_vits14", verbose=False).to(self.dv).eval().requires_grad_(False)
         self.m = torch.tensor([0.485, 0.456, 0.406], device=self.dv)[:, None, None]; self.s = torch.tensor([0.229, 0.224, 0.225], device=self.dv)[:, None, None]
         if pca:
-            p = torch.load(OUT / "pca.pt", map_location=self.dv, weights_only=True); self.mu, self.V = p["mu"], p["V"]
+            f = OUT / "pca.pt"; f = f if f.exists() else ROOT / "checkpoints" / "kitchen" / "pca_fp16.pt"       # committed copy, e.g. on a new machine
+            p = torch.load(f, map_location=self.dv, weights_only=True); self.mu, self.V = p["mu"].float(), p["V"].float()
 
     @torch.no_grad()
     def grid(self, frames, batch=256):
