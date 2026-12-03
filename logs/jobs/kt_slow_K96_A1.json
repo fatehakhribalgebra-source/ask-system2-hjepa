@@ -1,0 +1,13 @@
+{
+  "name": "kt_slow_K96_A1",
+  "pid": 14592,
+  "watchdog_pid": 10856,
+  "command": "python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer far",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:21:20",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kt_slow_K96_A1_2026-12-03_162119.out.log",
+  "stderr": "C:\\hjepa\\logs\\kt_slow_K96_A1_2026-12-03_162119.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kt_slow_K96_A1_2026-12-03_162119.cmd",
+  "stop": "taskkill /T /F /PID 14592"
+}

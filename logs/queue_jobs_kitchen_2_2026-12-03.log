@@ -1,0 +1,17 @@
+16:12:21  queue start: 9 jobs, parallel 1
+16:12:22  started kt_steer_n0 pid 7588
+16:14:22  finished kt_steer_n0 ok=True killed=False
+16:14:24  started kt_oracle25_n0_last_dev pid 15140
+16:16:04  finished kt_oracle25_n0_last_dev ok=True killed=False
+16:16:05  started kt_oracle25_n0_last_x2_dev pid 25976
+16:17:05  heartbeat: running kt_oracle25_n0_last_x2_dev; 6 queued
+16:19:05  finished kt_oracle25_n0_last_x2_dev ok=True killed=False
+16:19:06  started kt_steer_n03 pid 27680
+16:21:46  finished kt_steer_n03 ok=True killed=False
+16:21:47  started kt_oracle25_n03_last_dev pid 21960
+16:22:07  heartbeat: running kt_oracle25_n03_last_dev; 4 queued
+16:23:07  finished kt_oracle25_n03_last_dev ok=True killed=False
+16:23:08  started kt_oracle25_n03_last_x2_dev pid 27692
+16:25:09  finished kt_oracle25_n03_last_x2_dev ok=True killed=False
+16:25:10  started kt_steer_n1 pid 28920
+16:27:10  heartbeat: running kt_steer_n1; 2 queued

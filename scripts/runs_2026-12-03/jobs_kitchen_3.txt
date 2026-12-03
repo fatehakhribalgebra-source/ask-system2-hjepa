@@ -1,0 +1,4 @@
+# Kitchen: System 2. okey = its ceiling (true next-object image of the held-out demonstration)
+kt_okey_far | results/kitchen/goals/eval/okey_far_dev.json | python experiments/kitchen/eval_goals.py --agent okey --steer far
+kt_slow_K96_A1 | results/kitchen/goals/eval/slow_K=96_A1_far_dev.json | python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer far
+kt_slow_K96_A2 | results/kitchen/goals/eval/slow_K=96_A2_far_dev.json | python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 2 --steer far

@@ -1,0 +1,13 @@
+{
+  "name": "kt_okey_far",
+  "pid": 16060,
+  "watchdog_pid": 4356,
+  "command": "python experiments/kitchen/eval_goals.py --agent okey --steer far",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:19:39",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kt_okey_far_2026-12-03_161938.out.log",
+  "stderr": "C:\\hjepa\\logs\\kt_okey_far_2026-12-03_161938.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kt_okey_far_2026-12-03_161938.cmd",
+  "stop": "taskkill /T /F /PID 16060"
+}

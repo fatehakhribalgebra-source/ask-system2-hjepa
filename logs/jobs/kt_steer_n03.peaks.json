@@ -1,0 +1,13 @@
+{
+  "name": "kt_steer_n03",
+  "pid": 27680,
+  "started": "2026-12-03T16:19:06",
+  "ram_pct": 51.5,
+  "ram_used_gb": 16.03,
+  "tree_rss_gb": 1.42,
+  "gpu_mem_mb": 5281.0,
+  "gpu_pct": 32.4,
+  "gpu_temp_c": 62.0,
+  "killed": null,
+  "ended": "2026-12-03T16:21:38"
+}

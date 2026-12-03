@@ -1,0 +1,13 @@
+{
+  "name": "kt_slow_K96_A1",
+  "pid": 14592,
+  "started": "2026-12-03T16:21:21",
+  "ram_pct": 54.3,
+  "ram_used_gb": 16.91,
+  "tree_rss_gb": 3.38,
+  "gpu_mem_mb": 6361.0,
+  "gpu_pct": 39.0,
+  "gpu_temp_c": 61.0,
+  "killed": null,
+  "ended": "2026-12-03T16:23:52"
+}

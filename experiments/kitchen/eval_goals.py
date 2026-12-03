@@ -10,7 +10,9 @@ Agents (--agent)
   flat    steering aims at the goal image itself
   oracle  steering aims at the held-out demonstration's OWN image --ahead steps later than the closest one so far (ceiling,
           not a method: it is told the route)
-  pg_*    place graph (system2/place_graph.py, rungs of eval_s2.LADDER) on the training demonstrations picks the target image
+  okey    ceiling for System 2: the held-out demonstration's OWN image 5 steps after the next object it changed; when an
+          object counts as done is told by the simulator
+  slow    System 2: a graph of slow states from the training demonstrations picks a remembered image (kitchen_map.py)
 python experiments/kitchen/eval_goals.py --agent flat --steer far [--split dev --budget 400]
 -> results/kitchen/goals/eval/<agent>_<steer>..._<split>.json
 """
@@ -83,10 +85,10 @@ def main():
     ap.add_argument("--kinds", nargs="+", default=["full", "first"])
     ap.add_argument("--tag", default="")
     ap.add_argument("--exec", type=int, default=CHUNK, dest="n_exec", help="env steps acted before looking again (the steering gives 5)")
-    ap.add_argument("--map", default="", help="place graphs: keyword set in kitchen_map.py")
+    ap.add_argument("--map", default="", help="slow: settings of kitchen_map.SlowGraph, e.g. K=96,delta=5")
     ap.add_argument("--lookahead", type=int, default=1)
     a = ap.parse_args()
-    name = a.agent + (f"{a.ahead}" if a.agent == "oracle" else "") + (f"_{a.map}" if a.map else "") + (f"_A{a.lookahead}" if a.agent.startswith("pg_") else "") + f"_{a.steer}" + (f"_x{a.n_exec}" if a.n_exec != CHUNK else "") + f"_{a.split}{a.tag}"; X = a.n_exec
+    name = a.agent + (f"{a.ahead}" if a.agent == "oracle" else "") + (f"_{a.map}" if a.map else "") + (f"_A{a.lookahead}" if a.agent == "slow" else "") + f"_{a.steer}" + (f"_x{a.n_exec}" if a.n_exec != CHUNK else "") + f"_{a.split}{a.tag}"; X = a.n_exec
     out = ROOT / "results" / "kitchen" / "goals" / "eval"; out.mkdir(parents=True, exist_ok=True); fn = out / f"{name}.json"
     if fn.exists():
         print("done already:", fn); return
@@ -96,10 +98,13 @@ def main():
     B = Bodies([M["obs"][k["start"]] for k in tasks])
     zg = E(np.stack([render_goal(B, M["obs"][k["goal"]]) for k in tasks])).cpu().numpy()      # the goal as the robot would see it
     agents = None
-    if a.agent.startswith("pg_"):
+    if a.agent == "slow":
         from experiments.kitchen.kitchen_map import build_map
         mp = build_map(a.agent, a.map, Z, M, lookahead=a.lookahead)
         agents = [mp.new_agent() for _ in tasks]
+    keys = []                                                       # okey: (row of the image 5 steps after the object was done, object)
+    for k in tasks:
+        d = done_tasks(M["obs"][k["start"]:k["goal"] + 1]); keys.append(sorted((k["start"] + int(d[x].argmax()) + 5, x) for x in k["need"]))
     ever = [dict() for _ in tasks]; together = np.full(n, -1); stop = np.full(n, -1); ptr = np.zeros(n, int); why = [dict() for _ in tasks]
     P = [[B.obs[k]] for k in range(n)]
     for it in range(a.budget // X):
@@ -111,6 +116,10 @@ def main():
             if a.agent == "oracle":
                 r = np.arange(tasks[k]["start"], tasks[k]["goal"] + 1); w = r[ptr[k]: ptr[k] + 2 * a.ahead]        # closest of the next frames, never back
                 ptr[k] += int(((Z[w] - z[b]) ** 2).sum(1).argmin()); tgt[b] = Z[r[min(len(r) - 1, ptr[k] + a.ahead)]]
+            elif a.agent == "okey":
+                left = [x for x in keys[k] if x[1] not in ever[k]]
+                if left:
+                    tgt[b] = Z[min(tasks[k]["goal"], left[0][0])]
             elif agents is not None:
                 i, reason = agents[k].target(z[b], zg[k])
                 why[k][reason] = why[k].get(reason, 0) + 1
@@ -142,7 +151,7 @@ def main():
                                 together=round(float(np.mean([together[k] >= 0 for k in I])), 3), wrong_objects=round(float(np.mean(wrong)), 2),
                                 median_steps=float(np.median([stop[k] for k in I if stop[k] >= 0])) if any(stop[k] >= 0 for k in I) else None)
         print(f"RESULT {name} {kind}: {R['kinds'][kind]}", flush=True)
-    R["tasks"] = [dict(ep=k["ep"], kind=k["kind"], need=k["need"], done=ever[i], stop=int(stop[i]), why=why[i], ptr=int(ptr[i]), demo_len=int(k["goal"] - k["start"])) for i, k in enumerate(tasks)]
+    R["tasks"] = [dict(ep=k["ep"], kind=k["kind"], need=k["need"], done=ever[i], stop=int(stop[i]), why=why[i], ptr=int(ptr[i]), states=agents[i].trace if agents else None, demo_len=int(k["goal"] - k["start"])) for i, k in enumerate(tasks)]
     fn.write_text(json.dumps(R, indent=1))
     (out / "traj").mkdir(exist_ok=True); np.savez_compressed(out / "traj" / f"{name}.npz", **{f"{i}": np.stack(p) for i, p in enumerate(P)})
 

@@ -11,3 +11,4 @@
 16:10:41  finished kt_flat_far ok=True killed=False
 16:10:42  started kt_flat_near pid 19660
 16:12:03  finished kt_flat_near ok=True killed=False
+16:12:23  queue finished

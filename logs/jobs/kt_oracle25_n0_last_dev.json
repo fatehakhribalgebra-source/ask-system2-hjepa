@@ -1,0 +1,13 @@
+{
+  "name": "kt_oracle25_n0_last_dev",
+  "pid": 15140,
+  "watchdog_pid": 2712,
+  "command": "python experiments/kitchen/eval_goals.py --agent oracle --ahead 25 --steer n0_last",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:14:24",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kt_oracle25_n0_last_dev_2026-12-03_161423.out.log",
+  "stderr": "C:\\hjepa\\logs\\kt_oracle25_n0_last_dev_2026-12-03_161423.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kt_oracle25_n0_last_dev_2026-12-03_161423.cmd",
+  "stop": "taskkill /T /F /PID 15140"
+}

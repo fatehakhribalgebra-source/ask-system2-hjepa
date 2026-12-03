@@ -1,0 +1,13 @@
+{
+  "name": "kt_oracle25_n0_last_dev",
+  "pid": 15140,
+  "started": "2026-12-03T16:14:24",
+  "ram_pct": 53.8,
+  "ram_used_gb": 16.73,
+  "tree_rss_gb": 1.71,
+  "gpu_mem_mb": 5288.0,
+  "gpu_pct": 32.4,
+  "gpu_temp_c": 59.0,
+  "killed": null,
+  "ended": "2026-12-03T16:15:55"
+}

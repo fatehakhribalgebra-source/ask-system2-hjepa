@@ -1,0 +1,9 @@
+16:19:38  queue start: 3 jobs, parallel 1
+16:19:39  started kt_okey_far pid 16060
+16:21:19  finished kt_okey_far ok=True killed=False
+16:21:20  started kt_slow_K96_A1 pid 14592
+16:24:01  finished kt_slow_K96_A1 ok=True killed=False
+16:24:02  started kt_slow_K96_A2 pid 16212
+16:24:22  heartbeat: running kt_slow_K96_A2; 0 queued
+16:26:02  finished kt_slow_K96_A2 ok=True killed=False
+16:26:22  queue finished
