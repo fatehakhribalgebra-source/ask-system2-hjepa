@@ -23,3 +23,39 @@ EVAL step 0 (0.0 min)
   step 1800 {'pred': 0.0061, 'curv': 0.7712, 'reg': 0.5043, 'std_all': 0.2312, 'std_in': 0.1822} 82 ms/step
   step 2000 {'pred': 0.006, 'curv': 0.7719, 'reg': 0.4997, 'std_all': 0.2317, 'std_in': 0.1845} 82 ms/step
   step 2200 {'pred': 0.0058, 'curv': 0.7677, 'reg': 0.4934, 'std_all': 0.2344, 'std_in': 0.1853} 82 ms/step
+  step 2400 {'pred': 0.0057, 'curv': 0.7542, 'reg': 0.4843, 'std_all': 0.2351, 'std_in': 0.1881} 82 ms/step
+  step 2600 {'pred': 0.0056, 'curv': 0.7668, 'reg': 0.4753, 'std_all': 0.2383, 'std_in': 0.1905} 82 ms/step
+  step 2800 {'pred': 0.0057, 'curv': 0.7482, 'reg': 0.4689, 'std_all': 0.2397, 'std_in': 0.1918} 82 ms/step
+  step 3000 {'pred': 0.0056, 'curv': 0.7478, 'reg': 0.4581, 'std_all': 0.2429, 'std_in': 0.1956} 82 ms/step
+  step 3200 {'pred': 0.0057, 'curv': 0.7453, 'reg': 0.4507, 'std_all': 0.2447, 'std_in': 0.1965} 82 ms/step
+  step 3400 {'pred': 0.0056, 'curv': 0.7472, 'reg': 0.4517, 'std_all': 0.2443, 'std_in': 0.1967} 82 ms/step
+  step 3600 {'pred': 0.0055, 'curv': 0.7421, 'reg': 0.4447, 'std_all': 0.2455, 'std_in': 0.1974} 82 ms/step
+  step 3800 {'pred': 0.0055, 'curv': 0.7342, 'reg': 0.4422, 'std_all': 0.2458, 'std_in': 0.1988} 82 ms/step
+  step 4000 {'pred': 0.0054, 'curv': 0.7293, 'reg': 0.436, 'std_all': 0.2487, 'std_in': 0.2003} 81 ms/step
+  step 4200 {'pred': 0.0053, 'curv': 0.7298, 'reg': 0.4417, 'std_all': 0.2454, 'std_in': 0.1998} 81 ms/step
+  step 4400 {'pred': 0.0052, 'curv': 0.7269, 'reg': 0.4316, 'std_all': 0.2487, 'std_in': 0.2022} 81 ms/step
+  step 4600 {'pred': 0.0053, 'curv': 0.7264, 'reg': 0.4306, 'std_all': 0.2494, 'std_in': 0.2021} 81 ms/step
+  step 4800 {'pred': 0.0052, 'curv': 0.7323, 'reg': 0.4312, 'std_all': 0.2486, 'std_in': 0.2021} 81 ms/step
+  step 5000 {'pred': 0.0051, 'curv': 0.7194, 'reg': 0.4255, 'std_all': 0.25, 'std_in': 0.2037} 81 ms/step
+  step 5200 {'pred': 0.0052, 'curv': 0.72, 'reg': 0.4247, 'std_all': 0.2496, 'std_in': 0.203} 81 ms/step
+  step 5400 {'pred': 0.005, 'curv': 0.7193, 'reg': 0.4213, 'std_all': 0.2501, 'std_in': 0.2037} 81 ms/step
+  step 5600 {'pred': 0.005, 'curv': 0.7178, 'reg': 0.4107, 'std_all': 0.2549, 'std_in': 0.2073} 81 ms/step
+  step 5800 {'pred': 0.0049, 'curv': 0.7121, 'reg': 0.4207, 'std_all': 0.2506, 'std_in': 0.204} 81 ms/step
+  step 6000 {'pred': 0.0048, 'curv': 0.7108, 'reg': 0.4192, 'std_all': 0.2511, 'std_in': 0.2053} 81 ms/step
+  step 6200 {'pred': 0.0047, 'curv': 0.7044, 'reg': 0.4196, 'std_all': 0.2514, 'std_in': 0.2054} 81 ms/step
+  step 6400 {'pred': 0.0047, 'curv': 0.7127, 'reg': 0.4115, 'std_all': 0.2541, 'std_in': 0.2068} 81 ms/step
+  step 6600 {'pred': 0.0047, 'curv': 0.7121, 'reg': 0.4094, 'std_all': 0.254, 'std_in': 0.207} 81 ms/step
+  step 6800 {'pred': 0.0047, 'curv': 0.7086, 'reg': 0.4038, 'std_all': 0.256, 'std_in': 0.2094} 81 ms/step
+  step 7000 {'pred': 0.0046, 'curv': 0.7054, 'reg': 0.4048, 'std_all': 0.254, 'std_in': 0.2084} 81 ms/step
+  step 7200 {'pred': 0.0045, 'curv': 0.7093, 'reg': 0.4069, 'std_all': 0.2542, 'std_in': 0.207} 81 ms/step
+  step 7400 {'pred': 0.0045, 'curv': 0.7005, 'reg': 0.4023, 'std_all': 0.2546, 'std_in': 0.209} 81 ms/step
+EVAL step 7400 (10.0 min) 
+   random    {'where_p50': 0.472, 'where_wrong': 0.203, 'pred_p50': 1.228, 'n_walls': 1159, 'pred_p50_walls': 1.444, 'nearer_truth_than_no_walls': 0.543, 'n_changed': 851, 'nearer_truth_than_original': 0.506}
+   original  {'where_p50': 0.42, 'where_wrong': 0.125, 'pred_p50': 1.328, 'n_walls': 27, 'pred_p50_walls': 1.521, 'nearer_truth_than_no_walls': 0.63}
+   closed    {'where_p50': 0.444, 'where_wrong': 0.156, 'pred_p50': 1.447, 'n_walls': 30, 'pred_p50_walls': 1.74, 'nearer_truth_than_no_walls': 0.567, 'n_changed': 3, 'nearer_truth_than_original': 0.333}
+   shortcut  {'where_p50': 0.569, 'where_wrong': 0.282, 'pred_p50': 1.233, 'n_walls': 27, 'pred_p50_walls': 1.524, 'nearer_truth_than_no_walls': 0.481, 'n_changed': 6, 'nearer_truth_than_original': 0.667}
+   new       {'where_p50': 0.391, 'where_wrong': 0.092, 'pred_p50': 1.667, 'n_walls': 33, 'pred_p50_walls': 1.806, 'nearer_truth_than_no_walls': 0.455, 'n_changed': 21, 'nearer_truth_than_original': 0.571}
+   latent    {'std_all': 0.268, 'std_within_maze': 0.254}
+[safe_runtime] checkpoint saved: C:\hjepa\data\many_mazes\runs\short_lab\ckpt.pt
+RESULT {"steps": 7400, "elapsed_s": 612.1, "peak_rss_gb": 2.73, "step_s_median": 0.0806, "step_s_mean": 0.0811, "gpu_peak_alloc_gb": 2.89, "gpu_peak_reserved_gb": 3.24}
+[Thu 03/12/2026 11:33:08.33] exit code 0 

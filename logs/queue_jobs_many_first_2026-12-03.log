@@ -9,3 +9,7 @@
 11:22:37  finished tr_short_f05 ok=True killed=False
 11:22:38  started tr_short_lab pid 16336
 11:25:38  heartbeat: running tr_short_lab; 35 queued
+11:30:38  heartbeat: running tr_short_lab; 35 queued
+11:33:18  finished tr_short_lab ok=True killed=False
+11:33:18  skip ev_mpc_Rfast_s42_n50_b60 (done)
+11:33:19  started ev_pg_BAC_Rfast_s42_n50_b60_ind pid 24648

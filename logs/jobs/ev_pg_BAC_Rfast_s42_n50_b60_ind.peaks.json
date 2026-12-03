@@ -1,13 +1,12 @@
 {
   "name": "ev_pg_BAC_Rfast_s42_n50_b60_ind",
-  "pid": 25612,
-  "started": "2026-12-03T10:43:03",
-  "ram_pct": 92.0,
-  "ram_used_gb": 27.66,
-  "tree_rss_gb": 2.26,
-  "gpu_mem_mb": 6061.0,
-  "gpu_pct": 37.2,
+  "pid": 24648,
+  "started": "2026-12-03T11:33:20",
+  "ram_pct": 34.1,
+  "ram_used_gb": 10.62,
+  "tree_rss_gb": 2.29,
+  "gpu_mem_mb": 1942.0,
+  "gpu_pct": 11.9,
   "gpu_temp_c": 65.0,
-  "killed": "RAM 92.0% > 92%",
-  "ended": "2026-12-03T10:59:26"
+  "killed": null
 }

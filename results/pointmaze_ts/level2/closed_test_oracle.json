@@ -42,7 +42,7 @@
     "success_se": 0.0,
     "steps": 60.0,
     "fails": 17.707,
-    "wall_tries": 17.704
+    "wall_tries": 17.706
    },
    "success_by_task": [
     0.0,
@@ -63,14 +63,14 @@
     "success_se": 0.017,
     "steps": 59.317,
     "fails": 18.417,
-    "wall_tries": 18.117
+    "wall_tries": 18.417
    },
    "later_tasks": {
     "success": 0.002,
     "success_se": 0.002,
     "steps": 59.92,
     "fails": 20.391,
-    "wall_tries": 19.898
+    "wall_tries": 20.257
    },
    "success_by_task": [
     0.02,
@@ -91,14 +91,14 @@
     "success_se": 0.028,
     "steps": 58.683,
     "fails": 17.683,
-    "wall_tries": 17.067
+    "wall_tries": 17.533
    },
    "later_tasks": {
     "success": 0.431,
     "success_se": 0.02,
     "steps": 43.53,
     "fails": 12.276,
-    "wall_tries": 10.807
+    "wall_tries": 11.344
    },
    "success_by_task": [
     0.05,
@@ -115,30 +115,30 @@
   },
   "closed/told": {
    "first_task": {
-    "success": 0.317,
-    "success_se": 0.06,
-    "steps": 48.833,
-    "fails": 12.833,
+    "success": 1.0,
+    "success_se": 0.0,
+    "steps": 17.967,
+    "fails": 0.283,
     "wall_tries": 0.0
    },
    "later_tasks": {
-    "success": 0.806,
-    "success_se": 0.011,
-    "steps": 29.515,
-    "fails": 4.972,
+    "success": 1.0,
+    "success_se": 0.0,
+    "steps": 17.593,
+    "fails": 0.27,
     "wall_tries": 0.0
    },
    "success_by_task": [
-    0.32,
-    0.48,
-    0.7,
-    0.63,
-    0.85,
-    0.88,
-    0.9,
-    0.95,
-    0.92,
-    0.93
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
    ]
   },
   "original/fixed": {

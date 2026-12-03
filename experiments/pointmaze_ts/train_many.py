@@ -126,6 +126,7 @@ def main():
     ap.add_argument("--reg", type=float, default=1.0, help="weight of the two variance floors (0 = the lab's loss)")
     ap.add_argument("--floor", type=float, default=0.5)
     ap.add_argument("--floor-within", type=float, default=0.25)
+    ap.add_argument("--cosine", action="store_true", help="learning rate falls to 5 %% over --steps")
     a = ap.parse_args()
     torch.manual_seed(0)
     W = World(); wm = W.wm; dv = W.device
@@ -165,7 +166,7 @@ def main():
     t0 = time.time(); acc = {}
     while step < a.steps and not (a.max_minutes and spent > a.max_minutes * 60):
         for g, b in zip(opt.param_groups, base_lr):
-            g["lr"] = b * min(1.0, (step + 1) / 500)
+            g["lr"] = b * min(1.0, (step + 1) / 500) * (0.05 + 0.95 * 0.5 * (1 + np.cos(np.pi * step / a.steps)) if a.cosine else 1.0)
         mz = torch.randint(0, nM, (a.mazes,), device=dv).repeat_interleave(a.wins)
         e = mz * tr.eps + torch.randint(0, tr.eps, mz.shape, device=dv)
         t = torch.randint(0, T - H + 1, mz.shape, device=dv)
@@ -203,6 +204,11 @@ def main():
     if hist[-1]["step"] != step:
         report()
     ck.save(state())
+    if step >= a.steps:                                             # small copy for the repository, then the 'finished' mark
+        f = ROOT / "checkpoints" / "ts_many" / f"{a.tag}.pt"; f.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(dict(model={k: {n: (x.half().cpu() if x.is_floating_point() else x.cpu()) for n, x in m.state_dict().items()} for k, m in parts.items()},
+                        step=step, args=vars(a)), f)
+        (DATA / "runs" / a.tag / "done.txt").write_text(str(step))
     print("RESULT", json.dumps(meter.write()), flush=True)
 
 
