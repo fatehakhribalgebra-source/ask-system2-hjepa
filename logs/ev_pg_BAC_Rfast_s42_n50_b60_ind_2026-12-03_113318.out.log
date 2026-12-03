@@ -56,3 +56,14 @@ tasks 0-49 it 48/60 success 0.60  415s
 tasks 0-49 it 49/60 success 0.60  423s
 tasks 0-49 it 50/60 success 0.60  432s
 tasks 0-49 it 51/60 success 0.60  441s
+tasks 0-49 it 52/60 success 0.60  449s
+tasks 0-49 it 53/60 success 0.60  458s
+tasks 0-49 it 54/60 success 0.60  467s
+tasks 0-49 it 55/60 success 0.60  475s
+tasks 0-49 it 56/60 success 0.62  484s
+tasks 0-49 it 57/60 success 0.62  492s
+tasks 0-49 it 58/60 success 0.64  500s
+tasks 0-49 it 59/60 success 0.68  509s
+tasks 0-49 it 60/60 success 0.68  517s
+RESULT pg_BAC seed 42: 0.680  -> C:\hjepa\results\pointmaze_ts\s2\pg_BAC_Rfast_s42_n50_b60_ind.json
+[Thu 03/12/2026 11:42:01.74] exit code 0 

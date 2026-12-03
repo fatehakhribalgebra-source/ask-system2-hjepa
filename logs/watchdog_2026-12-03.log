@@ -180,3 +180,6 @@
 2026-12-03 11:38:22  [ev_pg_BAC_Rfast_s42_n50_b60_ind pid=24648] RAM 33.5% (10.4/31.1 GB) tree 2.16 GB | GPU 1,819/16,303 MB (11.2%) 65C util 95%
 2026-12-03 11:39:23  [ev_pg_BAC_Rfast_s42_n50_b60_ind pid=24648] RAM 33.9% (10.5/31.1 GB) tree 2.16 GB | GPU 1,887/16,303 MB (11.6%) 65C util 96%
 2026-12-03 11:40:23  [ev_pg_BAC_Rfast_s42_n50_b60_ind pid=24648] RAM 33.9% (10.5/31.1 GB) tree 2.16 GB | GPU 1,942/16,303 MB (11.9%) 65C util 90%
+2026-12-03 11:41:24  [ev_pg_BAC_Rfast_s42_n50_b60_ind pid=24648] RAM 34.4% (10.7/31.1 GB) tree 2.16 GB | GPU 1,926/16,303 MB (11.8%) 63C util 83%
+2026-12-03 11:42:04  [ev_pg_BAC_Rfast_s42_n50_b60_ind pid=24648] target exited
+2026-12-03 11:42:04  [ev_pg_BAC_Rfast_s42_n50_b60_ind pid=24648] watchdog done. peaks: RAM 34.5% tree 2.29 GB GPU 1943 MB (11.9%) 65C
