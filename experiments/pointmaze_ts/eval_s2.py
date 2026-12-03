@@ -136,6 +136,7 @@ def main():
     ap.add_argument("--memory-from", default="", help="lifelong: result stem whose final memory to start from")
     ap.add_argument("--reflex-level", default="lab", help="lab | trained level whose latent MPC-GD is scored in")
     ap.add_argument("--maze", default="original", help="original | closed | shortcut | new (mazes.py); the map is always the original's")
+    ap.add_argument("--lookahead", type=int, default=1, help="place graphs: aim this many places ahead on the route (1 = the next place)")
     a = ap.parse_args()
     from experiments.pointmaze_ts.mazes import set_maze
     set_maze(a.maze)                                               # before World()
@@ -148,6 +149,7 @@ def main():
     lvl = "" if a.map_level == "lab" else f"_L{a.map_level}"
     lvl += "" if a.reflex_level == "lab" else f"_R{a.reflex_level.split('_')[0]}"
     lvl += "" if a.maze == "original" else f"_M{a.maze}"
+    lvl += "" if a.lookahead == 1 else f"_A{a.lookahead}"
     fn = out / f"{a.s2}{lvl}_s{a.seed}_n{a.n_evals}_b{a.budget}{mem_sfx}{a.tag}.json"
     if fn.exists():
         print("done already:", fn); return
@@ -170,6 +172,8 @@ def main():
     s2 = build_s2(a.s2, Zm, Sm, EPm, devm, seed=0)
     if s2 is not None:
         s2.ex_idx = keep[s2.ex_idx]                                # exemplar -> index into the full S
+    if is_pg:
+        s2.lookahead = a.lookahead
     t_fit = time.time() - t0
     fit_info = {}
     if s2 is not None and hasattr(s2, "K"):
@@ -277,7 +281,7 @@ def main():
         np.savez_compressed(out / "memory" / f"{fn.stem}.npz", n0=s2.n0, **{key: getattr(s2, key) for key in MEM})
     dist0 = np.linalg.norm(init[:, :2] - goal[:, :2], axis=1)
     res = dict(s2=a.s2, seed=a.seed, n_evals=n, budget=a.budget, opt_steps=a.opt_steps,
-               memory=a.memory if is_pg else None, reflex_level=a.reflex_level, maze=a.maze, group=G, memory_from=a.memory_from, lived_before_group=lived,
+               memory=a.memory if is_pg else None, reflex_level=a.reflex_level, maze=a.maze, lookahead=a.lookahead, group=G, memory_from=a.memory_from, lived_before_group=lived,
                success_rate=float(success.mean()), success=success.tolist(), t_success=t_succ.tolist(),
                start_goal_dist=dist0.round(3).tolist(), fit=fit_info, fit_s=round(t_fit, 1),
                wall_s=round(time.time() - t0, 1), meter=meter.write(), reasons=reasons,

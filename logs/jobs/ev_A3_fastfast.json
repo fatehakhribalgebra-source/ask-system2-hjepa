@@ -1,0 +1,13 @@
+{
+  "name": "ev_A3_fastfast",
+  "pid": 3160,
+  "watchdog_pid": 17228,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60 --lookahead 3 --map-level fast_K1_D384_lam30 --reflex-level fast_K1_D384_lam30",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T12:36:46",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_A3_fastfast_2026-12-03_123645.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_A3_fastfast_2026-12-03_123645.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_A3_fastfast_2026-12-03_123645.cmd",
+  "stop": "taskkill /T /F /PID 3160"
+}

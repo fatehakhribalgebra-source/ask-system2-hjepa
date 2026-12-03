@@ -1,0 +1,13 @@
+{
+  "name": "q_ahead",
+  "pid": 4108,
+  "watchdog_pid": null,
+  "command": "pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-03/jobs_ahead.txt -Parallel 1",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T12:36:45",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\q_ahead_2026-12-03_123644.out.log",
+  "stderr": "C:\\hjepa\\logs\\q_ahead_2026-12-03_123644.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\q_ahead_2026-12-03_123644.cmd",
+  "stop": "taskkill /T /F /PID 4108"
+}

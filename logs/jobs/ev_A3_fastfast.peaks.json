@@ -1,0 +1,12 @@
+{
+  "name": "ev_A3_fastfast",
+  "pid": 3160,
+  "started": "2026-12-03T12:36:46",
+  "ram_pct": 46.8,
+  "ram_used_gb": 14.56,
+  "tree_rss_gb": 2.33,
+  "gpu_mem_mb": 5955.0,
+  "gpu_pct": 36.5,
+  "gpu_temp_c": 64.0,
+  "killed": null
+}

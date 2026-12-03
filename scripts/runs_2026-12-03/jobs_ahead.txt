@@ -1,0 +1,3 @@
+# 3 Dec 2026: does aiming further ahead help? (near targets: MPC-GD never hurries)
+ev_A3_fastfast | results/pointmaze_ts/s2/pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60 --lookahead 3 --map-level fast_K1_D384_lam30 --reflex-level fast_K1_D384_lam30
+ev_A3_lablab | results/pointmaze_ts/s2/pg_BAC_A3_s42_n50_b60_ind.json | python experiments/pointmaze_ts/eval_s2.py --s2 pg_BAC --seed 42 --n-evals 50 --budget 60 --lookahead 3
