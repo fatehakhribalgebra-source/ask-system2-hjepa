@@ -1,0 +1,36 @@
+{
+ "original": {
+  "lab latent (base code)": 0.28282758312477657,
+  "fast level": 0.9820454951734001,
+  "many-maze model (100,000 steps)": 0.6823762066499821,
+  "straight line": 0.5648373257061137
+ },
+ "closed": {
+  "lab latent (base code)": 0.14197174793621495,
+  "fast level": 0.44939240116905094,
+  "many-maze model (100,000 steps)": 0.36822326479686884,
+  "straight line": 0.2837234442564392
+ },
+ "shortcut": {
+  "lab latent (base code)": 0.21408685333515895,
+  "fast level": 0.5892289085141827,
+  "many-maze model (100,000 steps)": 0.8460829282763972,
+  "straight line": 0.659946144542571
+ },
+ "new": {
+  "lab latent (base code)": 0.1000537711969993,
+  "fast level": 0.18638714387511093,
+  "many-maze model (100,000 steps)": 0.7514262482130913,
+  "straight line": 0.5599155398759328
+ },
+ "random (40 mazes), mean": {
+  "lab latent (base code)": 0.08931864993682412,
+  "fast level": 0.1447132012076741,
+  "many-maze model (100,000 steps)": 0.667514391536716,
+  "straight line": 0.5533533299980451
+ },
+ "shown as random maze 1, 2": [
+  "rand00",
+  "rand01"
+ ]
+}

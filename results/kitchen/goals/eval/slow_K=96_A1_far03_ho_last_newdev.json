@@ -1,0 +1,2374 @@
+{
+ "agent": "slow",
+ "args": {
+  "agent": "slow",
+  "steer": "far03_ho_last",
+  "split": "newdev",
+  "holdout": true,
+  "budget": 400,
+  "ahead": 25,
+  "kinds": [
+   "full"
+  ],
+  "tag": "",
+  "n_exec": 5,
+  "map": "K=96",
+  "lookahead": 1
+ },
+ "n": 60,
+ "wall_s": 91,
+ "kinds": {
+  "full": {
+   "n": 60,
+   "success": 0.017,
+   "share": 0.582,
+   "share_se": 0.026,
+   "done_per_task": 2.32,
+   "needed": 3.97,
+   "together": 0.017,
+   "wrong_objects": 1.12,
+   "median_steps": 235.0
+  }
+ },
+ "tasks": [
+  {
+   "ep": 28,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 41,
+    "top burner": 120,
+    "light switch": 159,
+    "slide cabinet": 203,
+    "hinge cabinet": 293
+   },
+   "stop": -1,
+   "why": {
+    "map": 34,
+    "no_route": 39,
+    "at_goal": 7
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    45,
+    27,
+    1,
+    87,
+    77,
+    22,
+    78,
+    40
+   ],
+   "demo_len": 258
+  },
+  {
+   "ep": 30,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 43,
+    "hinge cabinet": 236
+   },
+   "stop": -1,
+   "why": {
+    "map": 37,
+    "no_route": 43
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    87,
+    77,
+    53
+   ],
+   "demo_len": 266
+  },
+  {
+   "ep": 31,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 43,
+    "bottom burner": 123,
+    "hinge cabinet": 237
+   },
+   "stop": -1,
+   "why": {
+    "map": 20,
+    "no_route": 60
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    36,
+    42,
+    90,
+    53
+   ],
+   "demo_len": 248
+  },
+  {
+   "ep": 34,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 120,
+    "top burner": 180,
+    "hinge cabinet": 277
+   },
+   "stop": -1,
+   "why": {
+    "map": 20,
+    "no_route": 60
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    3,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    36,
+    42,
+    90,
+    53
+   ],
+   "demo_len": 262
+  },
+  {
+   "ep": 35,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 43,
+    "top burner": 121,
+    "light switch": 156,
+    "slide cabinet": 197,
+    "hinge cabinet": 287
+   },
+   "stop": -1,
+   "why": {
+    "map": 39,
+    "no_route": 34,
+    "at_goal": 7
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    45,
+    27,
+    87,
+    77,
+    22,
+    78,
+    40
+   ],
+   "demo_len": 246
+  },
+  {
+   "ep": 36,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 41,
+    "bottom burner": 122
+   },
+   "stop": -1,
+   "why": {
+    "map": 19,
+    "no_route": 61
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    36,
+    42,
+    74
+   ],
+   "demo_len": 259
+  },
+  {
+   "ep": 37,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 41,
+    "slide cabinet": 297
+   },
+   "stop": -1,
+   "why": {
+    "map": 48,
+    "no_route": 16,
+    "at_goal": 16
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    87,
+    77,
+    87,
+    22,
+    78
+   ],
+   "demo_len": 250
+  },
+  {
+   "ep": 39,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 143,
+    "slide cabinet": 186
+   },
+   "stop": -1,
+   "why": {
+    "map": 38,
+    "at_goal": 6,
+    "no_route": 36
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    45,
+    27,
+    1,
+    32,
+    42,
+    74,
+    86,
+    91
+   ],
+   "demo_len": 234
+  },
+  {
+   "ep": 41,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 44,
+    "top burner": 259
+   },
+   "stop": -1,
+   "why": {
+    "map": 72,
+    "no_route": 8
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    87,
+    77,
+    22
+   ],
+   "demo_len": 239
+  },
+  {
+   "ep": 43,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 119,
+    "slide cabinet": 169,
+    "hinge cabinet": 261
+   },
+   "stop": -1,
+   "why": {
+    "map": 36,
+    "at_goal": 5,
+    "no_route": 39
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 255
+  },
+  {
+   "ep": 44,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 41,
+    "top burner": 120,
+    "light switch": 155,
+    "slide cabinet": 199,
+    "hinge cabinet": 284
+   },
+   "stop": -1,
+   "why": {
+    "map": 34,
+    "no_route": 39,
+    "at_goal": 7
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    45,
+    27,
+    1,
+    87,
+    77,
+    22,
+    78,
+    40
+   ],
+   "demo_len": 229
+  },
+  {
+   "ep": 46,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 46,
+    "top burner": 123,
+    "light switch": 159,
+    "slide cabinet": 200,
+    "hinge cabinet": 285
+   },
+   "stop": -1,
+   "why": {
+    "map": 37,
+    "no_route": 37,
+    "at_goal": 6
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    87,
+    77,
+    22,
+    78,
+    40
+   ],
+   "demo_len": 255
+  },
+  {
+   "ep": 47,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 122,
+    "top burner": 179
+   },
+   "stop": -1,
+   "why": {
+    "map": 20,
+    "no_route": 60
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    36,
+    42
+   ],
+   "demo_len": 232
+  },
+  {
+   "ep": 50,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 42,
+    "top burner": 123,
+    "hinge cabinet": 252
+   },
+   "stop": -1,
+   "why": {
+    "map": 38,
+    "no_route": 42
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    87,
+    53
+   ],
+   "demo_len": 250
+  },
+  {
+   "ep": 52,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "light switch",
+    "slide cabinet",
+    "kettle"
+   ],
+   "done": {
+    "kettle": 42,
+    "top burner": 121,
+    "light switch": 159,
+    "slide cabinet": 203,
+    "hinge cabinet": 286
+   },
+   "stop": -1,
+   "why": {
+    "map": 34,
+    "no_route": 39,
+    "at_goal": 7
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    45,
+    27,
+    1,
+    87,
+    77,
+    22,
+    78,
+    40
+   ],
+   "demo_len": 256
+  },
+  {
+   "ep": 379,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 41,
+    "bottom burner": 122,
+    "slide cabinet": 177,
+    "hinge cabinet": 269
+   },
+   "stop": -1,
+   "why": {
+    "map": 48,
+    "at_goal": 32
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    3,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 292
+  },
+  {
+   "ep": 380,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 43,
+    "bottom burner": 128,
+    "slide cabinet": 178,
+    "hinge cabinet": 266
+   },
+   "stop": -1,
+   "why": {
+    "map": 48,
+    "at_goal": 32
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 273
+  },
+  {
+   "ep": 383,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 121,
+    "slide cabinet": 170,
+    "hinge cabinet": 264
+   },
+   "stop": -1,
+   "why": {
+    "map": 46,
+    "at_goal": 34
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    3,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 292
+  },
+  {
+   "ep": 387,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 121,
+    "slide cabinet": 171,
+    "hinge cabinet": 257
+   },
+   "stop": -1,
+   "why": {
+    "map": 46,
+    "at_goal": 34
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 315
+  },
+  {
+   "ep": 388,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 117,
+    "slide cabinet": 164,
+    "hinge cabinet": 255
+   },
+   "stop": -1,
+   "why": {
+    "map": 45,
+    "at_goal": 35
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 310
+  },
+  {
+   "ep": 389,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 116,
+    "slide cabinet": 166
+   },
+   "stop": -1,
+   "why": {
+    "map": 76,
+    "at_goal": 4
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12,
+    91
+   ],
+   "demo_len": 283
+  },
+  {
+   "ep": 392,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 120,
+    "slide cabinet": 171,
+    "hinge cabinet": 265
+   },
+   "stop": -1,
+   "why": {
+    "map": 47,
+    "at_goal": 33
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 285
+  },
+  {
+   "ep": 395,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 122,
+    "slide cabinet": 170,
+    "hinge cabinet": 259
+   },
+   "stop": -1,
+   "why": {
+    "map": 46,
+    "at_goal": 34
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 312
+  },
+  {
+   "ep": 396,
+   "kind": "full",
+   "need": [
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 43,
+    "bottom burner": 121,
+    "slide cabinet": 173
+   },
+   "stop": -1,
+   "why": {
+    "map": 80
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91
+   ],
+   "demo_len": 292
+  },
+  {
+   "ep": 397,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 120,
+    "slide cabinet": 177,
+    "hinge cabinet": 269
+   },
+   "stop": -1,
+   "why": {
+    "map": 48,
+    "at_goal": 32
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 291
+  },
+  {
+   "ep": 398,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "bottom burner": 124,
+    "slide cabinet": 174,
+    "hinge cabinet": 264
+   },
+   "stop": -1,
+   "why": {
+    "map": 47,
+    "at_goal": 33
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    3,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12
+   ],
+   "demo_len": 300
+  },
+  {
+   "ep": 400,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 42,
+    "slide cabinet": 171
+   },
+   "stop": -1,
+   "why": {
+    "map": 59,
+    "no_route": 21
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    45,
+    27,
+    87,
+    77,
+    22,
+    78,
+    22,
+    78,
+    91
+   ],
+   "demo_len": 314
+  },
+  {
+   "ep": 403,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "microwave": 134
+   },
+   "stop": -1,
+   "why": {
+    "map": 6,
+    "no_route": 74
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    95,
+    33,
+    5
+   ],
+   "demo_len": 276
+  },
+  {
+   "ep": 405,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 44,
+    "light switch": 119,
+    "slide cabinet": 163
+   },
+   "stop": -1,
+   "why": {
+    "map": 21,
+    "no_route": 59
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    87,
+    77,
+    22,
+    78,
+    40
+   ],
+   "demo_len": 296
+  },
+  {
+   "ep": 406,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "slide cabinet",
+    "hinge cabinet"
+   ],
+   "done": {
+    "kettle": 43,
+    "bottom burner": 119,
+    "slide cabinet": 171
+   },
+   "stop": -1,
+   "why": {
+    "map": 66,
+    "at_goal": 14
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    56,
+    58,
+    60,
+    93,
+    76,
+    31,
+    45,
+    27,
+    1,
+    32,
+    74,
+    86,
+    91,
+    12,
+    91,
+    12,
+    91
+   ],
+   "demo_len": 273
+  },
+  {
+   "ep": 537,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 53,
+    "kettle": 101,
+    "hinge cabinet": 211
+   },
+   "stop": -1,
+   "why": {
+    "map": 40,
+    "at_goal": 40
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    92,
+    71,
+    6
+   ],
+   "demo_len": 279
+  },
+  {
+   "ep": 539,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 52,
+    "kettle": 102,
+    "top burner": 169,
+    "hinge cabinet": 229
+   },
+   "stop": -1,
+   "why": {
+    "map": 42,
+    "at_goal": 38
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    64,
+    72,
+    17,
+    6
+   ],
+   "demo_len": 267
+  },
+  {
+   "ep": 540,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 52,
+    "kettle": 97,
+    "light switch": 171,
+    "hinge cabinet": 234
+   },
+   "stop": 235,
+   "why": {
+    "map": 45,
+    "at_goal": 2
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    92,
+    71,
+    6
+   ],
+   "demo_len": 274
+  },
+  {
+   "ep": 542,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 105,
+    "slide cabinet": 179
+   },
+   "stop": -1,
+   "why": {
+    "map": 37,
+    "no_route": 43
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    92,
+    71,
+    2,
+    41
+   ],
+   "demo_len": 297
+  },
+  {
+   "ep": 543,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 100,
+    "top burner": 174,
+    "hinge cabinet": 239
+   },
+   "stop": -1,
+   "why": {
+    "map": 43,
+    "at_goal": 37
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    0,
+    21,
+    6
+   ],
+   "demo_len": 289
+  },
+  {
+   "ep": 544,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 53,
+    "kettle": 100,
+    "slide cabinet": 180
+   },
+   "stop": -1,
+   "why": {
+    "map": 37,
+    "no_route": 43
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    92,
+    71,
+    2,
+    41
+   ],
+   "demo_len": 275
+  },
+  {
+   "ep": 546,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 106,
+    "bottom burner": 182,
+    "hinge cabinet": 254
+   },
+   "stop": -1,
+   "why": {
+    "map": 57,
+    "at_goal": 23
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    95,
+    62,
+    61,
+    82,
+    43,
+    73,
+    6,
+    73
+   ],
+   "demo_len": 274
+  },
+  {
+   "ep": 547,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 55,
+    "kettle": 113,
+    "slide cabinet": 245,
+    "hinge cabinet": 332
+   },
+   "stop": -1,
+   "why": {
+    "map": 50,
+    "no_route": 30
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    95,
+    62,
+    48,
+    82,
+    2,
+    11
+   ],
+   "demo_len": 270
+  },
+  {
+   "ep": 548,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 55,
+    "kettle": 98
+   },
+   "stop": -1,
+   "why": {
+    "map": 80
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    0,
+    21
+   ],
+   "demo_len": 275
+  },
+  {
+   "ep": 549,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 53,
+    "kettle": 102,
+    "slide cabinet": 178,
+    "hinge cabinet": 270
+   },
+   "stop": -1,
+   "why": {
+    "map": 37,
+    "no_route": 43
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    92,
+    71,
+    2,
+    41
+   ],
+   "demo_len": 275
+  },
+  {
+   "ep": 550,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 52,
+    "kettle": 105,
+    "slide cabinet": 174,
+    "hinge cabinet": 270
+   },
+   "stop": -1,
+   "why": {
+    "map": 36,
+    "no_route": 44
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    61,
+    21,
+    2,
+    41
+   ],
+   "demo_len": 285
+  },
+  {
+   "ep": 552,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 52,
+    "kettle": 102,
+    "bottom burner": 184,
+    "hinge cabinet": 254
+   },
+   "stop": -1,
+   "why": {
+    "map": 52,
+    "at_goal": 28
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    61,
+    21,
+    50,
+    73,
+    6
+   ],
+   "demo_len": 284
+  },
+  {
+   "ep": 553,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 53,
+    "top burner": 178
+   },
+   "stop": -1,
+   "why": {
+    "map": 80
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    59,
+    24
+   ],
+   "demo_len": 282
+  },
+  {
+   "ep": 554,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 53,
+    "kettle": 100,
+    "slide cabinet": 184
+   },
+   "stop": -1,
+   "why": {
+    "map": 37,
+    "no_route": 43
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    0,
+    92,
+    71,
+    2,
+    41
+   ],
+   "demo_len": 281
+  },
+  {
+   "ep": 556,
+   "kind": "full",
+   "need": [
+    "light switch",
+    "hinge cabinet",
+    "microwave",
+    "kettle"
+   ],
+   "done": {
+    "microwave": 53,
+    "kettle": 101,
+    "top burner": 173,
+    "hinge cabinet": 237
+   },
+   "stop": -1,
+   "why": {
+    "map": 46,
+    "at_goal": 34
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    64,
+    72,
+    17,
+    6
+   ],
+   "demo_len": 279
+  },
+  {
+   "ep": 578,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 100,
+    "top burner": 175
+   },
+   "stop": -1,
+   "why": {
+    "map": 19,
+    "no_route": 61
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    0,
+    21
+   ],
+   "demo_len": 243
+  },
+  {
+   "ep": 585,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 53,
+    "bottom burner": 119,
+    "light switch": 176,
+    "slide cabinet": 227,
+    "hinge cabinet": 332
+   },
+   "stop": -1,
+   "why": {
+    "map": 36,
+    "at_goal": 8,
+    "no_route": 36
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    63,
+    13,
+    89,
+    66
+   ],
+   "demo_len": 263
+  },
+  {
+   "ep": 586,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 52,
+    "top burner": 167,
+    "slide cabinet": 206
+   },
+   "stop": -1,
+   "why": {
+    "map": 19,
+    "no_route": 61
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    80,
+    63,
+    5,
+    66
+   ],
+   "demo_len": 256
+  },
+  {
+   "ep": 587,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 104,
+    "top burner": 192,
+    "light switch": 237,
+    "slide cabinet": 284
+   },
+   "stop": -1,
+   "why": {
+    "map": 19,
+    "no_route": 61
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    95,
+    62,
+    48,
+    82,
+    14,
+    44,
+    11
+   ],
+   "demo_len": 251
+  },
+  {
+   "ep": 588,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 53,
+    "bottom burner": 121,
+    "slide cabinet": 220
+   },
+   "stop": -1,
+   "why": {
+    "map": 47,
+    "no_route": 33
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    95,
+    33,
+    24,
+    5,
+    23,
+    89,
+    66
+   ],
+   "demo_len": 269
+  },
+  {
+   "ep": 589,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 53
+   },
+   "stop": -1,
+   "why": {
+    "map": 16,
+    "no_route": 64
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30
+   ],
+   "demo_len": 273
+  },
+  {
+   "ep": 591,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 100,
+    "slide cabinet": 271
+   },
+   "stop": -1,
+   "why": {
+    "map": 16,
+    "no_route": 64
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    95,
+    62,
+    61,
+    57,
+    37,
+    44,
+    2
+   ],
+   "demo_len": 255
+  },
+  {
+   "ep": 592,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 53,
+    "bottom burner": 121,
+    "light switch": 172,
+    "slide cabinet": 230
+   },
+   "stop": -1,
+   "why": {
+    "map": 35,
+    "no_route": 45
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    95,
+    33,
+    13,
+    89,
+    66
+   ],
+   "demo_len": 256
+  },
+  {
+   "ep": 593,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 53,
+    "light switch": 208,
+    "slide cabinet": 252
+   },
+   "stop": -1,
+   "why": {
+    "map": 43,
+    "at_goal": 7,
+    "no_route": 30
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    80,
+    10,
+    69,
+    10,
+    75,
+    7,
+    66
+   ],
+   "demo_len": 279
+  },
+  {
+   "ep": 594,
+   "kind": "full",
+   "need": [
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 100,
+    "slide cabinet": 237
+   },
+   "stop": -1,
+   "why": {
+    "map": 18,
+    "no_route": 62
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    95,
+    62,
+    48,
+    61,
+    82,
+    2,
+    11
+   ],
+   "demo_len": 245
+  },
+  {
+   "ep": 595,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 99,
+    "top burner": 178
+   },
+   "stop": -1,
+   "why": {
+    "map": 18,
+    "no_route": 62
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    95,
+    62,
+    48,
+    61,
+    82
+   ],
+   "demo_len": 257
+  },
+  {
+   "ep": 596,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 53,
+    "bottom burner": 121,
+    "light switch": 169,
+    "slide cabinet": 218,
+    "hinge cabinet": 324
+   },
+   "stop": -1,
+   "why": {
+    "map": 35,
+    "at_goal": 7,
+    "no_route": 38
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    80,
+    63,
+    13,
+    89,
+    66
+   ],
+   "demo_len": 273
+  },
+  {
+   "ep": 597,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 54,
+    "kettle": 101,
+    "top burner": 304,
+    "slide cabinet": 361
+   },
+   "stop": -1,
+   "why": {
+    "map": 17,
+    "no_route": 63
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    30,
+    61,
+    30,
+    57,
+    94,
+    85
+   ],
+   "demo_len": 256
+  },
+  {
+   "ep": 598,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 53,
+    "bottom burner": 124
+   },
+   "stop": -1,
+   "why": {
+    "map": 20,
+    "no_route": 60
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    80,
+    63,
+    5
+   ],
+   "demo_len": 253
+  },
+  {
+   "ep": 599,
+   "kind": "full",
+   "need": [
+    "bottom burner",
+    "top burner",
+    "light switch",
+    "microwave"
+   ],
+   "done": {
+    "microwave": 52,
+    "light switch": 122,
+    "hinge cabinet": 201
+   },
+   "stop": -1,
+   "why": {
+    "map": 17,
+    "no_route": 63
+   },
+   "ptr": 0,
+   "states": [
+    65,
+    26,
+    84,
+    9,
+    67,
+    51,
+    54,
+    46,
+    83,
+    38,
+    80,
+    10,
+    75,
+    4
+   ],
+   "demo_len": 256
+  }
+ ]
+}

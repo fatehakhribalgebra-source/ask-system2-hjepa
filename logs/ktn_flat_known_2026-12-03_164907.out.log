@@ -1,0 +1,13 @@
+[Thu 03/12/2026 16:49:08.07] start: python experiments/kitchen/eval_goals.py --agent flat --steer far03_ho_last --split dev 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+step 50/400: all done in 0.16 of the tasks  17s
+step 100/400: all done in 0.50 of the tasks  26s
+step 150/400: all done in 0.50 of the tasks  34s
+step 200/400: all done in 0.52 of the tasks  42s
+step 250/400: all done in 0.69 of the tasks  49s
+step 300/400: all done in 0.73 of the tasks  54s
+step 350/400: all done in 0.76 of the tasks  59s
+step 400/400: all done in 0.76 of the tasks  63s
+RESULT flat_far03_ho_last_dev full: {'n': 60, 'success': 0.517, 'share': 0.821, 'share_se': 0.027, 'done_per_task': 3.23, 'needed': 3.93, 'together': 0.5, 'wrong_objects': 0.52, 'median_steps': 225.0}
+RESULT flat_far03_ho_last_dev first: {'n': 60, 'success': 1.0, 'share': 1.0, 'share_se': 0.0, 'done_per_task': 1.0, 'needed': 1.0, 'together': 1.0, 'wrong_objects': 0.0, 'median_steps': 55.0}
+[Thu 03/12/2026 16:50:13.43] exit code 0 

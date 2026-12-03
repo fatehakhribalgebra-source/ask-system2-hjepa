@@ -1,0 +1,13 @@
+{
+  "name": "ktn_okey",
+  "pid": 19388,
+  "started": "2026-12-03T16:45:44",
+  "ram_pct": 41.2,
+  "ram_used_gb": 12.81,
+  "tree_rss_gb": 1.68,
+  "gpu_mem_mb": 3287.0,
+  "gpu_pct": 20.2,
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-03T16:46:45"
+}

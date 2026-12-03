@@ -1,0 +1,13 @@
+{
+  "name": "ktn_oracle",
+  "pid": 24016,
+  "started": "2026-12-03T16:46:45",
+  "ram_pct": 45.2,
+  "ram_used_gb": 14.06,
+  "tree_rss_gb": 1.74,
+  "gpu_mem_mb": 3637.0,
+  "gpu_pct": 22.3,
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-03T16:47:46"
+}

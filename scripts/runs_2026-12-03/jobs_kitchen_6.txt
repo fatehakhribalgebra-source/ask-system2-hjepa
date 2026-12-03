@@ -1,0 +1,11 @@
+# Kitchen: System 2 (slow graph) on known and on new combinations; steering with stronger noise
+kts_slow_far03_ho_last_newdev | results/kitchen/goals/eval/slow_K=96_A1_far03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer far03_ho_last --split newdev --holdout
+kts_slow_n03_ho_last_newdev | results/kitchen/goals/eval/slow_K=96_A1_n03_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer n03_ho_last --split newdev --holdout
+kts_slow_far03_last_dev | results/kitchen/goals/eval/slow_K=96_A1_far03_last_dev.json | python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer far03_last --split dev
+kt_steer_n1_ho | checkpoints/kitchen/steer_n1_ho_last.pt | python experiments/kitchen/steer.py --tag n1_ho --hmax 50 --steps 20000 --noise 1.0 --drop 0.2 --holdout
+kt_steer_far1_ho | checkpoints/kitchen/steer_far1_ho_last.pt | python experiments/kitchen/steer.py --tag far1_ho --hmax 0 --steps 20000 --noise 1.0 --drop 0.2 --holdout
+kts_flat_far1_ho_last_newdev | results/kitchen/goals/eval/flat_far1_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent flat --steer far1_ho_last --split newdev
+kts_okey_n1_ho_last_newdev | results/kitchen/goals/eval/okey_n1_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent okey --steer n1_ho_last --split newdev
+kts_okey_far1_ho_last_newdev | results/kitchen/goals/eval/okey_far1_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent okey --steer far1_ho_last --split newdev
+kts_slow_n1_ho_last_newdev | results/kitchen/goals/eval/slow_K=96_A1_n1_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer n1_ho_last --split newdev --holdout
+kts_slow_far1_ho_last_newdev | results/kitchen/goals/eval/slow_K=96_A1_far1_ho_last_newdev.json | python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer far1_ho_last --split newdev --holdout

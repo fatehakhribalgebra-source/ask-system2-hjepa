@@ -1,0 +1,13 @@
+{
+  "name": "ktn_oracle",
+  "pid": 24016,
+  "watchdog_pid": 11592,
+  "command": "python experiments/kitchen/eval_goals.py --agent oracle --steer n03_ho_last --split newdev",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:46:45",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktn_oracle_2026-12-03_164644.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktn_oracle_2026-12-03_164644.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktn_oracle_2026-12-03_164644.cmd",
+  "stop": "taskkill /T /F /PID 24016"
+}

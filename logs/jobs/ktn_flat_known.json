@@ -1,0 +1,13 @@
+{
+  "name": "ktn_flat_known",
+  "pid": 16596,
+  "watchdog_pid": 26684,
+  "command": "python experiments/kitchen/eval_goals.py --agent flat --steer far03_ho_last --split dev",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:49:08",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktn_flat_known_2026-12-03_164907.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktn_flat_known_2026-12-03_164907.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktn_flat_known_2026-12-03_164907.cmd",
+  "stop": "taskkill /T /F /PID 16596"
+}

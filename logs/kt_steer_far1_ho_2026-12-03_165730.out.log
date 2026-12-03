@@ -1,0 +1,1 @@
+[Thu 03/12/2026 16:57:31.13] start: python experiments/kitchen/steer.py --tag far1_ho --hmax 0 --steps 20000 --noise 1.0 --drop 0.2 --holdout 

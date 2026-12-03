@@ -1,0 +1,13 @@
+{
+  "name": "kts_slow_far03_last_dev",
+  "pid": 15464,
+  "watchdog_pid": 26968,
+  "command": "python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer far03_last --split dev",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:53:28",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kts_slow_far03_last_dev_2026-12-03_165327.out.log",
+  "stderr": "C:\\hjepa\\logs\\kts_slow_far03_last_dev_2026-12-03_165327.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kts_slow_far03_last_dev_2026-12-03_165327.cmd",
+  "stop": "taskkill /T /F /PID 15464"
+}

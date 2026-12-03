@@ -1,0 +1,13 @@
+{
+  "name": "kts_slow_far03_ho_last_newdev",
+  "pid": 5540,
+  "started": "2026-12-03T16:50:26",
+  "ram_pct": 49.5,
+  "ram_used_gb": 15.39,
+  "tree_rss_gb": 2.98,
+  "gpu_mem_mb": 4480.0,
+  "gpu_pct": 27.5,
+  "gpu_temp_c": 62.0,
+  "killed": null,
+  "ended": "2026-12-03T16:52:07"
+}

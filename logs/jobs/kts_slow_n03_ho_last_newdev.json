@@ -1,0 +1,13 @@
+{
+  "name": "kts_slow_n03_ho_last_newdev",
+  "pid": 28248,
+  "watchdog_pid": 4860,
+  "command": "python experiments/kitchen/eval_goals.py --agent slow --map K=96 --lookahead 1 --steer n03_ho_last --split newdev --holdout",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:52:07",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kts_slow_n03_ho_last_newdev_2026-12-03_165206.out.log",
+  "stderr": "C:\\hjepa\\logs\\kts_slow_n03_ho_last_newdev_2026-12-03_165206.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kts_slow_n03_ho_last_newdev_2026-12-03_165206.cmd",
+  "stop": "taskkill /T /F /PID 28248"
+}

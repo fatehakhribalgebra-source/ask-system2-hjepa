@@ -1,0 +1,13 @@
+{
+  "name": "ktn_flat",
+  "pid": 15432,
+  "started": "2026-12-03T16:44:23",
+  "ram_pct": 41.3,
+  "ram_used_gb": 12.84,
+  "tree_rss_gb": 1.68,
+  "gpu_mem_mb": 3285.0,
+  "gpu_pct": 20.1,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T16:45:24"
+}

@@ -1,0 +1,11 @@
+16:50:25  queue start: 10 jobs, parallel 1
+16:50:26  started kts_slow_far03_ho_last_newdev pid 5540
+16:52:06  finished kts_slow_far03_ho_last_newdev ok=True killed=False
+16:52:07  started kts_slow_n03_ho_last_newdev pid 28248
+16:53:27  finished kts_slow_n03_ho_last_newdev ok=True killed=False
+16:53:28  started kts_slow_far03_last_dev pid 15464
+16:55:08  finished kts_slow_far03_last_dev ok=True killed=False
+16:55:09  started kt_steer_n1_ho pid 19400
+16:55:09  heartbeat: running kt_steer_n1_ho; 6 queued
+16:57:29  finished kt_steer_n1_ho ok=True killed=False
+16:57:31  started kt_steer_far1_ho pid 7220

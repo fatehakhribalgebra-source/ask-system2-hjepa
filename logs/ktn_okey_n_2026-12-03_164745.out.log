@@ -1,0 +1,12 @@
+[Thu 03/12/2026 16:47:46.83] start: python experiments/kitchen/eval_goals.py --agent okey --steer n03_ho_last --split newdev 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+step 50/400: all done in 0.00 of the tasks  11s
+step 100/400: all done in 0.00 of the tasks  19s
+step 150/400: all done in 0.00 of the tasks  28s
+step 200/400: all done in 0.03 of the tasks  36s
+step 250/400: all done in 0.17 of the tasks  43s
+step 300/400: all done in 0.37 of the tasks  49s
+step 350/400: all done in 0.38 of the tasks  54s
+step 400/400: all done in 0.38 of the tasks  59s
+RESULT okey_n03_ho_last_newdev full: {'n': 60, 'success': 0.383, 'share': 0.769, 'share_se': 0.028, 'done_per_task': 3.05, 'needed': 3.97, 'together': 0.317, 'wrong_objects': 0.43, 'median_steps': 255.0}
+[Thu 03/12/2026 16:48:48.35] exit code 0 

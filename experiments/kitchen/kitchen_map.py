@@ -37,7 +37,7 @@ def visits(s, r, min_len):
 class SlowGraph:
     def __init__(self, Z, M, K=96, lookahead=1, min_len=5, delta=5, lam=0.5, patience=80, tick=5):
         tr = M["split"][M["ep"]] == "train"; rows = np.flatnonzero(tr)
-        f = ROOT / "data" / "kitchen" / "dino224" / f"slow_K{K}.pkl"
+        f = ROOT / "data" / "kitchen" / "dino224" / f"slow_K{K}{'_ho' if (M['split'] == 'held').any() else ''}.pkl"       # never reuse a map that saw the held-out combinations
         if f.exists():
             self.h, lab = pickle.loads(f.read_bytes())
         else:

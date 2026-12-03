@@ -1,0 +1,13 @@
+{
+  "name": "ktn_okey_n",
+  "pid": 26824,
+  "watchdog_pid": 27308,
+  "command": "python experiments/kitchen/eval_goals.py --agent okey --steer n03_ho_last --split newdev",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T16:47:46",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ktn_okey_n_2026-12-03_164745.out.log",
+  "stderr": "C:\\hjepa\\logs\\ktn_okey_n_2026-12-03_164745.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ktn_okey_n_2026-12-03_164745.cmd",
+  "stop": "taskkill /T /F /PID 26824"
+}

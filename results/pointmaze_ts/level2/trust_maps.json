@@ -1,0 +1,122 @@
+{
+ "original": {
+  "fixed": {
+   "first": 1.0,
+   "last3": 1.0,
+   "all": 1.0
+  },
+  "counts": {
+   "first": 1.0,
+   "last3": 1.0,
+   "all": 1.0
+  },
+  "learned": {
+   "first": 1.0,
+   "last3": 1.0,
+   "all": 1.0
+  },
+  "lives": 60,
+  "blocked_share": 0.0,
+  "cells_not_in_map": 0,
+  "free_cells": 26,
+  "trust_start": 0.83,
+  "trust_end_open": 0.94,
+  "trust_end_blocked": null
+ },
+ "closed": {
+  "fixed": {
+   "first": 0.68,
+   "last3": 0.61,
+   "all": 0.64
+  },
+  "counts": {
+   "first": 0.7,
+   "last3": 0.63,
+   "all": 0.65
+  },
+  "learned": {
+   "first": 0.72,
+   "last3": 0.72,
+   "all": 0.73
+  },
+  "lives": 60,
+  "blocked_share": 0.09,
+  "cells_not_in_map": 0,
+  "free_cells": 25,
+  "trust_start": 0.83,
+  "trust_end_open": 0.77,
+  "trust_end_blocked": 0.41
+ },
+ "new": {
+  "fixed": {
+   "first": 0.37,
+   "last3": 0.36,
+   "all": 0.37
+  },
+  "counts": {
+   "first": 0.43,
+   "last3": 0.42,
+   "all": 0.42
+  },
+  "learned": {
+   "first": 0.47,
+   "last3": 0.48,
+   "all": 0.47
+  },
+  "lives": 60,
+  "blocked_share": 0.54,
+  "cells_not_in_map": 8,
+  "free_cells": 26,
+  "trust_start": 0.83,
+  "trust_end_open": 0.69,
+  "trust_end_blocked": 0.58
+ },
+ "rand00": {
+  "fixed": {
+   "first": 0.35,
+   "last3": 0.28,
+   "all": 0.32
+  },
+  "counts": {
+   "first": 0.53,
+   "last3": 0.45,
+   "all": 0.47
+  },
+  "learned": {
+   "first": 0.53,
+   "last3": 0.48,
+   "all": 0.49
+  },
+  "lives": 60,
+  "blocked_share": 0.67,
+  "cells_not_in_map": 8,
+  "free_cells": 21,
+  "trust_start": 0.83,
+  "trust_end_open": 0.67,
+  "trust_end_blocked": 0.61
+ },
+ "rand01": {
+  "fixed": {
+   "first": 0.35,
+   "last3": 0.42,
+   "all": 0.44
+  },
+  "counts": {
+   "first": 0.43,
+   "last3": 0.48,
+   "all": 0.5
+  },
+  "learned": {
+   "first": 0.5,
+   "last3": 0.53,
+   "all": 0.55
+  },
+  "lives": 60,
+  "blocked_share": 0.61,
+  "cells_not_in_map": 6,
+  "free_cells": 22,
+  "trust_start": 0.83,
+  "trust_end_open": 0.7,
+  "trust_end_blocked": 0.63
+ }
+}
