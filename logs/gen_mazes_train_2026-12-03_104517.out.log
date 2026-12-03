@@ -1,0 +1,23 @@
+[Thu 03/12/2026 10:45:18.53] start: python experiments/pointmaze_ts/many_mazes.py --mazes 2000 --eps 5 --split train 
+  mazes 100/2000  584 frames/s
+  mazes 200/2000  578 frames/s
+  mazes 300/2000  577 frames/s
+  mazes 400/2000  575 frames/s
+  mazes 500/2000  560 frames/s
+  mazes 600/2000  547 frames/s
+  mazes 700/2000  540 frames/s
+  mazes 800/2000  534 frames/s
+  mazes 900/2000  539 frames/s
+  mazes 1000/2000  544 frames/s
+  mazes 1100/2000  547 frames/s
+  mazes 1200/2000  550 frames/s
+  mazes 1300/2000  552 frames/s
+  mazes 1400/2000  553 frames/s
+  mazes 1500/2000  554 frames/s
+  mazes 1600/2000  556 frames/s
+  mazes 1700/2000  556 frames/s
+  mazes 1800/2000  558 frames/s
+  mazes 1900/2000  559 frames/s
+  mazes 2000/2000  561 frames/s
+saved train: 2000 mazes, 10000 episodes, 200000 frames, 1.27 GB, 359 s
+[Thu 03/12/2026 10:51:18.38] exit code 0 

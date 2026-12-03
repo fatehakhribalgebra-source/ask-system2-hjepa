@@ -1,2 +1,7 @@
 10:38:20  queue start: 35 jobs, parallel 1
 10:38:21  started ev_mpc_Rfast_s42_n50_b60 pid 29560
+10:43:01  finished ev_mpc_Rfast_s42_n50_b60 ok=True killed=False
+10:43:02  started ev_pg_BAC_Rfast_s42_n50_b60_ind pid 25612
+10:43:02  heartbeat: running ev_pg_BAC_Rfast_s42_n50_b60_ind; 33 queued
+10:48:03  heartbeat: running ev_pg_BAC_Rfast_s42_n50_b60_ind; 33 queued
+10:53:03  heartbeat: running ev_pg_BAC_Rfast_s42_n50_b60_ind; 33 queued

@@ -1,0 +1,12 @@
+{
+  "name": "short_many",
+  "pid": 5228,
+  "started": "2026-12-03T10:53:07",
+  "ram_pct": 50.5,
+  "ram_used_gb": 15.72,
+  "tree_rss_gb": 2.77,
+  "gpu_mem_mb": 5793.0,
+  "gpu_pct": 35.5,
+  "gpu_temp_c": 62.0,
+  "killed": null
+}

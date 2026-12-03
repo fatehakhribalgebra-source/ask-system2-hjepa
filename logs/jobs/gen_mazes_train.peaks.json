@@ -1,0 +1,13 @@
+{
+  "name": "gen_mazes_train",
+  "pid": 14908,
+  "started": "2026-12-03T10:45:18",
+  "ram_pct": 50.1,
+  "ram_used_gb": 15.59,
+  "tree_rss_gb": 1.73,
+  "gpu_mem_mb": 2277.0,
+  "gpu_pct": 14.0,
+  "gpu_temp_c": 63.0,
+  "killed": null,
+  "ended": "2026-12-03T10:51:22"
+}

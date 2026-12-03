@@ -1,0 +1,13 @@
+{
+  "name": "short_many",
+  "pid": 5228,
+  "watchdog_pid": 18148,
+  "command": "python scripts/runs_2026-12-03/paused_runs.py scripts/runs_2026-12-03/short_runs.txt",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-03T10:53:07",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\short_many_2026-12-03_105306.out.log",
+  "stderr": "C:\\hjepa\\logs\\short_many_2026-12-03_105306.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\short_many_2026-12-03_105306.cmd",
+  "stop": "taskkill /T /F /PID 5228"
+}
