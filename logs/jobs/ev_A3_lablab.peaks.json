@@ -2,11 +2,12 @@
   "name": "ev_A3_lablab",
   "pid": 29276,
   "started": "2026-12-03T12:50:28",
-  "ram_pct": 46.9,
-  "ram_used_gb": 14.6,
-  "tree_rss_gb": 2.22,
+  "ram_pct": 47.3,
+  "ram_used_gb": 14.71,
+  "tree_rss_gb": 2.23,
   "gpu_mem_mb": 5882.0,
   "gpu_pct": 36.1,
   "gpu_temp_c": 64.0,
-  "killed": null
+  "killed": null,
+  "ended": "2026-12-03T13:04:26"
 }

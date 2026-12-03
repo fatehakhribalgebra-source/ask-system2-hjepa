@@ -261,3 +261,29 @@ EVAL step 35000 (59.59 min) {'pred': 0.0175, 'curv': 0.444, 'reg': 0.0006, 'std_
   step 38800 {'pred': 0.0172, 'curv': 0.4177, 'reg': 0.0007, 'std_all': 1.4727, 'std_in': 1.1005} 108 ms/step
   step 39000 {'pred': 0.0169, 'curv': 0.422, 'reg': 0.0006, 'std_all': 1.4709, 'std_in': 1.1011} 108 ms/step
   step 39200 {'pred': 0.0171, 'curv': 0.4225, 'reg': 0.0006, 'std_all': 1.4779, 'std_in': 1.1169} 108 ms/step
+  step 39400 {'pred': 0.0174, 'curv': 0.4176, 'reg': 0.0006, 'std_all': 1.4841, 'std_in': 1.1131} 108 ms/step
+  step 39600 {'pred': 0.017, 'curv': 0.4182, 'reg': 0.0007, 'std_all': 1.4759, 'std_in': 1.1087} 109 ms/step
+  step 39800 {'pred': 0.0171, 'curv': 0.4275, 'reg': 0.0006, 'std_all': 1.4911, 'std_in': 1.1207} 109 ms/step
+  step 40000 {'pred': 0.0167, 'curv': 0.4171, 'reg': 0.0006, 'std_all': 1.483, 'std_in': 1.1096} 109 ms/step
+EVAL step 40000 (72.76 min) {'pred': 0.0167, 'curv': 0.4171, 'reg': 0.0006, 'std_all': 1.483, 'std_in': 1.1096}
+   random    {'where_p50': 0.412, 'where_wrong': 0.122, 'pred_p50': 0.732, 'n_walls': 1159, 'pred_p50_walls': 0.831, 'nearer_truth_than_no_walls': 0.783, 'n_changed': 851, 'nearer_truth_than_original': 0.744}
+   original  {'where_p50': 0.406, 'where_wrong': 0.196, 'pred_p50': 0.894, 'n_walls': 27, 'pred_p50_walls': 0.908, 'nearer_truth_than_no_walls': 0.815}
+   closed    {'where_p50': 0.334, 'where_wrong': 0.102, 'pred_p50': 0.863, 'n_walls': 30, 'pred_p50_walls': 1.066, 'nearer_truth_than_no_walls': 0.8, 'n_changed': 3, 'nearer_truth_than_original': 1.0}
+   shortcut  {'where_p50': 0.34, 'where_wrong': 0.095, 'pred_p50': 0.711, 'n_walls': 27, 'pred_p50_walls': 1.028, 'nearer_truth_than_no_walls': 0.778, 'n_changed': 6, 'nearer_truth_than_original': 0.667}
+   new       {'where_p50': 0.426, 'where_wrong': 0.07, 'pred_p50': 0.882, 'n_walls': 33, 'pred_p50_walls': 0.997, 'nearer_truth_than_no_walls': 0.788, 'n_changed': 21, 'nearer_truth_than_original': 0.81}
+   latent    {'std_all': 1.586, 'std_within_maze': 1.48}
+  step 40200 {'pred': 0.0172, 'curv': 0.4155, 'reg': 0.0006, 'std_all': 1.4805, 'std_in': 1.109} 109 ms/step
+  step 40400 {'pred': 0.0171, 'curv': 0.4179, 'reg': 0.0007, 'std_all': 1.4835, 'std_in': 1.1056} 110 ms/step
+  step 40600 {'pred': 0.0172, 'curv': 0.4183, 'reg': 0.0007, 'std_all': 1.4943, 'std_in': 1.1229} 110 ms/step
+[safe_runtime] checkpoint saved: C:\hjepa\data\many_mazes\runs\long_f05\ckpt.pt
+  step 40800 {'pred': 0.0165, 'curv': 0.4119, 'reg': 0.0006, 'std_all': 1.5024, 'std_in': 1.1327} 110 ms/step
+  step 41000 {'pred': 0.0168, 'curv': 0.4146, 'reg': 0.0006, 'std_all': 1.505, 'std_in': 1.1289} 110 ms/step
+  step 41200 {'pred': 0.017, 'curv': 0.4113, 'reg': 0.0006, 'std_all': 1.5054, 'std_in': 1.1447} 111 ms/step
+  step 41400 {'pred': 0.0166, 'curv': 0.4114, 'reg': 0.0006, 'std_all': 1.4972, 'std_in': 1.1191} 111 ms/step
+  step 41600 {'pred': 0.0169, 'curv': 0.4159, 'reg': 0.0006, 'std_all': 1.5084, 'std_in': 1.1372} 111 ms/step
+  step 41800 {'pred': 0.0169, 'curv': 0.4107, 'reg': 0.0006, 'std_all': 1.5008, 'std_in': 1.1265} 111 ms/step
+  step 42000 {'pred': 0.0168, 'curv': 0.4094, 'reg': 0.0007, 'std_all': 1.5146, 'std_in': 1.1415} 112 ms/step
+  step 42200 {'pred': 0.0168, 'curv': 0.4185, 'reg': 0.0007, 'std_all': 1.5121, 'std_in': 1.1342} 112 ms/step
+  step 42400 {'pred': 0.0168, 'curv': 0.4103, 'reg': 0.0006, 'std_all': 1.5172, 'std_in': 1.1406} 112 ms/step
+  step 42600 {'pred': 0.0165, 'curv': 0.4097, 'reg': 0.0006, 'std_all': 1.5071, 'std_in': 1.1333} 112 ms/step
+  step 42800 {'pred': 0.0163, 'curv': 0.4105, 'reg': 0.0005, 'std_all': 1.5276, 'std_in': 1.1427} 112 ms/step

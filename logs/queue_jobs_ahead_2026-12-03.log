@@ -6,3 +6,6 @@
 12:50:28  started ev_A3_lablab pid 29276
 12:51:28  heartbeat: running ev_A3_lablab; 0 queued
 12:56:28  heartbeat: running ev_A3_lablab; 0 queued
+13:01:28  heartbeat: running ev_A3_lablab; 0 queued
+13:04:28  finished ev_A3_lablab ok=True killed=False
+13:04:48  queue finished

@@ -1,9 +1,9 @@
 {
- "steps": 18,
- "elapsed_s": 331.4,
+ "steps": 45,
+ "elapsed_s": 825.8,
  "peak_rss_gb": 2.2,
- "step_s_median": 18.2922,
- "step_s_mean": 18.4056,
+ "step_s_median": 18.2367,
+ "step_s_mean": 18.3477,
  "gpu_peak_alloc_gb": 0.52,
  "gpu_peak_reserved_gb": 0.86
 }
