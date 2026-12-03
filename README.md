@@ -7,16 +7,16 @@ reflex.
 
 **The whole story so far, with every number: [docs/HISTORY.md](docs/HISTORY.md).**
 
-## Status (1 Dec 2026)
+## Status (3 Dec 2026)
 
 | | |
 |---|---|
 | Best AntMaze result | RGM 76.0 ± 4.2 % vs H-JEPA's own planner 73.3 ± 3.5 % (50 tasks × 3 seeds); seeded and paired on tasks 0–12, 82.1 % vs 56.4 % and 46 steps faster |
-| Caveat | That map was counted from the **validation split**. Rule since 27 Nov: maps come from the agent's own play (or, as a stopgap, the train split). The planned fair rerun (train-split map, paired vs gd) was **cancelled on 2 Dec**: do not run it |
-| Next (2 Dec) | Machine B: the ~40M DINO-WM-based model + Place-Graph System 2 (v2), made hierarchical. Plan: [docs/notes/2026-12-02_machine_B_restart_plan.md](docs/notes/2026-12-02_machine_B_restart_plan.md) |
-| Current work | FrankaKitchen with V-JEPA 2.1 + Slow SVReg (map checks first), then the RGM on top |
+| Caveat | That map was counted from the **validation split**. Rule since 27 Nov: maps come from the agent's own play or the train split, never validation or test. The planned fair rerun (train-split map, paired vs gd) was **cancelled on 2 Dec**: do not run it |
+| PointMaze (lab's ~40M world model) | Known maze solved on both dev seeds (map pointing 3 places ahead: 50/50 twice; lab planner alone 50 % on seed 42). Changed and new mazes are open |
+| FrankaKitchen | Goal images, dev tasks. New combinations of objects: steering alone 18 %, with System 2 planning over changes 75 % and 58 % (two training seeds, the seven objects given by us). No world model in it yet: that is next |
 | Deadlines | Kitchen 4 Dec · generalise 9–10 Dec · paper 12 Dec |
-| Latest handoff | [docs/notes/2026-11-30_handoff.md](docs/notes/2026-11-30_handoff.md) |
+| Latest handoff | **[docs/notes/2026-12-03_handoff.md](docs/notes/2026-12-03_handoff.md)** |
 
 ## Where this is going: an animal
 
@@ -39,11 +39,11 @@ not only by a benchmark score. Design: [docs/design/animal_v1.md](docs/design/an
 
 ## Start here (new machine or new session)
 
-1. **Restore** the environment and data: [RESTORE.md](RESTORE.md). Kitchen extras are in the
-   [27 Nov](docs/notes/2026-11-27_handoff.md) and [30 Nov](docs/notes/2026-11-30_handoff.md) handoffs.
+1. **Restore** PointMaze and Kitchen with `scripts/restore_windows.ps1 -Kitchen` (steps in the
+   [3 Dec handoff](docs/notes/2026-12-03_handoff.md)). AntMaze: [RESTORE.md](RESTORE.md).
 2. **Read** [docs/HISTORY.md](docs/HISTORY.md), then the latest handoff.
 3. Set `HJEPA_HOME=<repo>\data`, `HOME=%USERPROFILE%`, `PYTHONUTF8=1`, and use
-   `%LOCALAPPDATA%\miniconda3\envs\hjepa\python.exe`.
+   `%USERPROFILE%\Tools\miniforge3\envs\hjepa\python.exe`.
 
 ## Layout
 

@@ -88,15 +88,19 @@ def main():
     Z = np.lib.format.open_memmap(OUT / "z.npy", mode="w+", dtype=np.float32, shape=(len(ep), DIM))
     rng = np.random.default_rng(0)
     G = []                                                          # PCA on ~12,000 training frames from all shards
-    for i, f in enumerate(files):
+    saved = ROOT / "checkpoints" / "kitchen" / "pca_fp16.pt"; refit = "--refit-pca" in sys.argv or not saved.exists()
+    for i, f in enumerate(files if refit else []):
         with np.load(f, allow_pickle=True) as d:
             J = d["jpg"]; e = heads[i]["ep"]
         p = rng.choice(np.flatnonzero(sp[e] == "train"), 12000 // len(files), replace=False)
         G.append(E.grid(decode(pool, J[p])).cpu()); del J
-    G = torch.cat(G); mu = G.mean(0); C = (G - mu).to(E.dv)
-    torch.manual_seed(0); _, S, V = torch.svd_lowrank(C, q=DIM + 64, niter=4)
-    var = (S[:DIM] ** 2).sum() / (C ** 2).sum()
-    E.mu, E.V = mu.to(E.dv), V[:, :DIM].contiguous(); del C
+    if refit:
+        G = torch.cat(G); mu = G.mean(0); C = (G - mu).to(E.dv)
+        torch.manual_seed(0); _, S, V = torch.svd_lowrank(C, q=DIM + 64, niter=4)
+        var = (S[:DIM] ** 2).sum() / (C ** 2).sum()
+        E.mu, E.V = mu.to(E.dv), V[:, :DIM].contiguous(); del C
+    else:                                                           # the committed one: the committed steering networks only understand its latents
+        p = torch.load(saved, map_location=E.dv, weights_only=True); E.mu, E.V, var = p["mu"].float(), p["V"].float(), 0.979
     torch.save(dict(mu=E.mu.cpu(), V=E.V.cpu()), OUT / "pca.pt")
     print(f"PCA {GRID}x{GRID}x384 -> {DIM}: {var:.3f} of the variance  {time.time() - t0:.0f}s", flush=True)
     for i, f in enumerate(files):

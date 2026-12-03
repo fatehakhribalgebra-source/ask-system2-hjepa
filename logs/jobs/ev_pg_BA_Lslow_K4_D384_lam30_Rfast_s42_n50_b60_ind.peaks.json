@@ -1,0 +1,12 @@
+{
+  "name": "ev_pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind",
+  "pid": 26364,
+  "started": "2026-12-03T18:17:54",
+  "ram_pct": 44.7,
+  "ram_used_gb": 13.92,
+  "tree_rss_gb": 2.36,
+  "gpu_mem_mb": 4111.0,
+  "gpu_pct": 25.2,
+  "gpu_temp_c": 67.0,
+  "killed": null
+}

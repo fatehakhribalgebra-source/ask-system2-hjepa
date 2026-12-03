@@ -8,9 +8,10 @@
 #   pwsh -File C:\hjepa\scripts\restore_windows.ps1
 #
 # Downloads: Miniforge, torch cu128 (3.05 GB) + packages, lab checkpoint (528.6 MB), maze states (13.3 MB),
-# DINOv2 ViT-S/14 via torch.hub on first use. Restores the PointMaze (temporal-straightening) work only; AntMaze and
-# Kitchen data are in RESTORE.md and the 27/30 Nov handoffs.
-param([string]$Repo = 'C:\hjepa', [switch]$SkipEncode)
+# DINOv2 ViT-S/14 via torch.hub on first use. Restores the PointMaze (temporal-straightening) work, and Kitchen as of
+# 3 Dec with -Kitchen; AntMaze and the older V-JEPA kitchen data are in RESTORE.md and the 27/30 Nov handoffs.
+# Kitchen too: add -Kitchen (simulator 25 MB + pettingzoo 1 MB, demonstrations 151 MB, then about 8 min of rendering and encoding, 4 GB).
+param([string]$Repo = 'C:\hjepa', [switch]$SkipEncode, [switch]$Kitchen)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $PSNativeCommandUseErrorActionPreference = $false
@@ -125,6 +126,27 @@ if (-not $SkipEncode -and -not (Test-Path "$Repo\data\ts_latents\medium_train_me
     $env:HJEPA_HOME = "$Repo\data"; $env:HOME = $env:USERPROFILE; $env:PYTHONUTF8 = '1'
     Push-Location $Repo
     & $py experiments/pointmaze_ts/encode_split.py --split train; Assert-Exit 'encode train split'
+    Pop-Location
+}
+
+# ---------------------------------------------------------------- 7. Kitchen (3 Dec version, DINOv2)
+if ($Kitchen) {
+    $env:HJEPA_HOME = "$Repo\data"; $env:HOME = $env:USERPROFILE; $env:PYTHONUTF8 = '1'; $env:MINARI_DATASETS_PATH = "$Repo\data\minari"
+    Push-Location $Repo
+    & $py -c "import gymnasium_robotics, minari" 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Step 'Kitchen simulator'
+        & $py -m pip install --no-deps gymnasium-robotics==1.4.2 pettingzoo==1.28.0 minari==0.6.0; Assert-Exit 'pip install kitchen'
+    }
+    if (-not (Test-Path "$Repo\data\minari\D4RL\kitchen\mixed-v2\data\main_data.hdf5")) {
+        Write-Step 'Kitchen demonstrations (151 MB)'
+        & $py -c "import minari; minari.download_dataset('D4RL/kitchen/mixed-v2')"; Assert-Exit 'kitchen data'
+    }
+    if (-not (Test-Path "$Repo\data\kitchen\dino224\z.npy")) {
+        Write-Step 'render and encode the demonstrations'
+        & $py experiments/kitchen/render_dataset.py --datasets D4RL/kitchen/mixed-v2 --size 224 --workers 4; Assert-Exit 'render'
+        & $py experiments/kitchen/dino_latents.py; Assert-Exit 'encode'
+    }
     Pop-Location
 }
 Write-Step 'RESTORE DONE'
