@@ -1,0 +1,32 @@
+{
+ "args": {
+  "within": 0.0,
+  "steps": 3000,
+  "lr": 0.0001,
+  "batch": 256,
+  "weight": 0.09,
+  "tag": "_smoke"
+ },
+ "history": [
+  {
+   "step": 3000,
+   "pred": 0.0914,
+   "sigreg": 16.2437,
+   "sigreg_in_maze": 0.0
+  }
+ ],
+ "test": {
+  "where_median": 0.218,
+  "where_wrong": 0.005,
+  "way_all": 0.77,
+  "way_detour": 0.42,
+  "place_radius": 0.59,
+  "place_wrong": 0.002,
+  "predict20_median": 1.419,
+  "predict20_wrong": 0.824,
+  "does_not_move": 1.751,
+  "std_all": 0.963,
+  "std_in_maze": 0.782
+ },
+ "wall_s": 243
+}
