@@ -1,0 +1,136 @@
+{
+ "args": {
+  "who": [
+   "curious",
+   "guess",
+   "nearest",
+   "random"
+  ],
+  "plays": 1,
+  "mazes": 40,
+  "opt_steps": 30,
+  "level2": "hops_picture",
+  "same": 0.45,
+  "seed": 0,
+  "tag": "_first"
+ },
+ "wall_s": 178,
+ "results": {
+  "curious": {
+   "covered_50": [
+    0.175,
+    0.009
+   ],
+   "covered_100": [
+    0.265,
+    0.012
+   ],
+   "covered_150": [
+    0.34,
+    0.014
+   ],
+   "covered_200": [
+    0.401,
+    0.018
+   ],
+   "covered_300": [
+    0.487,
+    0.021
+   ],
+   "places": 11.8,
+   "places_per_cell": 1.25,
+   "connections_between_neighbours": 0.677,
+   "connections": 564,
+   "same_cell": 0.158,
+   "moves_that_worked": 0.9,
+   "stopped": 0.0
+  },
+  "guess": {
+   "covered_50": [
+    0.171,
+    0.008
+   ],
+   "covered_100": [
+    0.252,
+    0.012
+   ],
+   "covered_150": [
+    0.334,
+    0.016
+   ],
+   "covered_200": [
+    0.39,
+    0.017
+   ],
+   "covered_300": [
+    0.495,
+    0.02
+   ],
+   "places": 10.8,
+   "places_per_cell": 1.21,
+   "connections_between_neighbours": 0.655,
+   "connections": 562,
+   "same_cell": 0.149,
+   "moves_that_worked": 0.89,
+   "stopped": 0.03
+  },
+  "nearest": {
+   "covered_50": [
+    0.113,
+    0.009
+   ],
+   "covered_100": [
+    0.178,
+    0.012
+   ],
+   "covered_150": [
+    0.233,
+    0.012
+   ],
+   "covered_200": [
+    0.284,
+    0.014
+   ],
+   "covered_300": [
+    0.361,
+    0.019
+   ],
+   "places": 8.3,
+   "places_per_cell": 1.29,
+   "connections_between_neighbours": 0.612,
+   "connections": 394,
+   "same_cell": 0.221,
+   "moves_that_worked": 0.729,
+   "stopped": 0.07
+  },
+  "random": {
+   "covered_50": [
+    0.118,
+    0.01
+   ],
+   "covered_100": [
+    0.168,
+    0.011
+   ],
+   "covered_150": [
+    0.182,
+    0.011
+   ],
+   "covered_200": [
+    0.21,
+    0.012
+   ],
+   "covered_300": [
+    0.256,
+    0.015
+   ],
+   "places": 6.2,
+   "places_per_cell": 1.29,
+   "connections_between_neighbours": 0.625,
+   "connections": 371,
+   "same_cell": 0.216,
+   "moves_that_worked": 0.715,
+   "stopped": 0.0
+  }
+ }
+}

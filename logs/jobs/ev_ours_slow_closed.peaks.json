@@ -1,0 +1,13 @@
+{
+  "name": "ev_ours_slow_closed",
+  "pid": 14172,
+  "started": "2026-12-04T16:31:28",
+  "ram_pct": 46.2,
+  "ram_used_gb": 14.37,
+  "tree_rss_gb": 1.94,
+  "gpu_mem_mb": 2286.0,
+  "gpu_pct": 14.0,
+  "gpu_temp_c": 64.0,
+  "killed": null,
+  "ended": "2026-12-04T16:41:14"
+}

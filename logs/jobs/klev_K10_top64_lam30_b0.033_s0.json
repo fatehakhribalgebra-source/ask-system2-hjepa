@@ -1,0 +1,13 @@
+{
+  "name": "klev_K10_top64_lam30_b0.033_s0",
+  "pid": 29520,
+  "watchdog_pid": 14392,
+  "command": "python experiments/kitchen/levels.py --K 10 --floor top64 --lam 30 --wm vit_ho",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-04T14:35:28",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\klev_K10_top64_lam30_b0.033_s0_2026-12-04_143527.out.log",
+  "stderr": "C:\\hjepa\\logs\\klev_K10_top64_lam30_b0.033_s0_2026-12-04_143527.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\klev_K10_top64_lam30_b0.033_s0_2026-12-04_143527.cmd",
+  "stop": "taskkill /T /F /PID 29520"
+}

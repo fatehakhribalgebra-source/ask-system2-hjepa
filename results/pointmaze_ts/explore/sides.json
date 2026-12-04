@@ -1,0 +1,98 @@
+{
+ "rule": [
+  -4.364,
+  7.22,
+  0.997,
+  0.0,
+  0.0
+ ],
+ "base": 0.6656,
+ "fit": {
+  "one_side": {
+   "n": 8024,
+   "right": 0.889,
+   "sure": 0.611,
+   "sure_but_wrong": 0.0324
+  },
+  "whole_map": {
+   "cells": 3600,
+   "right": 0.927,
+   "free_right": 0.967,
+   "wall_right": 0.846,
+   "bits_per_cell": 0.295,
+   "sure": 0.611,
+   "sure_but_wrong": 0.011,
+   "perfect_maps": 0.13,
+   "says_vs_is": [
+    {
+     "says": "0.50-0.70",
+     "n": 427,
+     "mean_confidence": 0.615,
+     "right": 0.595
+    },
+    {
+     "says": "0.70-0.90",
+     "n": 975,
+     "mean_confidence": 0.823,
+     "right": 0.931
+    },
+    {
+     "says": "0.90-0.97",
+     "n": 1228,
+     "mean_confidence": 0.941,
+     "right": 0.985
+    },
+    {
+     "says": "0.97-1.00",
+     "n": 970,
+     "mean_confidence": 0.984,
+     "right": 0.995
+    }
+   ]
+  }
+ },
+ "unseen": {
+  "one_side": {
+   "n": 3220,
+   "right": 0.869,
+   "sure": 0.608,
+   "sure_but_wrong": 0.0403
+  },
+  "whole_map": {
+   "cells": 1440,
+   "right": 0.926,
+   "free_right": 0.958,
+   "wall_right": 0.86,
+   "bits_per_cell": 0.294,
+   "sure": 0.629,
+   "sure_but_wrong": 0.01,
+   "perfect_maps": 0.125,
+   "says_vs_is": [
+    {
+     "says": "0.50-0.70",
+     "n": 169,
+     "mean_confidence": 0.612,
+     "right": 0.627
+    },
+    {
+     "says": "0.70-0.90",
+     "n": 365,
+     "mean_confidence": 0.821,
+     "right": 0.904
+    },
+    {
+     "says": "0.90-0.97",
+     "n": 481,
+     "mean_confidence": 0.941,
+     "right": 0.983
+    },
+    {
+     "says": "0.97-1.00",
+     "n": 425,
+     "mean_confidence": 0.985,
+     "right": 0.998
+    }
+   ]
+  }
+ }
+}

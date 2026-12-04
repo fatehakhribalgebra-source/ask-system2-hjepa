@@ -1,0 +1,13 @@
+{
+  "name": "ev_lab_new_again",
+  "pid": 23292,
+  "started": "2026-12-04T16:41:29",
+  "ram_pct": 45.4,
+  "ram_used_gb": 14.14,
+  "tree_rss_gb": 1.81,
+  "gpu_mem_mb": 2491.0,
+  "gpu_pct": 15.3,
+  "gpu_temp_c": 65.0,
+  "killed": null,
+  "ended": "2026-12-04T16:50:14"
+}

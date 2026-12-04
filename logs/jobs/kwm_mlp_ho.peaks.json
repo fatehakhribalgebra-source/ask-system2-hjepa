@@ -1,0 +1,13 @@
+{
+  "name": "kwm_mlp_ho",
+  "pid": 28676,
+  "started": "2026-12-04T14:35:43",
+  "ram_pct": 54.2,
+  "ram_used_gb": 16.86,
+  "tree_rss_gb": 1.37,
+  "gpu_mem_mb": 5321.0,
+  "gpu_pct": 32.6,
+  "gpu_temp_c": 55.0,
+  "killed": null,
+  "ended": "2026-12-04T14:46:08"
+}

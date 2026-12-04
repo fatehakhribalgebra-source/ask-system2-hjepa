@@ -1,0 +1,1 @@
+[Fri 04/12/2026 14:07:39.44] start: pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-03/jobs_kitchen_wm.txt -Parallel 1 

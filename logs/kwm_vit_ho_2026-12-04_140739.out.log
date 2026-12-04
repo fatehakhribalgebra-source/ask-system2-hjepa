@@ -1,0 +1,26 @@
+[Fri 04/12/2026 14:07:40.89] start: python experiments/kitchen/world_model.py --net vit --width 384 --holdout --tag vit_ho --steps 30000 
+[safe_runtime] limits: {'threads': 8, 'gpu_fraction': 0.85, 'affinity': 8}
+77033 training windows, 7.4M parameters
+{'step': 2500, 'train_z': 0.5399, 'train_q': 0.3685, 'dev_error_25': 0.1103} 136s
+{'step': 5000, 'train_z': 0.2622, 'train_q': 0.0417, 'dev_error_25': 0.0949} 271s
+{'step': 7500, 'train_z': 0.2209, 'train_q': 0.0318, 'dev_error_25': 0.0886} 407s
+{'step': 10000, 'train_z': 0.1995, 'train_q': 0.0272, 'dev_error_25': 0.0863} 542s
+{'step': 12500, 'train_z': 0.1855, 'train_q': 0.024, 'dev_error_25': 0.0837} 701s
+{'step': 15000, 'train_z': 0.1751, 'train_q': 0.0219, 'dev_error_25': 0.0801} 836s
+{'step': 17500, 'train_z': 0.1669, 'train_q': 0.02, 'dev_error_25': 0.0798} 972s
+{'step': 20000, 'train_z': 0.1607, 'train_q': 0.0186, 'dev_error_25': 0.0785} 1107s
+{'step': 22500, 'train_z': 0.1559, 'train_q': 0.0175, 'dev_error_25': 0.0782} 1242s
+{'step': 25000, 'train_z': 0.1526, 'train_q': 0.0167, 'dev_error_25': 0.0768} 1377s
+{'step': 27500, 'train_z': 0.1506, 'train_q': 0.0162, 'dev_error_25': 0.0765} 1512s
+{'step': 30000, 'train_z': 0.1497, 'train_q': 0.016, 'dev_error_25': 0.0764} 1647s
+RESULT vit_ho known: error {5: {'n': 1858, 'own': 0.186, 'wrong_actions': 0.792}, 10: {'n': 1820, 'own': 0.114, 'wrong_actions': 0.819}, 25: {'n': 1706, 'own': 0.076, 'wrong_actions': 0.821}, 50: {'n': 1516, 'own': 0.076, 'wrong_actions': 0.86}}
+RESULT vit_ho known: events, start 10 steps before: {'n': 151, 'real': 0.993, 'imagined': 0.993, 'wrong_actions': 0.225, 'per_object': {'bottom burner': [23, 1.0, 1.0], 'top burner': [15, 1.0, 1.0], 'light switch': [29, 1.0, 1.0], 'slide cabinet': [26, 1.0, 1.0], 'hinge cabinet': [9, 1.0, 1.0], 'microwave': [27, 1.0, 1.0], 'kettle': [22, 0.95, 0.95]}}
+RESULT vit_ho known: events, start 25 steps before: {'n': 151, 'real': 0.993, 'imagined': 0.993, 'wrong_actions': 0.185, 'per_object': {'bottom burner': [23, 1.0, 1.0], 'top burner': [15, 1.0, 1.0], 'light switch': [29, 1.0, 1.0], 'slide cabinet': [26, 1.0, 1.0], 'hinge cabinet': [9, 1.0, 1.0], 'microwave': [27, 1.0, 1.0], 'kettle': [22, 0.95, 0.95]}}
+RESULT vit_ho known: events, start 50 steps before: {'n': 140, 'real': 0.993, 'imagined': 0.993, 'wrong_actions': 0.114, 'per_object': {'bottom burner': [23, 1.0, 1.0], 'top burner': [15, 1.0, 1.0], 'light switch': [29, 1.0, 1.0], 'slide cabinet': [26, 1.0, 1.0], 'hinge cabinet': [9, 1.0, 1.0], 'microwave': [24, 1.0, 1.0], 'kettle': [14, 0.93, 0.93]}}
+RESULT vit_ho known: false alarm {15: {'n': 9289, 'imagined': 0.0031, 'real': 0.0018}, 30: {'n': 8494, 'imagined': 0.0046, 'real': 0.0024}, 55: {'n': 7199, 'imagined': 0.005, 'real': 0.0029}}
+RESULT vit_ho new: error {5: {'n': 5101, 'own': 0.255, 'wrong_actions': 0.838}, 10: {'n': 5006, 'own': 0.162, 'wrong_actions': 0.843}, 25: {'n': 4721, 'own': 0.111, 'wrong_actions': 0.861}, 50: {'n': 4246, 'own': 0.109, 'wrong_actions': 0.881}}
+RESULT vit_ho new: events, start 10 steps before: {'n': 376, 'real': 1.0, 'imagined': 0.987, 'wrong_actions': 0.295, 'per_object': {'bottom burner': [73, 1.0, 0.96], 'top burner': [49, 1.0, 1.0], 'light switch': [66, 1.0, 0.98], 'slide cabinet': [55, 1.0, 0.98], 'hinge cabinet': [48, 1.0, 1.0], 'microwave': [40, 1.0, 1.0], 'kettle': [45, 1.0, 1.0]}}
+RESULT vit_ho new: events, start 25 steps before: {'n': 377, 'real': 1.0, 'imagined': 0.987, 'wrong_actions': 0.212, 'per_object': {'bottom burner': [73, 1.0, 0.96], 'top burner': [49, 1.0, 1.0], 'light switch': [66, 1.0, 0.98], 'slide cabinet': [55, 1.0, 0.98], 'hinge cabinet': [48, 1.0, 1.0], 'microwave': [40, 1.0, 1.0], 'kettle': [46, 1.0, 1.0]}}
+RESULT vit_ho new: events, start 50 steps before: {'n': 368, 'real': 1.0, 'imagined': 0.986, 'wrong_actions': 0.106, 'per_object': {'bottom burner': [75, 1.0, 0.97], 'top burner': [49, 1.0, 0.98], 'light switch': [66, 1.0, 0.98], 'slide cabinet': [55, 1.0, 0.98], 'hinge cabinet': [48, 1.0, 1.0], 'microwave': [40, 1.0, 1.0], 'kettle': [35, 1.0, 1.0]}}
+RESULT vit_ho new: false alarm {15: {'n': 25560, 'imagined': 0.011, 'real': 0.0054}, 30: {'n': 23626, 'imagined': 0.0198, 'real': 0.0077}, 55: {'n': 20406, 'imagined': 0.0304, 'real': 0.0123}}
+[Fri 04/12/2026 14:35:21.90] exit code 0 

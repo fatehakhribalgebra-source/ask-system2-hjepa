@@ -1,0 +1,13 @@
+{
+  "name": "klev_K10_top64_lam30_b0.033_s0",
+  "pid": 29520,
+  "started": "2026-12-04T14:35:29",
+  "ram_pct": 54.1,
+  "ram_used_gb": 16.84,
+  "tree_rss_gb": 2.25,
+  "gpu_mem_mb": 5314.0,
+  "gpu_pct": 32.6,
+  "gpu_temp_c": 55.0,
+  "killed": null,
+  "ended": "2026-12-04T14:46:04"
+}

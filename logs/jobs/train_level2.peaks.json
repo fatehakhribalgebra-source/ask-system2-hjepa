@@ -1,0 +1,12 @@
+{
+  "name": "train_level2",
+  "pid": 22072,
+  "started": "2026-12-04T18:10:02",
+  "ram_pct": 65.7,
+  "ram_used_gb": 20.43,
+  "tree_rss_gb": 2.48,
+  "gpu_mem_mb": 11455.0,
+  "gpu_pct": 70.3,
+  "gpu_temp_c": 63.0,
+  "killed": null
+}

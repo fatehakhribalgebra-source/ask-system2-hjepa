@@ -1,0 +1,13 @@
+{
+  "name": "ev_all_lab_new",
+  "pid": 26400,
+  "watchdog_pid": 23892,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --score all --maze new",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-04T18:03:16",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_all_lab_new_2026-12-04_180315.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_all_lab_new_2026-12-04_180315.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_all_lab_new_2026-12-04_180315.cmd",
+  "stop": "taskkill /T /F /PID 26400"
+}

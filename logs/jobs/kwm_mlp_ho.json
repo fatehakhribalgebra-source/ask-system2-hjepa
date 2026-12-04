@@ -1,0 +1,13 @@
+{
+  "name": "kwm_mlp_ho",
+  "pid": 28676,
+  "watchdog_pid": 2924,
+  "command": "python experiments/kitchen/world_model.py --net mlp --width 1536 --holdout --tag mlp_ho --steps 30000",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-04T14:35:42",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\kwm_mlp_ho_2026-12-04_143541.out.log",
+  "stderr": "C:\\hjepa\\logs\\kwm_mlp_ho_2026-12-04_143541.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\kwm_mlp_ho_2026-12-04_143541.cmd",
+  "stop": "taskkill /T /F /PID 28676"
+}

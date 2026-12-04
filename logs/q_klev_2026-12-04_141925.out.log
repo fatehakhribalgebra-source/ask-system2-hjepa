@@ -1,0 +1,1 @@
+[Fri 04/12/2026 14:19:26.78] start: pwsh -NoProfile -File scripts/runs_2026-12-04/queue_after.ps1 -After results/kitchen/world_model/wm_vit_ho.json -Jobs scripts/runs_2026-12-04/jobs_kitchen_levels.txt 

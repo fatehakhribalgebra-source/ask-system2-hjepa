@@ -1,0 +1,12 @@
+{
+  "name": "ev_all_lab_new",
+  "pid": 26400,
+  "started": "2026-12-04T18:03:17",
+  "ram_pct": 65.6,
+  "ram_used_gb": 20.41,
+  "tree_rss_gb": 1.81,
+  "gpu_mem_mb": 11499.0,
+  "gpu_pct": 70.5,
+  "gpu_temp_c": 64.0,
+  "killed": null
+}

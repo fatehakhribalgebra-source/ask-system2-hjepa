@@ -1,0 +1,13 @@
+{
+  "name": "q_ours",
+  "pid": 5256,
+  "watchdog_pid": null,
+  "command": "pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-04/jobs_ours_goals.txt -Parallel 1",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-04T15:43:39",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\q_ours_2026-12-04_154338.out.log",
+  "stderr": "C:\\hjepa\\logs\\q_ours_2026-12-04_154338.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\q_ours_2026-12-04_154338.cmd",
+  "stop": "taskkill /T /F /PID 5256"
+}

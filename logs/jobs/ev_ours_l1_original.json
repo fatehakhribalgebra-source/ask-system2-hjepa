@@ -1,0 +1,13 @@
+{
+  "name": "ev_ours_l1_original",
+  "pid": 29988,
+  "watchdog_pid": 13748,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --wm long_f05 --maze original",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-04T15:52:22",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_ours_l1_original_2026-12-04_155221.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_ours_l1_original_2026-12-04_155221.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_ours_l1_original_2026-12-04_155221.cmd",
+  "stop": "taskkill /T /F /PID 29988"
+}

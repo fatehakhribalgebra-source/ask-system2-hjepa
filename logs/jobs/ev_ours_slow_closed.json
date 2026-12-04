@@ -1,0 +1,13 @@
+{
+  "name": "ev_ours_slow_closed",
+  "pid": 14172,
+  "watchdog_pid": 30704,
+  "command": "python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --wm long_f05 --slow slow_K4_w0.5 --maze closed",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-04T16:31:28",
+  "affinity": "0xFF",
+  "stdout": "C:\\hjepa\\logs\\ev_ours_slow_closed_2026-12-04_163127.out.log",
+  "stderr": "C:\\hjepa\\logs\\ev_ours_slow_closed_2026-12-04_163127.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\ev_ours_slow_closed_2026-12-04_163127.cmd",
+  "stop": "taskkill /T /F /PID 14172"
+}

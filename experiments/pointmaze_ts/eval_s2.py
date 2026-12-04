@@ -103,6 +103,44 @@ def level_objective(level_name, device):
     return f
 
 
+def load_many(W, tag):
+    """our many-maze world model (train_many.py) in place of the lab's weights; DINOv2 is the same"""
+    st = torch.load(ROOT / "checkpoints" / "ts_many" / f"{tag}.pt", map_location="cpu", weights_only=False)["model"]
+    for k, m in dict(projector=W.wm.encoder.projector, predictor=W.wm.predictor, action=W.wm.action_encoder, proprio=W.wm.proprio_encoder).items():
+        m.load_state_dict({n: x.float() if x.is_floating_point() else x for n, x in st[k].items()})
+    W.wm.eval()
+
+
+class SlowPlanner:
+    """Level 2 of our H-JEPA (slow_many.py): gradient descent on H big steps (K model steps each) towards the goal in the slow latent, scored
+    on all H steps; the state it expects after the FIRST big step is the subgoal, which level 1 must match after K model steps.
+    The speed at the start of later big steps is not known: 0 (the average) is used."""
+
+    def __init__(self, name, W, H=3, steps=100, lr=0.1):
+        from experiments.pointmaze_ts.slow_many import SlowMany
+        st = torch.load(ROOT / "checkpoints" / "ts_many" / f"{name}.pt", map_location="cpu", weights_only=False)
+        self.m = SlowMany(**st["net"]); self.m.load_state_dict({k: v.float() for k, v in st["model"].items()}); self.m.to(W.device).eval().requires_grad_(False)
+        self.W, self.K, self.H, self.steps, self.lr, self.sub = W, st["net"]["K"], H, steps, lr, None
+        f = lambda x: torch.as_tensor(np.asarray(x, np.float32), device=W.device).flatten(); am, as_ = f(W.pre.action_mean)[:2], f(W.pre.action_std)[:2]
+        self.lo, self.hi = ((-1 - am) / as_).repeat(5 * self.K), ((1 - am) / as_).repeat(5 * self.K); self.pm, self.ps = f(W.pre.proprio_mean), f(W.pre.proprio_std)
+
+    def plan(self, z, zg, state):
+        """z, zg: level-1 latents (n, 384) now and of the goal; state (n, 4)"""
+        f = lambda x: torch.as_tensor(np.asarray(x, np.float32), device=self.W.device); h0, hg = self.m.encode(f(z)), self.m.encode(f(zg)); v = torch.zeros(len(h0), self.H, 2, device=h0.device); v[:, 0] = ((f(state) - self.pm) / self.ps)[:, 2:]
+        u = torch.zeros(len(h0), self.H, 10 * self.K, device=h0.device, requires_grad=True); o = torch.optim.Adam([u], self.lr)
+        for i in range(self.steps + 1):
+            h = h0[:, None]
+            for t in range(self.H):
+                h = torch.cat([h, self.m.pred(h, torch.cat([u[:, :t + 1].clamp(self.lo, self.hi), v[:, :t + 1]], -1))[:, -1:]], 1)
+            if i == self.steps:
+                break
+            loss = (h[:, 1:] - hg[:, None]).pow(2).mean((1, 2)).sum(); o.zero_grad(); loss.backward(); o.step()
+        self.sub = h[:, 1].detach()
+
+    def objective(self, pred, tgt, step=None):
+        return (self.m.encode(pred["visual"][:, self.K].flatten(1)) - self.sub).pow(2).mean(1)
+
+
 def build_s2(name, Z, S, EP, is_dev, seed=0):
     if name == "mpc":
         return None
@@ -136,10 +174,14 @@ def main():
     ap.add_argument("--memory-from", default="", help="lifelong: result stem whose final memory to start from")
     ap.add_argument("--reflex-level", default="lab", help="lab | trained level whose latent MPC-GD is scored in")
     ap.add_argument("--maze", default="original", help="original | closed | shortcut | new (mazes.py); the map is always the original's")
+    ap.add_argument("--score", choices=["last", "all"], default="last", help="MPC-GD: distance to the target at the last imagined step (the lab's), or the mean over all of them")
+    ap.add_argument("--wm", default="lab", help="lab | our many-maze model, e.g. long_f05 (checkpoints/ts_many)")
+    ap.add_argument("--slow", default="", help="level 2 above level 1, e.g. slow_K4_w0.5 (needs --wm, --s2 mpc)")
     ap.add_argument("--lookahead", type=int, default=1, help="place graphs: aim this many places ahead on the route (1 = the next place)")
     a = ap.parse_args()
     from experiments.pointmaze_ts.mazes import set_maze
     set_maze(a.maze)                                               # before World()
+    assert (a.wm == "lab" or a.s2 == "mpc") and (not a.slow or a.wm != "lab"), "our model: no map yet (the maps are made from the lab's latents)"
     G = a.group or (10 if a.memory == "lifelong" else a.n_evals)
     is_pg = a.s2.startswith("pg_")
     if a.memory_from and a.memory != "lifelong":
@@ -150,11 +192,16 @@ def main():
     lvl += "" if a.reflex_level == "lab" else f"_R{a.reflex_level.split('_')[0]}"
     lvl += "" if a.maze == "original" else f"_M{a.maze}"
     lvl += "" if a.lookahead == 1 else f"_A{a.lookahead}"
+    assert a.score == "last" or (not a.slow and a.reflex_level == "lab")
+    lvl = ("" if a.score == "last" else "_ALL") + ("" if a.wm == "lab" else f"_W{a.wm}") + (f"_S{a.slow}" if a.slow else "") + lvl
     fn = out / f"{a.s2}{lvl}_s{a.seed}_n{a.n_evals}_b{a.budget}{mem_sfx}{a.tag}.json"
     if fn.exists():
         print("done already:", fn); return
 
     W = World()
+    if a.wm != "lab":
+        load_many(W, a.wm)
+    slow = SlowPlanner(a.slow, W) if a.slow else None
     import gym
     from planning.gd import GDPlanner
     from planning.objectives import create_objective_fn
@@ -181,7 +228,7 @@ def main():
     print(f"[s2] {a.s2} fitted in {t_fit:.1f}s {fit_info}", flush=True)
 
     planner = GDPlanner(horizon=5, action_noise=0.0, sample_type="zero", lr=0.1, opt_steps=a.opt_steps, eval_every=-1,
-                        wm=W.wm, action_dim=10, objective_fn=create_objective_fn(alpha=0, base=2, mode="last")
+                        wm=W.wm, action_dim=10, objective_fn=slow.objective if slow else (create_objective_fn(alpha=0, base=2, mode="last") if a.score == "last" else lambda p, t, step=None: (p["visual"][:, 1:] - t["visual"]).pow(2).flatten(1).mean(1))
                         if a.reflex_level == "lab" else level_objective(a.reflex_level, W.device),
                         preprocessor=W.pre, evaluator=_EvalStub(), wandb_run=_Dummy(), log_filename=None)
     planner.device = W.device
@@ -254,6 +301,8 @@ def main():
             tf = W.render_states(tgt_state[grp])
             obs0 = {"visual": fr[:, None], "proprio": st[:, None].astype(np.float32)}
             obsg = {"visual": tf[:, None], "proprio": tgt_state[grp][:, None].astype(np.float32)}
+            if slow:
+                slow.plan(z, zg[grp], st)
             acts, _ = planner.plan(obs0, obsg, actions=memo)
             acts = acts.detach()
             memo = acts[:, 1:]
@@ -281,7 +330,7 @@ def main():
         np.savez_compressed(out / "memory" / f"{fn.stem}.npz", n0=s2.n0, **{key: getattr(s2, key) for key in MEM})
     dist0 = np.linalg.norm(init[:, :2] - goal[:, :2], axis=1)
     res = dict(s2=a.s2, seed=a.seed, n_evals=n, budget=a.budget, opt_steps=a.opt_steps,
-               memory=a.memory if is_pg else None, reflex_level=a.reflex_level, maze=a.maze, lookahead=a.lookahead, group=G, memory_from=a.memory_from, lived_before_group=lived,
+               memory=a.memory if is_pg else None, reflex_level=a.reflex_level, wm=a.wm, slow=a.slow, score=a.score, maze=a.maze, lookahead=a.lookahead, group=G, memory_from=a.memory_from, lived_before_group=lived,
                success_rate=float(success.mean()), success=success.tolist(), t_success=t_succ.tolist(),
                start_goal_dist=dist0.round(3).tolist(), fit=fit_info, fit_s=round(t_fit, 1),
                wall_s=round(time.time() - t0, 1), meter=meter.write(), reasons=reasons,

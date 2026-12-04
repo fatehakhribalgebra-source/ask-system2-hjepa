@@ -1,0 +1,21 @@
+17:16:30  queue start: 6 jobs, parallel 1
+17:16:32  started ev_all_ours_new pid 14820
+17:21:12  heartbeat: running ev_all_ours_new; 5 queued
+17:26:12  heartbeat: running ev_all_ours_new; 5 queued
+17:31:12  heartbeat: running ev_all_ours_new; 5 queued
+17:32:12  finished ev_all_ours_new ok=True killed=False
+17:32:13  started ev_all_ours_closed pid 15172
+17:36:13  heartbeat: running ev_all_ours_closed; 4 queued
+17:41:14  heartbeat: running ev_all_ours_closed; 4 queued
+17:46:14  heartbeat: running ev_all_ours_closed; 4 queued
+17:49:34  finished ev_all_ours_closed ok=True killed=False
+17:49:35  started ev_all_ours_original pid 21304
+17:51:15  heartbeat: running ev_all_ours_original; 3 queued
+17:56:15  heartbeat: running ev_all_ours_original; 3 queued
+18:01:15  heartbeat: running ev_all_ours_original; 3 queued
+18:03:15  finished ev_all_ours_original ok=True killed=False
+18:03:16  started ev_all_lab_new pid 26400
+18:06:16  heartbeat: running ev_all_lab_new; 2 queued
+18:11:17  heartbeat: running ev_all_lab_new; 2 queued
+18:16:17  heartbeat: running ev_all_lab_new; 2 queued
+18:21:17  heartbeat: running ev_all_lab_new; 2 queued

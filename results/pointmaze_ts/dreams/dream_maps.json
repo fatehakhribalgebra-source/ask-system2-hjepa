@@ -1,0 +1,264 @@
+{
+ "guess": {
+  "cells": 1440,
+  "right": 0.673,
+  "free_right": 1.0,
+  "wall_right": 0.0,
+  "bits_per_cell": 0.912,
+  "sure": 0.0,
+  "sure_but_wrong": null,
+  "perfect_maps": 0.0,
+  "says_vs_is": [
+   {
+    "says": "0.50-0.70",
+    "n": 1440,
+    "mean_confidence": 0.666,
+    "right": 0.673
+   },
+   {
+    "says": "0.70-0.90",
+    "n": 0,
+    "mean_confidence": null,
+    "right": null
+   },
+   {
+    "says": "0.90-0.97",
+    "n": 0,
+    "mean_confidence": null,
+    "right": null
+   },
+   {
+    "says": "0.97-1.00",
+    "n": 0,
+    "mean_confidence": null,
+    "right": null
+   }
+  ]
+ },
+ "models": {
+  "many-maze JEPA": {
+   "local": {
+    "cells": 1440,
+    "right": 0.914,
+    "free_right": 0.959,
+    "wall_right": 0.822,
+    "bits_per_cell": 0.336,
+    "sure": 0.551,
+    "sure_but_wrong": 0.014,
+    "perfect_maps": 0.075,
+    "says_vs_is": [
+     {
+      "says": "0.50-0.70",
+      "n": 212,
+      "mean_confidence": 0.608,
+      "right": 0.623
+     },
+     {
+      "says": "0.70-0.90",
+      "n": 434,
+      "mean_confidence": 0.82,
+      "right": 0.924
+     },
+     {
+      "says": "0.90-0.97",
+      "n": 493,
+      "mean_confidence": 0.941,
+      "right": 0.982
+     },
+     {
+      "says": "0.97-1.00",
+      "n": 301,
+      "mean_confidence": 0.983,
+      "right": 0.993
+     }
+    ],
+    "cells_tried": 35.8,
+    "rule": [
+     -3.9,
+     6.45,
+     1.16,
+     0.0,
+     0.0
+    ]
+   },
+   "chain": {
+    "cells": 2800,
+    "right": 0.672,
+    "free_right": 0.992,
+    "wall_right": 0.041,
+    "bits_per_cell": 0.891,
+    "sure": 0.004,
+    "sure_but_wrong": 0.0,
+    "perfect_maps": 0.0,
+    "says_vs_is": [
+     {
+      "says": "0.50-0.70",
+      "n": 2042,
+      "mean_confidence": 0.654,
+      "right": 0.638
+     },
+     {
+      "says": "0.70-0.90",
+      "n": 747,
+      "mean_confidence": 0.758,
+      "right": 0.76
+     },
+     {
+      "says": "0.90-0.97",
+      "n": 11,
+      "mean_confidence": 0.917,
+      "right": 1.0
+     },
+     {
+      "says": "0.97-1.00",
+      "n": 0,
+      "mean_confidence": null,
+      "right": null
+     }
+    ],
+    "cells_tried": 23.9,
+    "rule": [
+     -1.31,
+     3.35,
+     -0.0,
+     1.13,
+     -1.81
+    ],
+    "right_by_depth": {
+     "0-0": [
+      273,
+      0.806
+     ],
+     "1-1": [
+      682,
+      0.729
+     ],
+     "2-3": [
+      1627,
+      0.732
+     ],
+     "4-6": [
+      1259,
+      0.678
+     ],
+     "7-29": [
+      377,
+      0.645
+     ]
+    }
+   }
+  },
+  "released JEPA (one maze)": {
+   "local": {
+    "cells": 1440,
+    "right": 0.673,
+    "free_right": 1.0,
+    "wall_right": 0.0,
+    "bits_per_cell": 0.911,
+    "sure": 0.0,
+    "sure_but_wrong": null,
+    "perfect_maps": 0.0,
+    "says_vs_is": [
+     {
+      "says": "0.50-0.70",
+      "n": 1437,
+      "mean_confidence": 0.681,
+      "right": 0.672
+     },
+     {
+      "says": "0.70-0.90",
+      "n": 3,
+      "mean_confidence": 0.703,
+      "right": 1.0
+     },
+     {
+      "says": "0.90-0.97",
+      "n": 0,
+      "mean_confidence": null,
+      "right": null
+     },
+     {
+      "says": "0.97-1.00",
+      "n": 0,
+      "mean_confidence": null,
+      "right": null
+     }
+    ],
+    "cells_tried": 35.8,
+    "rule": [
+     0.76,
+     -0.02,
+     0.09,
+     0.0,
+     0.0
+    ]
+   },
+   "chain": {
+    "cells": 2800,
+    "right": 0.664,
+    "free_right": 1.0,
+    "wall_right": 0.0,
+    "bits_per_cell": 0.922,
+    "sure": 0.0,
+    "sure_but_wrong": null,
+    "perfect_maps": 0.0,
+    "says_vs_is": [
+     {
+      "says": "0.50-0.70",
+      "n": 2732,
+      "mean_confidence": 0.673,
+      "right": 0.663
+     },
+     {
+      "says": "0.70-0.90",
+      "n": 68,
+      "mean_confidence": 0.71,
+      "right": 0.691
+     },
+     {
+      "says": "0.90-0.97",
+      "n": 0,
+      "mean_confidence": null,
+      "right": null
+     },
+     {
+      "says": "0.97-1.00",
+      "n": 0,
+      "mean_confidence": null,
+      "right": null
+     }
+    ],
+    "cells_tried": 29.8,
+    "rule": [
+     0.95,
+     -0.13,
+     0.0,
+     -0.12,
+     0.06
+    ],
+    "right_by_depth": {
+     "0-0": [
+      273,
+      0.656
+     ],
+     "1-1": [
+      626,
+      0.712
+     ],
+     "2-3": [
+      1690,
+      0.67
+     ],
+     "4-6": [
+      2743,
+      0.674
+     ],
+     "7-29": [
+      1754,
+      0.646
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+# Kitchen H-JEPA levels 2 (10 env steps) and 3 (20), as the user set on 4 Dec: three floors each, one seed, compared with level 1 (5) rolled forward
+klev_K10_top64_lam30_b0.033_s0 | results/kitchen/levels/K10_top64_lam30_b0.033_s0.json | python experiments/kitchen/levels.py --K 10 --floor top64 --lam 30 --wm vit_ho
+klev_K20_top64_lam30_b0.033_s0 | results/kitchen/levels/K20_top64_lam30_b0.033_s0.json | python experiments/kitchen/levels.py --K 20 --floor top64 --lam 30 --wm vit_ho
+klev_K10_sliced_lam30_b0.033_s0 | results/kitchen/levels/K10_sliced_lam30_b0.033_s0.json | python experiments/kitchen/levels.py --K 10 --floor sliced --lam 30 --wm vit_ho
+klev_K20_sliced_lam30_b0.033_s0 | results/kitchen/levels/K20_sliced_lam30_b0.033_s0.json | python experiments/kitchen/levels.py --K 20 --floor sliced --lam 30 --wm vit_ho
+klev_K10_top64_lam1_b1_s0 | results/kitchen/levels/K10_top64_lam1_b1_s0.json | python experiments/kitchen/levels.py --K 10 --floor top64 --lam 1 --wm vit_ho
+klev_K20_top64_lam1_b1_s0 | results/kitchen/levels/K20_top64_lam1_b1_s0.json | python experiments/kitchen/levels.py --K 20 --floor top64 --lam 1 --wm vit_ho

@@ -14,6 +14,8 @@ Agents (--agent)
           object counts as done is told by the simulator
   chg_skill, chg_img  System 2 with changes that can be combined (change_plan.py, --map labels_ho ...): the next change is
           carried out by the skill steering, or by the image steering aimed at a remembered image
+  aif     System 2 as active inference over the same changes (system2/aif_changes.py), carried out by the skill steering;
+          --wm: the level-1 world model it dreams in, --aif: settings, e.g. w=0 (no dream)
   v1, pg_* the maze's System 2 (v1, and v2 = the place graph) unchanged
   slow    System 2: a graph of slow states from the training demonstrations picks a remembered image (kitchen_map.py)
 python experiments/kitchen/eval_goals.py --agent flat --steer far [--split dev --budget 400]
@@ -96,6 +98,9 @@ def main():
     ap.add_argument("--tag", default="")
     ap.add_argument("--exec", type=int, default=CHUNK, dest="n_exec", help="env steps acted before looking again (the steering gives 5)")
     ap.add_argument("--map", default="", help="slow: settings of kitchen_map.SlowGraph, e.g. K=96,delta=5")
+    ap.add_argument("--wm", default="", help="aif: world model, e.g. vit_ho")
+    ap.add_argument("--aif", default="", help="aif: settings of system2/aif_changes.DEFAULT, e.g. w=0,nov=0")
+    ap.add_argument("--cap", type=int, default=0, help="only the first n tasks (a try-out; give it a --tag)")
     ap.add_argument("--lookahead", type=int, default=1)
     a = ap.parse_args()
     if a.split.startswith("new"):
@@ -106,7 +111,7 @@ def main():
     if fn.exists():
         print("done already:", fn); return
     apply_limits(); torch.manual_seed(0); t0 = time.time()
-    Z, M = load_data(); Z = np.asarray(Z); tasks = make_tasks(M, a.split, a.kinds); n = len(tasks)
+    Z, M = load_data(); Z = np.asarray(Z); tasks = make_tasks(M, a.split, a.kinds); tasks = tasks[:: max(1, len(tasks) // a.cap)][:a.cap] if a.cap else tasks; n = len(tasks)
     E = Encoder(); net = load_steer(a.steer); dv = E.dv
     B = Bodies([M["obs"][k["start"]] for k in tasks])
     zg = E(np.stack([render_goal(B, M["obs"][k["goal"]]) for k in tasks])).cpu().numpy()      # the goal as the robot would see it
@@ -125,6 +130,14 @@ def main():
         from experiments.kitchen.change_plan import ChangePlan
         assert not a.split.startswith("new") or "_ho" in a.map, "new combinations need --map ..._ho"
         mp = ChangePlan(a.map, Z); agents = [mp.new_agent() for _ in tasks]
+    if a.agent == "aif":
+        from experiments.kitchen.kitchen_world import combo_split
+        from experiments.kitchen.world_model import load_wm
+        from system2.aif_changes import AIFPlan
+        assert "_ho" in a.map and (not a.wm or "_ho" in a.wm), "aif: networks trained without the held-out combinations"
+        rows = np.flatnonzero((M["split"][M["ep"]] == "train") & (combo_split(M)[0][M["ep"]] == "base"))
+        mp = AIFPlan(a.map, Z, M, rows, wm=load_wm(a.wm) if a.wm else None, cfg=a.aif); agents = [mp.new_agent() for _ in tasks]
+        print("A: seen when done", mp.hit.round(3), "seen when not done", mp.false.round(3), flush=True)
     ever = [dict() for _ in tasks]; together = np.full(n, -1); stop = np.full(n, -1); ptr = np.zeros(n, int); why = [dict() for _ in tasks]
     P = [[B.obs[k]] for k in range(n)]
     for it in range(a.budget // X):
@@ -141,14 +154,14 @@ def main():
                 if left:
                     tgt[b] = Z[min(tasks[k]["goal"], left[0][0])]
             elif agents is not None:
-                i, reason = agents[k].target(z[b], zg[k])
+                i, reason = agents[k].target(z[b], zg[k], *([B.obs[k][:9]] if a.agent == "aif" else []))
                 why[k][reason] = why[k].get(reason, 0) + 1
                 if i is not None:
                     tgt[b] = Z[i]
         q = np.stack([B.obs[k][:9] for k in live])
         with torch.no_grad():
             A = net(*(torch.as_tensor(x, device=dv).float() for x in (z, q, tgt))).cpu().numpy()
-        if a.agent == "chg_skill":
+        if a.agent in ("chg_skill", "aif"):
             j = [b for b, k in enumerate(live) if agents[k].k is not None]
             if j:
                 with torch.no_grad():
@@ -176,7 +189,7 @@ def main():
                                 together=round(float(np.mean([together[k] >= 0 for k in I])), 3), wrong_objects=round(float(np.mean(wrong)), 2),
                                 median_steps=float(np.median([stop[k] for k in I if stop[k] >= 0])) if any(stop[k] >= 0 for k in I) else None)
         print(f"RESULT {name} {kind}: {R['kinds'][kind]}", flush=True)
-    R["tasks"] = [dict(ep=k["ep"], kind=k["kind"], need=k["need"], done=ever[i], stop=int(stop[i]), why=why[i], ptr=int(ptr[i]), states=agents[i].trace if agents else None, demo_len=int(k["goal"] - k["start"])) for i, k in enumerate(tasks)]
+    R["tasks"] = [dict(ep=k["ep"], kind=k["kind"], need=k["need"], done=ever[i], stop=int(stop[i]), why=why[i], ptr=int(ptr[i]), states=agents[i].trace if agents else None, choices=getattr(agents[i], "log", None) if agents else None, demo_len=int(k["goal"] - k["start"])) for i, k in enumerate(tasks)]
     fn.write_text(json.dumps(R, indent=1))
     (out / "traj").mkdir(exist_ok=True); np.savez_compressed(out / "traj" / f"{name}.npz", **{f"{i}": np.stack(p) for i, p in enumerate(P)})
 

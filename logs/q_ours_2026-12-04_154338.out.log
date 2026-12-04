@@ -1,0 +1,2 @@
+[Fri 04/12/2026 15:43:39.85] start: pwsh -NoProfile -File scripts/runs_2026-12-02/run_queue.ps1 -Jobs scripts/runs_2026-12-04/jobs_ours_goals.txt -Parallel 1 
+[Fri 04/12/2026 16:50:29.84] exit code 0 

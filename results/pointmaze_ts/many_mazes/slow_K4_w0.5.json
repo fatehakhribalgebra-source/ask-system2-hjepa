@@ -1,0 +1,106 @@
+{
+ "args": {
+  "within": 0.5,
+  "K": 4,
+  "lam": 30.0,
+  "steps": 12000,
+  "mazes": 32,
+  "lr": 0.0003,
+  "seed": 0,
+  "tag": ""
+ },
+ "history": [
+  {
+   "step": 1200,
+   "pred": 10.7725,
+   "floor": 0.4244,
+   "slow": 0.2484
+  },
+  {
+   "step": 2400,
+   "pred": 9.0212,
+   "floor": 0.2721,
+   "slow": 0.2191
+  },
+  {
+   "step": 3600,
+   "pred": 8.379,
+   "floor": 0.2269,
+   "slow": 0.2154
+  },
+  {
+   "step": 4800,
+   "pred": 7.7331,
+   "floor": 0.1924,
+   "slow": 0.214
+  },
+  {
+   "step": 6000,
+   "pred": 7.0424,
+   "floor": 0.1647,
+   "slow": 0.2101
+  },
+  {
+   "step": 7200,
+   "pred": 6.3182,
+   "floor": 0.1398,
+   "slow": 0.2094
+  },
+  {
+   "step": 8400,
+   "pred": 5.5002,
+   "floor": 0.1167,
+   "slow": 0.2071
+  },
+  {
+   "step": 9600,
+   "pred": 4.7804,
+   "floor": 0.0994,
+   "slow": 0.2076
+  },
+  {
+   "step": 10800,
+   "pred": 4.2439,
+   "floor": 0.0867,
+   "slow": 0.2063
+  },
+  {
+   "step": 12000,
+   "pred": 4.0055,
+   "floor": 0.0828,
+   "slow": 0.2065
+  }
+ ],
+ "test": {
+  "level 1": {
+   "where_median": 0.291,
+   "where_wrong": 0.025,
+   "way_all": 0.87,
+   "way_detour": 0.45,
+   "place_radius": 0.59,
+   "place_wrong": 0.001,
+   "PR_in_maze": 2.2,
+   "predict_median": 0.557,
+   "predict_wrong": 0.387
+  },
+  "slow level": {
+   "where_median": 0.365,
+   "where_wrong": 0.067,
+   "way_all": 0.84,
+   "way_detour": 0.5,
+   "place_radius": 0.62,
+   "place_wrong": 0.006,
+   "PR_in_maze": 1.6,
+   "predict_median": 0.82,
+   "predict_wrong": 0.543
+  },
+  "true positions": {
+   "way_all": 0.83,
+   "way_detour": 0.54,
+   "place_radius": 0.57,
+   "place_wrong": 0.022
+  },
+  "does not move": 1.751
+ },
+ "wall_s": 201
+}

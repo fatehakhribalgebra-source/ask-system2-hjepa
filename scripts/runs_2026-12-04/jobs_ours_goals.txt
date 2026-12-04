@@ -1,0 +1,8 @@
+# Our many-maze H-JEPA in yesterday's goal test: level 1 alone, then with the slow level on top; last: a lab run of 3 Dec repeated on this PC
+ev_ours_l1_new | results/pointmaze_ts/s2/mpc_Wlong_f05_Mnew_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --wm long_f05 --maze new
+ev_ours_l1_original | results/pointmaze_ts/s2/mpc_Wlong_f05_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --wm long_f05 --maze original
+ev_ours_l1_closed | results/pointmaze_ts/s2/mpc_Wlong_f05_Mclosed_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --wm long_f05 --maze closed
+ev_ours_slow_new | results/pointmaze_ts/s2/mpc_Wlong_f05_Sslow_K4_w0.5_Mnew_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --wm long_f05 --slow slow_K4_w0.5 --maze new
+ev_ours_slow_original | results/pointmaze_ts/s2/mpc_Wlong_f05_Sslow_K4_w0.5_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --wm long_f05 --slow slow_K4_w0.5 --maze original
+ev_ours_slow_closed | results/pointmaze_ts/s2/mpc_Wlong_f05_Sslow_K4_w0.5_Mclosed_s42_n50_b60.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --wm long_f05 --slow slow_K4_w0.5 --maze closed
+ev_lab_new_again | results/pointmaze_ts/s2/mpc_Mnew_s42_n50_b60_again.json | python experiments/pointmaze_ts/eval_s2.py --s2 mpc --seed 42 --n-evals 50 --budget 60 --maze new --tag _again

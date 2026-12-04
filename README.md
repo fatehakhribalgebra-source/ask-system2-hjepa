@@ -16,7 +16,8 @@ reflex.
 | PointMaze (lab's ~40M world model) | Known maze solved on both dev seeds (map pointing 3 places ahead: 50/50 twice; lab planner alone 50 % on seed 42). Changed and new mazes are open |
 | FrankaKitchen | Goal images, dev tasks. New combinations of objects: steering alone 18 %, with System 2 planning over changes 75 % and 58 % (two training seeds, the seven objects given by us). No world model in it yet: that is next |
 | Deadlines | Kitchen 4 Dec · generalise 9–10 Dec · paper 12 Dec |
-| Latest handoff | **[docs/notes/2026-12-03_handoff.md](docs/notes/2026-12-03_handoff.md)** |
+| **4 Dec** | Kitchen stopped. PointMaze with a JEPA trained on 2,000 mazes: 94 % of goals in a new maze without a map (lab model 56 %; one seed, dev). An explorer that makes its map only from play covers 65 % of an unseen maze in one play. Next: two versions of level 2, goals on its own map, AntMaze, ARC-AGI-3, paper |
+| Latest handoff | **[docs/notes/2026-12-04_handoff.md](docs/notes/2026-12-04_handoff.md)** |
 
 ## Where this is going: an animal
 

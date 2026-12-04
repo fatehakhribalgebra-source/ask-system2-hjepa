@@ -1,0 +1,118 @@
+{
+ "args": {
+  "who": [
+   "curious",
+   "guess",
+   "nearest"
+  ],
+  "plays": 2,
+  "mazes": 40,
+  "opt_steps": 30,
+  "level2": "hops_picture",
+  "same": 0.45,
+  "seed": 0,
+  "tag": "_moving"
+ },
+ "wall_s": 347,
+ "results": {
+  "curious": {
+   "covered_50": [
+    0.23,
+    0.012
+   ],
+   "covered_100": [
+    0.355,
+    0.014
+   ],
+   "covered_150": [
+    0.445,
+    0.016
+   ],
+   "covered_200": [
+    0.536,
+    0.018
+   ],
+   "covered_300": [
+    0.652,
+    0.021
+   ],
+   "covered_600": [
+    0.832,
+    0.024
+   ],
+   "places": 26.5,
+   "places_per_cell": 1.46,
+   "connections_between_neighbours": 0.62,
+   "connections": 1828,
+   "same_cell": 0.247,
+   "moves_that_worked": 0.852,
+   "stopped": 0.0
+  },
+  "guess": {
+   "covered_50": [
+    0.214,
+    0.011
+   ],
+   "covered_100": [
+    0.313,
+    0.016
+   ],
+   "covered_150": [
+    0.407,
+    0.017
+   ],
+   "covered_200": [
+    0.473,
+    0.019
+   ],
+   "covered_300": [
+    0.578,
+    0.02
+   ],
+   "covered_600": [
+    0.742,
+    0.025
+   ],
+   "places": 22.5,
+   "places_per_cell": 1.43,
+   "connections_between_neighbours": 0.641,
+   "connections": 1576,
+   "same_cell": 0.23,
+   "moves_that_worked": 0.83,
+   "stopped": 0.12
+  },
+  "nearest": {
+   "covered_50": [
+    0.145,
+    0.01
+   ],
+   "covered_100": [
+    0.229,
+    0.013
+   ],
+   "covered_150": [
+    0.302,
+    0.017
+   ],
+   "covered_200": [
+    0.363,
+    0.018
+   ],
+   "covered_300": [
+    0.441,
+    0.022
+   ],
+   "covered_600": [
+    0.623,
+    0.032
+   ],
+   "places": 18.9,
+   "places_per_cell": 1.51,
+   "connections_between_neighbours": 0.592,
+   "connections": 1244,
+   "same_cell": 0.27,
+   "moves_that_worked": 0.722,
+   "stopped": 0.12
+  }
+ }
+}

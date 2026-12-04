@@ -1,0 +1,13 @@
+{
+  "name": "q_klev",
+  "pid": 17440,
+  "watchdog_pid": null,
+  "command": "pwsh -NoProfile -File scripts/runs_2026-12-04/queue_after.ps1 -After results/kitchen/world_model/wm_vit_ho.json -Jobs scripts/runs_2026-12-04/jobs_kitchen_levels.txt",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-04T14:19:26",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\q_klev_2026-12-04_141925.out.log",
+  "stderr": "C:\\hjepa\\logs\\q_klev_2026-12-04_141925.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\q_klev_2026-12-04_141925.cmd",
+  "stop": "taskkill /T /F /PID 17440"
+}

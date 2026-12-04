@@ -1,0 +1,13 @@
+{
+  "name": "ev_all_ours_original",
+  "pid": 21304,
+  "started": "2026-12-04T17:49:35",
+  "ram_pct": 51.5,
+  "ram_used_gb": 16.03,
+  "tree_rss_gb": 1.81,
+  "gpu_mem_mb": 6236.0,
+  "gpu_pct": 38.3,
+  "gpu_temp_c": 65.0,
+  "killed": null,
+  "ended": "2026-12-04T18:03:23"
+}

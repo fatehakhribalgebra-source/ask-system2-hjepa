@@ -1,0 +1,44 @@
+{
+ "with level 1's dream": {
+  "stopped_at": [
+   2000,
+   0.403,
+   0.025
+  ],
+  "sides": 3876,
+  "right": 0.782,
+  "sure": 0.471,
+  "sure_but_wrong": 0.0975,
+  "bits": 0.715,
+  "landing": {
+   "nearest_is_right": 0.774,
+   "known_0.4": 0.438,
+   "known_0.5": 0.568,
+   "known_0.6": 0.652,
+   "new_0.4": 0.921,
+   "new_0.5": 0.852,
+   "new_0.6": 0.728
+  }
+ },
+ "picture only": {
+  "stopped_at": [
+   3000,
+   0.5,
+   0.037
+  ],
+  "sides": 3876,
+  "right": 0.818,
+  "sure": 0.318,
+  "sure_but_wrong": 0.0438,
+  "bits": 0.588,
+  "landing": {
+   "nearest_is_right": 0.837,
+   "known_0.4": 0.401,
+   "known_0.5": 0.557,
+   "known_0.6": 0.665,
+   "new_0.4": 0.946,
+   "new_0.5": 0.891,
+   "new_0.6": 0.81
+  }
+ }
+}

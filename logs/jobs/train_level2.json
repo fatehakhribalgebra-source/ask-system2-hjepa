@@ -1,0 +1,13 @@
+{
+  "name": "train_level2",
+  "pid": 22072,
+  "watchdog_pid": 11408,
+  "command": "python -u experiments/pointmaze_ts/train_level2.py",
+  "cwd": "C:\\hjepa",
+  "started": "2026-12-04T18:10:02",
+  "affinity": "0xFFF",
+  "stdout": "C:\\hjepa\\logs\\train_level2_2026-12-04_181001.out.log",
+  "stderr": "C:\\hjepa\\logs\\train_level2_2026-12-04_181001.err.log",
+  "wrapper": "C:\\hjepa\\logs\\jobs\\train_level2_2026-12-04_181001.cmd",
+  "stop": "taskkill /T /F /PID 22072"
+}
