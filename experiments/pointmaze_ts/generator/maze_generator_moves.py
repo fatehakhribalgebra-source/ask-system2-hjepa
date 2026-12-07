@@ -199,6 +199,7 @@ if __name__ == "__main__":
     ap.add_argument("stage", choices=["train", "check"])
     ap.add_argument("--view", default="raw")
     ap.add_argument("--family", default="random", choices=["random", "corridor"])
+    ap.add_argument("--renders", default="centre", choices=["centre", "play"])
     ap.add_argument("--walks", type=int, default=32)
     ap.add_argument("--steps", type=int, default=15000)
     ap.add_argument("--batch", type=int, default=256)

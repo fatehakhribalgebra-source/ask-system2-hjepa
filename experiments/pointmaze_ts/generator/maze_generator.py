@@ -45,7 +45,7 @@ MID, J, L = -0.2, 3, 64                       # middle of a corridor | renders p
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
-fam = lambda a: "" if getattr(a, "family", "random") == "random" else f"_{a.family}"
+fam = lambda a: ("" if getattr(a, "family", "random") == "random" else f"_{a.family}") + ("_play" if getattr(a, "renders", "centre") == "play" else "")
 tag = lambda a: a.view + fam(a)
 
 
@@ -98,6 +98,24 @@ def test_mazes(family="random"):
     return list(H), list(H.values())
 
 
+HOP = 0.17                                                                       # play_world.py: push and brake that moves one cell
+
+
+def arrival(sim, w, c, rng, tries=20):
+    """a state of the ball in cell c as play really leaves it (renders='play', 7 Dec): it got there by a push-and-brake hop
+    from an open neighbour, or it pushed into a wall from c and stayed. The hop starts from its source cell's middle with
+    a little offset and speed; the end state (position AND leftover speed) is kept if it lies in c."""
+    opts = [(np.array(c) - d, k) for k, d in enumerate(np.array(DIRS)) if not w[tuple(np.array(c) - d)]] + \
+           [(np.array(c), k) for k, d in enumerate(np.array(DIRS)) if w[tuple(np.array(c) + d)]]
+    for _ in range(tries):
+        src, k = opts[int(rng.integers(len(opts)))]
+        u = HOP * np.array(DIRS[k], float); acts = np.repeat(np.stack([u, u, -u, -u]), 5, 0)
+        s = sim.rollout(np.r_[src + MID + rng.uniform(-0.1, 0.1, 2), rng.uniform(-0.3, 0.3, 2)], acts)[-1]
+        if tuple(np.round(s[:2] - MID).astype(int)) == tuple(c):
+            return s
+    return np.r_[np.array(c) + MID, 0.0, 0.0]
+
+
 # ---------------------------------------------------------------------------------------------------------- stage 1: cells -> latents -> codes
 def stage_cells(a):
     import torch
@@ -117,7 +135,7 @@ def stage_cells(a):
                 sim.set_maze(w)
                 for c in np.argwhere(~w):
                     for j in range(J):
-                        s = np.r_[c + MID + rng.uniform(-0.15, 0.15, 2), rng.uniform(-0.3, 0.3, 2)]
+                        s = arrival(sim, w, c, rng) if a.renders == "play" else np.r_[c + MID + rng.uniform(-0.15, 0.15, 2), rng.uniform(-0.3, 0.3, 2)]
                         im.append(sim.image(s[:2])); st.append(s); rec.append((i, c[0], c[1], j))
                 if len(im) >= 1024 or i == len(mazes) - 1:
                     x = np.stack(im)
@@ -415,6 +433,7 @@ if __name__ == "__main__":
     ap.add_argument("--K", type=int, default=0, help="set from cells.npz (chosen by held-out likelihood)")
     ap.add_argument("--wm", default="long_f05")
     ap.add_argument("--family", default="random", choices=["random", "corridor"], help="random: the many_mazes mazes; corridor: one-wide corridors with rules")
+    ap.add_argument("--renders", default="centre", choices=["centre", "play"], help="centre: ball near the cell middle; play: as a real hop leaves it")
     ap.add_argument("--view", default="raw", choices=["raw", "white32"], help="what the codebook clusters: the raw latent (C8) or the place graph's 32-number whitened view")
     ap.add_argument("--walks", type=int, default=32, help="training walks per maze")
     ap.add_argument("--steps", type=int, default=15000)
