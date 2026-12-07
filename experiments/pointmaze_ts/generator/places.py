@@ -121,6 +121,53 @@ def stage_train(a):
     torch.save(dict(model=best[1], step=best[2], K=K, hist=hist, args=vars(a)), DATA / f"genpl_{tag(a)}.pt")
 
 
+def stage_predict(a):
+    """Does the GPT predict the maze? (user, 7 Dec: "if it predicts the maze that is enough".) Walks in the 40 unseen mazes,
+    made like the training walks. Before each try (i, j) the GPT gives P(the try reaches j). Scored only on links the walk
+    has never tried (i -> j or j -> i): that is predicting the unseen part of the maze. AUC (open vs blocked), and the same
+    by how long the walk is. Baseline: counting the same link (place i, try j) in the training walks."""
+    import torch
+    torch.manual_seed(0); dv = torch.device("cuda")
+    cells = np.load(DATA / f"cells_{tag(a)}.npz"); K = int(cells["K"]); names, _ = test_mazes(a.family)
+    Gtr, Gte = graphs(cells, "train"), graphs(cells, "test"); sel = [i for i, nm in enumerate(names) if nm.startswith("rand")]
+    net = model(K).to(dv); net.load_state_dict(torch.load(DATA / f"genpl_{tag(a)}.pt", map_location=dv)["model"]); net.eval()
+    from collections import defaultdict
+    cnt = defaultdict(lambda: [0, 0])
+    for s in make_walks(Gtr[:1900], 32, 0, K):
+        for t in range(1, len(s) - 1, 2):
+            cnt[(int(s[t - 1]), int(s[t]) - K)][int(s[t + 1] == s[t] - K)] += 1
+    rng = np.random.default_rng(7); rows = []
+    for m in sel:
+        g = Gte[m]; Dm, grid = dist_table(g)
+        for _ in range(a.test_walks):
+            seq, cl = walk(g, Dm, grid, rng); toks = np.where(seq < 0, K + (-1 - seq), seq)
+            x = torch.as_tensor(np.r_[2 * K, toks[:-1]], device=dv)[None]
+            with torch.no_grad():
+                pr = torch.softmax(net(x).float()[0], -1).cpu().numpy()
+            tried = set()
+            for t in range(1, len(toks) - 1, 2):
+                i_c, j_c = int(toks[t - 1]), int(toks[t]) - K                                   # place now, place tried (codes)
+                link = (i_c, j_c); new = link not in tried and (j_c, i_c) not in tried           # as the agent sees it: by place codes
+                opened = bool(cl[t // 2 + 1] != cl[t // 2])                                      # the truth: the walker moved
+                p_gen = float(pr[t + 1, j_c] / pr[t + 1, :K].sum())                              # output t+1 predicts the place after "try j"
+                c = cnt.get((i_c, j_c), [0, 0]); p_cnt = (c[1] + 0.5) / (sum(c) + 1)
+                rows.append((t // 2, opened, new, p_gen, p_cnt)); tried.add(link)
+    R = np.array(rows, dtype=float)
+
+    def auc(y, s):
+        y = y.astype(bool); r = np.argsort(np.argsort(s)) + 1.0
+        return float((r[y].sum() - y.sum() * (y.sum() + 1) / 2) / max(y.sum() * (~y).sum(), 1))
+    res = dict(view=a.view, family=a.family, K=K, mazes=len(sel), walks_per_maze=a.test_walks)
+    for name, q in (("links never tried", R[:, 2] == 1), ("links tried before", R[:, 2] == 0)):
+        res[name] = dict(n=int(q.sum()), share_open=round(float(R[q, 1].mean()), 3), auc_generator=round(auc(R[q, 1], R[q, 3]), 4),
+                         auc_counting=round(auc(R[q, 1], R[q, 4]), 4),
+                         right_at_half_generator=round(float(((R[q, 3] > 0.5) == R[q, 1]).mean()), 4))
+    res["never tried, by walk length"] = {f"{lo}-{hi}": round(auc(R[(R[:, 2] == 1) & (R[:, 0] >= lo) & (R[:, 0] <= hi), 1], R[(R[:, 2] == 1) & (R[:, 0] >= lo) & (R[:, 0] <= hi), 3]), 4)
+                                         for lo, hi in ((0, 5), (6, 15), (16, 47))}
+    OUT.mkdir(parents=True, exist_ok=True); (OUT / f"predict_places_{tag(a)}.json").write_text(json.dumps(res, indent=1))
+    print("PREDICT", json.dumps(res, indent=1), flush=True)
+
+
 WHO = ("random", "untried", "curious", "curious_b")
 
 
@@ -219,7 +266,8 @@ def stage_explore(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["train", "explore"])
+    ap.add_argument("stage", choices=["train", "explore", "predict"])
+    ap.add_argument("--test-walks", type=int, default=20)
     ap.add_argument("--view", default="raw")
     ap.add_argument("--family", default="random", choices=["random", "corridor"])
     ap.add_argument("--renders", default="centre", choices=["centre", "play"])
@@ -235,4 +283,4 @@ if __name__ == "__main__":
     ap.add_argument("--starts", type=int, default=3)
     ap.add_argument("--w", type=float, default=1.0)
     a = ap.parse_args()
-    dict(train=stage_train, explore=stage_explore)[a.stage](a)
+    dict(train=stage_train, explore=stage_explore, predict=stage_predict)[a.stage](a)
