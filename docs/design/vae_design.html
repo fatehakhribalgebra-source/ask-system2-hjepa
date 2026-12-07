@@ -95,9 +95,9 @@ ol li,ul li{margin:.45em 0;max-width:80ch}
 
 <!-- band C -->
 <rect x="10" y="530" width="1180" height="390" rx="14" fill="var(--usefill)" stroke="var(--use)" stroke-opacity=".5"/>
-<text x="30" y="560" font-size="16" font-weight="600" fill="var(--use)">Use it in a maze the agent has never seen</text>
+<text x="30" y="560" font-size="16" font-weight="600" fill="var(--use)">Explore a maze the agent has never seen, until the model is sure of its map</text>
 <g font-size="14.5" font-weight="600" text-anchor="middle">
-<rect x="30" y="590" width="190" height="80" rx="9" fill="var(--bg)" stroke="currentColor" stroke-opacity=".45"/><text x="125" y="622">Agent's real latents</text>
+<rect x="30" y="590" width="190" height="80" rx="9" fill="var(--bg)" stroke="var(--use)" stroke-width="2"/><text x="125" y="622">Memory of seen places</text>
 <rect x="260" y="590" width="190" height="80" rx="9" fill="var(--bg)" stroke="currentColor" stroke-opacity=".45"/><text x="355" y="622">Into the S2 view</text>
 <rect x="490" y="590" width="190" height="80" rx="9" fill="var(--bg)" stroke="var(--vae)" stroke-width="2"/><text x="585" y="622" fill="var(--vae)">Encoder</text>
 <rect x="720" y="590" width="190" height="80" rx="9" fill="var(--bg)" stroke="var(--vae)" stroke-width="2"/><text x="815" y="622" fill="var(--vae)">K samples of z</text>
@@ -107,34 +107,34 @@ ol li,ul li{margin:.45em 0;max-width:80ch}
 <rect x="490" y="710" width="190" height="80" rx="9" fill="var(--bg)" stroke="var(--use)"/><text x="585" y="742">Disagreement</text>
 <rect x="260" y="710" width="190" height="80" rx="9" fill="var(--bg)" stroke="var(--use)"/><text x="355" y="742">Pick a point</text>
 <rect x="30" y="710" width="190" height="80" rx="9" fill="var(--bg)" stroke="var(--use)" stroke-width="2"/><text x="125" y="742">H-JEPA steers</text>
-<rect x="30" y="830" width="420" height="70" rx="9" fill="var(--bg)" stroke="var(--use)"/><text x="240" y="858">Occam's razor</text>
-<rect x="490" y="830" width="420" height="70" rx="9" fill="var(--bg)" stroke="var(--use)"/><text x="700" y="858">Plan on the guessed map</text>
+<rect x="30" y="830" width="420" height="70" rx="9" fill="var(--bg)" stroke="var(--use)"/><text x="240" y="858">Sure of the map? (Occam's razor)</text>
+<rect x="490" y="830" width="420" height="70" rx="9" fill="var(--bg)" stroke="var(--use)" stroke-width="2"/><text x="700" y="858">The map</text>
 </g>
 <g font-size="12.5" fill="var(--mut)" text-anchor="middle">
-<text x="125" y="644">what it has really seen</text><text x="125" y="660">its own places so far</text>
+<text x="125" y="644">real latents + real moves</text><text x="125" y="660">kept, never overwritten</text>
 <text x="355" y="644">the same SVD</text><text x="355" y="660">32 numbers each</text>
 <text x="585" y="644">q(z | seen)</text><text x="585" y="660">belief about the maze</text>
-<text x="815" y="644">K imagined mazes</text><text x="815" y="660">(Friston's 81 rules)</text>
-<text x="1055" y="644">K point clouds</text><text x="1055" y="660">the unseen part guessed</text>
+<text x="815" y="644">K completions</text><text x="815" y="660">(Friston's hypotheses)</text>
+<text x="1055" y="644">seen points + guessed rest</text><text x="1055" y="660">K completed clouds</text>
 <text x="1055" y="764">close points = linked</text><text x="1055" y="780">K maps, threshold τ</text>
 <text x="815" y="764">real moves vs each map</text><text x="815" y="780">model comparison</text>
 <text x="585" y="764">where the K maps differ</text><text x="585" y="780">information gain about z</text>
-<text x="355" y="764">softmax(ln E − γG)</text><text x="355" y="780">near, informative, reachable</text>
-<text x="125" y="764">to that point's latent</text><text x="125" y="780">MPC, every step scored</text>
-<text x="240" y="882">one z wins by 16 nats: stop asking, just plan</text>
-<text x="700" y="882">Dijkstra over linked points to a goal point</text>
+<text x="355" y="764">the best data to sample</text><text x="355" y="780">softmax(ln E − γG)</text>
+<text x="125" y="764">to that point's latent</text><text x="125" y="780">sees it, adds it to memory</text>
+<text x="240" y="882">completions agree: stop exploring; else go on</text>
+<text x="700" y="882">seen places + the agreed completion</text>
 </g>
 <g stroke="var(--use)" stroke-width="1.6" marker-end="url(#aru)">
 <line x1="222" y1="630" x2="257" y2="630"/><line x1="452" y1="630" x2="487" y2="630"/><line x1="682" y1="630" x2="717" y2="630"/><line x1="912" y1="630" x2="947" y2="630"/>
 <line x1="1055" y1="672" x2="1055" y2="707"/><line x1="948" y1="750" x2="913" y2="750"/><line x1="718" y1="750" x2="683" y2="750"/><line x1="488" y1="750" x2="453" y2="750"/><line x1="258" y1="750" x2="223" y2="750"/>
 <line x1="125" y1="708" x2="125" y2="673"/>
 </g>
-<text x="150" y="696" font-size="12.5" fill="var(--use)">new latent</text>
+<text x="150" y="696" font-size="12.5" fill="var(--use)">new place, new move</text>
 <path d="M800 792 L800 810 L240 810 L240 827" fill="none" stroke="var(--use)" stroke-width="1.4" marker-end="url(#aru)"/>
 <path d="M1110 792 L1110 815 L760 815 L760 827" fill="none" stroke="var(--use)" stroke-width="1.4" marker-end="url(#aru)"/>
 </g>
 </svg>
-<figcaption>Top: every training maze becomes a cloud of points, its places in one shared 32-number view. Middle: the VAE learns to write a whole maze's cloud from a part of it. Bottom: in an unseen maze, the cloud is guessed from what the agent has seen, K times; where the guesses disagree is where the agent goes next; the guessed map is what System 2 plans on.</figcaption>
+<figcaption>Top: every training maze becomes a cloud of points, its places in one shared 32-number view. Middle: the VAE learns to write a whole maze's cloud from a part of it. Bottom: in an unseen maze the agent keeps the places it has really seen; the VAE completes that memory K times; where the completions disagree is where the agent goes to sample the best data (curiosity, Friston et al. 2017); it explores until the completions agree, and the map is the seen places plus that completion.</figcaption>
 </figure>
 
 <h2>How the parts map to active inference</h2>
@@ -144,11 +144,12 @@ ol li,ul li{margin:.45em 0;max-width:80ch}
 <tr><td>Hidden cause m: which maze</td><td>z, 16 to 32 numbers</td></tr>
 <tr><td>Prior p(m)</td><td>N(0, 1) over z</td></tr>
 <tr><td>B_m: what moves lead where</td><td>decoder points, linked by distance</td></tr>
-<tr><td>Posterior q(m | walk)</td><td>the encoder on the agent's real latents</td></tr>
+<tr><td>Posterior q(m | walk)</td><td>the encoder on the memory of seen places</td></tr>
+<tr><td>Curiosity (Friston et al. 2017)</td><td>go where the completions disagree: sample the data that resolves the most uncertainty about the map</td></tr>
 <tr><td>The 81 hypotheses</td><td>K samples of z, each a whole imagined maze</td></tr>
 <tr><td>Model comparison by evidence</td><td>weights: how well each sample explains the real moves</td></tr>
 <tr><td>Information gain over models</td><td>disagreement of the K maps about a link near the agent</td></tr>
-<tr><td>Occam's razor (16 nats)</td><td>one sample wins: commit, stop exploring, plan</td></tr>
+<tr><td>Occam's razor (16 nats)</td><td>the completions agree: the map is known, exploring stops</td></tr>
 <tr><td>A: state from observation</td><td>a latent's nearest point (soft), in the S2 view</td></tr>
 <tr><td>Acting</td><td>H-JEPA steers to the chosen point's latent</td></tr>
 </tbody></table></div>
@@ -179,9 +180,10 @@ ol li,ul li{margin:.45em 0;max-width:80ch}
 
 <h2>How it is tested</h2>
 <ul>
-<li>The same test as the GPT: real steps in 40 held-out mazes; the guessed map scored against each maze's own place graph, on all of it and on the unseen part.</li>
-<li>Routes planned on the guessed map to unseen goals, checked in the real maze, against the agent's own map.</li>
-<li>Whether the best of the K imagined mazes is good, whether the weights find it, and when Occam's razor commits.</li>
+<li>Real steps in 40 held-out mazes, the agent choosing by disagreement, against random and "nearest untried" choices on the same starts.</li>
+<li>After every few steps: the map (seen places + completion) scored against the maze's own place graph, on all of it and on the unseen part; and how sure the model is (how much the K completions disagree).</li>
+<li>Sample efficiency, as in Friston et al. 2017: how many real steps until the map is right, and until the model is sure. A good explorer gets there in fewer steps.</li>
+<li>Whether sure means right: when the completions agree, is the map really correct?</li>
 </ul>
 </div>
 </body>
