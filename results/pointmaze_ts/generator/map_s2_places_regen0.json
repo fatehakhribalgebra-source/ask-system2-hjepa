@@ -1,0 +1,435 @@
+{
+ "args": {
+  "view": "places",
+  "family": "random",
+  "renders": "centre",
+  "wm": "long_f05",
+  "n_tries": 220,
+  "tries": 40,
+  "checks": "0,5,10,20,40",
+  "regen": 0,
+  "N": 80,
+  "T": 200,
+  "M": 6,
+  "looks": 6,
+  "opt_steps": 30,
+  "starts": 2,
+  "chunk": 512
+ },
+ "mazes": 40,
+ "result": {
+  "random": {
+   "0": {
+    "hypotheses": {
+     "best_map_fit": -0.6408,
+     "weighted_fit": -0.687,
+     "median_map_fit": -0.6903,
+     "weight_on_best_map": 0.0125,
+     "top_weight_is_best_map": 0.013,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.392,
+     "auc": 0.7151,
+     "share_open": 0.85,
+     "precision": 0.9223,
+     "recall": 0.3596,
+     "maps_effective": 80.0
+    },
+    "unseen": {
+     "coverage": 0.392,
+     "auc": 0.7151,
+     "share_open": 0.85,
+     "precision": 0.9223,
+     "recall": 0.3596,
+     "maps_effective": 80.0
+    }
+   },
+   "5": {
+    "hypotheses": {
+     "best_map_fit": -0.6408,
+     "weighted_fit": -0.6869,
+     "median_map_fit": -0.6903,
+     "weight_on_best_map": 0.0126,
+     "top_weight_is_best_map": 0.025,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.392,
+     "auc": 0.7103,
+     "share_open": 0.85,
+     "precision": 0.9127,
+     "recall": 0.3638,
+     "maps_effective": 78.78
+    },
+    "unseen": {
+     "coverage": 0.3769,
+     "auc": 0.7169,
+     "share_open": 0.845,
+     "precision": 0.9129,
+     "recall": 0.3514,
+     "maps_effective": 78.78
+    }
+   },
+   "10": {
+    "hypotheses": {
+     "best_map_fit": -0.6408,
+     "weighted_fit": -0.6868,
+     "median_map_fit": -0.6903,
+     "weight_on_best_map": 0.0134,
+     "top_weight_is_best_map": 0.075,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.392,
+     "auc": 0.7144,
+     "share_open": 0.85,
+     "precision": 0.9146,
+     "recall": 0.3631,
+     "maps_effective": 78.02
+    },
+    "unseen": {
+     "coverage": 0.3739,
+     "auc": 0.7141,
+     "share_open": 0.841,
+     "precision": 0.912,
+     "recall": 0.3464,
+     "maps_effective": 78.02
+    }
+   },
+   "20": {
+    "hypotheses": {
+     "best_map_fit": -0.6408,
+     "weighted_fit": -0.6865,
+     "median_map_fit": -0.6903,
+     "weight_on_best_map": 0.0147,
+     "top_weight_is_best_map": 0.138,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.392,
+     "auc": 0.7184,
+     "share_open": 0.85,
+     "precision": 0.9124,
+     "recall": 0.3673,
+     "maps_effective": 75.77
+    },
+    "unseen": {
+     "coverage": 0.3693,
+     "auc": 0.7203,
+     "share_open": 0.841,
+     "precision": 0.9077,
+     "recall": 0.3519,
+     "maps_effective": 75.77
+    }
+   },
+   "40": {
+    "hypotheses": {
+     "best_map_fit": -0.6408,
+     "weighted_fit": -0.6863,
+     "median_map_fit": -0.6903,
+     "weight_on_best_map": 0.0184,
+     "top_weight_is_best_map": 0.163,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.392,
+     "auc": 0.7168,
+     "share_open": 0.85,
+     "precision": 0.9095,
+     "recall": 0.3691,
+     "maps_effective": 71.14
+    },
+    "unseen": {
+     "coverage": 0.358,
+     "auc": 0.7376,
+     "share_open": 0.852,
+     "precision": 0.9154,
+     "recall": 0.338,
+     "maps_effective": 71.14
+    }
+   }
+  },
+  "untried": {
+   "0": {
+    "hypotheses": {
+     "best_map_fit": -0.6406,
+     "weighted_fit": -0.6868,
+     "median_map_fit": -0.6905,
+     "weight_on_best_map": 0.0125,
+     "top_weight_is_best_map": 0.013,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3837,
+     "auc": 0.7182,
+     "share_open": 0.849,
+     "precision": 0.9132,
+     "recall": 0.3465,
+     "maps_effective": 80.0
+    },
+    "unseen": {
+     "coverage": 0.3837,
+     "auc": 0.7182,
+     "share_open": 0.849,
+     "precision": 0.9132,
+     "recall": 0.3465,
+     "maps_effective": 80.0
+    }
+   },
+   "5": {
+    "hypotheses": {
+     "best_map_fit": -0.6406,
+     "weighted_fit": -0.6867,
+     "median_map_fit": -0.6905,
+     "weight_on_best_map": 0.0127,
+     "top_weight_is_best_map": 0.037,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3837,
+     "auc": 0.7178,
+     "share_open": 0.849,
+     "precision": 0.9059,
+     "recall": 0.3544,
+     "maps_effective": 78.99
+    },
+    "unseen": {
+     "coverage": 0.3691,
+     "auc": 0.7224,
+     "share_open": 0.841,
+     "precision": 0.9033,
+     "recall": 0.3397,
+     "maps_effective": 78.99
+    }
+   },
+   "10": {
+    "hypotheses": {
+     "best_map_fit": -0.6406,
+     "weighted_fit": -0.6867,
+     "median_map_fit": -0.6905,
+     "weight_on_best_map": 0.0129,
+     "top_weight_is_best_map": 0.075,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3837,
+     "auc": 0.7159,
+     "share_open": 0.849,
+     "precision": 0.9053,
+     "recall": 0.3541,
+     "maps_effective": 78.44
+    },
+    "unseen": {
+     "coverage": 0.3639,
+     "auc": 0.7245,
+     "share_open": 0.84,
+     "precision": 0.9029,
+     "recall": 0.3375,
+     "maps_effective": 78.44
+    }
+   },
+   "20": {
+    "hypotheses": {
+     "best_map_fit": -0.6406,
+     "weighted_fit": -0.6866,
+     "median_map_fit": -0.6905,
+     "weight_on_best_map": 0.0139,
+     "top_weight_is_best_map": 0.087,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3837,
+     "auc": 0.721,
+     "share_open": 0.849,
+     "precision": 0.9082,
+     "recall": 0.3594,
+     "maps_effective": 76.93
+    },
+    "unseen": {
+     "coverage": 0.3662,
+     "auc": 0.7569,
+     "share_open": 0.846,
+     "precision": 0.9043,
+     "recall": 0.3428,
+     "maps_effective": 76.93
+    }
+   },
+   "40": {
+    "hypotheses": {
+     "best_map_fit": -0.6406,
+     "weighted_fit": -0.6865,
+     "median_map_fit": -0.6905,
+     "weight_on_best_map": 0.0146,
+     "top_weight_is_best_map": 0.113,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3837,
+     "auc": 0.7155,
+     "share_open": 0.849,
+     "precision": 0.9055,
+     "recall": 0.3579,
+     "maps_effective": 73.98
+    },
+    "unseen": {
+     "coverage": 0.3598,
+     "auc": 0.7529,
+     "share_open": 0.86,
+     "precision": 0.923,
+     "recall": 0.3384,
+     "maps_effective": 73.98
+    }
+   }
+  },
+  "certain": {
+   "0": {
+    "hypotheses": {
+     "best_map_fit": -0.6453,
+     "weighted_fit": -0.6872,
+     "median_map_fit": -0.6904,
+     "weight_on_best_map": 0.0125,
+     "top_weight_is_best_map": 0.062,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3779,
+     "auc": 0.7041,
+     "share_open": 0.84,
+     "precision": 0.912,
+     "recall": 0.3427,
+     "maps_effective": 80.0
+    },
+    "unseen": {
+     "coverage": 0.3779,
+     "auc": 0.7041,
+     "share_open": 0.84,
+     "precision": 0.912,
+     "recall": 0.3427,
+     "maps_effective": 80.0
+    }
+   },
+   "5": {
+    "hypotheses": {
+     "best_map_fit": -0.6453,
+     "weighted_fit": -0.6847,
+     "median_map_fit": -0.6904,
+     "weight_on_best_map": 0.0173,
+     "top_weight_is_best_map": 0.075,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3779,
+     "auc": 0.7,
+     "share_open": 0.84,
+     "precision": 0.9029,
+     "recall": 0.3518,
+     "maps_effective": 64.23
+    },
+    "unseen": {
+     "coverage": 0.3616,
+     "auc": 0.6925,
+     "share_open": 0.834,
+     "precision": 0.9016,
+     "recall": 0.3346,
+     "maps_effective": 64.23
+    }
+   },
+   "10": {
+    "hypotheses": {
+     "best_map_fit": -0.6453,
+     "weighted_fit": -0.6829,
+     "median_map_fit": -0.6904,
+     "weight_on_best_map": 0.0251,
+     "top_weight_is_best_map": 0.075,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3779,
+     "auc": 0.701,
+     "share_open": 0.84,
+     "precision": 0.9011,
+     "recall": 0.3512,
+     "maps_effective": 53.38
+    },
+    "unseen": {
+     "coverage": 0.3548,
+     "auc": 0.6967,
+     "share_open": 0.831,
+     "precision": 0.8982,
+     "recall": 0.3293,
+     "maps_effective": 53.38
+    }
+   },
+   "20": {
+    "hypotheses": {
+     "best_map_fit": -0.6453,
+     "weighted_fit": -0.6804,
+     "median_map_fit": -0.6904,
+     "weight_on_best_map": 0.0492,
+     "top_weight_is_best_map": 0.125,
+     "committed_by_razor": 0.0
+    },
+    "all": {
+     "coverage": 0.3779,
+     "auc": 0.6853,
+     "share_open": 0.84,
+     "precision": 0.9027,
+     "recall": 0.349,
+     "maps_effective": 40.09
+    },
+    "unseen": {
+     "coverage": 0.3493,
+     "auc": 0.6756,
+     "share_open": 0.828,
+     "precision": 0.8974,
+     "recall": 0.3214,
+     "maps_effective": 40.09
+    }
+   },
+   "40": {
+    "hypotheses": {
+     "best_map_fit": -0.6453,
+     "weighted_fit": -0.6754,
+     "median_map_fit": -0.6904,
+     "weight_on_best_map": 0.0755,
+     "top_weight_is_best_map": 0.087,
+     "committed_by_razor": 0.025
+    },
+    "all": {
+     "coverage": 0.3779,
+     "auc": 0.6875,
+     "share_open": 0.84,
+     "precision": 0.904,
+     "recall": 0.3503,
+     "maps_effective": 27.9
+    },
+    "unseen": {
+     "coverage": 0.3412,
+     "auc": 0.6771,
+     "share_open": 0.831,
+     "precision": 0.8944,
+     "recall": 0.3119,
+     "maps_effective": 27.9
+    }
+   }
+  }
+ },
+ "occam": {
+  "random": {
+   "committed": 0.0,
+   "mean_step": null,
+   "committed_to_best_map": null
+  },
+  "untried": {
+   "committed": 0.0,
+   "mean_step": null,
+   "committed_to_best_map": null
+  },
+  "certain": {
+   "committed": 0.025,
+   "mean_step": 36.0,
+   "committed_to_best_map": 0.0
+  }
+ }
+}

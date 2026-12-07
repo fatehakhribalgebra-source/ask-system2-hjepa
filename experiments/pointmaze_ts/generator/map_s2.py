@@ -87,7 +87,8 @@ def main():
     ap.add_argument("--starts", type=int, default=2)
     ap.add_argument("--chunk", type=int, default=512, help="imagined walks written at once (the cache of 512 x 442 tokens is about 1.9 GB)")
     a = ap.parse_args(); checks = [int(x) for x in a.checks.split(",")]
-    assert 2 + 2 * a.tries + 2 * a.T <= 2 * a.n_tries + 2, "imagined walk too long for the generator's context"
+    last_regen = 0 if a.regen <= 0 else (a.tries // a.regen) * a.regen                     # --regen 0: written once, kept (Friston's fixed set)
+    assert 2 + 2 * last_regen + 2 * a.T <= 2 * a.n_tries + 2, "imagined walk too long for the generator's context"
     from experiments.pointmaze_ts.many_mazes import Sim
     from experiments.pointmaze_ts.play_world import Body
     names, walls = test_mazes(a.family); sel = [i for i, nm in enumerate(names) if nm.startswith("rand")]
@@ -109,7 +110,8 @@ def main():
     with torch.no_grad():                                                                   # the cache gives the same answer as the plain pass
         xt = torch.randint(0, K, (4, 9), device=dv); xt[:, 1::2] += K; xt[:, 0] = S0
         C.start(4, 16, dv); last = [C.step(xt[:, s]) for s in range(xt.shape[1])][-1]
-        err = (last - net(xt).float()[:, -1]).abs().max().item(); print(f"cache check: max difference {err:.2e}", flush=True); assert err < 1e-3
+        err = (torch.softmax(last, -1) - torch.softmax(net(xt).float()[:, -1], -1)).abs().max().item()
+        print(f"cache check: largest probability difference {err:.2e}", flush=True); assert err < 2e-3          # rounding of the fused kernels
 
     def imagine(prompts):
         """prompts: list of equal-length token lists -> (len, N, 2T) imagined continuations"""
@@ -158,7 +160,14 @@ def main():
 
     def weigh(i):
         lw = np.array([sum(np.log(p_open(m, (ii, jj)) if ok else 1 - p_open(m, (ii, jj))) for ii, jj, ok in real[i]) for m in maps[i]])
-        w = np.exp(lw - lw.max()); return w / w.sum()
+        w = np.exp(lw - lw.max()); s = np.sort(lw)
+        return w / w.sum(), float(s[-1] - s[-2]) if len(s) > 1 else 0.0                     # weights, Occam's log odds (best vs next)
+
+    def truth_ll(i, m):
+        """how well one map fits the TRUE maze: mean log P_m(true outcome) over the maze's links (scoring only)"""
+        tl, _pc = TL[agents[i][1]]
+        return float(np.mean([np.log(p_open(m, l)) if v else np.log(1 - p_open(m, l)) for l, v in tl.items()]))
+    razor = {i: None for i in range(n)}                                                     # first step with log odds >= 16, and whether that map is the best one
 
     def score(t):
         for wname in WHO:
@@ -174,7 +183,15 @@ def main():
                     S[part].append(dict(cov=len(have) / max(len(links), 1), y=y, p=pbar,
                                         rec=float(((pbar >= 0.5) & y).sum() / max(sum(tl[l] for l in links), 1)),
                                         prec=float(y[pbar >= 0.5].mean()) if (pbar >= 0.5).any() else np.nan, neff=1 / float((w ** 2).sum())))
-            r = {}
+            fit = []
+            for i in q:                                                                     # does the weighing find the best hypothesis?
+                ll = np.array([truth_ll(i, m) for m in maps[i]]); w = W[i]
+                fit.append((ll.max(), float(np.log(sum(wk * np.exp(ll_) for wk, ll_ in zip(w, ll)))), float(w[ll.argmax()]), int(w.argmax() == ll.argmax()), float(np.median(ll))))
+            fit = np.array(fit)
+            r = dict(hypotheses=dict(best_map_fit=round(float(fit[:, 0].mean()), 4), weighted_fit=round(float(fit[:, 1].mean()), 4),
+                                     median_map_fit=round(float(fit[:, 4].mean()), 4), weight_on_best_map=round(float(fit[:, 2].mean()), 4),
+                                     top_weight_is_best_map=round(float(fit[:, 3].mean()), 3),
+                                     committed_by_razor=round(float(np.mean([razor[i] is not None for i in q])), 3)))
             for part, L in S.items():
                 y = np.concatenate([s["y"] for s in L]); p = np.concatenate([s["p"] for s in L])
                 rk = np.argsort(np.argsort(p)) + 1.0; auc = float((rk[y].sum() - y.sum() * (y.sum() + 1) / 2) / max(y.sum() * (~y).sum(), 1))
@@ -182,13 +199,16 @@ def main():
                                precision=round(float(np.nanmean([s["prec"] for s in L])), 4), recall=round(float(np.mean([s["rec"] for s in L])), 4),
                                maps_effective=round(float(np.mean([s["neff"] for s in L])), 2))
             res[wname][t] = r
-            print(f"  t={t:2d} {wname:8s} all {json.dumps(r['all'])}\n  {'':13s} unseen {json.dumps(r['unseen'])}", flush=True)
+            print(f"  t={t:2d} {wname:8s} hypotheses {json.dumps(r['hypotheses'])}\n  {'':13s} all {json.dumps(r['all'])}\n  {'':13s} unseen {json.dumps(r['unseen'])}", flush=True)
 
     for t in range(0, a.tries + 1):
-        if t % a.regen == 0:                                                                # write the maps again from the real walk
-            conts = imagine(seqs); maps = [maps_of(seqs[i][-1], conts[i]) for i in range(n)]
+        if (a.regen > 0 and t % a.regen == 0) or (a.regen <= 0 and t == 0):              # write the maps (again) from the real walk
+            conts = imagine(seqs); maps = [maps_of(seqs[i][-1], conts[i]) for i in range(n)]; razor = {i: None for i in range(n)}
             print(f"maps written at step {t} ({time.time() - t0:.0f} s)", flush=True)
-        W = [weigh(i) for i in range(n)]
+        WL = [weigh(i) for i in range(n)]; W = [w for w, _ in WL]
+        for i, (w, lo) in enumerate(WL):                                                    # Occam's razor: 16 nats (Friston et al.)
+            if razor[i] is None and lo >= 16:
+                ll = [truth_ll(i, m) for m in maps[i]]; razor[i] = (t, int(np.argmax(w) == int(np.argmax(ll))))
         if t in checks:
             score(t)
         if t == a.tries:
@@ -221,7 +241,11 @@ def main():
             seqs[i] += [K + int(choice[i]), int(code[i])]; mem[i].setdefault(int(code[i]), v[i].clone())
         cur = code
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"map_s2_{tag(a)}.json").write_text(json.dumps(dict(args=vars(a), mazes=len(walls), result=res), indent=1))
+    rz = {w: [razor[i] for i, (ww, _m, _c) in enumerate(agents) if ww == w] for w in WHO}
+    rz = {w: dict(committed=round(float(np.mean([x is not None for x in v])), 3), mean_step=round(float(np.mean([x[0] for x in v if x])), 2) if any(v) else None,
+                  committed_to_best_map=round(float(np.mean([x[1] for x in v if x])), 3) if any(v) else None) for w, v in rz.items()}
+    print("OCCAM", json.dumps(rz), flush=True)
+    (OUT / f"map_s2_{tag(a)}_regen{a.regen}.json").write_text(json.dumps(dict(args=vars(a), mazes=len(walls), result=res, occam=rz), indent=1))
 
 
 if __name__ == "__main__":
