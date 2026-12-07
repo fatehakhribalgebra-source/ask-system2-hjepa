@@ -1,0 +1,197 @@
+{
+ "K": 6144,
+ "mazes": 40,
+ "walks_per_maze": 20,
+ "walk_length": 64,
+ "check1_predict": {
+  "t 0-0": {
+   "gen": 8.6941,
+   "oracle": 2.8512,
+   "in_walk": 8.6494,
+   "bigram": 8.6494,
+   "unigram": 8.6494,
+   "gen_top1": 0.0025,
+   "in_walk_top1": 0.0025,
+   "bigram_top1": 0.0025,
+   "oracle_top1": 0.1388
+  },
+  "t 1-3": {
+   "gen": 7.7321,
+   "oracle": 0.8443,
+   "in_walk": 7.3321,
+   "bigram": 7.7289,
+   "unigram": 8.6035,
+   "gen_top1": 0.2379,
+   "in_walk_top1": 0.2667,
+   "bigram_top1": 0.2221,
+   "oracle_top1": 0.5479
+  },
+  "t 4-15": {
+   "gen": 6.3809,
+   "oracle": 0.8954,
+   "in_walk": 5.5235,
+   "bigram": 7.9056,
+   "unigram": 8.645,
+   "gen_top1": 0.2348,
+   "in_walk_top1": 0.3718,
+   "bigram_top1": 0.2143,
+   "oracle_top1": 0.5173
+  },
+  "t 16-63": {
+   "gen": 6.4395,
+   "oracle": 0.8989,
+   "in_walk": 3.9294,
+   "bigram": 7.859,
+   "unigram": 8.6562,
+   "gen_top1": 0.2164,
+   "in_walk_top1": 0.4085,
+   "bigram_top1": 0.2159,
+   "oracle_top1": 0.5167
+  },
+  "all t >= 1": {
+   "gen": 6.4899,
+   "oracle": 0.8956,
+   "in_walk": 4.395,
+   "bigram": 7.8617,
+   "unigram": 8.6515,
+   "gen_top1": 0.221,
+   "in_walk_top1": 0.3947,
+   "bigram_top1": 0.2159,
+   "oracle_top1": 0.5183
+  }
+ },
+ "check2_excess_by_prompt_length": {
+  "0": 5.8429,
+  "1": 8.77,
+  "2": 6.2957,
+  "3": 5.5978,
+  "4": 5.5768,
+  "5": 5.47,
+  "6": 5.7674,
+  "7": 5.1238,
+  "8": 5.6876,
+  "9": 5.3964,
+  "10": 5.2307,
+  "11": 5.5459,
+  "12": 5.6615,
+  "13": 5.4756,
+  "14": 5.3532,
+  "15": 5.5369,
+  "16": 5.6242,
+  "17": 5.3717,
+  "18": 5.602,
+  "19": 5.4513,
+  "20": 5.7597,
+  "21": 5.7488,
+  "22": 5.8122,
+  "23": 5.5029,
+  "24": 5.6753,
+  "25": 5.6276,
+  "26": 5.4508,
+  "27": 5.63,
+  "28": 5.538,
+  "29": 5.4553,
+  "30": 5.6811,
+  "31": 5.6979,
+  "32": 5.7189,
+  "33": 5.5358,
+  "34": 5.4194,
+  "35": 5.0316,
+  "36": 5.4955,
+  "37": 5.5006,
+  "38": 5.3009,
+  "39": 5.4104,
+  "40": 5.5751,
+  "41": 5.7238,
+  "42": 5.4517,
+  "43": 5.4633,
+  "44": 5.3043,
+  "45": 5.6399,
+  "46": 5.6625,
+  "47": 5.6447,
+  "48": 5.4809,
+  "49": 5.6175,
+  "50": 5.5841,
+  "51": 5.3122,
+  "52": 5.5275,
+  "53": 5.4756,
+  "54": 5.6642,
+  "55": 5.7405,
+  "56": 5.6235,
+  "57": 5.5336,
+  "58": 5.5221,
+  "59": 5.5143,
+  "60": 5.6385,
+  "61": 5.2819,
+  "62": 5.3454,
+  "63": 5.5787
+ },
+ "check2_disagreement": {
+  "1": {
+   "generator": 0.6314,
+   "oracle": 0.6919,
+   "excess": -0.0604,
+   "excess_next_new": -0.0604,
+   "excess_next_visited": null
+  },
+  "2": {
+   "generator": 0.6673,
+   "oracle": 0.7023,
+   "excess": -0.0349,
+   "excess_next_new": -0.0414,
+   "excess_next_visited": -0.028
+  },
+  "4": {
+   "generator": 0.7354,
+   "oracle": 0.6966,
+   "excess": 0.0388,
+   "excess_next_new": 0.0075,
+   "excess_next_visited": 0.0644
+  },
+  "8": {
+   "generator": 0.7474,
+   "oracle": 0.6912,
+   "excess": 0.0562,
+   "excess_next_new": -0.0115,
+   "excess_next_visited": 0.0919
+  },
+  "16": {
+   "generator": 0.795,
+   "oracle": 0.724,
+   "excess": 0.071,
+   "excess_next_new": 0.0712,
+   "excess_next_visited": 0.0709
+  },
+  "32": {
+   "generator": 0.7969,
+   "oracle": 0.7011,
+   "excess": 0.0958,
+   "excess_next_new": 0.0867,
+   "excess_next_visited": 0.0976
+  },
+  "48": {
+   "generator": 0.792,
+   "oracle": 0.7184,
+   "excess": 0.0736,
+   "excess_next_new": 0.104,
+   "excess_next_visited": 0.0695
+  }
+ },
+ "check3_where": {
+  "next place new": {
+   "n": 10192,
+   "excess": 7.756900000000001,
+   "gen_entropy": 2.6296,
+   "oracle_entropy": 0.9971,
+   "gen_top1": 0.1543
+  },
+  "next place visited": {
+   "n": 40208,
+   "excess": 5.0461,
+   "gen_entropy": 2.6883,
+   "oracle_entropy": 0.8705,
+   "gen_top1": 0.2378
+  }
+ },
+ "note": "losses in nats per code; excess = generator minus oracle (what the generator does not know about this maze)"
+}

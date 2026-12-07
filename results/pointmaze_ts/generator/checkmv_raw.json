@@ -1,0 +1,139 @@
+{
+ "view": "raw",
+ "K": 4896,
+ "mazes": 40,
+ "walks_per_maze": 20,
+ "codes_per_walk": 64,
+ "check1_predict": {
+  "t 1-3": {
+   "gen": 3.3148,
+   "oracle": 0.4024,
+   "in_walk": 7.9259,
+   "bigram": 8.0019,
+   "unigram": 8.2826,
+   "gen_top1": 0.3817,
+   "in_walk_top1": 0.3237,
+   "oracle_top1": 0.7758,
+   "gen_H": 1.8256,
+   "oracle_H": 0.3951
+  },
+  "t 4-15": {
+   "gen": 2.5112,
+   "oracle": 0.3844,
+   "in_walk": 6.8218,
+   "bigram": 7.8222,
+   "unigram": 8.2756,
+   "gen_top1": 0.4773,
+   "in_walk_top1": 0.407,
+   "oracle_top1": 0.7919,
+   "gen_H": 1.6267,
+   "oracle_H": 0.3855
+  },
+  "t 16-63": {
+   "gen": 2.1358,
+   "oracle": 0.3849,
+   "in_walk": 5.5771,
+   "bigram": 7.9585,
+   "unigram": 8.2715,
+   "gen_top1": 0.5179,
+   "in_walk_top1": 0.5013,
+   "oracle_top1": 0.7902,
+   "gen_H": 1.5741,
+   "oracle_H": 0.385
+  },
+  "all t >= 1": {
+   "gen": 2.2635,
+   "oracle": 0.3857,
+   "in_walk": 5.926,
+   "bigram": 7.9346,
+   "unigram": 8.2728,
+   "gen_top1": 0.5037,
+   "in_walk_top1": 0.4749,
+   "oracle_top1": 0.7898,
+   "gen_H": 1.5961,
+   "oracle_H": 0.3856
+  }
+ },
+ "check2_by_prompt_length": {
+  "1": {
+   "excess": 3.3925,
+   "epistemic": 1.5631
+  },
+  "2": {
+   "excess": 2.8017,
+   "epistemic": 1.3936
+  },
+  "4": {
+   "excess": 2.4801,
+   "epistemic": 1.261
+  },
+  "8": {
+   "excess": 2.2034,
+   "epistemic": 1.2589
+  },
+  "16": {
+   "excess": 1.942,
+   "epistemic": 1.2144
+  },
+  "32": {
+   "excess": 1.8437,
+   "epistemic": 1.1772
+  },
+  "48": {
+   "excess": 1.7955,
+   "epistemic": 1.1978
+  },
+  "63": {
+   "excess": 1.8347,
+   "epistemic": 1.2738
+  }
+ },
+ "check3_where": {
+  "side never tried, next place new": {
+   "n": 7804,
+   "epistemic": 1.7621,
+   "excess": 4.504,
+   "gen_top1": 0.0574
+  },
+  "side never tried, wall": {
+   "n": 8578,
+   "epistemic": 1.4312,
+   "excess": 1.7549,
+   "gen_top1": 0.5519
+  },
+  "side never tried, place already seen": {
+   "n": 781,
+   "epistemic": 1.608,
+   "excess": 2.391,
+   "gen_top1": 0.3201
+  },
+  "side tried before": {
+   "n": 33237,
+   "epistemic": 1.0147,
+   "excess": 1.2809,
+   "gen_top1": 0.6004
+  },
+  "open or wall, sides never tried": {
+   "n": 17163,
+   "share_walls": 0.5,
+   "auc": 0.6089,
+   "right_at_half": 0.5835,
+   "right_by_always_open": 0.5002
+  },
+  "open or wall, sides never tried, first 8 steps": {
+   "n": 4036,
+   "share_walls": 0.471,
+   "auc": 0.624,
+   "right_at_half": 0.5971,
+   "right_by_always_open": 0.5295
+  },
+  "open or wall, sides tried before": {
+   "n": 33237,
+   "share_walls": 0.42,
+   "auc": 0.9192,
+   "right_at_half": 0.8378,
+   "right_by_always_open": 0.5802
+  }
+ },
+ "note": "nats per code. excess = generator loss minus oracle loss; epistemic = generator entropy minus oracle entropy (the oracle knows the walls; its only uncertainty is which of the J renders is seen). Curiosity needs epistemic high for sides never tried and low for sides tried before."
+}

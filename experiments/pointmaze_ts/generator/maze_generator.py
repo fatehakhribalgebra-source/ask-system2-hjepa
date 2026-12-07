@@ -45,9 +45,37 @@ MID, J, L = -0.2, 3, 64                       # middle of a corridor | renders p
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
 
+fam = lambda a: "" if getattr(a, "family", "random") == "random" else f"_{a.family}"
+tag = lambda a: a.view + fam(a)
+
+
 # ---------------------------------------------------------------------------------------------------------- mazes
-def train_mazes(n=2000, seed=0):
-    """the same 2,000 mazes as many_mazes.py --mazes 2000 --split train (long_f05 was trained on them)"""
+def corridor_maze(rng):
+    """a maze with rules: one-wide corridors carved as a tree (randomised depth-first growth over the 6 x 6 inner cells; a wall
+    cell may be opened only if the open cell it grows from is its only open neighbour), so there are no loops, no open
+    2 x 2 blocks, and every open cell has walls where the tree does not continue. Same 8 x 8 grid and simulator as random_maze."""
+    w = np.ones((8, 8), bool); s = (int(rng.integers(1, 7)), int(rng.integers(1, 7))); w[s] = False; stack = [s]
+    while stack:
+        x, y = stack[-1]
+        nb = [(x + dx, y + dy) for dx, dy in DIRS if 1 <= x + dx <= 6 and 1 <= y + dy <= 6 and w[x + dx, y + dy]]
+        nb = [(a, b) for a, b in nb if sum(not w[a + dx, b + dy] for dx, dy in DIRS) == 1]
+        if nb:
+            n = nb[int(rng.integers(len(nb)))]; w[n] = False; stack.append(n)
+        else:
+            stack.pop()
+    return w
+
+
+def train_mazes(n=2000, seed=0, family="random"):
+    """random: the same 2,000 mazes as many_mazes.py --mazes 2000 --split train (long_f05 was trained on them).
+    corridor: 2,000 corridor mazes (seed 0), none equal to a held-out one."""
+    if family == "corridor":
+        rng = np.random.default_rng(seed); bad = {key(w) for w in test_mazes("corridor")[1]}; out, seen = [], set()
+        while len(out) < n:
+            w = corridor_maze(rng)
+            if key(w) not in bad and key(w) not in seen:
+                seen.add(key(w)); out.append(w)
+        return out
     rng = np.random.default_rng(seed)
     bad = {key(w) for w in held_out().values()}
     mazes = [grid_of(ORIGINAL)]; seen = {key(mazes[0])}
@@ -58,7 +86,14 @@ def train_mazes(n=2000, seed=0):
     return mazes
 
 
-def test_mazes():
+def test_mazes(family="random"):
+    if family == "corridor":                                                      # 40 held-out corridor mazes, their own seed
+        rng = np.random.default_rng(424242); out, seen = [], set()
+        while len(out) < 40:
+            w = corridor_maze(rng)
+            if key(w) not in seen:
+                seen.add(key(w)); out.append(w)
+        return [f"rand{i:02d}" for i in range(40)], out                           # named rand* so the checks pick all 40
     H = held_out()
     return list(H), list(H.values())
 
@@ -70,13 +105,13 @@ def stage_cells(a):
     from experiments.pointmaze_ts.eval_s2 import load_many
     from experiments.pointmaze_ts.ts_world import World
     W = World(); load_many(W, a.wm)
-    lat = DATA / f"latents_{a.wm}.npz"
+    lat = DATA / f"latents_{a.wm}{fam(a)}.npz"
     if lat.exists():
         S = dict(np.load(lat))
         print(f"latents from {lat.name}", flush=True)
     else:
         rng = np.random.default_rng(1); S = {}; t0 = time.time()
-        for split, mazes in (("train", train_mazes()), ("test", test_mazes()[1])):
+        for split, mazes in (("train", train_mazes(family=a.family)), ("test", test_mazes(a.family)[1])):
             rec, Z, im, st = [], [], [], []
             for i, w in enumerate(mazes):
                 sim.set_maze(w)
@@ -100,8 +135,14 @@ def stage_cells(a):
     # Dirichlet rows of nearby codes; the number of codes K* is the one with the best held-out likelihood of fine codes
     # (comparable across K) on walks through 100 training mazes the merge never saw (1900-1999).
     from system2.place_graph import dm_logml, kmeans_torch
+    # view: 'white32' = the place graph's 32-number whitened view (7 Dec, first run: codes became nearly one maze each,
+    # because whitening gives the maze-layout directions as much weight as the ball); 'raw' = the latent itself, nearest
+    # centroid in plain distance as C8 draws it (81 % of the latent's variance is within a maze, i.e. where the ball is)
     Ztr = S["train_z"].astype(np.float32); mean = Ztr.mean(0)
-    ev, V = np.linalg.eigh(np.cov((Ztr - mean).T)); proj = (V[:, ::-1][:, :32] / np.sqrt(ev[::-1][:32])).T.astype(np.float32)
+    if a.view == "white32":
+        ev, V = np.linalg.eigh(np.cov((Ztr - mean).T)); proj = (V[:, ::-1][:, :32] / np.sqrt(ev[::-1][:32])).T.astype(np.float32)
+    else:
+        proj = np.eye(Ztr.shape[1], dtype=np.float32)
     white = lambda q: (np.asarray(q, np.float32) - mean) @ proj.T
     Cf, fine_tr = kmeans_torch(white(Ztr), a.K0, seed=0)
     sqC = (Cf ** 2).sum(1)
@@ -119,7 +160,7 @@ def stage_cells(a):
         idx = np.flatnonzero(tr == k)
         if len(idx):
             ex[k] = idx[((Y[idx] - Y[idx].mean(0)) ** 2).sum(-1).argmin()]                     # the real exemplar (data medoid) of each code
-    np.savez(DATA / "cells.npz", K=K, mean=mean, proj=proj, fine_centroids=Cf, fine_to_code=f2c, exemplar=ex,
+    np.savez(DATA / f"cells_{tag(a)}.npz", K=K, mean=mean, proj=proj, fine_centroids=Cf, fine_to_code=f2c, exemplar=ex,
              train_rec=S["train_rec"], train_code=tr.astype(np.int32), test_rec=S["test_rec"], test_code=te.astype(np.int32))
 
     # what a code means: how many mazes share it, how many places of one maze share one code
@@ -127,12 +168,12 @@ def stage_cells(a):
     cells_of = {}
     for (m, x, y, j), c in zip(rec, tr):
         cells_of.setdefault((int(m), int(c)), set()).add((int(x), int(y)))
-    info = dict(K0=a.K0, K=K, heldout_curve=[(int(k), round(float(v), 4)) for k, v in curve], mazes_per_code_median=float(np.median(per_code)),
+    info = dict(view=a.view, K0=a.K0, K=K, heldout_curve=[(int(k), round(float(v), 4)) for k, v in curve], mazes_per_code_median=float(np.median(per_code)),
                 places_per_code_in_one_maze=round(float(np.mean([len(v) for v in cells_of.values()])), 2),
                 share_of_places_with_own_code=round(float(np.mean([len(v) == 1 for v in cells_of.values()])), 3),
                 train_latents=int(len(tr)), test_latents=int(len(te)))
     print("CODES", json.dumps(info), flush=True)
-    OUT.mkdir(parents=True, exist_ok=True); (OUT / "codes.json").write_text(json.dumps(info, indent=1))
+    OUT.mkdir(parents=True, exist_ok=True); (OUT / f"codes_{tag(a)}.json").write_text(json.dumps(info, indent=1))
 
 
 def bmr_codes(Wtr, Wdv, Cf, K0, alpha0=0.1, grid=(16384, 12288, 8192, 6144, 4096, 3072, 2048, 1536, 1024, 768, 512, 384, 256, 192, 128, 96, 64)):
@@ -245,14 +286,14 @@ def stage_train(a):
     import torch
     import torch.nn.functional as F
     torch.manual_seed(0); dv = torch.device("cuda")
-    cells = np.load(DATA / "cells.npz"); a.K = int(cells["K"]); G = graphs(cells, "train")
+    cells = np.load(DATA / f"cells_{tag(a)}.npz"); a.K = int(cells["K"]); G = graphs(cells, "train")
     dev = list(range(1900, 2000))                                                    # 100 training mazes held back to watch training
     Ttr, _, Mtr = make_walks(G[:1900], a.walks, 0); Tdv, _, _ = make_walks([G[i] for i in dev], 20, 1)
     print(f"walks: {len(Ttr)} train, {len(Tdv)} dev, {Ttr.size / 1e6:.1f} M codes", flush=True)
     Ttr, Tdv = torch.as_tensor(Ttr, device=dv), torch.as_tensor(Tdv, device=dv)
     net = model(a.K).to(dv); opt = torch.optim.AdamW(net.parameters(), a.lr, weight_decay=0.1)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(1, s / a.steps))))
-    hist, t0 = [], time.time()
+    hist, t0, best = [], time.time(), (np.inf, None)
     for s in range(1, a.steps + 1):
         x = Ttr[torch.randint(len(Ttr), (a.batch,), device=dv)]
         with torch.autocast("cuda", torch.bfloat16):
@@ -263,18 +304,21 @@ def stage_train(a):
             with torch.no_grad(), torch.autocast("cuda", torch.bfloat16):
                 dl = F.cross_entropy(net(with_start(Tdv[:, :-1], a.K)).flatten(0, 1).float(), Tdv.flatten()).item()
             net.train(); hist.append(dict(step=s, train=round(loss.item(), 4), dev=round(dl, 4)))
+            if dl < best[0]:                                                          # keep the weights that do best on the held-back TRAINING mazes
+                best = (dl, {k: v.detach().clone() for k, v in net.state_dict().items()}, s)
             print(f"  step {s}: train {loss.item():.3f}  dev mazes {dl:.3f}  {time.time() - t0:.0f} s", flush=True)
-    torch.save(dict(model=net.state_dict(), K=a.K, hist=hist, args=vars(a)), DATA / "gen.pt")
+    print(f"kept step {best[2]} (dev {best[0]:.3f})", flush=True)
+    torch.save(dict(model=best[1], step=best[2], K=a.K, hist=hist, args=vars(a)), DATA / f"gen_{tag(a)}.pt")
 
 
 # ---------------------------------------------------------------------------------------------------------- checks
 def stage_check(a):
     import torch
     torch.manual_seed(0); dv = torch.device("cuda")
-    cells = np.load(DATA / "cells.npz"); K = a.K = int(cells["K"]); names, _ = test_mazes()
+    cells = np.load(DATA / f"cells_{tag(a)}.npz"); K = a.K = int(cells["K"]); names, _ = test_mazes(a.family)
     Gtr, Gte = graphs(cells, "train"), graphs(cells, "test")
     sel = [i for i, n in enumerate(names) if n.startswith("rand")]
-    net = model(K).to(dv); net.load_state_dict(torch.load(DATA / "gen.pt", map_location=dv)["model"]); net.eval()
+    net = model(K).to(dv); net.load_state_dict(torch.load(DATA / f"gen_{tag(a)}.pt", map_location=dv)["model"]); net.eval()
 
     # counting baselines from the training walks (the same walks the generator learned from)
     Ttr, _, _ = make_walks(Gtr[:1900], a.walks, 0)
@@ -357,7 +401,7 @@ def stage_check(a):
     res = dict(K=K, mazes=len(sel), walks_per_maze=a.test_walks, walk_length=L,
                check1_predict=check1, check2_excess_by_prompt_length=check2_curve, check2_disagreement=check2_samples, check3_where=check3,
                note="losses in nats per code; excess = generator minus oracle (what the generator does not know about this maze)")
-    OUT.mkdir(parents=True, exist_ok=True); (OUT / "check.json").write_text(json.dumps(res, indent=1))
+    OUT.mkdir(parents=True, exist_ok=True); (OUT / f"check_{tag(a)}.json").write_text(json.dumps(res, indent=1))
     print("CHECK1", json.dumps(check1["all t >= 1"]), flush=True)
     print("CHECK2 excess at t=1,4,16,63:", [check2_curve[t] for t in (1, 4, 16, 63)], flush=True)
     print("CHECK3", json.dumps(check3), flush=True)
@@ -370,6 +414,8 @@ if __name__ == "__main__":
     ap.add_argument("--count-walks", type=int, default=32, help="walks per training maze whose transitions the BMR merge counts")
     ap.add_argument("--K", type=int, default=0, help="set from cells.npz (chosen by held-out likelihood)")
     ap.add_argument("--wm", default="long_f05")
+    ap.add_argument("--family", default="random", choices=["random", "corridor"], help="random: the many_mazes mazes; corridor: one-wide corridors with rules")
+    ap.add_argument("--view", default="raw", choices=["raw", "white32"], help="what the codebook clusters: the raw latent (C8) or the place graph's 32-number whitened view")
     ap.add_argument("--walks", type=int, default=32, help="training walks per maze")
     ap.add_argument("--steps", type=int, default=15000)
     ap.add_argument("--batch", type=int, default=256)
