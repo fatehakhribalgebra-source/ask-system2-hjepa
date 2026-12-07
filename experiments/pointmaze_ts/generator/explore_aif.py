@@ -6,8 +6,9 @@ al. 2512.21129 ask for, on top of places.py (same generator genpl_<tag>.pt, same
     try of the present place that reaches it) and then asked: p_k(o | j). Info(j) = H[mean_k p_k] - mean_k H[p_k] = the
     mutual information between the maze and the outcome. What every imagined maze agrees is noise (e.g. which of a
     place's renders is seen) counts for nothing.
-  2 Novelty: real Dirichlet counts of where each try (place i, try j) has really ended; the generator's prediction is
-    worth w tries. Novelty(j) = sum_o q(o) (1/a_o - 1/a_0) / 2, as place_graph.novelty: large for links tried few times.
+  2 Novelty: real Dirichlet counts of where each try (place i, try j) has really ended, over 3 outcomes (reached j /
+    stayed at i / elsewhere); the generator's prediction is worth w tries. Novelty(j) = sum_o q(o) (1/a_o - 1/a_0) / 2,
+    as place_graph.novelty: about (outcomes - 1) / (2 (w + tries)), large for links tried few times.
   3 Soft A + Bayes filter: q(place | latent) from the distance to the fine centroids (summed within each code), times
     the prediction of where the try would end (the transition prior). The prompt gets the most probable place.
   4 Choice: P(j) = softmax(ln E(j) - gamma G(j)), G(j) = risk(j) - Info(j) - Novelty(j); E = the GPT's own proposal of
@@ -150,11 +151,12 @@ def main():
                 key = (int(cur[i]), int(j))
                 if key in settled[i]:
                     inf[k] = 0.0; nov[k] = 0.0; G[k] = 0.0; continue
-                q = a.w * Pmix[i, k].copy()
-                for o_, c_ in counts[i].get(key, {}).items():
-                    q[o_] += c_
-                a0 = q.sum(); s = q > 1e-6; qq = q[s] / a0
-                nov[k] = float((qq * 0.5 * (1 / q[s] - 1 / a0)).sum())                          # 2: novelty
+                # 2: novelty over 3 outcomes of the link (reached j / stayed / elsewhere): prior = the generator's
+                # prediction worth w tries, plus the real counts. With thousands of codes the sum blew up (7 Dec, ~600 nats).
+                pm_ = Pmix[i, k]; prior3 = np.array([pm_[j], pm_[cur[i]], max(1.0 - pm_[j] - pm_[cur[i]], 0.0)]) + 1e-3
+                q = a.w * prior3 / prior3.sum(); c_ = counts[i].get(key, {})
+                q += np.array([c_.get(int(j), 0), c_.get(int(cur[i]), 0), sum(c_.values()) - c_.get(int(j), 0) - c_.get(int(cur[i]), 0)])
+                a0 = q.sum(); nov[k] = float(((q / a0) * 0.5 * (1 / q - 1 / a0)).sum())
                 G[k] = 0.0 - inf[k] - nov[k]                                                     # 4: risk is flat while exploring
             lp = np.log(E[i] + 1e-12) - a.gamma * G; pr = np.exp(lp - lp.max()); pr /= pr.sum()
             if (inf + nov).max() < 1e-3:                                                         # nothing left to learn here: stop
