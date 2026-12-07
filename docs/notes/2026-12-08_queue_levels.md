@@ -31,7 +31,7 @@ several hours of training), so it is queued here. Branch: `generator-2026-12-07`
 
 ## Steps, in order
 
-1. If `handoff_2026-12-06.patch` (cloud design talk, 9 commits) has turned up, apply it first: `git am handoff_2026-12-06.patch`.
+1. (The cloud talk's patch is not needed: user, 7 Dec.)
 2. Restore AntMaze (RESTORE.md, AntMaze part). **Tell the user the sizes before downloading.** Known: the explore-stitch
    train split is 21,977,637,109 bytes; check which train file the released ant_hjepa_l3 used before downloading it.
 3. Check that the released 3-level ant model loads and that `eval_l3_planner.py --planner gd` runs on tasks 0-2
