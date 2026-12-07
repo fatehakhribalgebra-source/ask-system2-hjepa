@@ -1,0 +1,179 @@
+{
+ "args": {
+  "tries": 30,
+  "checks": "0,5,10,20,30",
+  "reach": 2.5,
+  "travel": 0.02,
+  "gamma": 16.0,
+  "eps": 0.02,
+  "fit_steps": 60,
+  "looks": 6,
+  "opt_steps": 30,
+  "starts": 2
+ },
+ "RHO": 1.1228712797164917,
+ "sigma2": 0.531125,
+ "mazes": 40,
+ "result": {
+  "0": {
+   "random": {
+    "visited": 0.0204,
+    "map_err": 4.233,
+    "link_prec": 0.3877,
+    "link_rec": 0.3562,
+    "post_entropy": 28.6096,
+    "max_info": 0.7053,
+    "places_in_memory": 1.0,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0204,
+    "map_err": 4.233,
+    "link_prec": 0.3877,
+    "link_rec": 0.3562,
+    "post_entropy": 28.6096,
+    "max_info": 0.7053,
+    "places_in_memory": 1.0,
+    "stopped": 0.0
+   },
+   "aif": {
+    "visited": 0.0204,
+    "map_err": 4.233,
+    "link_prec": 0.3877,
+    "link_rec": 0.3562,
+    "post_entropy": 28.6096,
+    "max_info": 0.7053,
+    "places_in_memory": 1.0,
+    "stopped": 0.0
+   }
+  },
+  "5": {
+   "random": {
+    "visited": 0.0803,
+    "map_err": 3.9544,
+    "link_prec": 0.4319,
+    "link_rec": 0.3471,
+    "post_entropy": 20.51,
+    "max_info": 0.4528,
+    "places_in_memory": 5.8375,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0809,
+    "map_err": 3.9572,
+    "link_prec": 0.4259,
+    "link_rec": 0.3425,
+    "post_entropy": 20.4964,
+    "max_info": 0.4914,
+    "places_in_memory": 5.8875,
+    "stopped": 0.0
+   },
+   "aif": {
+    "visited": 0.0781,
+    "map_err": 3.9651,
+    "link_prec": 0.4259,
+    "link_rec": 0.3394,
+    "post_entropy": 20.5951,
+    "max_info": 0.4008,
+    "places_in_memory": 5.7,
+    "stopped": 0.0
+   }
+  },
+  "10": {
+   "random": {
+    "visited": 0.0954,
+    "map_err": 3.9435,
+    "link_prec": 0.4347,
+    "link_rec": 0.3427,
+    "post_entropy": 19.5447,
+    "max_info": 0.4261,
+    "places_in_memory": 7.0875,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0982,
+    "map_err": 3.9484,
+    "link_prec": 0.4272,
+    "link_rec": 0.3391,
+    "post_entropy": 19.5418,
+    "max_info": 0.499,
+    "places_in_memory": 7.05,
+    "stopped": 0.0
+   },
+   "aif": {
+    "visited": 0.0893,
+    "map_err": 3.9679,
+    "link_prec": 0.4315,
+    "link_rec": 0.3392,
+    "post_entropy": 19.8057,
+    "max_info": 0.3619,
+    "places_in_memory": 6.7625,
+    "stopped": 0.0
+   }
+  },
+  "20": {
+   "random": {
+    "visited": 0.1049,
+    "map_err": 3.928,
+    "link_prec": 0.4458,
+    "link_rec": 0.3434,
+    "post_entropy": 18.8067,
+    "max_info": 0.3827,
+    "places_in_memory": 8.325,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0998,
+    "map_err": 3.9445,
+    "link_prec": 0.4321,
+    "link_rec": 0.3384,
+    "post_entropy": 19.2336,
+    "max_info": 0.4586,
+    "places_in_memory": 7.675,
+    "stopped": 0.0
+   },
+   "aif": {
+    "visited": 0.098,
+    "map_err": 3.9629,
+    "link_prec": 0.4335,
+    "link_rec": 0.3377,
+    "post_entropy": 19.3041,
+    "max_info": 0.4457,
+    "places_in_memory": 7.45,
+    "stopped": 0.0
+   }
+  },
+  "30": {
+   "random": {
+    "visited": 0.1087,
+    "map_err": 3.933,
+    "link_prec": 0.4491,
+    "link_rec": 0.3433,
+    "post_entropy": 18.6434,
+    "max_info": 0.3827,
+    "places_in_memory": 8.75,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.1027,
+    "map_err": 3.9508,
+    "link_prec": 0.4351,
+    "link_rec": 0.3389,
+    "post_entropy": 18.9872,
+    "max_info": 0.4586,
+    "places_in_memory": 8.075,
+    "stopped": 0.0
+   },
+   "aif": {
+    "visited": 0.1014,
+    "map_err": 3.959,
+    "link_prec": 0.4322,
+    "link_rec": 0.3344,
+    "post_entropy": 19.0387,
+    "max_info": 0.3167,
+    "places_in_memory": 7.8125,
+    "stopped": 0.0
+   }
+  }
+ }
+}
