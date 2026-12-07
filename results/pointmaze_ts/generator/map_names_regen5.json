@@ -1,0 +1,457 @@
+{
+ "args": {
+  "tries": 20,
+  "checks": "0,5,10,20",
+  "regen": 5,
+  "N": 80,
+  "looks": 6,
+  "opt_steps": 30,
+  "starts": 2
+ },
+ "mazes": 40,
+ "result": {
+  "random": {
+   "0": {
+    "hypotheses": {
+     "best_map_fit": -0.5543,
+     "weighted_fit": -0.5688,
+     "median_map_fit": -0.5688,
+     "weight_on_best_map": 0.0125
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5492,
+     "precision": NaN,
+     "recall": 0.0
+    },
+    "unseen": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5492,
+     "precision": NaN,
+     "recall": 0.0
+    },
+    "plan, all goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 400
+    }
+   },
+   "5": {
+    "hypotheses": {
+     "best_map_fit": -0.5473,
+     "weighted_fit": -0.5704,
+     "median_map_fit": -0.5701,
+     "weight_on_best_map": 0.0122
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5838,
+     "precision": 0.4391,
+     "recall": 0.0085
+    },
+    "unseen": {
+     "links": 56220,
+     "share_linked": 0.206,
+     "auc": 0.579,
+     "precision": 0.7727,
+     "recall": 0.0021
+    },
+    "plan, all goals": {
+     "found": 0.022,
+     "real": 0.0,
+     "own_found": 0.08,
+     "own_real": 0.0,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 368
+    }
+   },
+   "10": {
+    "hypotheses": {
+     "best_map_fit": -0.5475,
+     "weighted_fit": -0.572,
+     "median_map_fit": -0.5716,
+     "weight_on_best_map": 0.0128
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5827,
+     "precision": 0.4837,
+     "recall": 0.0149
+    },
+    "unseen": {
+     "links": 55386,
+     "share_linked": 0.205,
+     "auc": 0.5777,
+     "precision": 0.875,
+     "recall": 0.0026
+    },
+    "plan, all goals": {
+     "found": 0.043,
+     "real": 0.007,
+     "own_found": 0.158,
+     "own_real": 0.007,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.003,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 337
+    }
+   },
+   "20": {
+    "hypotheses": {
+     "best_map_fit": -0.5527,
+     "weighted_fit": -0.5773,
+     "median_map_fit": -0.577,
+     "weight_on_best_map": 0.0115
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5793,
+     "precision": 0.3865,
+     "recall": 0.023
+    },
+    "unseen": {
+     "links": 53050,
+     "share_linked": 0.203,
+     "auc": 0.5718,
+     "precision": 0.625,
+     "recall": 0.002
+    },
+    "plan, all goals": {
+     "found": 0.033,
+     "real": 0.01,
+     "own_found": 0.235,
+     "own_real": 0.01,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 306
+    }
+   }
+  },
+  "untried": {
+   "0": {
+    "hypotheses": {
+     "best_map_fit": -0.5555,
+     "weighted_fit": -0.5688,
+     "median_map_fit": -0.5688,
+     "weight_on_best_map": 0.0125
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.547,
+     "precision": NaN,
+     "recall": 0.0
+    },
+    "unseen": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.547,
+     "precision": NaN,
+     "recall": 0.0
+    },
+    "plan, all goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 400
+    }
+   },
+   "5": {
+    "hypotheses": {
+     "best_map_fit": -0.5453,
+     "weighted_fit": -0.5697,
+     "median_map_fit": -0.5697,
+     "weight_on_best_map": 0.0125
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5797,
+     "precision": 0.4799,
+     "recall": 0.0084
+    },
+    "unseen": {
+     "links": 56252,
+     "share_linked": 0.205,
+     "auc": 0.5792,
+     "precision": 0.8571,
+     "recall": 0.0011
+    },
+    "plan, all goals": {
+     "found": 0.03,
+     "real": 0.01,
+     "own_found": 0.07,
+     "own_real": 0.01,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 372
+    }
+   },
+   "10": {
+    "hypotheses": {
+     "best_map_fit": -0.5471,
+     "weighted_fit": -0.5716,
+     "median_map_fit": -0.5712,
+     "weight_on_best_map": 0.0124
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5868,
+     "precision": 0.4255,
+     "recall": 0.0144
+    },
+    "unseen": {
+     "links": 55326,
+     "share_linked": 0.204,
+     "auc": 0.583,
+     "precision": 0.7778,
+     "recall": 0.0016
+    },
+    "plan, all goals": {
+     "found": 0.048,
+     "real": 0.01,
+     "own_found": 0.198,
+     "own_real": 0.01,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 321
+    }
+   },
+   "20": {
+    "hypotheses": {
+     "best_map_fit": -0.5513,
+     "weighted_fit": -0.5751,
+     "median_map_fit": -0.5746,
+     "weight_on_best_map": 0.0124
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.579,
+     "precision": 0.395,
+     "recall": 0.0233
+    },
+    "unseen": {
+     "links": 53106,
+     "share_linked": 0.202,
+     "auc": 0.5696,
+     "precision": 0.8519,
+     "recall": 0.0023
+    },
+    "plan, all goals": {
+     "found": 0.055,
+     "real": 0.013,
+     "own_found": 0.247,
+     "own_real": 0.013,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.003,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 301
+    }
+   }
+  },
+  "certain": {
+   "0": {
+    "hypotheses": {
+     "best_map_fit": -0.5552,
+     "weighted_fit": -0.5689,
+     "median_map_fit": -0.5688,
+     "weight_on_best_map": 0.0125
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5465,
+     "precision": NaN,
+     "recall": 0.0
+    },
+    "unseen": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5465,
+     "precision": NaN,
+     "recall": 0.0
+    },
+    "plan, all goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 400
+    }
+   },
+   "5": {
+    "hypotheses": {
+     "best_map_fit": -0.545,
+     "weighted_fit": -0.5678,
+     "median_map_fit": -0.5677,
+     "weight_on_best_map": 0.0125
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.578,
+     "precision": 0.6472,
+     "recall": 0.0076
+    },
+    "unseen": {
+     "links": 56334,
+     "share_linked": 0.205,
+     "auc": 0.5751,
+     "precision": 0.5,
+     "recall": 0.0012
+    },
+    "plan, all goals": {
+     "found": 0.015,
+     "real": 0.003,
+     "own_found": 0.087,
+     "own_real": 0.003,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.0,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 365
+    }
+   },
+   "10": {
+    "hypotheses": {
+     "best_map_fit": -0.5449,
+     "weighted_fit": -0.5668,
+     "median_map_fit": -0.5664,
+     "weight_on_best_map": 0.0127
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5639,
+     "precision": 0.6476,
+     "recall": 0.0155
+    },
+    "unseen": {
+     "links": 55826,
+     "share_linked": 0.204,
+     "auc": 0.5577,
+     "precision": 0.7273,
+     "recall": 0.002
+    },
+    "plan, all goals": {
+     "found": 0.018,
+     "real": 0.015,
+     "own_found": 0.098,
+     "own_real": 0.007,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.006,
+     "real": 0.006,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 361
+    }
+   },
+   "20": {
+    "hypotheses": {
+     "best_map_fit": -0.5438,
+     "weighted_fit": -0.565,
+     "median_map_fit": -0.5646,
+     "weight_on_best_map": 0.0111
+    },
+    "all": {
+     "links": 56676,
+     "share_linked": 0.206,
+     "auc": 0.5717,
+     "precision": 0.6212,
+     "recall": 0.0289
+    },
+    "unseen": {
+     "links": 54444,
+     "share_linked": 0.2,
+     "auc": 0.5566,
+     "precision": 0.5741,
+     "recall": 0.0011
+    },
+    "plan, all goals": {
+     "found": 0.037,
+     "real": 0.01,
+     "own_found": 0.188,
+     "own_real": 0.01,
+     "goals": 400
+    },
+    "plan, unseen goals": {
+     "found": 0.003,
+     "real": 0.0,
+     "own_found": 0.0,
+     "own_real": 0.0,
+     "goals": 325
+    }
+   }
+  }
+ },
+ "occam": {
+  "random": 0.0,
+  "untried": 0.0,
+  "certain": 0.0
+ }
+}
