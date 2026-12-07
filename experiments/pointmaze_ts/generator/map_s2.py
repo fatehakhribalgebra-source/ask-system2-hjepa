@@ -85,7 +85,8 @@ def main():
     ap.add_argument("--looks", type=int, default=6)
     ap.add_argument("--opt-steps", type=int, default=30)
     ap.add_argument("--starts", type=int, default=2)
-    ap.add_argument("--gen", default="walks", choices=["walks", "map"], help="walks: places.py writes imagined walks; map: mapgen.py writes whole maps, the real facts as prompt")
+    ap.add_argument("--gen", default="walks", choices=["walks", "map", "s2map"],
+                    help="walks: places.py writes imagined walks; map: whole maps of wall facts (superseded); s2map: whole System 2 maps (counted links, mapgen.py)")
     ap.add_argument("--chunk", type=int, default=512, help="imagined walks written at once (the cache of 512 x 442 tokens is about 1.9 GB)")
     a = ap.parse_args(); checks = [int(x) for x in a.checks.split(",")]
     last_regen = 0 if a.regen <= 0 else (a.tries // a.regen) * a.regen                     # --regen 0: written once, kept (Friston's fixed set)
@@ -107,6 +108,57 @@ def main():
     exemplar = torch.as_tensor(lat[np.maximum(cells["exemplar"], 0)].astype(np.float32), device=dv)
     net = model(K, ctx=2 * a.n_tries + 2).to(dv); net.load_state_dict(torch.load(DATA / f"genpl_{tag(a)}_L{a.n_tries}.pt", map_location=dv)["model"]); net.eval()
     S0 = 2 * K; C = Cached(net)
+    if a.gen == "s2map":                                                                    # the GPT that writes System 2 maps (mapgen.py)
+        from experiments.pointmaze_ts.generator.mapgen import bin_of, count_map, visits
+        ck = torch.load(DATA / f"mapgen_s2_{tag(a)}.pt", map_location=dv); LM = int(ck["L"])
+        mnet = model(K, ctx=LM).to(dv); mnet.load_state_dict(ck["model"]); mnet.eval(); MC = Cached(mnet); START, END = K + 4, K + 5
+        srng = np.random.default_rng(5); TL2 = []
+        for i_m, gi in enumerate(sel):                                                      # the true map, counted the same way from many walks
+            g = Gte[gi]; dense = count_map(g, srng, walks=64, steps=64); _tl, pc = TL[i_m]
+            cell_xy = np.array(g.cells); pairs = {}
+            for i, ci in pc.items():
+                for j, cj in pc.items():
+                    if i != j and (np.abs(cell_xy[ci][:, None] - cell_xy[cj][None]).sum(-1) == 1).any():
+                        pairs[(i, j)] = (i, j) in dense or (j, i) in dense
+            TL2.append((pairs, pc))
+        TL = TL2
+
+        def write_maps(i_agent):
+            """the agent's own counted links (place_graph counting of its places) as prompt -> N System 2 maps {(i, j): count}"""
+            v = visits(seqs[i_agent][1::2]); own = {}
+            for p, q in zip(v[:-1], v[1:]):
+                own[(p, q)] = own.get((p, q), 0) + 1
+            prompt = [START] + [t for (p, q), c in list(own.items())[: (LM - 2) // 3 - 1] for t in (p, q, K + bin_of(c))]
+            with torch.no_grad():
+                x = torch.as_tensor([prompt] * a.N, device=dv); MC.start(a.N, LM, dv)
+                for s in range(len(prompt)):
+                    lg = MC.step(x[:, s])
+                done = torch.zeros(a.N, dtype=torch.bool, device=dv); gen = []
+                for s in range(len(prompt), LM - 1):
+                    k = (s - 1) % 3; lg = lg.float(); mask = torch.full_like(lg, -1e9)
+                    if k == 0:
+                        mask[:, :K] = 0; mask[:, END] = 0
+                    elif k == 1:
+                        mask[:, :K] = 0
+                    else:
+                        mask[:, K:K + 4] = 0
+                    tk = torch.multinomial(torch.softmax(lg + mask, -1), 1)[:, 0]; tk = torch.where(done, torch.full_like(tk, END), tk)
+                    done |= tk == END; gen.append(tk)
+                    if done.all():
+                        break
+                    lg = MC.step(tk)
+            rows = torch.stack(gen, 1).cpu().numpy() if gen else np.zeros((a.N, 0), np.int64); out = []
+            for row in rows:
+                d = dict(own); toks = [int(t) for t in row]
+                for s in range(0, len(toks) - 2, 3):
+                    p, q, c = toks[s:s + 3]
+                    if p == END:
+                        break
+                    if p < K and q < K and K <= c < K + 4:
+                        d.setdefault((p, q), 1)
+                out.append(d)
+            return out
+
     if a.gen == "map":                                                                      # the GPT that writes whole maps (mapgen.py)
         ck = torch.load(DATA / f"mapgen_{tag(a)}.pt", map_location=dv); LM = int(ck["L"])
         mnet = model(K, ctx=LM).to(dv); mnet.load_state_dict(ck["model"]); mnet.eval(); MC = Cached(mnet)
@@ -184,6 +236,8 @@ def main():
         return M
 
     def p_open(m, l):
+        if a.gen == "s2map":                                                                # a System 2 map: a link that was counted is a route, one never counted is not
+            return 0.9 if (l in m or (l[1], l[0]) in m) else 0.1
         c = m.get(l)
         return 0.5 if c is None else (c[0] + 0.5) / (c[0] + c[1] + 1.0)
 
@@ -243,7 +297,9 @@ def main():
 
     for t in range(0, a.tries + 1):
         if (a.regen > 0 and t % a.regen == 0) or (a.regen <= 0 and t == 0):              # write the maps (again) from the real walk
-            if a.gen == "map":
+            if a.gen == "s2map":
+                maps = [write_maps(i) for i in range(n)]
+            elif a.gen == "map":
                 maps = [write_maps(real[i]) for i in range(n)]
             else:
                 conts = imagine(seqs); maps = [maps_of(seqs[i][-1], conts[i]) for i in range(n)]
@@ -289,7 +345,7 @@ def main():
     rz = {w: dict(committed=round(float(np.mean([x is not None for x in v])), 3), mean_step=round(float(np.mean([x[0] for x in v if x])), 2) if any(v) else None,
                   committed_to_best_map=round(float(np.mean([x[1] for x in v if x])), 3) if any(v) else None) for w, v in rz.items()}
     print("OCCAM", json.dumps(rz), flush=True)
-    (OUT / f"map_s2_{tag(a)}_regen{a.regen}{'_mapgen' if a.gen == 'map' else ''}.json").write_text(json.dumps(dict(args=vars(a), mazes=len(walls), result=res, occam=rz), indent=1))
+    (OUT / f"map_s2_{tag(a)}_regen{a.regen}{'' if a.gen == 'walks' else '_' + a.gen}.json").write_text(json.dumps(dict(args=vars(a), mazes=len(walls), result=res, occam=rz), indent=1))
 
 
 if __name__ == "__main__":
