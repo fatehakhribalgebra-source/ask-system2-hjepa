@@ -1,0 +1,24 @@
+{
+ "view": "raw",
+ "K0": 8192,
+ "K": 4528,
+ "heldout_curve": [
+  [
+   8192,
+   -7.2033
+  ],
+  [
+   6144,
+   -6.905
+  ],
+  [
+   4528,
+   -6.7604
+  ]
+ ],
+ "mazes_per_code_median": 13.0,
+ "places_per_code_in_one_maze": 1.01,
+ "share_of_places_with_own_code": 0.989,
+ "train_latents": 144615,
+ "test_latents": 2868
+}
