@@ -263,6 +263,51 @@ def main():
         return float(np.mean([np.log(p_open(m, l)) if v else np.log(1 - p_open(m, l)) for l, v in tl.items()]))
     razor = {i: None for i in range(n)}                                                     # first step with log odds >= 16, and whether that map is the best one
 
+    import heapq
+    goal_rng = np.random.default_rng(11)
+
+    def dijkstra(edges, s, g):
+        """edges {(i, j): cost} -> route [s, ..., g] or None"""
+        nb = {}
+        for (i, j), c in edges.items():
+            nb.setdefault(i, []).append((j, c))
+        D, prev, h = {s: 0.0}, {}, [(0.0, s)]
+        while h:
+            d, u = heapq.heappop(h)
+            if u == g:
+                r = [g]
+                while r[-1] != s:
+                    r.append(prev[r[-1]])
+                return r[::-1]
+            if d > D.get(u, np.inf):
+                continue
+            for v_, c in nb.get(u, []):
+                if d + c < D.get(v_, np.inf):
+                    D[v_] = d + c; prev[v_] = u; heapq.heappush(h, (d + c, v_))
+        return None
+
+    def plan_check(i):
+        """System 2 plans on the guessed map (Bayesian average of the maps) and on the agent's own counted map; is each route real?"""
+        tl, pc = TL[agents[i][1]]; w = W[i]; visited = set(seqs[i][1::2]); here = int(seqs[i][-1])
+        places = sorted(pc); goals = [int(x) for x in goal_rng.choice(places, size=min(5, len(places)), replace=False) if x != here]
+        cand = set().union(*[set(m) for m in maps[i]]) | {(j, k) for (k, j) in set().union(*[set(m) for m in maps[i]])}
+        guess = {}
+        for l in cand:
+            p = sum(wk * p_open(m, l) for wk, m in zip(w, maps[i]))
+            if p >= 0.5:
+                guess[l] = -np.log(p)
+        v = [int(c) for k, c in enumerate(seqs[i][1::2]) if k == 0 or c != seqs[i][1::2][k - 1]]
+        own = {}
+        for p_, q_ in zip(v[:-1], v[1:]):
+            own[(p_, q_)] = 1.0; own[(q_, p_)] = 1.0
+        real = lambda r: all(tl.get((r[k], r[k + 1]), tl.get((r[k + 1], r[k]), False)) for k in range(len(r) - 1))
+        out = []
+        for g in goals:
+            rg, ro = dijkstra(guess, here, g), dijkstra(own, here, g)
+            out.append(dict(unseen=g not in visited, found=rg is not None, real=bool(rg is not None and real(rg)),
+                            own_found=ro is not None, own_real=bool(ro is not None and real(ro))))
+        return out
+
     def score(t):
         for wname in WHO:
             q = [i for i, (ww, _m, _c) in enumerate(agents) if ww == wname]; S = {"all": [], "unseen": []}
@@ -286,6 +331,12 @@ def main():
                                      median_map_fit=round(float(fit[:, 4].mean()), 4), weight_on_best_map=round(float(fit[:, 2].mean()), 4),
                                      top_weight_is_best_map=round(float(fit[:, 3].mean()), 3),
                                      committed_by_razor=round(float(np.mean([razor[i] is not None for i in q])), 3)))
+            P_ = [x for i in q for x in plan_check(i)]
+            for part, keep in (("plan, all goals", lambda x: True), ("plan, unseen goals", lambda x: x["unseen"])):
+                X = [x for x in P_ if keep(x)]
+                if X:
+                    r[part] = dict(goals=len(X), route_found=round(float(np.mean([x["found"] for x in X])), 3), route_real=round(float(np.mean([x["real"] for x in X])), 3),
+                                   own_map_route_found=round(float(np.mean([x["own_found"] for x in X])), 3), own_map_route_real=round(float(np.mean([x["own_real"] for x in X])), 3))
             for part, L in S.items():
                 y = np.concatenate([s["y"] for s in L]); p = np.concatenate([s["p"] for s in L])
                 rk = np.argsort(np.argsort(p)) + 1.0; auc = float((rk[y].sum() - y.sum() * (y.sum() + 1) / 2) / max(y.sum() * (~y).sum(), 1))
@@ -293,7 +344,8 @@ def main():
                                precision=round(float(np.nanmean([s["prec"] for s in L])), 4), recall=round(float(np.mean([s["rec"] for s in L])), 4),
                                maps_effective=round(float(np.mean([s["neff"] for s in L])), 2))
             res[wname][t] = r
-            print(f"  t={t:2d} {wname:8s} hypotheses {json.dumps(r['hypotheses'])}\n  {'':13s} all {json.dumps(r['all'])}\n  {'':13s} unseen {json.dumps(r['unseen'])}", flush=True)
+            print(f"  t={t:2d} {wname:8s} hypotheses {json.dumps(r['hypotheses'])}\n  {'':13s} all {json.dumps(r['all'])}\n  {'':13s} unseen {json.dumps(r['unseen'])}"
+                  + "".join(f"\n  {'':13s} {k} {json.dumps(r[k])}" for k in ("plan, all goals", "plan, unseen goals") if k in r), flush=True)
 
     for t in range(0, a.tries + 1):
         if (a.regen > 0 and t % a.regen == 0) or (a.regen <= 0 and t == 0):              # write the maps (again) from the real walk
