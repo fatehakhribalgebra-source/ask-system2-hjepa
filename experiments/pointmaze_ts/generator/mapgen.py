@@ -57,12 +57,31 @@ def sentence(m, K, rng, L):
     return s
 
 
+def episode_maps(codes, rng, per_map=5, n_maps=MAPS_PER_MAZE):
+    """real episodes of one maze (rows of places) -> maps, each counted from per_map random episodes (place_graph counting)"""
+    out = []
+    for _ in range(n_maps):
+        m = {}
+        for r in codes[rng.choice(len(codes), size=min(per_map, len(codes)), replace=False)]:
+            v = visits(r)
+            for i, j in zip(v[:-1], v[1:]):
+                m[(i, j)] = m.get((i, j), 0) + 1
+        out.append(m)
+    return out
+
+
 def stage_train(a):
     import torch
     import torch.nn.functional as F_
     torch.manual_seed(0); dv = torch.device("cuda"); rng = np.random.default_rng(0)
-    cells = np.load(DATA / f"cells_{tag(a)}.npz"); K = int(cells["K"]); G = graphs(cells, "train")
-    Mtr = [[count_map(g, rng) for _ in range(MAPS_PER_MAZE)] for g in G[:1900]]; Mdv = [count_map(g, rng) for g in G[1900:]]
+    cells = np.load(DATA / f"cells_{tag(a)}.npz"); K = int(cells["K"])
+    if a.source == "episodes":                                                              # real ball episodes (many_mazes.py), as long_f05's data
+        E = np.load(DATA / "episodes_places_train.npz"); codes, maze = E["codes"], E["maze"]
+        by = [codes[maze == m] for m in range(int(maze.max()) + 1)]
+        Mtr = [episode_maps(c, rng) for c in by[:1900]]; Mdv = [episode_maps(c, rng, n_maps=1)[0] for c in by[1900:]]
+    else:                                                                                   # superseded: picture walks over cells
+        G = graphs(cells, "train"); Mtr = [[count_map(g, rng) for _ in range(MAPS_PER_MAZE)] for g in G[:1900]]; Mdv = [count_map(g, rng) for g in G[1900:]]
+    Mtr = [[m for m in ms if m] or [{(0, 0): 1}] for ms in Mtr]; Mdv = [m for m in Mdv if m]
     nl = np.array([len(m) for ms in Mtr for m in ms]); L = int(3 * nl.max() + 2)
     print(f"links per map: median {np.median(nl):.0f}, max {nl.max()}; sentence length {L}", flush=True)
     dev = torch.as_tensor(np.stack([sentence(m, K, rng, L) for m in Mdv for _ in range(4)]), device=dv)
@@ -74,7 +93,7 @@ def stage_train(a):
         keep = (x[:, :-1] != K + 5).float(); return (ce * keep).sum() / keep.sum()
     best, t0 = (np.inf, None, 0), time.time()
     for s in range(1, a.steps + 1):
-        x = torch.as_tensor(np.stack([sentence(Mtr[i][rng.integers(MAPS_PER_MAZE)], K, rng, L) for i in rng.integers(len(Mtr), size=a.batch)]), device=dv)
+        x = torch.as_tensor(np.stack([sentence(Mtr[i][rng.integers(len(Mtr[i]))], K, rng, L) for i in rng.integers(len(Mtr), size=a.batch)]), device=dv)
         with torch.autocast("cuda", torch.bfloat16):
             loss = loss_of(x)
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step()
@@ -87,7 +106,7 @@ def stage_train(a):
                 best = (dl, {k: v.detach().clone() for k, v in net.state_dict().items()}, s)
             print(f"  step {s}: train {loss.item():.3f}  dev {dl:.3f}  {time.time() - t0:.0f} s", flush=True)
     print(f"kept step {best[2]} (dev {best[0]:.3f})", flush=True)
-    torch.save(dict(model=best[1], step=best[2], K=K, L=L), DATA / f"mapgen_s2_{tag(a)}.pt")
+    torch.save(dict(model=best[1], step=best[2], K=K, L=L, source=a.source), DATA / f"mapgen_s2_{tag(a)}{'_ep' if a.source == 'episodes' else ''}.pt")
 
 
 if __name__ == "__main__":
@@ -96,6 +115,7 @@ if __name__ == "__main__":
     ap.add_argument("--view", default="places")
     ap.add_argument("--family", default="random")
     ap.add_argument("--renders", default="centre")
+    ap.add_argument("--source", default="episodes", choices=["episodes", "walks"], help="episodes: real ball episodes (many_mazes.py); walks: picture walks over cells (superseded)")
     ap.add_argument("--steps", type=int, default=15000)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--lr", type=float, default=3e-4)

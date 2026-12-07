@@ -110,11 +110,16 @@ def main():
     S0 = 2 * K; C = Cached(net)
     if a.gen == "s2map":                                                                    # the GPT that writes System 2 maps (mapgen.py)
         from experiments.pointmaze_ts.generator.mapgen import bin_of, count_map, visits
-        ck = torch.load(DATA / f"mapgen_s2_{tag(a)}.pt", map_location=dv); LM = int(ck["L"])
+        ck = torch.load(DATA / f"mapgen_s2_{tag(a)}_ep.pt", map_location=dv); LM = int(ck["L"])         # trained on real ball episodes
         mnet = model(K, ctx=LM).to(dv); mnet.load_state_dict(ck["model"]); mnet.eval(); MC = Cached(mnet); START, END = K + 4, K + 5
-        srng = np.random.default_rng(5); TL2 = []
-        for i_m, gi in enumerate(sel):                                                      # the true map, counted the same way from many walks
-            g = Gte[gi]; dense = count_map(g, srng, walks=64, steps=64); _tl, pc = TL[i_m]
+        EP = np.load(DATA / "episodes_places_test.npz"); ep_names = [str(x) for x in EP["names"]]; TL2 = []
+        for i_m, gi in enumerate(sel):                                                      # the true map: counted the same way from the maze's 40 real episodes
+            g = Gte[gi]; mi = ep_names.index(names[gi]); dense = {}
+            for r in EP["codes"][EP["maze"] == mi]:
+                v = visits(r)
+                for p_, q_ in zip(v[:-1], v[1:]):
+                    dense[(p_, q_)] = dense.get((p_, q_), 0) + 1
+            _tl, pc = TL[i_m]
             cell_xy = np.array(g.cells); pairs = {}
             for i, ci in pc.items():
                 for j, cj in pc.items():
