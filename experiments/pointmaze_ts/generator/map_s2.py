@@ -85,6 +85,7 @@ def main():
     ap.add_argument("--looks", type=int, default=6)
     ap.add_argument("--opt-steps", type=int, default=30)
     ap.add_argument("--starts", type=int, default=2)
+    ap.add_argument("--gen", default="walks", choices=["walks", "map"], help="walks: places.py writes imagined walks; map: mapgen.py writes whole maps, the real facts as prompt")
     ap.add_argument("--chunk", type=int, default=512, help="imagined walks written at once (the cache of 512 x 442 tokens is about 1.9 GB)")
     a = ap.parse_args(); checks = [int(x) for x in a.checks.split(",")]
     last_regen = 0 if a.regen <= 0 else (a.tries // a.regen) * a.regen                     # --regen 0: written once, kept (Friston's fixed set)
@@ -106,6 +107,45 @@ def main():
     exemplar = torch.as_tensor(lat[np.maximum(cells["exemplar"], 0)].astype(np.float32), device=dv)
     net = model(K, ctx=2 * a.n_tries + 2).to(dv); net.load_state_dict(torch.load(DATA / f"genpl_{tag(a)}_L{a.n_tries}.pt", map_location=dv)["model"]); net.eval()
     S0 = 2 * K; C = Cached(net)
+    if a.gen == "map":                                                                      # the GPT that writes whole maps (mapgen.py)
+        ck = torch.load(DATA / f"mapgen_{tag(a)}.pt", map_location=dv); LM = int(ck["L"])
+        mnet = model(K, ctx=LM).to(dv); mnet.load_state_dict(ck["model"]); mnet.eval(); MC = Cached(mnet)
+        OPEN, BLOCK, START, END = K, K + 1, K + 2, K + 3
+
+        def write_maps(facts):
+            """real facts [(i, j, open?)] -> N maps {(i, j): [open, blocked]} written by mapgen, the facts as prompt"""
+            f = list(dict.fromkeys(facts))[: (LM - 2) // 3 - 1]
+            prompt = [START] + [t for i, j, ok in f for t in (i, j, OPEN if ok else BLOCK)]
+            with torch.no_grad():
+                x = torch.as_tensor([prompt] * a.N, device=dv); MC.start(a.N, LM, dv)
+                for s in range(len(prompt)):
+                    lg = MC.step(x[:, s])
+                done = torch.zeros(a.N, dtype=torch.bool, device=dv); gen = []
+                for s in range(len(prompt), LM - 1):
+                    k = (s - 1) % 3; lg = lg.float(); mask = torch.full_like(lg, -1e9)
+                    if k == 0:
+                        mask[:, :K] = 0; mask[:, END] = 0
+                    elif k == 1:
+                        mask[:, :K] = 0
+                    else:
+                        mask[:, OPEN] = 0; mask[:, BLOCK] = 0
+                    tk = torch.multinomial(torch.softmax(lg + mask, -1), 1)[:, 0]; tk = torch.where(done, torch.full_like(tk, END), tk)
+                    done |= tk == END; gen.append(tk)
+                    if done.all():
+                        break
+                    lg = MC.step(tk)
+            G_ = torch.stack(gen, 1).cpu().numpy() if gen else np.zeros((a.N, 0), np.int64); out = []
+            for row in G_:
+                d = {(i, j): ([4, 0] if ok else [0, 4]) for i, j, ok in f}
+                toks = [int(t) for t in row]
+                for s in range(0, len(toks) - 2, 3):                                          # the written facts, until END
+                    i, j, o = toks[s:s + 3]
+                    if i == END:
+                        break
+                    if i < K and j < K and o in (OPEN, BLOCK):
+                        d.setdefault((i, j), [4, 0] if o == OPEN else [0, 4])
+                out.append(d)
+            return out
 
     with torch.no_grad():                                                                   # the cache gives the same answer as the plain pass
         xt = torch.randint(0, K, (4, 9), device=dv); xt[:, 1::2] += K; xt[:, 0] = S0
@@ -203,7 +243,11 @@ def main():
 
     for t in range(0, a.tries + 1):
         if (a.regen > 0 and t % a.regen == 0) or (a.regen <= 0 and t == 0):              # write the maps (again) from the real walk
-            conts = imagine(seqs); maps = [maps_of(seqs[i][-1], conts[i]) for i in range(n)]; razor = {i: None for i in range(n)}
+            if a.gen == "map":
+                maps = [write_maps(real[i]) for i in range(n)]
+            else:
+                conts = imagine(seqs); maps = [maps_of(seqs[i][-1], conts[i]) for i in range(n)]
+            razor = {i: None for i in range(n)}
             print(f"maps written at step {t} ({time.time() - t0:.0f} s)", flush=True)
         WL = [weigh(i) for i in range(n)]; W = [w for w, _ in WL]
         for i, (w, lo) in enumerate(WL):                                                    # Occam's razor: 16 nats (Friston et al.)
@@ -245,7 +289,7 @@ def main():
     rz = {w: dict(committed=round(float(np.mean([x is not None for x in v])), 3), mean_step=round(float(np.mean([x[0] for x in v if x])), 2) if any(v) else None,
                   committed_to_best_map=round(float(np.mean([x[1] for x in v if x])), 3) if any(v) else None) for w, v in rz.items()}
     print("OCCAM", json.dumps(rz), flush=True)
-    (OUT / f"map_s2_{tag(a)}_regen{a.regen}.json").write_text(json.dumps(dict(args=vars(a), mazes=len(walls), result=res, occam=rz), indent=1))
+    (OUT / f"map_s2_{tag(a)}_regen{a.regen}{'_mapgen' if a.gen == 'map' else ''}.json").write_text(json.dumps(dict(args=vars(a), mazes=len(walls), result=res, occam=rz), indent=1))
 
 
 if __name__ == "__main__":
