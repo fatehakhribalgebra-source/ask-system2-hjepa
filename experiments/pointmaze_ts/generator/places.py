@@ -34,6 +34,7 @@ import numpy as np
 from experiments.pointmaze_ts.generator.maze_generator import DATA, DIRS, J, MID, OUT, graphs, tag, test_mazes
 
 N_TRIES, REACH = 48, 2
+lsuf = lambda a: "" if getattr(a, "n_tries", N_TRIES) == N_TRIES else f"_L{a.n_tries}"     # long-walk generators get their own file
 
 
 def dist_table(g):
@@ -62,12 +63,12 @@ def walk(g, Dm, grid, rng, n=N_TRIES):
     return np.array(seq), np.array(cells)
 
 
-def make_walks(G, per, seed, K):
+def make_walks(G, per, seed, K, n=N_TRIES):
     rng = np.random.default_rng(seed); S = []
     for g in G:
         Dm, grid = dist_table(g)
         for _ in range(per):
-            s, _c = walk(g, Dm, grid, rng); S.append(np.where(s < 0, K + (-1 - s), s))          # tries become tokens K..2K-1
+            s, _c = walk(g, Dm, grid, rng, n); S.append(np.where(s < 0, K + (-1 - s), s))       # tries become tokens K..2K-1
     return np.array(S)
 
 
@@ -93,11 +94,11 @@ def stage_train(a):
     import torch.nn.functional as F
     torch.manual_seed(0); dv = torch.device("cuda")
     cells = np.load(DATA / f"cells_{tag(a)}.npz"); K = int(cells["K"]); G = graphs(cells, "train")
-    Str = torch.as_tensor(make_walks(G[:1900], a.walks, 0, K), device=dv); Sdv = torch.as_tensor(make_walks(G[1900:], 20, 1, K), device=dv)
+    Str = torch.as_tensor(make_walks(G[:1900], a.walks, 0, K, a.n_tries), device=dv); Sdv = torch.as_tensor(make_walks(G[1900:], 4, 1, K, a.n_tries), device=dv)
     st = lambda x: torch.cat([torch.full((len(x), 1), 2 * K, dtype=torch.long, device=dv), x[:, :-1]], 1)
     out_pos = torch.arange(Str.shape[1], device=dv) % 2 == 0                                   # even positions are places, odd are tries
     print(f"walks: {len(Str)} train, {len(Sdv)} dev, {Str.shape[1]} tokens each; tries that worked: {(Str[:, 2::2] == Str[:, 1::2] - K).float().mean().item():.2f} (code-exact)", flush=True)
-    net = model(K).to(dv); opt = torch.optim.AdamW(net.parameters(), a.lr, weight_decay=0.1)
+    net = model(K, ctx=2 * a.n_tries + 2).to(dv); opt = torch.optim.AdamW(net.parameters(), a.lr, weight_decay=0.1)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + math.cos(math.pi * min(1, s / a.steps))))
     hist, best, t0 = [], (np.inf, None, 0), time.time()
 
@@ -112,13 +113,13 @@ def stage_train(a):
         if s % 500 == 0 or s == a.steps:
             net.eval()
             with torch.no_grad(), torch.autocast("cuda", torch.bfloat16):
-                L = np.mean([[v.item() for v in losses(Sdv[i:i + 500])] for i in range(0, len(Sdv), 500)], 0)
+                L = np.mean([[v.item() for v in losses(Sdv[i:i + 100])] for i in range(0, len(Sdv), 100)], 0)
             net.train(); hist.append(dict(step=s, train=round(loss.item(), 4), dev=round(float(L[0]), 4), dev_places=round(float(L[1]), 4), dev_tries=round(float(L[2]), 4)))
             if L[0] < best[0]:
                 best = (L[0], {k: v.detach().clone() for k, v in net.state_dict().items()}, s)
             print(f"  step {s}: train {loss.item():.3f}  dev {L[0]:.3f} (places {L[1]:.3f}, tries {L[2]:.3f})  {time.time() - t0:.0f} s", flush=True)
     print(f"kept step {best[2]} (dev {best[0]:.3f})", flush=True)
-    torch.save(dict(model=best[1], step=best[2], K=K, hist=hist, args=vars(a)), DATA / f"genpl_{tag(a)}.pt")
+    torch.save(dict(model=best[1], step=best[2], K=K, n_tries=a.n_tries, hist=hist, args=vars(a)), DATA / f"genpl_{tag(a)}{lsuf(a)}.pt")
 
 
 def stage_predict(a):
@@ -268,6 +269,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["train", "explore", "predict"])
     ap.add_argument("--test-walks", type=int, default=20)
+    ap.add_argument("--n-tries", type=int, default=N_TRIES, help="tries per training walk (7 Dec: 220 for long walks)")
     ap.add_argument("--view", default="raw")
     ap.add_argument("--family", default="random", choices=["random", "corridor"])
     ap.add_argument("--renders", default="centre", choices=["centre", "play"])
