@@ -1,0 +1,17 @@
+{
+ "view": "places",
+ "K0": 256,
+ "K": 256,
+ "heldout_curve": [
+  [
+   256,
+   -4.4848
+  ],
+  [
+   254,
+   -4.4961
+  ]
+ ],
+ "places_per_code_in_one_maze": 2.32,
+ "codes_per_cell": 1.12
+}

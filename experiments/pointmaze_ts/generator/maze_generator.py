@@ -156,6 +156,8 @@ def stage_cells(a):
     # view: 'white32' = the place graph's 32-number whitened view (7 Dec, first run: codes became nearly one maze each,
     # because whitening gives the maze-layout directions as much weight as the ball); 'raw' = the latent itself, nearest
     # centroid in plain distance as C8 draws it (81 % of the latent's variance is within a maze, i.e. where the ball is)
+    if a.view == "places":
+        return place_codes(a, S)
     Ztr = S["train_z"].astype(np.float32); mean = Ztr.mean(0)
     if a.view == "white32":
         ev, V = np.linalg.eigh(np.cov((Ztr - mean).T)); proj = (V[:, ::-1][:, :32] / np.sqrt(ev[::-1][:32])).T.astype(np.float32)
@@ -190,6 +192,38 @@ def stage_cells(a):
                 places_per_code_in_one_maze=round(float(np.mean([len(v) for v in cells_of.values()])), 2),
                 share_of_places_with_own_code=round(float(np.mean([len(v) == 1 for v in cells_of.values()])), 3),
                 train_latents=int(len(tr)), test_latents=int(len(te)))
+    print("CODES", json.dumps(info), flush=True)
+    OUT.mkdir(parents=True, exist_ok=True); (OUT / f"codes_{tag(a)}.json").write_text(json.dumps(info, indent=1))
+
+
+def place_codes(a, S):
+    """view 'places' (user, 7 Dec): the codes ARE System 2's places, made exactly as system2/place_graph.PlaceGraph makes
+    them (32-number whitened view, fine k-means K0 = 256, BMR merge on dwell-collapsed visits, K by held-out likelihood
+    from 256..32), fitted on walks over the STATES (the cell renders; no hops) of training mazes 0-1899, held-out on
+    1900-1999. One set of places for all mazes."""
+    from system2.place_graph import PlaceGraph
+    Ztr, rec = S["train_z"].astype(np.float32), S["train_rec"].astype(np.int64)
+    G = [Graph(rec, np.arange(len(rec)), m) for m in range(int(rec[:, 0].max()) + 1)]         # codes hold row numbers here
+    Wtr, _, _ = make_walks(G[:1900], 2, 10); Wdv, _, _ = make_walks(G[1900:], 4, 11)
+    pg = PlaceGraph(dwell=True, merge=True).fit(Ztr[Wtr.ravel()], np.repeat(np.arange(len(Wtr)), Wtr.shape[1]),
+                                                Ztr[Wdv.ravel()], np.repeat(np.arange(len(Wdv)), Wdv.shape[1]))
+    tr, te = pg.f2p[pg.fine_of(Ztr)], pg.f2p[pg.fine_of(S["test_z"].astype(np.float32))]; K = pg.K
+    Y = pg.white(Ztr); ex = np.full(K, -1)
+    for k in range(K):
+        idx = np.flatnonzero(tr == k)
+        if len(idx):
+            ex[k] = idx[((Y[idx] - Y[idx].mean(0)) ** 2).sum(-1).argmin()]
+    np.savez(DATA / f"cells_{tag(a)}.npz", K=K, mean=pg.mean, proj=pg.proj, fine_centroids=pg.Cf, fine_to_code=pg.f2p, exemplar=ex,
+             train_rec=S["train_rec"], train_code=tr.astype(np.int32), test_rec=S["test_rec"], test_code=te.astype(np.int32))
+    cells_of = {}
+    for (m, x, y, j), c in zip(rec, tr):
+        cells_of.setdefault((int(m), int(c)), set()).add((int(x), int(y)))
+    codes_of_cell = {}
+    for (m, x, y, j), c in zip(rec, tr):
+        codes_of_cell.setdefault((int(m), int(x), int(y)), set()).add(int(c))
+    info = dict(view="places", K0=256, K=int(K), heldout_curve=[(int(k), round(float(v), 4)) for k, v in (pg.merge_curve or [])],
+                places_per_code_in_one_maze=round(float(np.mean([len(v) for v in cells_of.values()])), 2),
+                codes_per_cell=round(float(np.mean([len(v) for v in codes_of_cell.values()])), 2))
     print("CODES", json.dumps(info), flush=True)
     OUT.mkdir(parents=True, exist_ok=True); (OUT / f"codes_{tag(a)}.json").write_text(json.dumps(info, indent=1))
 
@@ -434,7 +468,7 @@ if __name__ == "__main__":
     ap.add_argument("--wm", default="long_f05")
     ap.add_argument("--family", default="random", choices=["random", "corridor"], help="random: the many_mazes mazes; corridor: one-wide corridors with rules")
     ap.add_argument("--renders", default="centre", choices=["centre", "play"], help="centre: ball near the cell middle; play: as a real hop leaves it")
-    ap.add_argument("--view", default="raw", choices=["raw", "white32"], help="what the codebook clusters: the raw latent (C8) or the place graph's 32-number whitened view")
+    ap.add_argument("--view", default="raw", choices=["raw", "white32", "places"], help="what the codebook clusters: the raw latent (C8) or the place graph's 32-number whitened view")
     ap.add_argument("--walks", type=int, default=32, help="training walks per maze")
     ap.add_argument("--steps", type=int, default=15000)
     ap.add_argument("--batch", type=int, default=256)
