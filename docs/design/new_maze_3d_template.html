@@ -36,9 +36,11 @@ p{color:var(--mut);max-width:80ch;margin:.2em 0 1em}
 {
 const D = __DATA__;
 const svg = document.getElementById('maze');
+const cell = D.cell || 1;
 let s = '<rect x="-0.5" y="-0.5" width="8" height="8" fill="var(--free)"/>';
-for (const [x, y] of D.walls) s += `<rect x="${x - 0.5}" y="${7 - y - 0.5}" width="1" height="1" fill="var(--wall)"/>`;
+for (const [x, y] of D.walls) s += `<rect x="${x - cell / 2}" y="${7 - y - cell / 2}" width="${cell}" height="${cell}" fill="var(--wall)"/>`;
 D.xy.forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${7 - y}" r="0.045" fill="${D.c[i]}"/>`; });
+if (D.title) { document.querySelector('h1').textContent = D.title; document.getElementById('sub').textContent = D.sub; }
 svg.innerHTML = s;
 document.getElementById('cap3').textContent = `First 3 axes hold ${Math.round(D.share3 * 100)} % of the latent's spread. Position read from the full latent: R² ${D.r2}. Maze seed ${D.seed}.`;
 const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
