@@ -137,6 +137,55 @@ ol li,ul li{margin:.45em 0;max-width:80ch}
 <figcaption>Top: every training maze becomes a cloud of points, its places in one shared 32-number view. Middle: the VAE learns to write a whole maze's cloud from a part of it. Bottom: in an unseen maze the agent keeps the places it has really seen; the VAE completes that memory K times; where the completions disagree is where the agent goes to sample the best data (curiosity, Friston et al. 2017); it explores until the completions agree, and the map is the seen places plus that completion.</figcaption>
 </figure>
 
+<h2>The loop as active inference, in closed form (no sampled mazes)</h2>
+<p>Decided 7 Dec evening: the VAE is used exactly as active inference uses a generative model. The belief about the maze is one Gaussian over z, fitted by free energy; how much a move would teach is computed from it directly.</p>
+<figure>
+<svg viewBox="0 0 1200 560" role="img" aria-label="The exploration loop: remembered places go to the encoder for a first guess of z, gradient steps on free energy refine it, the Laplace approximation gives the posterior N(mu, Sigma), the decoder at mu gives the guessed map, candidate places are the decoded places not yet visited, each gets an information gain from Sigma and the decoder's Jacobian, expected free energy and a softmax pick one, H-JEPA steers to the nearest real exemplar, the new real latent goes into memory, and the loop stops when no move has information gain left.">
+<defs>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="var(--use)"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="var(--vae)"/></marker>
+</defs>
+<g font-family="Inter, system-ui, sans-serif" fill="currentColor">
+<rect x="10" y="10" width="1180" height="190" rx="14" fill="var(--vaefill)" stroke="var(--vae)" stroke-opacity=".5"/>
+<text x="30" y="38" font-size="16" font-weight="600" fill="var(--vae)">Perception: what maze is this?</text>
+<rect x="10" y="220" width="1180" height="190" rx="14" fill="var(--usefill)" stroke="var(--use)" stroke-opacity=".5"/>
+<text x="30" y="248" font-size="16" font-weight="600" fill="var(--use)">Action: where would I learn most?</text>
+<g font-size="14.5" font-weight="600" text-anchor="middle">
+<rect x="30" y="60" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--use)" stroke-width="2"/><text x="130" y="92">Memory m</text>
+<rect x="265" y="60" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--vae)"/><text x="365" y="92" fill="var(--vae)">Encoder</text>
+<rect x="500" y="60" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--vae)" stroke-width="2"/><text x="600" y="92" fill="var(--vae)">Minimise F</text>
+<rect x="735" y="60" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--vae)" stroke-width="2"/><text x="835" y="92" fill="var(--vae)">Posterior</text>
+<rect x="970" y="60" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--vae)"/><text x="1070" y="92" fill="var(--vae)">Guessed map</text>
+<rect x="970" y="270" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--use)"/><text x="1070" y="302">Candidates x</text>
+<rect x="735" y="270" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--use)" stroke-width="2"/><text x="835" y="302">Information gain</text>
+<rect x="500" y="270" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--use)"/><text x="600" y="302">Expected free energy</text>
+<rect x="265" y="270" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--use)"/><text x="365" y="302">Choose</text>
+<rect x="30" y="270" width="200" height="110" rx="9" fill="var(--bg)" stroke="var(--use)" stroke-width="2"/><text x="130" y="302">H-JEPA steers</text>
+<rect x="500" y="440" width="670" height="90" rx="9" fill="var(--bg)" stroke="var(--gate)" stroke-width="2"/><text x="835" y="472" fill="var(--gate)">Sure? Stop exploring</text>
+</g>
+<g font-size="12.5" fill="var(--mut)" text-anchor="middle">
+<text x="130" y="118">real places seen,</text><text x="130" y="135">32 numbers each</text><text x="130" y="152">never overwritten</text>
+<text x="365" y="118">first guess</text><text x="365" y="135">μ₀ = mean of q(z | m)</text><text x="365" y="152">one pass</text>
+<text x="600" y="118">gradient steps on</text><text x="600" y="135">½|μ|² + Σ|mᵢ − g(μ)|²/2σ²</text><text x="600" y="152">places matched to slots</text>
+<text x="835" y="118">q(z) = N(μ, Σ)</text><text x="835" y="135">Σ⁻¹ = I + JₘᵀJₘ / σ²</text><text x="835" y="152">Laplace, J by autograd</text>
+<text x="1070" y="118">decoder at μ:</text><text x="1070" y="135">places + "is there"</text><text x="1070" y="152">links by distance</text>
+<text x="1070" y="328">decoded places not</text><text x="1070" y="345">in memory, within</text><text x="1070" y="362">reach of here</text>
+<text x="835" y="328">I(z; oₓ) =</text><text x="835" y="345">½ ln det(I + ΣJₓᵀJₓ/σ²)</text><text x="835" y="362">oₓ = x and its neighbours</text>
+<text x="600" y="328">G(x) = risk − I(z; oₓ)</text><text x="600" y="345">+ travel cost</text><text x="600" y="362">risk = 0 while exploring</text>
+<text x="365" y="328">P(x) ∝ exp(−γ G(x))</text><text x="365" y="345">γ = 16</text><text x="365" y="362">same candidates as baselines</text>
+<text x="130" y="328">to the nearest REAL</text><text x="130" y="345">exemplar of x</text><text x="130" y="362">sees a new real latent</text>
+<text x="835" y="498">when every x has I(z; oₓ) &lt; ε: nothing left to learn; map = memory + g(μ); Σ shows how sure</text>
+</g>
+<g stroke="var(--vae)" stroke-width="1.6" marker-end="url(#a3)"><line x1="232" y1="115" x2="262" y2="115"/><line x1="467" y1="115" x2="497" y2="115"/><line x1="702" y1="115" x2="732" y2="115"/><line x1="937" y1="115" x2="967" y2="115"/></g>
+<g stroke="var(--use)" stroke-width="1.6" marker-end="url(#a2)"><line x1="1070" y1="172" x2="1070" y2="267"/><line x1="968" y1="325" x2="938" y2="325"/><line x1="733" y1="325" x2="703" y2="325"/><line x1="498" y1="325" x2="468" y2="325"/><line x1="263" y1="325" x2="233" y2="325"/><line x1="130" y1="268" x2="130" y2="173"/><line x1="835" y1="382" x2="835" y2="437"/></g>
+<text x="142" y="225" font-size="12.5" fill="var(--use)">new real place → memory</text>
+<path d="M835 172 L835 200 L760 200 L760 268" fill="none" stroke="var(--vae)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a3)"/>
+<text x="772" y="214" font-size="12.5" fill="var(--vae)">Σ</text>
+</g>
+</svg>
+<figcaption>Top: perception, the belief about which maze this is, fitted to the remembered places by free energy. Bottom: action, the place whose outcome would shrink that belief's uncertainty most, reached through a real exemplar. The loop stops when no reachable place can teach anything more.</figcaption>
+</figure>
+
 <h2>How the parts map to active inference</h2>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Active inference (Friston)</th><th>In the maze VAE</th></tr></thead>
