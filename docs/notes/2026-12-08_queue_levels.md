@@ -10,6 +10,9 @@ several hours of training), so it is queued here. Branch: `generator-2026-12-07`
   (1 x 384) + ViT predictor (6 layers), NOT H-JEPA's ViT-tiny level 1. On AntMaze it is trained on ant frames; warm-start
   the projector and predictor from long_f05 where the shapes match (the action encoder is new: the ant has 8 actions, the
   ball 2); **SVReg instead of SIGReg / stop-gradient**.
+  Predictor (decided 7 Dec): adapt long_f05's predictor (it already works in the DINOv2 + projector space), with a new
+  action encoder (8 numbers) and a new proprio encoder (the ant's body instead of the ball's x, y, vx, vy); H-JEPA's level-1
+  predictor works in its own ViT-tiny space, so it stays the baseline, not a part.
   30-minute runs first, then about 3 h for 100 k steps. Watch the floors' spread (collapse) and whether level 1 keeps the agent.
 - **Levels 2-3:** the H-JEPA recipe (MLP 384 -> 384 -> 384 on the latent below, own predictor, stride 2, learned macro-action),
   with SVReg, **trained jointly with level 1**, staged: level 1 first, then levels 2-3 with level 1 unfrozen.

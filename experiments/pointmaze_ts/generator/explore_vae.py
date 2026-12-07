@@ -55,7 +55,7 @@ def main():
     names, walls_all = test_mazes("random"); TE = {m["name"]: m for m in load("test200")}
     sel = [i for i, nm in enumerate(names) if nm.startswith("rand") and nm in TE]; walls = [walls_all[i] for i in sel]; truth = [TE[names[i]] for i in sel]
     TR = load("train300")[:270]
-    RHO = float(np.median([np.sort(((m["pts"][:, None] - m["pts"][None]) ** 2).sum(-1), 1)[:, 1] ** 0.5 for m in TR[:50]]))
+    RHO = float(np.median(np.concatenate([np.sort(((m["pts"][:, None] - m["pts"][None]) ** 2).sum(-1), 1)[:, 1] ** 0.5 for m in TR[:50]])))
     print(f"RHO (median distance to the nearest place, training mazes) = {RHO:.3f}", flush=True)
     rng = np.random.default_rng(0)
     starts = [(m, tuple(np.argwhere(~walls[m])[rng.integers((~walls[m]).sum())])) for m in range(len(walls)) for _ in range(a.starts)]
