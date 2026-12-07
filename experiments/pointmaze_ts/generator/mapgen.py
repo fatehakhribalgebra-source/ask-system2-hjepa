@@ -75,7 +75,24 @@ def stage_train(a):
     import torch.nn.functional as F_
     torch.manual_seed(0); dv = torch.device("cuda"); rng = np.random.default_rng(0)
     cells = np.load(DATA / f"cells_{tag(a)}.npz"); K = int(cells["K"])
-    if a.source == "episodes":                                                              # real ball episodes (many_mazes.py), as long_f05's data
+    if a.source == "placemaps":                                                             # per-maze place graphs (place_maps.py), written in shared names
+        import pickle
+        PM = pickle.load(open(DATA / "place_maps_train300.pkl", "rb")); K = int(np.load(DATA / "names.npz")["centroids"].shape[0])
+
+        def named_maps(pm, n_maps, per=100):
+            out = []
+            for _ in range(n_maps):
+                m = {}
+                for r in pm["episodes"][rng.choice(len(pm["episodes"]), size=min(per, len(pm["episodes"])), replace=False)]:
+                    v = visits(r)
+                    for p, q in zip(v[:-1], v[1:]):
+                        i, j = int(pm["name_of_place"][p]), int(pm["name_of_place"][q])
+                        if i != j:
+                            m[(i, j)] = m.get((i, j), 0) + 1
+                out.append(m)
+            return out
+        Mtr = [named_maps(pm, MAPS_PER_MAZE) for pm in PM[:270]]; Mdv = [named_maps(pm, 1)[0] for pm in PM[270:]]
+    elif a.source == "episodes":                                                              # real ball episodes (many_mazes.py), as long_f05's data
         E = np.load(DATA / "episodes_places_train.npz"); codes, maze = E["codes"], E["maze"]
         by = [codes[maze == m] for m in range(int(maze.max()) + 1)]
         Mtr = [episode_maps(c, rng) for c in by[:1900]]; Mdv = [episode_maps(c, rng, n_maps=1)[0] for c in by[1900:]]
@@ -106,7 +123,8 @@ def stage_train(a):
                 best = (dl, {k: v.detach().clone() for k, v in net.state_dict().items()}, s)
             print(f"  step {s}: train {loss.item():.3f}  dev {dl:.3f}  {time.time() - t0:.0f} s", flush=True)
     print(f"kept step {best[2]} (dev {best[0]:.3f})", flush=True)
-    torch.save(dict(model=best[1], step=best[2], K=K, L=L, source=a.source), DATA / f"mapgen_s2_{tag(a)}{'_ep' if a.source == 'episodes' else ''}.pt")
+    fname = "mapgen_names.pt" if a.source == "placemaps" else f"mapgen_s2_{tag(a)}{'_ep' if a.source == 'episodes' else ''}.pt"
+    torch.save(dict(model=best[1], step=best[2], K=K, L=L, source=a.source), DATA / fname)
 
 
 if __name__ == "__main__":
@@ -115,7 +133,7 @@ if __name__ == "__main__":
     ap.add_argument("--view", default="places")
     ap.add_argument("--family", default="random")
     ap.add_argument("--renders", default="centre")
-    ap.add_argument("--source", default="episodes", choices=["episodes", "walks"], help="episodes: real ball episodes (many_mazes.py); walks: picture walks over cells (superseded)")
+    ap.add_argument("--source", default="episodes", choices=["placemaps", "episodes", "walks"], help="placemaps: per-maze place graphs from 200 real episodes (place_maps.py); ""episodes: real ball episodes (many_mazes.py); walks: picture walks over cells (superseded)")
     ap.add_argument("--steps", type=int, default=15000)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--lr", type=float, default=3e-4)
