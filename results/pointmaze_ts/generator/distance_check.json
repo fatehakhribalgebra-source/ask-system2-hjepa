@@ -1,0 +1,23 @@
+{
+ "raw384": {
+  "pairs": 36648,
+  "share_linked": 0.143,
+  "auc_closer_is_linked": 0.894,
+  "tau_in_median_distances": 0.272,
+  "right_at_tau": 0.8688,
+  "always_unlinked": 0.857,
+  "precision": 0.5585,
+  "recall": 0.3907
+ },
+ "s2view32": {
+  "pairs": 36648,
+  "share_linked": 0.143,
+  "auc_closer_is_linked": 0.8756,
+  "tau_in_median_distances": 0.495,
+  "right_at_tau": 0.8685,
+  "always_unlinked": 0.857,
+  "precision": 0.5521,
+  "recall": 0.4249
+ },
+ "s2view_variance_kept": 0.9997
+}
