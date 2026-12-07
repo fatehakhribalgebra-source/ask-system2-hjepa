@@ -1,0 +1,162 @@
+{
+ "args": {
+  "tries": 30,
+  "checks": "0,5,10,20,30",
+  "K": 16,
+  "reach": 2.0,
+  "travel": 0.05,
+  "sure": 0.2,
+  "looks": 6,
+  "opt_steps": 30,
+  "starts": 2
+ },
+ "RHO": 1.1228712797164917,
+ "mazes": 40,
+ "result": {
+  "0": {
+   "random": {
+    "visited": 0.0204,
+    "map_err": 4.2308,
+    "link_prec": 0.3905,
+    "link_rec": 0.3703,
+    "unsure": 0.0019,
+    "places_in_memory": 1.0,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0204,
+    "map_err": 4.2308,
+    "link_prec": 0.3905,
+    "link_rec": 0.3703,
+    "unsure": 0.0013,
+    "places_in_memory": 1.0,
+    "stopped": 0.0
+   },
+   "curious": {
+    "visited": 0.0204,
+    "map_err": 4.2308,
+    "link_prec": 0.3905,
+    "link_rec": 0.3703,
+    "unsure": 0.0044,
+    "places_in_memory": 1.0,
+    "stopped": 0.0
+   }
+  },
+  "5": {
+   "random": {
+    "visited": 0.0409,
+    "map_err": 4.1673,
+    "link_prec": 0.3972,
+    "link_rec": 0.3619,
+    "unsure": 0.0124,
+    "places_in_memory": 2.8,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0391,
+    "map_err": 4.1656,
+    "link_prec": 0.3982,
+    "link_rec": 0.3602,
+    "unsure": 0.0035,
+    "places_in_memory": 2.725,
+    "stopped": 0.0
+   },
+   "curious": {
+    "visited": 0.0406,
+    "map_err": 4.1621,
+    "link_prec": 0.3987,
+    "link_rec": 0.3608,
+    "unsure": 0.0173,
+    "places_in_memory": 2.75,
+    "stopped": 0.0
+   }
+  },
+  "10": {
+   "random": {
+    "visited": 0.0463,
+    "map_err": 4.1512,
+    "link_prec": 0.3966,
+    "link_rec": 0.3585,
+    "unsure": 0.0146,
+    "places_in_memory": 3.4,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0463,
+    "map_err": 4.1563,
+    "link_prec": 0.3983,
+    "link_rec": 0.3569,
+    "unsure": 0.004,
+    "places_in_memory": 3.45,
+    "stopped": 0.0
+   },
+   "curious": {
+    "visited": 0.0472,
+    "map_err": 4.1471,
+    "link_prec": 0.4015,
+    "link_rec": 0.3584,
+    "unsure": 0.0122,
+    "places_in_memory": 3.475,
+    "stopped": 0.0
+   }
+  },
+  "20": {
+   "random": {
+    "visited": 0.0528,
+    "map_err": 4.144,
+    "link_prec": 0.3995,
+    "link_rec": 0.3584,
+    "unsure": 0.0078,
+    "places_in_memory": 3.95,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0523,
+    "map_err": 4.139,
+    "link_prec": 0.4002,
+    "link_rec": 0.356,
+    "unsure": 0.0008,
+    "places_in_memory": 3.9125,
+    "stopped": 0.0
+   },
+   "curious": {
+    "visited": 0.0554,
+    "map_err": 4.1364,
+    "link_prec": 0.3987,
+    "link_rec": 0.3533,
+    "unsure": 0.0129,
+    "places_in_memory": 4.3625,
+    "stopped": 0.0
+   }
+  },
+  "30": {
+   "random": {
+    "visited": 0.0577,
+    "map_err": 4.1342,
+    "link_prec": 0.4033,
+    "link_rec": 0.3572,
+    "unsure": 0.0078,
+    "places_in_memory": 4.5125,
+    "stopped": 0.0
+   },
+   "nearest": {
+    "visited": 0.0541,
+    "map_err": 4.1297,
+    "link_prec": 0.4023,
+    "link_rec": 0.3571,
+    "unsure": 0.0082,
+    "places_in_memory": 4.175,
+    "stopped": 0.0
+   },
+   "curious": {
+    "visited": 0.0583,
+    "map_err": 4.1262,
+    "link_prec": 0.4008,
+    "link_rec": 0.3552,
+    "unsure": 0.0163,
+    "places_in_memory": 4.6875,
+    "stopped": 0.0
+   }
+  }
+ }
+}
