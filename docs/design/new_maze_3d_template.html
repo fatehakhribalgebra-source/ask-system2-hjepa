@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New maze in 3D</title>
+<style>
+/* VOICE: a lab notebook figure, plain. IDEA: the maze and its latent side by side, the latent turnable.
+   PICTURE: left the maze from above with coloured ball positions, right the same positions in long_f05's latent, 3 axes.
+   COLOUR: white ground, ink, the positions' own colours carry the meaning. TYPE: Inter. LAYOUT: two panels, stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e7f2);--mut:light-dark(#5b5f6b,#a6a9bb);--wall:light-dark(#3b3f45,#3b3f45);--free:light-dark(#f4f5f7,#1a1d2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1280px;margin:0 auto}
+h1{font-size:clamp(24px,3.2vw,36px);line-height:1.1;margin:0 0 .3em;font-weight:600;text-wrap:balance}
+p{color:var(--mut);max-width:80ch;margin:.2em 0 1em}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:start}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+#maze{width:100%;height:auto;display:block}
+#plot{width:100%;height:min(70vh,620px)}
+.cap{font-size:14px;color:var(--mut);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>A maze long_f05 never saw, and where its latent puts it</h1>
+<p id="sub">Left: the maze from above, 1,000 ball positions coloured by where they are. Right: the same positions in the many-maze model's latent, its first 3 axes. Drag to turn it.</p>
+<div class="grid">
+<div><svg id="maze" viewBox="-0.5 -0.5 8 8" role="img" aria-label="The maze from above with ball positions coloured by position"></svg><div class="cap">Dark = walls. The colour of a point is its real position.</div></div>
+<div><div id="plot"></div><div class="cap" id="cap3"></div></div>
+</div>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+{
+const D = __DATA__;
+const svg = document.getElementById('maze');
+let s = '<rect x="-0.5" y="-0.5" width="8" height="8" fill="var(--free)"/>';
+for (const [x, y] of D.walls) s += `<rect x="${x - 0.5}" y="${7 - y - 0.5}" width="1" height="1" fill="var(--wall)"/>`;
+D.xy.forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${7 - y}" r="0.045" fill="${D.c[i]}"/>`; });
+svg.innerHTML = s;
+document.getElementById('cap3').textContent = `First 3 axes hold ${Math.round(D.share3 * 100)} % of the latent's spread. Position read from the full latent: R² ${D.r2}. Maze seed ${D.seed}.`;
+const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
+const ink = dark ? '#e9e7f2' : '#14110f';
+const ax = t => ({title: {text: t}, showbackground: false, gridcolor: dark ? '#2a2d40' : '#e3e5ea', zerolinecolor: dark ? '#2a2d40' : '#d0d3da', color: ink});
+if (window.Plotly) {
+  Plotly.newPlot('plot', [{type: 'scatter3d', mode: 'markers', x: D.p.map(v => v[0]), y: D.p.map(v => v[1]), z: D.p.map(v => v[2]),
+    marker: {size: 2.6, color: D.c}, hoverinfo: 'skip'}],
+    {margin: {l: 0, r: 0, t: 0, b: 0}, paper_bgcolor: 'rgba(0,0,0,0)', scene: {xaxis: ax('axis 1'), yaxis: ax('axis 2'), zaxis: ax('axis 3'), aspectmode: 'data'}, showlegend: false},
+    {displaylogo: false, responsive: true});
+} else {
+  document.getElementById('plot').textContent = 'The 3-D viewer could not load.';
+}
+}
+</script>
+</body>
+</html>

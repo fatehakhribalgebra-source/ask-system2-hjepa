@@ -59,6 +59,11 @@ def main():
         b.set_xticks([]); b.set_yticks([])
     fig.tight_layout(); OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"new_maze_{a.seed}.png"; fig.savefig(out, dpi=110)
     print(out, f"R2 {r2:.3f} spearman {rho:.3f} share {share:.3f}")
+    P3 = Zc @ Vt[:3].T; share3 = (S[:3] ** 2).sum() / (S ** 2).sum()                        # first 3 axes, for the 3-D page
+    import json
+    (OUT / f"new_maze_{a.seed}_3d.json").write_text(json.dumps(dict(seed=a.seed, share3=round(float(share3), 3), r2=round(float(r2), 3),
+        p=np.round(P3, 3).tolist(), xy=np.round(xy, 2).tolist(), c=[f"rgb({int(r*255)},{int(g*255)},{int(b*255)})" for r, g, b in col],
+        walls=np.argwhere(w).tolist())))
 
 
 if __name__ == "__main__":
