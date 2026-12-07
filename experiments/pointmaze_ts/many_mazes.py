@@ -217,6 +217,7 @@ if __name__ == "__main__":
     ap.add_argument("--test", action="store_true", help="the held-out mazes + the original, 40 episodes each")
     ap.add_argument("--mazes", type=int, default=2000)
     ap.add_argument("--eps", type=int, default=5)
+    ap.add_argument("--test-eps", type=int, default=40, help="episodes per held-out maze with --test (7 Dec: 200 for per-maze place graphs)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--split", default="train")
     a = ap.parse_args()
@@ -225,7 +226,7 @@ if __name__ == "__main__":
     rng = np.random.default_rng(a.seed + (10 ** 6 if a.test else 0))
     H = held_out()
     if a.test:
-        names = ["original", *H]; mazes = [grid_of(ORIGINAL), *H.values()]; eps = 40
+        names = ["original", *H]; mazes = [grid_of(ORIGINAL), *H.values()]; eps = a.test_eps
         extra = dict(original=grid_of(ORIGINAL), open=np.pad(np.zeros((6, 6), bool), 1, constant_values=True))
     else:
         bad = {key(w) for w in H.values()}; mazes, names, eps, extra = [grid_of(ORIGINAL)], ["original"], a.eps, None
