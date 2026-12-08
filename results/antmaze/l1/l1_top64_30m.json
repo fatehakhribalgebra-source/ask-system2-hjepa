@@ -1,0 +1,128 @@
+{
+ "args": {
+  "tag": "l1_top64_30m",
+  "init": "checkpoints/ts_many/long_f05.pt",
+  "steps": 100000,
+  "max_minutes": 30.0,
+  "eval_every": 2000,
+  "eps": 16,
+  "wins": 4,
+  "lr": 0.0002,
+  "enc_lr": 0.0001,
+  "new_lr": 0.001,
+  "reg": 1.0,
+  "floor": 0.5,
+  "floor_within": 0.25,
+  "top": 64,
+  "slow": 0.1,
+  "sg": false,
+  "workers": 2,
+  "cosine": false
+ },
+ "step_ms": 106.2,
+ "meter": {
+  "steps": 8000,
+  "elapsed_s": 859.0,
+  "peak_rss_gb": 3.69,
+  "step_s_median": 0.105,
+  "step_s_mean": 0.1067,
+  "gpu_peak_alloc_gb": 1.26,
+  "gpu_peak_reserved_gb": 1.52
+ },
+ "history": [
+  {
+   "step": 0,
+   "train_min": 0.0,
+   "eval": {
+    "xy_p50": 3.448,
+    "xy_r2": 0.648,
+    "pred_lat_rel": 1.3204,
+    "pred_xy_p50": 6.434,
+    "still_xy_p50": 0.491,
+    "std_all": 1.34,
+    "std_within_ep": 1.118,
+    "PR": 2.8
+   }
+  },
+  {
+   "step": 2000,
+   "train_min": 3.57,
+   "pred": 0.0636,
+   "curv": 1.3408,
+   "reg": 0.0247,
+   "slow": 0.0286,
+   "std_all": 0.7713,
+   "std_in": 0.562,
+   "eval": {
+    "xy_p50": 2.463,
+    "xy_r2": 0.795,
+    "pred_lat_rel": 0.139,
+    "pred_xy_p50": 2.422,
+    "still_xy_p50": 0.491,
+    "std_all": 0.579,
+    "std_within_ep": 0.305,
+    "PR": 1.4
+   }
+  },
+  {
+   "step": 4000,
+   "train_min": 7.1,
+   "pred": 0.0577,
+   "curv": 1.2518,
+   "reg": 0.021,
+   "slow": 0.0212,
+   "std_all": 0.9032,
+   "std_in": 0.6215,
+   "eval": {
+    "xy_p50": 2.166,
+    "xy_r2": 0.83,
+    "pred_lat_rel": 0.0903,
+    "pred_xy_p50": 2.25,
+    "still_xy_p50": 0.491,
+    "std_all": 0.685,
+    "std_within_ep": 0.363,
+    "PR": 1.5
+   }
+  },
+  {
+   "step": 6000,
+   "train_min": 10.63,
+   "pred": 0.0547,
+   "curv": 1.1956,
+   "reg": 0.0193,
+   "slow": 0.0178,
+   "std_all": 0.9846,
+   "std_in": 0.6596,
+   "eval": {
+    "xy_p50": 1.944,
+    "xy_r2": 0.857,
+    "pred_lat_rel": 0.0738,
+    "pred_xy_p50": 1.979,
+    "still_xy_p50": 0.491,
+    "std_all": 0.732,
+    "std_within_ep": 0.388,
+    "PR": 1.6
+   }
+  },
+  {
+   "step": 8000,
+   "train_min": 14.16,
+   "pred": 0.0527,
+   "curv": 1.146,
+   "reg": 0.0188,
+   "slow": 0.0194,
+   "std_all": 1.0316,
+   "std_in": 0.6926,
+   "eval": {
+    "xy_p50": 1.705,
+    "xy_r2": 0.883,
+    "pred_lat_rel": 0.0695,
+    "pred_xy_p50": 1.67,
+    "still_xy_p50": 0.491,
+    "std_all": 0.754,
+    "std_within_ep": 0.409,
+    "PR": 1.7
+   }
+  }
+ ]
+}

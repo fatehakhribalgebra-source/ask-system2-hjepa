@@ -1,0 +1,12 @@
+{
+ "which": "ours",
+ "ckpt": "data/ant_l1/runs/l1_svreg_30m/ckpt.pt",
+ "checks": {
+  "dim": 384,
+  "xy_r2": 0.944,
+  "xy_p50": 1.452,
+  "rho": 0.211,
+  "J": 4.112,
+  "PR": 3.9
+ }
+}
