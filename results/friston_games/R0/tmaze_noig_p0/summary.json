@@ -1,8 +1,8 @@
 {
  "summary": {
-  "food": 0.5386,
-  "arm_correct": 0.541,
-  "cue_first": 0.0356,
+  "food": 0.5337,
+  "arm_correct": 0.5376,
+  "cue_first": 0.0352,
   "game": "tmaze",
   "cond": "noig",
   "games": 64,
@@ -12,9 +12,9 @@
  },
  "games": [
   {
-   "food": 0.6875,
-   "arm_correct": 0.6875,
-   "cue_first": 0.03125,
+   "food": 0.5,
+   "arm_correct": 0.5,
+   "cue_first": 0.0,
    "game": 0,
    "seconds": 0.0
   },
@@ -33,16 +33,16 @@
    "seconds": 0.0
   },
   {
-   "food": 0.53125,
-   "arm_correct": 0.53125,
-   "cue_first": 0.03125,
+   "food": 0.625,
+   "arm_correct": 0.625,
+   "cue_first": 0.09375,
    "game": 3,
    "seconds": 0.0
   },
   {
-   "food": 0.5,
-   "arm_correct": 0.5,
-   "cue_first": 0.03125,
+   "food": 0.46875,
+   "arm_correct": 0.46875,
+   "cue_first": 0.0625,
    "game": 4,
    "seconds": 0.0
   },
@@ -147,7 +147,7 @@
   {
    "food": 0.40625,
    "arm_correct": 0.4375,
-   "cue_first": 0.03125,
+   "cue_first": 0.09375,
    "game": 19,
    "seconds": 0.0
   },
@@ -201,9 +201,9 @@
    "seconds": 0.0
   },
   {
-   "food": 0.4375,
-   "arm_correct": 0.40625,
-   "cue_first": 0.03125,
+   "food": 0.59375,
+   "arm_correct": 0.5625,
+   "cue_first": 0.0625,
    "game": 27,
    "seconds": 0.0
   },
@@ -299,9 +299,9 @@
    "seconds": 0.0
   },
   {
-   "food": 0.46875,
-   "arm_correct": 0.46875,
-   "cue_first": 0.09375,
+   "food": 0.40625,
+   "arm_correct": 0.4375,
+   "cue_first": 0.03125,
    "game": 41,
    "seconds": 0.0
   },
@@ -357,7 +357,7 @@
   {
    "food": 0.4375,
    "arm_correct": 0.4375,
-   "cue_first": 0.125,
+   "cue_first": 0.03125,
    "game": 49,
    "seconds": 0.0
   },
@@ -369,8 +369,8 @@
    "seconds": 0.0
   },
   {
-   "food": 0.6875,
-   "arm_correct": 0.65625,
+   "food": 0.5625,
+   "arm_correct": 0.5625,
    "cue_first": 0.0,
    "game": 51,
    "seconds": 0.0
@@ -411,9 +411,9 @@
    "seconds": 0.0
   },
   {
-   "food": 0.53125,
+   "food": 0.5,
    "arm_correct": 0.5,
-   "cue_first": 0.03125,
+   "cue_first": 0.0,
    "game": 57,
    "seconds": 0.0
   },
@@ -432,8 +432,8 @@
    "seconds": 0.0
   },
   {
-   "food": 0.4375,
-   "arm_correct": 0.46875,
+   "food": 0.3125,
+   "arm_correct": 0.34375,
    "cue_first": 0.09375,
    "game": 60,
    "seconds": 0.0

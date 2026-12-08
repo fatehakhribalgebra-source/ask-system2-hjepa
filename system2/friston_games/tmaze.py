@@ -71,7 +71,8 @@ def world_outcome(place, ctx, rng, p_reward=0.98):
 
 
 def play_trial(agent, walker, ctx, rng, max_moves=2, max_decisions=6, learn=True):
-    """One trial from H. Returns a record. max_moves successful walks (2 = the papers' T = 3), max_decisions in all."""
+    """One trial from H. Returns a record. max_moves time steps (2 = the papers' T = 3): a move to a new place and a
+    stay both use one; only a FAILED walk gives System 2 an extra decision. max_decisions caps the trial."""
     sp = agent.space
     agent.qs = _D(sp, agent.d)
     place, moves, log, seen_cue = H, 0, [], []
@@ -83,7 +84,7 @@ def play_trial(agent, walker, ctx, rng, max_moves=2, max_decisions=6, learn=True
         qc = [float(agent.qs @ sp.mask(1, k)) for k in range(2)]
         log.append(dict(go=int(u), arrived=int(arrived), o=list(o), G=[round(float(g), 3) for g in G],
                         p=[round(float(x), 3) for x in p], q_ctx=[round(x, 4) for x in qc]))
-        if arrived != place:
+        if arrived == u:                                          # reached (or stayed): one time step used
             moves += 1
         place = arrived
         if place == C:
