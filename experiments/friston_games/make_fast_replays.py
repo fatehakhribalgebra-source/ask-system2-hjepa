@@ -66,7 +66,7 @@ class Film:
     def add(self, im, n=1):
         self.frames += [im] * n
 
-    def save(self, path, ms=40):
+    def save(self, path, ms=55):
         OUT.mkdir(parents=True, exist_ok=True)
         self.frames[0].save(path, save_all=True, append_images=self.frames[1:], duration=ms, loop=0, quality=62,
                             method=4)
@@ -83,7 +83,7 @@ def canvas(cam, title, sub):
     return im, dr
 
 
-def tmaze(trials=range(1, 11), step=2):
+def tmaze(trials=range(1, 9), step=1):
     d = RES / 'tmaze_learn_soph'
     T = json.loads((d / 'trials.json').read_text())['trials']
     Wk = json.loads((d / 'walks.json').read_text())
@@ -122,7 +122,7 @@ def tmaze(trials=range(1, 11), step=2):
             im, dr = canvas(frames[-1], f'T-maze · trial {t["trial"]}', f'food is in {food} (hidden from System 2)')
             draw_maze(dr, ox, oy, inv, {PL[s['arrived']]: GOOD if res == 'food!' else (BAD if res else ACC2)})
             _panel(dr, q, f'arrived at {PL[s["arrived"]]}', cue_seen, res)
-            film.add(im, 18)
+            film.add(im, 30)
             where = s['arrived']
         cc = t['cue_counts']
         im, dr = canvas(frames[-1], f'T-maze · trial {t["trial"]} done', f'food is in {food}')
@@ -131,7 +131,7 @@ def tmaze(trials=range(1, 11), step=2):
         dr.text((780, 140), f'cue 1 → A : B counts  {cc[0][0]:.0f} : {cc[0][1]:.0f}', font=F(24), fill=INK)
         dr.text((780, 180), f'cue 2 → A : B counts  {cc[1][0]:.0f} : {cc[1][1]:.0f}', font=F(24), fill=INK)
         dr.text((780, 230), 'food ' + ('found' if t['food'] else 'missed'), font=FB(26), fill=GOOD if t['food'] else BAD)
-        film.add(im, 30)
+        film.add(im, 50)
     film.save(OUT / 'tmaze_learning.webp')
 
 
@@ -151,7 +151,7 @@ CNAME = ('red', 'green', 'blue')
 BALL_PLACE = {'left': 'A', 'centre': 'C', 'right': 'B'}
 
 
-def threeball(trials=range(1, 4), step=3):
+def threeball(trials=range(1, 4), step=2):
     d = RES / 'threeball_learning'
     T = json.loads((d / 'trials.json').read_text())['trials']
     z = np.load(d / 'walks.npz')
@@ -186,13 +186,13 @@ def threeball(trials=range(1, 4), step=3):
             im, dr = canvas(frames[-1], f'Three balls · trial {t["trial"]}', 'rule hidden from System 2')
             draw_maze(dr, ox, oy, inv, {PL[s['arrived']]: ACC2})
             _balls(dr, seen, f'arrived at {PL[s["arrived"]]}', res, t)
-            film.add(im, 16)
+            film.add(im, 28)
             where = s['arrived']
         im, dr = canvas(frames[-1], f'Three balls · trial {t["trial"]} done', 'rule hidden from System 2')
         draw_maze(dr, ox, oy, inv, {})
         dr.text((780, 90), 'Rules still possible', font=FB(26), fill=INK)
         dr.text((780, 135), f'{t["n_plausible"]} of 81', font=FB(54), fill=ACC)
-        film.add(im, 36)
+        film.add(im, 50)
     film.save(OUT / 'threeball_learning.webp')
 
 
@@ -209,12 +209,12 @@ def _balls(dr, seen, line, res, t):
         dr.text((x, 300), res, font=FB(28), fill=GOOD if 'correct' in res else BAD)
 
 
-def pointmaze(src, name, speed=2):
+def pointmaze(src, name, speed=1):
     import imageio.v2 as iio
     r = iio.get_reader(str(src))
     fr = [Image.fromarray(f) for k, f in enumerate(r) if k % speed == 0]
     film = Film(); film.frames = fr
-    film.save(OUT / name, ms=40)
+    film.save(OUT / name, ms=70)
 
 
 if __name__ == '__main__':
