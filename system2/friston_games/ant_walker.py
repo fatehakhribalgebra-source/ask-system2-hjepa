@@ -128,6 +128,7 @@ class AntWalker:
         info = self.loco.settled_info_from_xy(self.xy[k])
         self.loco.env.set_state(info['qpos'], info['qvel'])
         zero = np.zeros(self.world.envs.action_space.shape, dtype=np.float32)
+        self.world.envs.unwrapped._autoreset_envs = np.zeros((1,))         # a reset to H mid-game must not autoreset
         self.world.states, _, _, _, self.world.infos = self.world.envs.step(zero)   # fresh frame of the new pose
         self.place = k
 
