@@ -54,6 +54,9 @@ def main():
             if w.place != 0:
                 w.walk(w.place, 0)
                 log[-1]['return'] = True
+                if w.place != 0:                       # return walk failed (ant stuck): put it back at H
+                    w.place_at(0)
+                    log[-1]['reset_to_H'] = True
             n0 = len(log)
             if a.game == 'tmaze':
                 ctx = tmaze_ctx(a.cond or 'known', world_rng)
