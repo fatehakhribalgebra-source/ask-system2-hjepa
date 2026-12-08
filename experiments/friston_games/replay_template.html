@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ant games replay</title>
+<meta name="claude:search" content="Replays of an ant robot in a simulated maze playing two active-inference games, a T-maze with a cue and a three-ball rule game. Shows the four places System 2 remembers as camera frames and latents, then steps through each trial with the ant's camera view, its path in the maze and the agent's beliefs, expected free energy and evidence. Dark schematic style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab's replay sheet, in the user's own schematic style (their T-maze plan page)
+   IDEA a bench schematic you can step through: the maze, the ant's camera, System 2's belief gauges side by side
+   PICTURE the arena with the ant's real path and the camera frame, beliefs updating step by step
+   COLOUR near-black ground in both themes (the drawing's palette), white ink, teal = System 2, amber/violet = cue
+   TYPE Inter for text, JetBrains Mono for values
+   LAYOUT laptop: arena | camera | beliefs in three columns; 720px: two; phone: stacked arena, camera, beliefs */
+:root{color-scheme:dark;--bg:#0b0f14;--band:#11161d;--box:#0e1319;--ink:#e6edf3;--mut:#9aa4af;--line:#2a323c;--teal:#45c4a4;--amb:#e3a84a;--vio:#a98bff;--red:#ff6b6b;--grn:#5fd38d;--blu:#6aa8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1{font:600 clamp(26px,3.4vw,40px)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 .3em;text-wrap:balance}
+h2{font:600 22px/1.2 Inter,system-ui,sans-serif;margin:1.8em 0 .4em}
+h3{font:500 14px/1.3 "JetBrains Mono",monospace;color:var(--mut);margin:0 0 8px}
+p{max-width:78ch;margin:.3em 0 .8em;color:var(--mut)}
+b,strong{color:var(--ink)}
+.mono{font-family:"JetBrains Mono",monospace}
+.panel{background:var(--band);border-radius:12px;padding:14px}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:980px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>.beliefs{grid-column:1/-1}}
+@media(max-width:620px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto}
+canvas{image-rendering:pixelated;width:100%;height:auto;display:block;border-radius:8px;background:#000}
+.tabs,.trials{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--box);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--mut)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+input[type=range]{flex:1;min-width:120px;accent-color:#45c4a4}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar{height:14px;background:#1c232c;border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%}
+.val{font:13px "JetBrains Mono",monospace;text-align:right;white-space:nowrap;color:var(--mut)}
+.steps{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.steps li{padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--mut)}
+.steps li.on{background:#123029;color:var(--ink)}
+.chip{display:inline-block;font:12.5px "JetBrains Mono",monospace;padding:2px 7px;border-radius:5px;background:#1c232c;margin-right:4px;white-space:nowrap}
+.exs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.exs canvas{border-radius:4px}
+.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.places{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:500 12.5px "JetBrains Mono",monospace;color:var(--mut)}
+td.n{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.ball{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gh{display:grid;grid-template-columns:4.5em repeat(4,minmax(0,1fr));gap:2px;font:12px "JetBrains Mono",monospace}
+.gh div{padding:5px 2px;text-align:center;border-radius:3px}
+.note{font-size:13.5px;color:var(--mut)}
+svg text{paint-order:stroke;stroke:#0b0f14;stroke-width:3px}
+</style>
+</head>
+<body>
+<div class="band">
+<h1 id="title">The ant plays Friston's games</h1>
+<p id="lede">System 2 (a Friston agent over four remembered places) decides where to go; the frozen 3-level ant H-JEPA walks there with the goal image of that place. Outcomes (cue colour, food, ball colour, feedback) come from the game master as symbols (v1).</p>
+
+<h2>What System 2 holds</h2>
+<p id="maplede">Four places, each kept as five camera frames of the ant settled there, with their latents z1, z2, z3 from H-JEPA's own encoders. A walk aims at one of these frames.</p>
+<div class="grid2">
+ <div class="panel"><h3>Arena · antmaze-medium, ant walks drawn</h3><svg id="arena0" viewBox="0 0 420 430" role="img" aria-label="Maze with the four places and every walk the ant made"></svg></div>
+ <div class="panel"><h3 id="lat-h">Exemplar latents · first two principal axes</h3><svg id="lat" viewBox="0 0 420 300" role="img" aria-label="Scatter of exemplar latents, four clusters"></svg>
+  <div class="tabs" id="lvtabs"></div><p class="note" id="latnote"></p></div>
+</div>
+<div class="places" id="places" style="margin-top:14px"></div>
+
+<h2>Replays on the ant</h2>
+<div class="tabs" id="gametabs"></div>
+<div class="trials" id="trialtabs"></div>
+<p class="note" id="trialnote"></p>
+<div class="grid3">
+ <div class="panel"><h3>Where the ant is</h3><svg id="arena" viewBox="0 0 420 430" role="img" aria-label="Maze with this trial's path"></svg><ol class="steps" id="steps"></ol></div>
+ <div class="panel"><h3 id="camh">Ant's camera</h3><canvas id="cam" width="256" height="256"></canvas>
+  <div class="ctrl"><button id="play" aria-pressed="false">Play walk</button><input id="scrub" type="range" min="0" max="0" value="0" aria-label="Frame"></div>
+  <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px"><canvas id="goal" width="64" height="64"></canvas><div class="note" id="goalnote">Goal image of the place System 2 chose.</div></div>
+  <p class="note" id="walknote"></p></div>
+ <div class="panel beliefs"><h3>System 2 at this step</h3><div id="beliefs"></div></div>
+</div>
+
+<h2>Across many trials (agents alone, perfect walker)</h2>
+<div class="grid2">
+ <div class="panel"><h3>T-maze, cue meaning learned · P(amber means food in A)</h3><svg id="tlearn" viewBox="0 0 520 260" role="img" aria-label="Learning curves"></svg><p class="note" id="tlearnnote"></p></div>
+ <div class="panel"><h3>Three balls · evidence for the best rule (log odds, nats)</h3><svg id="tball" viewBox="0 0 520 260" role="img" aria-label="Log odds over trials"></svg><p class="note" id="tballnote"></p></div>
+</div>
+
+<h2>Runs so far</h2>
+<div class="scroll"><table id="summ"></table></div>
+<p class="note" id="foot">Built from results/friston_games on branch tmaze-games-2026-12-08.</p>
+</div>
+
+<script>
+{
+const D=/*DATA*/null;
+const C={teal:'#45c4a4',amb:'#e3a84a',vio:'#a98bff',ink:'#e6edf3',mut:'#9aa4af',line:'#2a323c',box:'#0e1319',red:'#ff6b6b',grn:'#5fd38d',blu:'#6aa8ff'};
+const PL=['H','C','A','B'],PCOL={H:C.ink,C:C.amb,A:C.teal,B:C.vio};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const M=[[1,1,1,1,1,1,1,1],[1,0,0,1,1,0,0,1],[1,0,0,1,0,0,0,1],[1,1,0,0,0,1,1,1],[1,0,0,1,0,0,0,1],[1,0,1,0,0,1,0,1],[1,0,0,0,1,0,0,1],[1,1,1,1,1,1,1,1]];
+const IJ={H:[3,4],C:[3,2],A:[2,5],B:[5,4]};
+const S=48,O=18;
+const map=D&&D.map;
+let inv=null;
+if(map){const c=map.cell2xy;const a=c[0][0],b=c[1][0],d=c[0][1],e=c[1][1];const det=a*e-b*d;inv={a,b,d,e,det,x0:c[2][0],y0:c[2][1]};}
+const toCell=([x,y])=>{if(!inv)return[0,0];const X=x-inv.x0,Y=y-inv.y0;return[(inv.e*X-inv.b*Y)/inv.det,(-inv.d*X+inv.a*Y)/inv.det];};
+const svgPt=([x,y])=>{const[j,i]=toCell([x,y]);return[O+j*S+S/2,O+i*S+S/2];};
+function maze(){let h='';M.forEach((r,i)=>r.forEach((v,j)=>{h+=`<rect x="${O+j*S}" y="${O+i*S}" width="${S}" height="${S}" fill="${v?'#1c232c':C.box}" stroke="${C.line}"/>`}));return h;}
+function place(k,extra=''){const[i,j]=IJ[k];const x=O+j*S+S/2,y=O+i*S+S/2;return `<circle cx="${x}" cy="${y}" r="15" fill="${C.box}" stroke="${PCOL[k]}" stroke-width="2" ${extra}/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="${PCOL[k]}">${k}</text>`;}
+const pathD=pts=>pts.map((p,k)=>(k?'L':'M')+svgPt(p).map(v=>v.toFixed(1)).join(' ')).join(' ');
+const imgs={};
+function img(uri){if(!imgs[uri]){const im=new Image();im.src=uri;imgs[uri]=im;}return imgs[uri];}
+function drawFrame(cv,uri,k){const im=img(uri);const go=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(im,k*64,0,64,64,0,0,cv.width,cv.height);};if(im.complete)go();else im.onload=go;}
+function bar(label,v,col,txt){return `<div class="row"><span>${label}</span><div class="bar"><i style="width:${Math.max(0,Math.min(1,v))*100}%;background:${col}"></i></div><span class="val">${txt??(v*100).toFixed(0)+'%'}</span></div>`;}
+
+/* ---------------- map */
+const ant=D?D.ant:{};const allWalks=Object.values(ant).flatMap(g=>g.walks||[]);
+{let h=maze();for(const w of allWalks)if(w.path)h+=`<path d="${pathD(w.path)}" fill="none" stroke="${w.return?C.mut:C.teal}" stroke-opacity="${w.return?.35:.55}" stroke-width="2"/>`;
+ if(map)for(const k of PL)for(const p of map.ex_xy[k]){const[x,y]=svgPt(p);h+=`<circle cx="${x}" cy="${y}" r="2.5" fill="${PCOL[k]}"/>`;}
+ for(const k of PL)h+=place(k);
+ for(let j=0;j<8;j++)h+=`<text x="${O+j*S+S/2}" y="${O+8*S+14}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="${C.mut}">${j}</text>`;
+ $('arena0').innerHTML=h;}
+if(map){
+ const lab={H:'H · home (junction)',C:'C · cue / centre ball',A:'A · arm / left ball',B:'B · arm / right ball'};
+ $('places').innerHTML=PL.map((k,pi)=>`<div class="panel"><h3 style="color:${PCOL[k]}">${esc(lab[k])}</h3><div class="exs">${[0,1,2,3,4].map(e=>`<canvas width="64" height="64" data-k="${pi*5+e}"></canvas>`).join('')}</div><p class="note" style="margin:6px 0 0">settled at x,y ${map.ex_xy[k].map(p=>'('+p.map(v=>v.toFixed(1)).join(', ')+')').slice(0,2).join(' ')} …</p></div>`).join('');
+ document.querySelectorAll('#places canvas').forEach(cv=>drawFrame(cv,map.exemplars,+cv.dataset.k));
+ const lvs=Object.keys(map.latents||{});let cur=lvs[lvs.length-1];
+ const drawLat=()=>{const L=map.latents[cur];if(!L)return;const P=L.pts;const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=v=>30+(v-x0)/((x1-x0)||1)*360,Y=v=>270-(v-y0)/((y1-y0)||1)*240;let h=`<line x1="30" y1="270" x2="400" y2="270" stroke="${C.line}"/><line x1="30" y1="20" x2="30" y2="270" stroke="${C.line}"/>`;
+  const n=P.length/4;P.forEach((p,i)=>{const k=PL[Math.floor(i/n)];h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="${PCOL[k]}" fill-opacity=".85"/>`;});
+  PL.forEach((k,pi)=>{const pts=P.slice(pi*n,(pi+1)*n);const mx=pts.reduce((s,p)=>s+X(p[0]),0)/n,my=pts.reduce((s,p)=>s+Y(p[1]),0)/n;h+=`<text x="${mx+10}" y="${my-10}" font-family="JetBrains Mono" font-size="14" fill="${PCOL[k]}">${k}</text>`;});
+  $('lat').innerHTML=h;$('lat-h').textContent=`Exemplar latents ${cur.replace('embed_','z')} (${L.dim}-d) · first two principal axes, ${(100*(L.var[0]+L.var[1])).toFixed(0)}% of spread`;
+  $('latnote').textContent=`Mean distance inside a place ${L.within}, between place centres ${L.between} (ratio ${(L.between/L.within).toFixed(1)}): the larger the ratio, the more cleanly the latent tells the places apart.`;
+  $('lvtabs').innerHTML=lvs.map(l=>`<button aria-pressed="${l===cur}" data-l="${l}">${l.replace('embed_','z')}</button>`).join('');};
+ $('lvtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.l;drawLat();}});drawLat();
+}else{$('maplede').textContent='The ant has not run yet: no map to show.';}
+
+/* ---------------- replays */
+const games=Object.keys(ant);let G=games[0],T=0,step=0,frame=0,timer=null;
+const gname={tmaze_known:'T-maze on the ant',threeball_full:'Three balls on the ant'};
+const W2P=['H','A','C','B'];                                 // three-ball where (start,left,centre,right) -> place
+const COLS=['red','green','blue'],CC=[C.red,C.grn,C.blu],FB=['none','correct','incorrect'];
+function stepsOf(g,t){                                       // decisions with their walk (if the ant moved)
+ const tr=ant[g].trials[t];let here='H',wi=0,out=[];
+ for(const s of tr.steps){const dst=g.startsWith('tmaze')?PL[s.go]:W2P[['start','left','centre','right'].indexOf(s.look)];
+  let walk=null;if(dst!==here){walk=ant[g].walks[tr.walks[wi++]]||null;}
+  out.push({s,dst,walk,from:here});here=PL[s.arrived];}
+ return out;}
+function renderTabs(){$('gametabs').innerHTML=games.map(g=>`<button aria-pressed="${g===G}" data-g="${g}">${esc(gname[g]||g)}</button>`).join('');
+ const tr=G?ant[G].trials:[];$('trialtabs').innerHTML=tr.map((t,i)=>`<button aria-pressed="${i===T}" data-t="${i}">Trial ${t.trial}</button>`).join('');}
+function prior(g,t){if(t===0)return[.5,.5];const d=ant[g].trials[t-1].d;return d?[d[0]/(d[0]+d[1]),d[1]/(d[0]+d[1])]:[.5,.5];}
+function render(){
+ if(!G){$('trialnote').textContent='The ant replays will appear here after the ant has played.';return;}
+ renderTabs();const tr=ant[G].trials[T];const st=stepsOf(G,T);step=Math.min(step,st.length-1);const cur=st[step];
+ const tm=G.startsWith('tmaze');
+ $('trialnote').innerHTML=tm?`Hidden context: food in <b>${tr.ctx===0?'A':'B'}</b> (cue ${tr.ctx===0?'<span style="color:#e3a84a">amber</span>':'<span style="color:#a98bff">violet</span>'}). Outcome: ${tr.food?'<b style="color:#5fd38d">food</b>':'<b style="color:#ff6b6b">no food</b>'} at ${PL[tr.end]}.`
+  :`Ball colours: left (A) <b style="color:${CC[tr.cols[0]]}">${COLS[tr.cols[0]]}</b>, centre (C) <b style="color:${CC[tr.cols[1]]}">${COLS[tr.cols[1]]}</b>, right (B) <b style="color:${CC[tr.cols[2]]}">${COLS[tr.cols[2]]}</b>. Correct ${tr.correct}, incorrect ${tr.incorrect}.`;
+ $('steps').innerHTML=st.map((x,i)=>{const s=x.s;const lab=tm?`go ${x.dst}`:`look ${s.look}, choose ${['none','red','green','blue'][s.choice]}`;
+  const o=tm?(s.o[0]?` · cue ${s.o[0]===1?'amber':'violet'}`:'')+(s.o[1]?` · ${s.o[1]===1?'food':'no food'}`:''):` · ${FB[s.fb]}`;
+  const w=x.walk?` · walk ${x.walk.reached?'reached':'failed'} ${x.walk.steps} steps`:' · no walk';
+  return `<li class="${i===step?'on':''}" data-i="${i}">${i+1}. ${esc(lab)}${esc(o)}<span class="note">${esc(w)}</span></li>`}).join('');
+ // arena
+ let h=maze();st.forEach((x,i)=>{if(x.walk&&x.walk.path&&i<=step){const pts=i===step?x.walk.path.slice(0,frame+1):x.walk.path;h+=`<path d="${pathD(pts)}" fill="none" stroke="${C.teal}" stroke-width="${i===step?3:2}" stroke-opacity="${i===step?1:.5}" stroke-linejoin="round"/>`;}});
+ for(const k of PL)h+=place(k);
+ if(tm){const seen=st.slice(0,step+1).some(x=>x.s.o[0]);if(seen){const[i,j]=IJ.C;h+=`<circle cx="${O+j*S+S/2}" cy="${O+i*S+S/2-24}" r="8" fill="${tr.ctx===0?C.amb:C.vio}"/>`;}
+  const last=st.slice(0,step+1).filter(x=>x.s.o[1]).pop();if(last){const[i,j]=IJ[last.dst];h+=`<text x="${O+j*S+S/2}" y="${O+i*S+S/2-22}" text-anchor="middle" font-size="13" font-family="Inter" fill="${last.s.o[1]===1?C.grn:C.red}">${last.s.o[1]===1?'food':'none'}</text>`;}}
+ else{['A','C','B'].forEach((k,bi)=>{const ball=[0,1,2][['A','C','B'].indexOf(k)];const idx=k==='A'?0:k==='C'?1:2;const seen=st.slice(0,step+1).some(x=>x.s.vis&&PL[x.s.arrived]===k);if(seen){const[i,j]=IJ[k];h+=`<circle cx="${O+j*S+S/2+18}" cy="${O+i*S+S/2-18}" r="8" fill="${CC[tr.cols[idx]]}"/>`;}});}
+ if(cur&&cur.walk&&cur.walk.path){const p=cur.walk.path[Math.min(frame,cur.walk.path.length-1)];const[x,y]=svgPt(p);h+=`<circle cx="${x}" cy="${y}" r="7" fill="${C.teal}" stroke="${C.ink}" stroke-width="1.5"/>`;}
+ $('arena').innerHTML=h;
+ // camera
+ const cam=$('cam');if(cur&&cur.walk&&cur.walk.strip){$('scrub').max=cur.walk.n-1;frame=Math.min(frame,cur.walk.n-1);$('scrub').value=frame;drawFrame(cam,cur.walk.strip,frame);const g=img(cur.walk.goal);const gc=$('goal');const go=()=>{const x=gc.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(g,0,0,64,64)};g.complete?go():g.onload=go;
+  $('camh').textContent=`Ant's camera · walk ${cur.from} → ${cur.dst}, frame ${frame*5} of ~${cur.walk.steps} steps`;
+  $('walknote').textContent=`${cur.walk.reached?'Reached':'Did not reach'} ${cur.dst} in ${cur.walk.steps} env steps (${cur.walk.seconds}s of planning). Place read from the latent: ${cur.walk.latent_place} (true: ${cur.walk.arrived}).`;}
+ else{const x=cam.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,256,256);$('scrub').max=0;$('walknote').textContent='No walk at this step (the ant stays where it is).';$('camh').textContent="Ant's camera";}
+ // beliefs
+ const s=cur.s;let b='';
+ if(tm){const pr=step===0?prior(G,T):st[step-1].s.q_ctx;
+  b+=`<h3>Belief before → after this step: where is the food?</h3>`+bar('before · A',pr[0],C.amb)+bar('before · B',pr[1],C.vio)+bar('after · A',s.q_ctx[0],C.amb)+bar('after · B',s.q_ctx[1],C.vio);
+  const Gm=Math.max(...s.G),Gn=Math.min(...s.G);
+  b+=`<h3 style="margin-top:12px">Expected free energy G of each move (lower is better) and choice probability</h3>`+s.G.map((g,k)=>bar(`go ${PL[k]}${k===s.go?' ◀':''}`,(Gm-g)/((Gm-Gn)||1)*.9+.1,k===s.go?C.teal:'#3a4552',`${g.toFixed(2)} · ${(s.p[k]*100).toFixed(0)}%`)).join('');
+  if(tr.cue_counts){const cc=tr.cue_counts;b+=`<h3 style="margin-top:12px">Cue counts after this trial (a): rows colour, columns context</h3><div class="mono note">amber: A ${cc[0][0]} · B ${cc[0][1]}<br>violet: A ${cc[1][0]} · B ${cc[1][1]}</div>`;}
+  b+=`<p class="note">Context prior counts d after the trial: A ${tr.d[0]} · B ${tr.d[1]}.</p>`;}
+ else{b+=`<h3>Belief about each ball's colour after this step</h3><div class="ball">${['left (A)','centre (C)','right (B)'].map((n,bi)=>`<div><div class="note">${n}</div>${s.q_cols[bi].map((v,ci)=>bar(COLS[ci],v,CC[ci])).join('')}</div>`).join('')}</div>`;
+  const Gm=Math.max(...s.G),Gn=Math.min(...s.G);
+  b+=`<h3 style="margin-top:12px">G for every (look, choose) pair · darker = lower G · ◆ chosen</h3><div class="gh"><div></div>${['none','red','green','blue'].map(c=>`<div class="note">${c}</div>`).join('')}${['start','left','centre','right'].map((wn,wi)=>`<div class="note" style="text-align:left">${wn}</div>`+[0,1,2,3].map(ci=>{const u=wi*4+ci,g=s.G[u],t=(Gm-g)/((Gm-Gn)||1);return `<div style="background:color-mix(in srgb,#45c4a4 ${Math.round(t*85)}%,#1c232c)" title="G ${g.toFixed(2)}">${u===s.u?'◆':''}${g.toFixed(1)}</div>`}).join('')).join('')}</div>`;
+  if(tr.top_rules){b+=`<h3 style="margin-top:12px">Rules after this trial · ${tr.n_plausible} of 81 still plausible · log odds ${tr.log_odds??'–'} (commit at 16)</h3>`+tr.top_rules.slice(0,5).map(([m,p])=>bar(m===D.true_rule?'true rule':'rule '+(m+1),p,m===D.true_rule?C.teal:'#3a4552',(p*100).toFixed(1)+'%')+`<div class="note" style="margin:-2px 0 6px 0">${esc(D.rules[m])}</div>`).join('');}
+  else if(tr.best!=null)b+=`<p class="note">Rule committed: ${esc(D.rules[tr.best])}</p>`;}
+ $('beliefs').innerHTML=b;}
+$('gametabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){G=b.dataset.g;T=0;step=0;frame=0;stop();render();}});
+$('trialtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T=+b.dataset.t;step=0;frame=0;stop();render();}});
+$('steps').addEventListener('click',e=>{const li=e.target.closest('li');if(li){step=+li.dataset.i;frame=0;stop();render();}});
+$('scrub').addEventListener('input',e=>{frame=+e.target.value;render();});
+function stop(){clearInterval(timer);timer=null;$('play').setAttribute('aria-pressed','false');$('play').textContent='Play walk';}
+$('play').addEventListener('click',()=>{if(timer){stop();return;}const mx=+$('scrub').max;if(frame>=mx)frame=0;$('play').setAttribute('aria-pressed','true');$('play').textContent='Pause';
+ timer=setInterval(()=>{const m=+$('scrub').max;if(frame>=m){const st=stepsOf(G,T);if(step<st.length-1){step++;frame=0;}else{stop();}}else frame++;render();},matchMedia('(prefers-reduced-motion: reduce)').matches?400:120);});
+document.addEventListener('keydown',e=>{if(!G||e.target.tagName==='INPUT')return;const st=stepsOf(G,T);if(e.key==='ArrowRight'){step=Math.min(st.length-1,step+1);frame=0;render();}if(e.key==='ArrowLeft'){step=Math.max(0,step-1);frame=0;render();}});
+render();
+
+/* ---------------- across trials */
+function lineChart(id,series,ymax,yline,ylab){const W=520,H=260,l=46,r=14,t=14,b=34;const n=Math.max(...series.map(s=>s.y.length));const X=i=>l+i/(Math.max(n-1,1))*(W-l-r),Y=v=>H-b-Math.min(v,ymax)/ymax*(H-t-b);
+ let h=`<line x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}" stroke="${C.line}"/>`;for(const v of [0,ymax/2,ymax])h+=`<text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="${C.mut}">${+v.toFixed(2)}</text>`;
+ for(let i=0;i<n;i+=Math.ceil(n/8))h+=`<text x="${X(i)}" y="${H-b+16}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="${C.mut}">${i+1}</text>`;
+ h+=`<text x="${W-r}" y="${H-4}" text-anchor="end" font-family="Inter" font-size="12" fill="${C.mut}">trial</text>`;
+ if(yline!=null)h+=`<line x1="${l}" y1="${Y(yline[0])}" x2="${W-r}" y2="${Y(yline[0])}" stroke="${C.amb}" stroke-dasharray="5 4"/><text x="${W-r}" y="${Y(yline[0])-6}" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="${C.amb}">${yline[1]}</text>`;
+ for(const s of series){const pts=s.y.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);h+=`<path d="${pts.map((p,k)=>(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.2"/>`;
+  if(s.dots)s.dots.forEach((d,i)=>{if(d!=null)h+=`<circle cx="${X(i)}" cy="${d?H-b-6:H-b-14}" r="2.6" fill="${d?s.c:'#3a4552'}"/>`;});
+  const last=pts[pts.length-1];if(last)h+=`<text x="${Math.min(last[0],W-r-4)}" y="${last[1]-8}" text-anchor="end" font-family="Inter" font-size="12" fill="${s.c}">${esc(s.name)}</text>`;}
+ $(id).innerHTML=h;}
+const AG=D?D.agents:{};
+if(AG.tmaze_learn_learner){const f=g=>g.trials.map(t=>{const c=t.cue_counts;return c?c[0][0]/(c[0][0]+c[1][0]):null});
+ lineChart('tlearn',[{name:'game 22 (learns)',c:C.teal,y:f(AG.tmaze_learn_learner),dots:AG.tmaze_learn_learner.trials.map(t=>t.cue_first)},...(AG.tmaze_learn_stuck?[{name:'game 0 (stuck)',c:C.red,y:f(AG.tmaze_learn_stuck)}]:[])],1,[0.5,'chance']);
+ const s=AG.tmaze_learn_stuck;$('tlearnnote').textContent=`Dots: trials where game 22 went to the cue first. In 17 of 64 games the agent never learns the cue: it stops visiting C early, so the cue counts stop moving (game 0${s?`: cue first in ${s.trials.filter(t=>t.cue_first).length} of ${s.trials.length} trials`:''}).`;}
+if(AG.threeball_full){const g=AG.threeball_full;const y=g.trials.map(t=>t.log_odds==null?null:Math.max(0,t.log_odds));const ci=g.trials.findIndex(t=>t.commit!=null);
+ lineChart('tball',[{name:'best rule',c:C.teal,y}],Math.max(18,...y.filter(v=>v!=null)),[16,'commit · Occam']);
+ $('tballnote').textContent=ci>=0?`Committed at trial ${ci+1} to: ${D.rules[g.trials[ci].commit]}. Score over 64 trials: ${g.summary.score}.`:'No commit in this game.';}
+
+/* ---------------- table */
+const S0=D?D.summaries:[];
+const fmt=s=>s.game==='tmaze'?`food ${(s.food*100).toFixed(0)}% · cue first ${(s.cue_first*100).toFixed(0)}%`:`found ${s.discovered}/${s.games} · mean ${s.discovery_mean} trials · score ${s.score_mean}${s.wrong_commits?` · ${s.wrong_commits} wrong commits`:''}`;
+$('summ').innerHTML=`<thead><tr><th>Set</th><th>Game</th><th>Condition</th><th>Walker</th><th>Result</th></tr></thead><tbody>`+S0.map(s=>`<tr><td>${esc(s.set)}</td><td>${esc(s.game)}</td><td>${esc(s.cond)}</td><td class="n">${s.walker_p?'p fail '+s.walker_p:'perfect'}</td><td>${esc(fmt(s))}</td></tr>`).join('')+
+ (D&&D.walk_test&&D.walk_test.length?D.walk_test.map(w=>`<tr><td>R2</td><td>walk test</td><td>${esc(w.pair)}</td><td class="n">ant</td><td>${w.reached}/${w.walks} reached · ${w.steps_mean} steps · ${w.seconds_mean}s · latent agrees ${w.latent_agrees}/${w.walks}</td></tr>`).join(''):'')+`</tbody>`;
+}
+</script>
+</body>
+</html>

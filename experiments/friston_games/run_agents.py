@@ -35,7 +35,7 @@ THREEBALL = dict(full={}, no_models=dict(use_models=False), states_only=dict(use
 
 
 def run_game(args_tuple):
-    game, cond, g, trials, p, gamma, out = args_tuple
+    game, cond, g, trials, p, gamma, out, count = args_tuple
     world_rng = np.random.default_rng(1000 + g)                    # cues / colours: shared across conditions
     agent_rng = np.random.default_rng(5000 + g)
     walk_rng = np.random.default_rng(9000 + g)
@@ -56,7 +56,7 @@ def run_game(args_tuple):
         discovery, wrong = None, False
         for t in range(trials):
             cols = tuple(int(x) for x in world_rng.integers(3, size=3))
-            r = three_ball.play_trial(agent, walker, cols)
+            r = three_ball.play_trial(agent, walker, cols, count=count)
             r['trial'] = t + 1
             recs.append(r)
             if 'commit' in r:
@@ -84,12 +84,14 @@ def main():
     ap.add_argument('--walker-p', type=float, default=0.0)
     ap.add_argument('--gamma', type=float, default=16.0)
     ap.add_argument('--workers', type=int, default=8)
+    ap.add_argument('--count', choices=['final', 'filtered'], default='final',
+                    help='three-ball counts: end-of-trial colour belief (final) or the belief at each time point')
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
     trials = a.trials or (32 if a.game == 'tmaze' else 64)
     out = a.out or str(ROOT / 'results' / 'friston_games' / ('R0' if a.walker_p == 0 else 'R1') /
                        f'{a.game}_{a.cond}_p{a.walker_p:g}')
-    jobs = [(a.game, a.cond, g, trials, a.walker_p, a.gamma, out) for g in range(a.first, a.first + a.games)]
+    jobs = [(a.game, a.cond, g, trials, a.walker_p, a.gamma, out, a.count) for g in range(a.first, a.first + a.games)]
     with ProcessPoolExecutor(a.workers) as ex:
         res = list(ex.map(run_game, jobs))
     if a.game == 'tmaze':

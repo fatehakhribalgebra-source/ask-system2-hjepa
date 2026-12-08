@@ -89,7 +89,9 @@ def commit(agent, m):
     agent.refresh()
 
 
-def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, threshold=16.0):
+def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, threshold=16.0, count='final'):
+    """count='final': counts use the end-of-trial belief about the colours (smoother; colours are static).
+    count='filtered': counts use the belief at each time point (what was known when the feedback came)."""
     sp = agent.space
     D = np.zeros(sp.S)
     for l, c, r in itertools.product(range(3), repeat=3):
@@ -99,6 +101,7 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
     hist = [(where, choice, 0)]                                    # t = 0: at start, no choice, no feedback
     steps = []
     agent.observe((0, 0), D, known={3: 0, 4: 0})
+    qhist = [agent.qs.reshape(3, 3, 3, 4, 4).sum((3, 4)).reshape(-1)]
     for t in range(1, n_time):
         u, G, p = agent.act()
         w2, c2 = divmod(u, 4)
@@ -110,6 +113,7 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
         where, choice = w_real, c2
         hist.append((where, choice, f))
         qcol = agent.qs.reshape(3, 3, 3, 4, 4).sum((3, 4))
+        qhist.append(qcol.reshape(-1))
         marg = [qcol.sum((1, 2)), qcol.sum((0, 2)), qcol.sum((0, 1))]   # P(colour) of left, centre, right ball
         steps.append(dict(look=BALLS[w2 - 1] if w2 else 'start', arrived=int(place), choice=int(c2), fb=int(f),
                           vis=int(vis), u=int(u), G=[round(float(g), 3) for g in G],
@@ -119,9 +123,9 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
     if learn and agent.committed is None:
         fbm = agent.mods[1]
         q = agent.qs.reshape(3, 3, 3, 4, 4).sum((3, 4)).reshape(-1)   # final belief about the colours (static)
-        for w, ch, f in hist:
+        for (w, ch, f), qt in zip(hist, qhist):
             idx = [sp.index((l, c, r, w, ch)) for l, c, r in itertools.product(range(3), repeat=3)]
-            fbm.a[f, idx] += q
+            fbm.a[f, idx] += q if count == 'final' else qt
         agent.refresh()
         m, lo = agent.ms.occam()
         lp = agent.ms.log_post()

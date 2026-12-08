@@ -185,16 +185,19 @@ class Agent:
 
     def observe(self, o, qs_pred, known=None):
         """o: tuple of outcome indices per modality. known: {factor: level} facts reported by the world."""
+        q = qs_pred.reshape(self.space.sizes)
+        for f, v in (known or {}).items():                            # a reported fact REPLACES the prediction for
+            m = q.sum(axis=f, keepdims=True)                          # that factor (e.g. a failed walk: the ant is at
+            q = np.zeros_like(q)                                      # H, not at the B it was sent to); beliefs about
+            idx = [slice(None)] * q.ndim; idx[f] = slice(v, v + 1)    # the other factors are kept
+            q[tuple(idx)] = m
+        prior = q.reshape(-1)
         lik = np.ones(self.space.S)
-        for m, k in zip(self.mods, o):
-            lik = lik * m.A[k]
-        q = qs_pred * lik
-        for f, v in (known or {}).items():
-            q = q * self.space.mask(f, v)
+        for mod, k in zip(self.mods, o):
+            lik = lik * mod.A[k]
+        q = prior * lik
         if q.sum() <= 0:                                              # outcome impossible under the model: keep facts only
-            q = qs_pred.copy()
-            for f, v in (known or {}).items():
-                q = q * self.space.mask(f, v)
+            q = prior.copy()
         self.qs = q / q.sum()
         return self.qs
 

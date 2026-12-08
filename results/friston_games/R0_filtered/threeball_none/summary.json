@@ -1,0 +1,657 @@
+{
+ "summary": {
+  "discovery_mean": 47.3,
+  "discovery_median": 48.0,
+  "discovered": 44,
+  "wrong_commits": 3,
+  "score_mean": 0.0,
+  "game": "threeball",
+  "cond": "none",
+  "games": 64,
+  "trials": 64,
+  "walker_p": 0.0,
+  "gamma": 16.0
+ },
+ "games": [
+  {
+   "discovery": 26,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 81,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 0,
+   "seconds": 63.6
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -84,
+   "committed": null,
+   "committed_rule": null,
+   "game": 1,
+   "seconds": 1.8
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -71,
+   "committed": null,
+   "committed_rule": null,
+   "game": 2,
+   "seconds": 1.8
+  },
+  {
+   "discovery": 45,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 1,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 3,
+   "seconds": 32.3
+  },
+  {
+   "discovery": 39,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 17,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 4,
+   "seconds": 41.5
+  },
+  {
+   "discovery": 27,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 97,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 5,
+   "seconds": 63.2
+  },
+  {
+   "discovery": 63,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -95,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 6,
+   "seconds": 3.4
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": true,
+   "score": 32,
+   "committed": 31,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> centre",
+   "game": 7,
+   "seconds": 70.3
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -74,
+   "committed": null,
+   "committed_rule": null,
+   "game": 8,
+   "seconds": 1.8
+  },
+  {
+   "discovery": 42,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 34,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 9,
+   "seconds": 37.3
+  },
+  {
+   "discovery": 38,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 41,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 10,
+   "seconds": 44.7
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -52,
+   "committed": null,
+   "committed_rule": null,
+   "game": 11,
+   "seconds": 2.2
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -88,
+   "committed": null,
+   "committed_rule": null,
+   "game": 12,
+   "seconds": 2.2
+  },
+  {
+   "discovery": 46,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 1,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 13,
+   "seconds": 31.9
+  },
+  {
+   "discovery": 48,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -25,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 14,
+   "seconds": 29.1
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -78,
+   "committed": null,
+   "committed_rule": null,
+   "game": 15,
+   "seconds": 2.4
+  },
+  {
+   "discovery": 50,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -15,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 16,
+   "seconds": 26.5
+  },
+  {
+   "discovery": 47,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -19,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 17,
+   "seconds": 31.5
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -99,
+   "committed": null,
+   "committed_rule": null,
+   "game": 18,
+   "seconds": 2.3
+  },
+  {
+   "discovery": 32,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 66,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 19,
+   "seconds": 54.8
+  },
+  {
+   "discovery": 32,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 48,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 20,
+   "seconds": 54.3
+  },
+  {
+   "discovery": 53,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -12,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 21,
+   "seconds": 20.3
+  },
+  {
+   "discovery": 38,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 37,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 22,
+   "seconds": 46.7
+  },
+  {
+   "discovery": 29,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 79,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 23,
+   "seconds": 60.8
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -105,
+   "committed": null,
+   "committed_rule": null,
+   "game": 24,
+   "seconds": 2.5
+  },
+  {
+   "discovery": 29,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 85,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 25,
+   "seconds": 60.5
+  },
+  {
+   "discovery": 30,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 80,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 26,
+   "seconds": 59.7
+  },
+  {
+   "discovery": 23,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 129,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 27,
+   "seconds": 69.0
+  },
+  {
+   "discovery": 46,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 10,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 28,
+   "seconds": 32.8
+  },
+  {
+   "discovery": 27,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 96,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 29,
+   "seconds": 61.4
+  },
+  {
+   "discovery": 45,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 17,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 30,
+   "seconds": 33.7
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -85,
+   "committed": null,
+   "committed_rule": null,
+   "game": 31,
+   "seconds": 2.5
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -44,
+   "committed": null,
+   "committed_rule": null,
+   "game": 32,
+   "seconds": 2.3
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -62,
+   "committed": null,
+   "committed_rule": null,
+   "game": 33,
+   "seconds": 2.1
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -72,
+   "committed": null,
+   "committed_rule": null,
+   "game": 34,
+   "seconds": 2.3
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -80,
+   "committed": null,
+   "committed_rule": null,
+   "game": 35,
+   "seconds": 2.2
+  },
+  {
+   "discovery": 37,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 17,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 36,
+   "seconds": 45.5
+  },
+  {
+   "discovery": 16,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 139,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 37,
+   "seconds": 80.4
+  },
+  {
+   "discovery": 55,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -49,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 38,
+   "seconds": 16.7
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -51,
+   "committed": null,
+   "committed_rule": null,
+   "game": 39,
+   "seconds": 2.3
+  },
+  {
+   "discovery": 61,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -71,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 40,
+   "seconds": 7.6
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": true,
+   "score": -7,
+   "committed": 20,
+   "committed_rule": "if left is red -> right; green -> left; blue -> right",
+   "game": 41,
+   "seconds": 58.2
+  },
+  {
+   "discovery": 14,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 133,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 42,
+   "seconds": 83.9
+  },
+  {
+   "discovery": 12,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 179,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 43,
+   "seconds": 87.8
+  },
+  {
+   "discovery": 42,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 28,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 44,
+   "seconds": 38.9
+  },
+  {
+   "discovery": 42,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 17,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 45,
+   "seconds": 36.8
+  },
+  {
+   "discovery": 51,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -52,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 46,
+   "seconds": 23.4
+  },
+  {
+   "discovery": 57,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -50,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 47,
+   "seconds": 13.5
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -91,
+   "committed": null,
+   "committed_rule": null,
+   "game": 48,
+   "seconds": 2.3
+  },
+  {
+   "discovery": 54,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -48,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 49,
+   "seconds": 18.3
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -95,
+   "committed": null,
+   "committed_rule": null,
+   "game": 50,
+   "seconds": 2.4
+  },
+  {
+   "discovery": 63,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -69,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 51,
+   "seconds": 4.0
+  },
+  {
+   "discovery": 30,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 79,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 52,
+   "seconds": 56.4
+  },
+  {
+   "discovery": 38,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 45,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 53,
+   "seconds": 44.9
+  },
+  {
+   "discovery": 34,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 59,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 54,
+   "seconds": 51.9
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": false,
+   "score": -85,
+   "committed": null,
+   "committed_rule": null,
+   "game": 55,
+   "seconds": 2.4
+  },
+  {
+   "discovery": 52,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -18,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 56,
+   "seconds": 21.8
+  },
+  {
+   "discovery": 37,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 69,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 57,
+   "seconds": 46.0
+  },
+  {
+   "discovery": 43,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 8,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 58,
+   "seconds": 37.6
+  },
+  {
+   "discovery": 31,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 60,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 59,
+   "seconds": 40.7
+  },
+  {
+   "discovery": 48,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -14,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 60,
+   "seconds": 26.7
+  },
+  {
+   "discovery": 22,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 116,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 61,
+   "seconds": 33.4
+  },
+  {
+   "discovery": 64,
+   "discovered": false,
+   "wrong_commit": true,
+   "score": 9,
+   "committed": 31,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> centre",
+   "game": 62,
+   "seconds": 22.3
+  },
+  {
+   "discovery": 53,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": -47,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 63,
+   "seconds": 11.6
+  }
+ ]
+}
