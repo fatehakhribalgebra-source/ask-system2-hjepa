@@ -17,7 +17,13 @@ H, C, A, B = 0, 1, 2, 3
 ARMS = (A, B)
 
 
-def build(cue_known=True, p_reward=0.98, c=3.0, cue_prior=1.0, d0=(1.0, 1.0), **agent_kw):
+def build(cue_known=True, p_reward=0.98, c=3.0, cue_prior=1.0, d0=(1.0, 1.0), soph_learning=False, **agent_kw):
+    """soph_learning: plan with learning inside the plan (sophisticated learning): the cue counts are updated at the
+    END of each imagined trial with the end-of-trial context belief, and the parameter information gain is the exact
+    Dirichlet KL between the counts after and before (replaces the W novelty term). Real learning uses the same rule,
+    one count per cue look per trial."""
+    if soph_learning:
+        agent_kw['use_params'] = False
     sp = JointSpace((4, 2))
     S = sp.S
     cue = np.zeros((3, S))
@@ -50,7 +56,61 @@ def build(cue_known=True, p_reward=0.98, c=3.0, cue_prior=1.0, d0=(1.0, 1.0), **
     d = np.array(d0, float)
     agent = Agent(sp, [m_cue, m_rew], Bm, _D(sp, d), **agent_kw)
     agent.d = d
+    agent.soph_learning = bool(soph_learning)
     return agent
+
+
+def _kl_dir(a1, a0):
+    """KL[Dir(a1) || Dir(a0)] for one column."""
+    from scipy.special import digamma, gammaln
+    return float(gammaln(a1.sum()) - gammaln(a1).sum() - gammaln(a0.sum()) + gammaln(a0).sum()
+                 + ((a1 - a0) * (digamma(a1) - digamma(a1.sum()))).sum())
+
+
+def _trial_param_ig(agent, cues, qs):
+    """Information the trial's learning would give about what the cue means: cue looks `cues` (one count each),
+    weighted by the end-of-trial context belief qs."""
+    if not cues:
+        return 0.0
+    sp, m = agent.space, agent.mods[0]
+    ig = 0.0
+    for ctx in range(2):
+        w = float(qs @ sp.mask(1, ctx))
+        col = sp.index((C, ctx))
+        a0 = m.a[:, col]
+        a1 = a0.copy()
+        for oc in cues:
+            a1[oc] += w
+        ig += _kl_dir(a1, a0)
+    return ig
+
+
+def soph_G(agent, cues_so_far, qs=None, depth=None):
+    """G of each move with learning inside the plan (sophisticated learning, T-maze). cues_so_far: cue outcomes
+    already seen at C this trial (distinct looks). The parameter information gain is scored at the end of the plan."""
+    qs = agent.qs if qs is None else qs
+    depth = agent.depth if depth is None else depth
+    U = agent.B.shape[0]
+    QS1 = np.einsum('uts,s->ut', agent.B, qs)
+    G, po = agent._g1(QS1)                                       # states IG + utility (no W novelty)
+    sp = agent.space
+    out = np.zeros(U)
+    for u in range(U):
+        place = int(np.argmax([QS1[u] @ sp.mask(0, k) for k in range(4)]))
+        fut = 0.0
+        for o in np.nonzero(po[u] > 1e-12)[0]:
+            post = QS1[u] * agent.L[o]
+            post = post / post.sum()
+            cue_o = o // agent.shape_o[1]                       # joint outcome index -> cue outcome
+            cues = list(cues_so_far) + ([int(cue_o)] if place == C and cue_o not in cues_so_far else [])
+            if depth > 1:                                        # arms are absorbing: the plan stays there (equal horizons)
+                Gn = soph_G(agent, cues, post, depth - 1)
+                w = np.exp(-agent.gamma * (Gn - Gn.min())); w /= w.sum()
+                fut += po[u, o] * float((w * Gn).sum())
+            else:                                                # end of the (imagined) trial: learn, score the IG
+                fut += po[u, o] * (-_trial_param_ig(agent, cues, post))
+        out[u] = G[u] + fut
+    return out
 
 
 def _D(sp, d):
@@ -76,8 +136,14 @@ def play_trial(agent, walker, ctx, rng, max_moves=2, max_decisions=6, learn=True
     sp = agent.space
     agent.qs = _D(sp, agent.d)
     place, moves, log, seen_cue = H, 0, [], []
+    soph = getattr(agent, 'soph_learning', False)
     for _ in range(max_decisions):
-        u, G, p = agent.act()
+        if soph:                                                  # plan to the end of THIS trial, learning inside
+            G = soph_G(agent, sorted(set(seen_cue)), depth=max_moves - moves)
+            p = np.exp(-agent.gamma * (G - G.min())); p /= p.sum()
+            u = int(agent.rng.choice(len(p), p=p))
+        else:
+            u, G, p = agent.act()
         arrived = walker.walk(place, u)
         o = world_outcome(arrived, ctx, rng)
         agent.observe(o, agent.predict(u), known={0: arrived})
@@ -95,7 +161,7 @@ def play_trial(agent, walker, ctx, rng, max_moves=2, max_decisions=6, learn=True
     if learn:
         m = agent.mods[0]
         if m.learnable:
-            for oc in seen_cue:
+            for oc in (sorted(set(seen_cue)) if soph else seen_cue):   # soph: one count per distinct cue look
                 m.a[oc, sp.index((C, 0))] += q_ctx[0]
                 m.a[oc, sp.index((C, 1))] += q_ctx[1]
         agent.d = agent.d + q_ctx

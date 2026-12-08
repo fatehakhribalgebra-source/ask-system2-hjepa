@@ -29,7 +29,17 @@ from system2.friston_games.walker import NoisyWalker, PerfectWalker  # noqa: E40
 
 TMAZE = dict(known=dict(cue_known=True), learn=dict(cue_known=False),
              noig=dict(cue_known=True, use_states=False, use_params=False, use_models=False, branch=False),
-             noig_soph=dict(cue_known=True, use_states=False, use_params=False, use_models=False))
+             noig_soph=dict(cue_known=True, use_states=False, use_params=False, use_models=False),
+             dlearn=dict(cue_known=True), dlearn90=dict(cue_known=True),          # papers' learning: context prior d
+             learn_soph=dict(cue_known=False, soph_learning=True))                 # cue meaning, sophisticated learning
+TMAZE_P_A = dict(dlearn=1.0, dlearn90=0.9)     # world: P(food in A) per trial; others 0.5 with the shared stream
+
+
+def tmaze_ctx(cond, world_rng):
+    pa = TMAZE_P_A.get(cond)
+    if pa is None:
+        return int(world_rng.integers(2))
+    return 0 if world_rng.random() < pa else 1
 THREEBALL = dict(full={}, no_models=dict(use_models=False), states_only=dict(use_models=False, use_params=False),
                  none=dict(use_models=False, use_params=False, use_states=False))
 
@@ -45,7 +55,7 @@ def run_game(args_tuple):
     if game == 'tmaze':
         agent = tmaze.build(gamma=gamma, rng=agent_rng, **TMAZE[cond])
         for t in range(trials):
-            ctx = int(world_rng.integers(2))
+            ctx = tmaze_ctx(cond, world_rng)
             recs.append(tmaze.play_trial(agent, walker, ctx, world_rng))
         res = dict(food=float(np.mean([r['food'] for r in recs])),
                    arm_correct=float(np.mean([r['arm_correct'] for r in recs])),

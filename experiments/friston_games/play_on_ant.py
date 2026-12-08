@@ -20,7 +20,7 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from experiments.friston_games.run_agents import TMAZE, THREEBALL  # noqa: E402
+from experiments.friston_games.run_agents import TMAZE, THREEBALL, tmaze_ctx  # noqa: E402
 from system2.friston_games import three_ball, tmaze  # noqa: E402
 from system2.friston_games.ant_walker import AntWalker  # noqa: E402
 
@@ -56,7 +56,7 @@ def main():
                 log[-1]['return'] = True
             n0 = len(log)
             if a.game == 'tmaze':
-                ctx = int(world_rng.integers(2))
+                ctx = tmaze_ctx(a.cond or 'known', world_rng)
                 r = tmaze.play_trial(agent, w, ctx, world_rng)
             else:
                 cols = tuple(int(x) for x in world_rng.integers(3, size=3))

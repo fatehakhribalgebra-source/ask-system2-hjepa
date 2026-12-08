@@ -94,7 +94,7 @@ def main():
     data = dict(rules=[three_ball.rule_text(r) for r in three_ball.rules()],
                 true_rule=three_ball.rules().index(three_ball.TRUE_RULE))
     ant = {}
-    for name in ('tmaze_known', 'threeball_full'):
+    for name in ('tmaze_learn_soph', 'tmaze_dlearn90', 'threeball_learning', 'tmaze_known', 'threeball_full'):
         d = RES / 'ant_replay' / name
         if (d / 'map.npz').exists() and 'map' not in data:
             data['map'] = load_map(d)
@@ -103,10 +103,11 @@ def main():
             ant[name] = r
     data['ant'] = ant
     data['agents'] = {}
-    for name, f in (('tmaze_learn_learner', 'tmaze_learn_g22/game22.json'),
-                    ('tmaze_learn_stuck', 'tmaze_learn/game00.json'),
-                    ('threeball_full', 'threeball_full/game00.json')):
-        p = RES / 'replays_agents' / f
+    for name, f in (('tmaze_learn_soph', 'R0/tmaze_learn_soph_p0/game22.json'),
+                    ('tmaze_learn_std', 'R0/tmaze_learn_p0/game22.json'),
+                    ('tmaze_dlearn90', 'R0/tmaze_dlearn90_p0/game00.json'),
+                    ('threeball_full', 'replays_agents/threeball_full/game00.json')):
+        p = RES / f
         if p.exists():
             data['agents'][name] = load_agent_game(p)
     summ = []
