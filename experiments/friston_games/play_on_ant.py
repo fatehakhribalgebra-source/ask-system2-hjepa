@@ -34,13 +34,14 @@ def main():
     ap.add_argument('--budget', type=int, default=300)
     ap.add_argument('--tol', type=float, default=1.5)
     ap.add_argument('--seed', type=int, default=42)
+    ap.add_argument('--no-checkpoints', action='store_true', help='aim straight at the place (no route through H)')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     world_rng = np.random.default_rng(1000 + a.game_seed)
     agent_rng = np.random.default_rng(5000 + a.game_seed)
     log = []
-    w = AntWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log)
+    w = AntWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints)
     w.save_map(out / 'map.npz')
     recs = []
     try:

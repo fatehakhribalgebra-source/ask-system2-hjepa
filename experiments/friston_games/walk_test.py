@@ -24,7 +24,7 @@ def one_pair(a):
     from system2.friston_games.ant_walker import PLACES, AntWalker
     src, dst = PLACES.index(a.pair[0]), PLACES.index(a.pair[1])
     log = []
-    w = AntWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log)
+    w = AntWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints)
     try:
         w.place_at(src)
         here = src
@@ -49,13 +49,15 @@ def main():
     ap.add_argument('--budget', type=int, default=300)
     ap.add_argument('--tol', type=float, default=1.5)
     ap.add_argument('--seed', type=int, default=42)
-    ap.add_argument('--out', default=str(ROOT / 'results' / 'friston_games' / 'R2_walk_test'))
+    ap.add_argument('--no-checkpoints', action='store_true', help='aim straight at the place (no route through H)')
+    ap.add_argument('--out', default=None)
     a = ap.parse_args()
+    a.out = a.out or str(ROOT / 'results' / 'friston_games' / ('R2_walk_test' + ('_direct' if a.no_checkpoints else '')))
     if a.pair:
         return one_pair(a)
     for p in a.pairs:
         cmd = [sys.executable, __file__, '--pair', p, '--walks', str(a.walks), '--budget', str(a.budget),
-               '--tol', str(a.tol), '--seed', str(a.seed), '--out', a.out]
+               '--tol', str(a.tol), '--seed', str(a.seed), '--out', a.out] + (['--no-checkpoints'] if a.no_checkpoints else [])
         print(' '.join(cmd), flush=True)
         subprocess.run(cmd, check=False)
     rows = []

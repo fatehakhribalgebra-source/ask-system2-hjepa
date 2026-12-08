@@ -33,8 +33,11 @@ PLACE_IJ = {0: (3, 4), 1: (3, 2), 2: (2, 5), 3: (5, 4)}
 class AntWalker:
     name = 'ant'
 
-    def __init__(self, seed=42, levels=3, budget=300, tol=1.5, n_exemplars=5, settle_seed=0, log=None, frame_every=5):
+    def __init__(self, seed=42, levels=3, budget=300, tol=1.5, n_exemplars=5, settle_seed=0, log=None, frame_every=5,
+                 checkpoints=True):
         self.frame_every, self.walks = frame_every, []                 # frames + xy path of every walk (replays)
+        self.checkpoints = checkpoints                                 # False: aim straight at the place (new models)
+        self.name = 'ant' + ('' if checkpoints else '_direct')
         os.environ.setdefault('HJEPA_HOME', str(ROOT / 'data'))
         os.environ['MUJOCO_GL'] = 'glfw' if os.name == 'nt' else 'egl'
         sys.path.insert(0, str(HJ)); sys.path.insert(0, str(ROOT))
@@ -123,10 +126,15 @@ class AntWalker:
         self.world.states, _, _, _, self.world.infos = self.world.envs.step(zero)   # fresh frame of the new pose
         self.place = k
 
-    def walk(self, src: int, dst: int) -> int:
-        if src == dst:
-            return dst
-        t0 = time.time()
+    def route(self, src: int, dst: int):
+        """Checkpoints: the places H-JEPA is aimed at, in order. The four places form a star around H (the junction),
+        so a walk between two of C, A, B goes through H. Without checkpoints the walk aims straight at dst."""
+        if self.checkpoints and src != 0 and dst != 0:
+            return [0, dst]
+        return [dst]
+
+    def _leg(self, dst, frames, path):
+        """Aim H-JEPA at one exemplar of place dst until it gets there or the budget runs out."""
         ex = self.ex[dst][int(self.rng.integers(len(self.ex[dst])))]
         goal_step = {'goal': np.asarray(ex['pixels'])[None, None], 'goal_proprio': self._proprio(ex)[None, None],
                      'goal_xy': np.asarray(ex['xy'], np.float32)[None, None]}
@@ -134,7 +142,6 @@ class AntWalker:
         self.policy.reset()
         self.policy.eval_budget = self.budget
         reached, steps = False, 0
-        frames, path = [np.array(self.world.infos['pixels'][0, -1])], [self.cur_xy().tolist()]
         with self.torch.enable_grad():
             for steps in range(1, self.budget + 1):
                 self.world.infos.update(deepcopy(goal_step))
@@ -146,14 +153,31 @@ class AntWalker:
                 if bool(self.world.terminateds[0]) or np.linalg.norm(self.cur_xy() - self.xy[dst]) < self.tol:
                     reached = True
                     break
+        return reached, steps, np.asarray(ex['pixels'], np.uint8)
+
+    def walk(self, src: int, dst: int) -> int:
+        """One System 2 move "go to dst": one or more legs (checkpoints). Returns where the ant really is."""
+        if src == dst:
+            return dst
+        t0 = time.time()
+        frames, path = [np.array(self.world.infos['pixels'][0, -1])], [self.cur_xy().tolist()]
+        legs, goals, cuts, reached, steps = [], [], [], False, 0
+        for leg_dst in self.route(src, dst):
+            ok, n, g = self._leg(leg_dst, frames, path)
+            steps += n
+            legs.append(dict(to=PLACES[leg_dst], reached=ok, steps=n))
+            goals.append(g); cuts.append(len(frames))
+            reached = ok
+            if not ok:
+                break
         self.steps_total += steps
         frames.append(np.array(self.world.infos['pixels'][0, -1])); path.append(self.cur_xy().tolist())
         self.walks.append(dict(frames=np.stack(frames).astype(np.uint8), path=np.array(path, np.float32),
-                               goal=np.asarray(ex['pixels'], np.uint8)))
+                               goal=goals[-1], goals=np.stack(goals), cuts=np.array(cuts)))
         arrived = dst if reached else self.nearest_place()[0]
         self.log.append(dict(src=PLACES[src], dst=PLACES[dst], reached=reached, arrived=PLACES[arrived], steps=steps,
-                             seconds=round(time.time() - t0, 1), xy=[round(float(x), 2) for x in self.cur_xy()],
-                             latent_place=PLACES[self.latent_place()]))
+                             legs=legs, seconds=round(time.time() - t0, 1),
+                             xy=[round(float(x), 2) for x in self.cur_xy()], latent_place=PLACES[self.latent_place()]))
         self.place = arrived
         return arrived
 

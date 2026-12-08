@@ -180,7 +180,8 @@ function render(){
  // camera
  const cam=$('cam');if(cur&&cur.walk&&cur.walk.strip){$('scrub').max=cur.walk.n-1;frame=Math.min(frame,cur.walk.n-1);$('scrub').value=frame;drawFrame(cam,cur.walk.strip,frame);const g=img(cur.walk.goal);const gc=$('goal');const go=()=>{const x=gc.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(g,0,0,64,64)};g.complete?go():g.onload=go;
   $('camh').textContent=`Ant's camera · walk ${cur.from} → ${cur.dst}, frame ${frame*5} of ~${cur.walk.steps} steps`;
-  $('walknote').textContent=`${cur.walk.reached?'Reached':'Did not reach'} ${cur.dst} in ${cur.walk.steps} env steps (${cur.walk.seconds}s of planning). Place read from the latent: ${cur.walk.latent_place} (true: ${cur.walk.arrived}).`;}
+  const legs=cur.walk.legs||[];const via=legs.length>1?` via checkpoint ${legs.slice(0,-1).map(l=>l.to).join(', ')} (legs: ${legs.map(l=>`${l.to} ${l.reached?'✓':'✗'} ${l.steps}`).join(' · ')})`:'';
+  $('walknote').textContent=`${cur.walk.reached?'Reached':'Did not reach'} ${cur.dst}${via} in ${cur.walk.steps} env steps (${cur.walk.seconds}s of planning). Place read from the latent: ${cur.walk.latent_place} (true: ${cur.walk.arrived}).`;}
  else{const x=cam.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,256,256);$('scrub').max=0;$('walknote').textContent='No walk at this step (the ant stays where it is).';$('camh').textContent="Ant's camera";}
  // beliefs
  const s=cur.s;let b='';
