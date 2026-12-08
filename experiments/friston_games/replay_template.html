@@ -123,6 +123,12 @@ function img(uri){if(!imgs[uri]){const im=new Image();im.src=uri;imgs[uri]=im;}r
 function drawFrame(cv,uri,k){const im=img(uri);const go=()=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);x.drawImage(im,k*64,0,64,64,0,0,cv.width,cv.height);};if(im.complete)go();else im.onload=go;}
 function bar(label,v,col,txt){return `<div class="row"><span>${label}</span><div class="bar"><i style="width:${Math.max(0,Math.min(1,v))*100}%;background:${col}"></i></div><span class="val">${txt??(v*100).toFixed(0)+'%'}</span></div>`;}
 
+/* ---------------- headline from the data */
+{const tm=D&&D.ant&&D.ant.tmaze_known,wk=D?Object.values(D.ant||{}).flatMap(g=>g.walks||[]):[];
+ if(tm){const n=tm.trials.length,f=tm.trials.filter(t=>t.food).length,cf=tm.trials.filter(t=>t.cue_first).length,ok=wk.filter(w=>w.reached).length,la=wk.filter(w=>w.latent_place===w.arrived).length;
+  $('title').textContent=`The ant found the food in ${f} of ${n} T-maze trials, checking the cue first in ${cf}`;
+  $('lede').textContent=`System 2 (a Friston agent over four remembered places) decides where to go; the frozen 3-level ant H-JEPA walks there with the goal image of that place, through checkpoint H when the walk crosses the junction. ${ok} of ${wk.length} walks reached their place; the place read from the latent matched the true place in ${la} of ${wk.length}. Outcomes (cue colour, food, ball colour, feedback) come from the game master as symbols (v1).`;}}
+
 /* ---------------- map */
 const ant=D?D.ant:{};const allWalks=Object.values(ant).flatMap(g=>g.walks||[]);
 {let h=maze();for(const w of allWalks)if(w.path)h+=`<path d="${pathD(w.path)}" fill="none" stroke="${w.return?C.mut:C.teal}" stroke-opacity="${w.return?.35:.55}" stroke-width="2"/>`;
