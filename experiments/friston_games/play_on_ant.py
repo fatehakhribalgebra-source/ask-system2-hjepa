@@ -60,6 +60,8 @@ def main():
     ap.add_argument('--resume-from', default=None,
                     help='threeball: trials.json of an earlier run; its trials are replayed into the agent '
                          '(same actions, arrivals, feedback) and play continues with the next trial')
+    ap.add_argument('--after-commit', type=int, default=-1,
+                    help='threeball: stop this many trials after System 2 commits to a rule (-1 = never stop early)')
     a = ap.parse_args()
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     world_rng = np.random.default_rng(1000 + a.game_seed)
@@ -110,6 +112,10 @@ def main():
             (out / 'trials.json').write_text(json.dumps(dict(game=a.game, cond=a.cond, trials=recs), indent=1))
             (out / 'walks.json').write_text(json.dumps(log, indent=1))
             w.save_walks(out / 'walks.npz')
+            if a.game == 'threeball' and a.after_commit >= 0 and agent.committed is not None:
+                commit_at = next(x['trial'] for x in recs if x.get('commit') is not None)
+                if t + 1 >= commit_at + a.after_commit:
+                    break
     finally:
         w.close()
 
