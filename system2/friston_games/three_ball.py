@@ -1,0 +1,129 @@
+"""Game 2: three balls, hidden rule (Friston, Da Costa, Tschantz, Heins, Buckley, Verbelen, Parr 2025,
+"Active inference and artificial reasoning", arXiv:2512.21129), played over the ant's four places.
+
+Paper -> ant: look at left / centre / right ball = walk to A / C / B; start = H. The colour choice is a symbol (v1).
+Factors (S = 3*3*3*4*4 = 432): colour of left, centre, right ball (red, green, blue); where (start, left, centre, right);
+choice (none, red, green, blue).
+Outcomes: visual (nothing, red, green, blue) at the looked-at ball; feedback (none, correct, incorrect), learned.
+Preferences over feedback: (0, 2, -6) nats, used only after the rule is selected; before that they are flat
+("initially ... uninformative prior preferences").
+Hypotheses: 81 rules = 3 context balls x 3^3 maps colour -> criterion ball (eq. 14). Reduced models put a count of 1
+on the outcome a rule predicts and 1/32 elsewhere; the prior is their model average, columns normalised to one.
+Occam's razor: commit when the best rule's log odds pass 16 nats; then counts = the rule's counts x 512.
+Trial: 6 time points (5 moves); new random colours each trial. True rule (paper's rule 65): context = centre ball;
+red -> left, green -> centre, blue -> right.
+"""
+from __future__ import annotations
+
+import itertools
+
+import numpy as np
+
+from .engine import Agent, JointSpace, Modality, ModelSpace, log_softmax
+
+COLOURS = ('red', 'green', 'blue')
+BALLS = ('left', 'centre', 'right')            # on the ant: A, C, B
+WHERE_TO_PLACE = (0, 2, 1, 3)                  # where index (start, left, centre, right) -> place index (H, A, C, B)
+PLACE_TO_WHERE = {0: 0, 2: 1, 1: 2, 3: 3}
+SMALL = 1 / 32
+PREFS = (0.0, 2.0, -6.0)
+TRUE_RULE = (1, (0, 1, 2))                     # (context ball, criterion ball for red, green, blue)
+
+
+def rules():
+    return [(c, f) for c in range(3) for f in itertools.product(range(3), repeat=3)]
+
+
+def rule_text(r):
+    c, f = r
+    return f"if {BALLS[c]} is " + "; ".join(f"{COLOURS[k]} -> {BALLS[f[k]]}" for k in range(3))
+
+
+def feedback_of(rule, cols, choice):
+    """0 none, 1 correct, 2 incorrect."""
+    if choice == 0:
+        return 0
+    c, f = rule
+    return 1 if choice - 1 == cols[f[cols[c]]] else 2
+
+
+def build(gamma=16.0, depth_pre=1, depth_post=2, **flags):
+    sp = JointSpace((3, 3, 3, 4, 4))
+    S = sp.S
+    vis = np.zeros((4, S))
+    for s, (l, c, r, w, ch) in enumerate(sp.levels):
+        vis[0 if w == 0 else 1 + (l, c, r)[w - 1], s] = 1.0
+    R = rules()
+    am = np.full((len(R), 3, S), SMALL)
+    for m, rule in enumerate(R):
+        for s, (l, c, r, w, ch) in enumerate(sp.levels):
+            am[m, feedback_of(rule, (l, c, r), ch), s] = 1.0
+    am /= am.sum(1, keepdims=True)
+    a0 = am.mean(0)
+    fb = Modality('feedback', a=a0)
+    m_vis = Modality('visual', A=vis)
+    U = 16                                                         # (where', choice') pairs
+    Bm = np.zeros((U, S, S))
+    for u in range(U):
+        w2, c2 = divmod(u, 4)
+        for s, (l, c, r, w, ch) in enumerate(sp.levels):
+            Bm[u, sp.index((l, c, r, w2, c2)), s] = 1.0
+    D = np.zeros(S)
+    for l, c, r in itertools.product(range(3), repeat=3):
+        D[sp.index((l, c, r, 0, 0))] = 1 / 27
+    ms = ModelSpace(am, fb)
+    agent = Agent(sp, [m_vis, fb], Bm, D, gamma=gamma, depth=depth_pre, model_space=ms, model_modality=1, **flags)
+    agent.rules, agent.committed, agent.depth_post = R, None, depth_post
+    return agent
+
+
+def commit(agent, m):
+    """Occam's razor (eq. 13): replace the posterior counts by the selected rule's counts x 512; adopt preferences."""
+    fb = agent.mods[1]
+    fb.a = agent.ms.am[m] * 512.0
+    fb.a0 = fb.a.copy()
+    fb.lnC = log_softmax(PREFS)
+    agent.committed = m
+    agent.use_models = False
+    agent.depth = agent.depth_post
+    agent.refresh()
+
+
+def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, threshold=16.0):
+    sp = agent.space
+    D = np.zeros(sp.S)
+    for l, c, r in itertools.product(range(3), repeat=3):
+        D[sp.index((l, c, r, 0, 0))] = 1 / 27
+    agent.qs = D
+    where, choice = 0, 0
+    hist = [(where, choice, 0)]                                    # t = 0: at start, no choice, no feedback
+    steps = []
+    agent.observe((0, 0), D, known={3: 0, 4: 0})
+    for t in range(1, n_time):
+        u, G, p = agent.act()
+        w2, c2 = divmod(u, 4)
+        place = walker.walk(WHERE_TO_PLACE[where], WHERE_TO_PLACE[w2])
+        w_real = PLACE_TO_WHERE[place]
+        vis = 0 if w_real == 0 else 1 + cols[w_real - 1]
+        f = feedback_of(true_rule, cols, c2)
+        agent.observe((vis, f), agent.predict(u), known={3: w_real, 4: c2})
+        where, choice = w_real, c2
+        hist.append((where, choice, f))
+        steps.append(dict(look=BALLS[w2 - 1] if w2 else 'start', arrived=int(place), choice=int(c2), fb=int(f)))
+    rec = dict(cols=list(map(int, cols)), correct=sum(h[2] == 1 for h in hist), incorrect=sum(h[2] == 2 for h in hist),
+               steps=steps)
+    if learn and agent.committed is None:
+        fbm = agent.mods[1]
+        q = agent.qs.reshape(3, 3, 3, 4, 4).sum((3, 4)).reshape(-1)   # final belief about the colours (static)
+        for w, ch, f in hist:
+            idx = [sp.index((l, c, r, w, ch)) for l, c, r in itertools.product(range(3), repeat=3)]
+            fbm.a[f, idx] += q
+        agent.refresh()
+        m, lo = agent.ms.occam()
+        rec.update(best=int(m), log_odds=round(lo, 3))
+        if lo > threshold:
+            commit(agent, m)
+            rec['commit'] = int(m)
+    elif agent.committed is not None:
+        rec.update(best=int(agent.committed), log_odds=None)
+    return rec
