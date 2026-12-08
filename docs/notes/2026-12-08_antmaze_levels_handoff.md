@@ -38,4 +38,9 @@ floor on levels 2-3, keep the end latent out of the action, or SIGReg.
   from pixels) instead of the frozen-DINOv2 ~40 M model.
 - **DINOv2 stays for the new mouse environment** (tomorrow: mouse agent, painted walls, 224 px, gems/food).
 - T-maze to be tried again on the new model. Navigation test only once there are 3 levels.
+- **Plan for 9 Dec, two machines** (user, end of 8 Dec):
+  - Machine 1: AntMaze with the **ResNet** level 1 (Slow SVReg, end to end), then levels 2-3. If the ResNet does well
+    with SVReg, keep SVReg; otherwise switch to **SIGReg** (as H-JEPA).
+  - Machine 2: build the **mouse environment** for the DINOv2 model (painted walls, 224 px, gems/food); maybe unfreeze
+    some of DINOv2's blocks for the upper levels.
 - Keep the PC from freezing: lazy H5 reads, <= 2 loader workers, smoke-test memory first, one GPU job at a time.
