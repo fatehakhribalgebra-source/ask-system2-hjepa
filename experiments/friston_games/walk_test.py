@@ -46,7 +46,7 @@ def main():
     ap.add_argument('--pairs', nargs='+', default=PAIRS)
     ap.add_argument('--pair', default=None, help=argparse.SUPPRESS)
     ap.add_argument('--walks', type=int, default=20)
-    ap.add_argument('--budget', type=int, default=300)
+    ap.add_argument('--budget', type=int, default=0, help='env steps per leg; 0 = open (safety cap 3000)')
     ap.add_argument('--tol', type=float, default=1.5)
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--no-checkpoints', action='store_true', help='aim straight at the place (no route through H)')

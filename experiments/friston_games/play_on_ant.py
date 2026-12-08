@@ -31,7 +31,7 @@ def main():
     ap.add_argument('--cond', default=None)
     ap.add_argument('--trials', type=int, default=4)
     ap.add_argument('--game-seed', type=int, default=0)
-    ap.add_argument('--budget', type=int, default=300)
+    ap.add_argument('--budget', type=int, default=0, help='env steps per leg; 0 = open (safety cap 3000)')
     ap.add_argument('--tol', type=float, default=1.5)
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--no-checkpoints', action='store_true', help='aim straight at the place (no route through H)')
