@@ -63,6 +63,40 @@ def ant():
 
 def pm():
     i = 'pw'; h = defs(i)
+    h += band(20, 40, 960, 130, 'SYSTEM 2 · PLACE GRAPH (DISCRETE)')
+    h += band(20, 190, 960, 110, 'EVIDENCE · COUNTS')
+    h += band(20, 320, 960, 130, 'SYSTEM 1 · JEPA WORLD MODEL (FROZEN)')
+    h += box(40, 72, 190, 84, 'Where am I?', 'i = argmin_k ‖z − μ_k‖', 'nearest place')
+    h += box(260, 72, 210, 84, 'Route', 'Dijkstra(i → goal)', 'on edge cost c_ij', T)
+    h += box(500, 72, 200, 84, 'Look ahead', 'j = route[3]', '3 places ahead', T)
+    h += box(730, 72, 230, 84, 'Target', 'z* = medoid(j)', 'a real latent of place j')
+    h += f'<rect x="250" y="214" width="530" height="76" rx="8" fill="none" stroke="{T}" stroke-width="1.6"/>'
+    for x, t, s in ((262, 'P̂(j | i)', 'transition counts'), (434, 'ρ_ij ~ Beta', 'did the move work?'), (606, 'τ_i · BMR', 'dwell · merge places')):
+        h += f'<rect x="{x}" y="224" width="160" height="56" rx="7" fill="{BX}" stroke="{W}" stroke-width="1.6"/><text x="{x+80}" y="248" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{W}">{esc(t)}</text><text x="{x+80}" y="268" text-anchor="middle" font-family="{SANS}" font-size="11.5" fill="{MU}">{esc(s)}</text>'
+    h += f'<rect x="800" y="214" width="160" height="76" rx="7" fill="{BX}" stroke="{AM}" stroke-width="1.6" stroke-dasharray="5 4"/>'
+    h += f'<text x="880" y="238" text-anchor="middle" font-family="{SANS}" font-size="14" font-weight="600" fill="{AM}">Edge cost</text><text x="880" y="258" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{W}">−ln P̂ − ln E[ρ]</text><text x="880" y="276" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{W}">+ λ τ_i</text>'
+    h += box(40, 214, 190, 76, 'Places', 'k-means K₀ = 256', '→ K* after merging')
+    h += box(40, 352, 190, 84, 'Encoder', 'DINOv2 → proj', 'picture → z')
+    h += box(270, 352, 200, 84, 'Predictor', 'ẑ_t+1 = F(z_≤t, a)', 'imagines moves')
+    h += box(510, 352, 210, 84, 'Steering (MPC-GD)', 'min Σ_t ‖ẑ_t − z*‖²', 'do one step, look again', T)
+    h += box(760, 352, 200, 84, 'Replan', 'every model step', 'route updated as it goes')
+    h += f'<rect x="40" y="480" width="920" height="60" rx="8" fill="{BX}" stroke="{W}" stroke-width="1.4"/><text x="500" y="515" text-anchor="middle" font-family="{SANS}" font-size="14.5" font-weight="600" fill="{W}">PointMaze · start and goal given as pictures · camera from above</text>'
+    h += arr('M232 114 H256', 'w', i) + arr('M472 114 H496', 't', i) + arr('M702 114 H726', 't', i)
+    h += arr('M845 158 V348', 't', i, 'z*', 855, 330)
+    h += arr('M880 212 V180 H365 V160', 'a', i, 'c_ij', 600, 176)
+    h += arr('M722 394 H756', 'w', i)
+    h += arr('M615 438 V476', 'w', i, 'actions', 625, 462)
+    h += arr('M135 478 V440', 'w', i, 'picture', 145, 466)
+    h += arr('M232 394 H266', 'w', i) + arr('M472 394 H506', 'w', i)
+    h += arr('M135 350 V292', 'w', i)
+    h += arr('M135 212 V160', 'w', i, 'μ_k', 145, 190)
+    h += arr('M230 252 H246', 'w', i)
+    h += f'<text x="500" y="22" text-anchor="middle" font-family="{SANS}" font-size="12" fill="{MU}">map counted from experience · route over real places · the world model only steers to the next real place</text>'
+    return h
+
+
+def pm_explorer():
+    i = 'pw'; h = defs(i)
     h += band(20, 40, 960, 130, 'SYSTEM 2 · PLACE MAP (STARTS EMPTY IN EVERY MAZE)')
     h += band(20, 190, 960, 110, 'LEVEL 2 · ONE HOP (LEARNED, 1,900 MAZES)')
     h += band(20, 320, 960, 130, 'SYSTEM 1 · MANY-MAZE JEPA (FROZEN)')
