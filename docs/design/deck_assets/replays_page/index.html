@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replays: System 2 over a JEPA world model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--band:#11161d;--box:#0e1319;--ink:#e6edf3;--mut:#9aa4af;--line:#2a323c;--teal:#45c4a4;--amb:#e3a84a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:32px max(3vw,16px) 64px}
+h1{font:600 clamp(24px,3.2vw,36px)/1.15 Inter,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:500 13px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--band);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--bg);background:var(--teal);border-color:var(--teal)}
+.stage{background:var(--band);border-radius:14px;padding:14px}
+video{display:block;width:100%;height:auto;border-radius:8px;background:#000}
+.bar{display:flex;align-items:center;gap:14px;margin-top:14px}
+.bar button{font:600 15px Inter,sans-serif;background:var(--box);color:var(--ink);border:1px solid var(--ink);border-radius:8px;width:92px;height:44px;cursor:pointer}
+input[type=range]{flex:1;accent-color:var(--teal);height:28px;cursor:pointer}
+.time{font:500 14px "JetBrains Mono",monospace;color:var(--mut);min-width:118px;text-align:right}
+select{font:500 14px "JetBrains Mono",monospace;background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 8px}
+.cap{color:var(--mut);margin:14px 2px 0;max-width:80ch}
+.keys{color:var(--mut);font:12.5px "JetBrains Mono",monospace;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Replays</h1>
+<p class="sub">Recorded runs. Drag the slider to move through a replay.</p>
+<div class="tabs" role="tablist">
+<button role="tab" data-k="tmaze" aria-selected="true">T-maze · learning</button>
+<button role="tab" data-k="threeball" aria-selected="false">Three balls · hidden rule</button>
+<button role="tab" data-k="pointmaze" aria-selected="false">Point maze · routes</button>
+</div>
+<div class="stage">
+<video id="v" playsinline muted preload="auto"></video>
+<div class="bar">
+<button id="pp" aria-label="Play or pause">Play</button>
+<input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the replay">
+<span class="time" id="t">0:00 / 0:00</span>
+<select id="sp" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+</div>
+</div>
+<p class="cap" id="cap"></p>
+<p class="keys">space: play / pause · ← →: step back / forward</p>
+</div>
+<script>
+const R={
+ tmaze:{src:'tmaze_learning.mp4',cap:'The ant camera (left), the maze from above with the ant’s path (middle), and System 2’s belief about where the food is (right), over trials 1–8. Early on the cue means nothing and it guesses; later it checks the cue and goes to the right arm.'},
+ threeball:{src:'threeball_learning.mp4',cap:'Each look at a ball is a walk. On the right: the colours it has seen, its answer and the feedback, and after each trial how many of the 81 rules are still possible.'},
+ pointmaze:{src:'pointmaze.mp4',cap:'Same task, three ways. Right: System 2 routes over its place graph (Dijkstra, 3 places ahead) and the world model steers between real places.'}
+};
+const v=document.getElementById('v'),seek=document.getElementById('seek'),pp=document.getElementById('pp'),t=document.getElementById('t'),sp=document.getElementById('sp'),cap=document.getElementById('cap');
+let dragging=false,cur=null;
+const fmt=s=>{s=Math.max(0,s||0);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+const blobs={};
+async function getSrc(k){if(!blobs[k]){const r=await fetch(R[k].src);blobs[k]=URL.createObjectURL(await r.blob())}return blobs[k]}
+async function load(k){cur=k;t.textContent='loading…';const u=await getSrc(k);if(cur!==k)return;v.src=u;cap.textContent=R[k].cap;v.playbackRate=+sp.value;seek.value=0;pp.textContent='Play';
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>load(b.dataset.k));
+pp.onclick=()=>v.paused?v.play():v.pause();
+v.onplay=()=>pp.textContent='Pause';v.onpause=()=>pp.textContent='Play';
+v.onloadedmetadata=()=>{v.playbackRate=+sp.value;upd()};
+function upd(){if(!dragging&&v.duration)seek.value=Math.round(v.currentTime/v.duration*1000);t.textContent=fmt(v.currentTime)+' / '+fmt(v.duration)}
+v.ontimeupdate=upd;
+seek.oninput=()=>{dragging=true;if(v.duration){v.currentTime=seek.value/1000*v.duration;t.textContent=fmt(v.currentTime)+' / '+fmt(v.duration)}};
+seek.onchange=()=>{dragging=false};
+sp.onchange=()=>v.playbackRate=+sp.value;
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
+ if(e.code==='Space'){e.preventDefault();pp.click()}
+ if(e.code==='ArrowRight'){v.pause();v.currentTime=Math.min(v.duration,v.currentTime+0.25)}
+ if(e.code==='ArrowLeft'){v.pause();v.currentTime=Math.max(0,v.currentTime-0.25)}});
+load('tmaze');
+</script>
+</body>
+</html>
