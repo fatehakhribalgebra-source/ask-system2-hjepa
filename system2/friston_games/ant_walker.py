@@ -33,7 +33,7 @@ PLACE_IJ = {0: (3, 4), 1: (3, 2), 2: (2, 5), 3: (5, 4)}
 class AntWalker:
     name = 'ant'
 
-    OPEN_CAP = 3000                                                    # "open" budget: safety cap per leg only
+    OPEN_CAP = 700                                                   # "open" budget: safety cap per leg only
 
     def __init__(self, seed=42, levels=3, budget=0, tol=1.5, n_exemplars=5, settle_seed=0, log=None, frame_every=5,
                  checkpoints=True):

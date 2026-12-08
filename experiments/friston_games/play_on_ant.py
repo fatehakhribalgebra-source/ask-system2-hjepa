@@ -25,17 +25,41 @@ from system2.friston_games import three_ball, tmaze  # noqa: E402
 from system2.friston_games.ant_walker import AntWalker  # noqa: E402
 
 
+class _replay:
+    """Feeds a recorded trial back into the agent: the recorded action at each step and the recorded arrival."""
+
+    def __init__(self, agent, steps):
+        self.us = [s['u'] for s in steps]
+        self.arr = [s['arrived'] for s in steps]
+        act = agent.act
+
+        def fixed_act():
+            u, G, p = act()
+            return self.us.pop(0), G, p
+        agent.act = fixed_act
+        self.agent, self.orig = agent, act
+
+    def walk(self, src, dst):
+        place = self.arr.pop(0)
+        if not self.arr:
+            self.agent.act = self.orig
+        return place
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', choices=['tmaze', 'threeball'], required=True)
     ap.add_argument('--cond', default=None)
     ap.add_argument('--trials', type=int, default=4)
     ap.add_argument('--game-seed', type=int, default=0)
-    ap.add_argument('--budget', type=int, default=0, help='env steps per leg; 0 = open (safety cap 3000)')
+    ap.add_argument('--budget', type=int, default=0, help='env steps per leg; 0 = open (safety cap 700)')
     ap.add_argument('--tol', type=float, default=1.5)
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--no-checkpoints', action='store_true', help='aim straight at the place (no route through H)')
     ap.add_argument('--out', required=True)
+    ap.add_argument('--resume-from', default=None,
+                    help='threeball: trials.json of an earlier run; its trials are replayed into the agent '
+                         '(same actions, arrivals, feedback) and play continues with the next trial')
     a = ap.parse_args()
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     world_rng = np.random.default_rng(1000 + a.game_seed)
@@ -50,7 +74,22 @@ def main():
             agent = tmaze.build(rng=agent_rng, **TMAZE[a.cond or 'known'])
         else:
             agent = three_ball.build(rng=agent_rng, **THREEBALL[a.cond or 'full'])
-        for t in range(a.trials):
+        start = 0
+        if a.resume_from:
+            assert a.game == 'threeball'
+            old = json.loads(pathlib.Path(a.resume_from).read_text())['trials']
+            for r in old:
+                cols = tuple(int(x) for x in world_rng.integers(3, size=3))   # keep the world's colour sequence
+                assert list(cols) == r['cols'], (cols, r['cols'])
+                rep = _replay(agent, r['steps'])
+                r2 = three_ball.play_trial(agent, rep, cols)
+                assert [s['u'] for s in r2['steps']] == [s['u'] for s in r['steps']]
+                r['replayed'] = True
+                recs.append(r)
+                print(json.dumps({'replayed': r['trial'], 'log_odds': r2.get('log_odds'), 'n_plausible': r2.get('n_plausible')}), flush=True)
+            start = len(old)
+            w.place = 0
+        for t in range(start, a.trials):
             if w.place != 0:
                 w.walk(w.place, 0)
                 log[-1]['return'] = True
