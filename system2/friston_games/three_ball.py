@@ -109,7 +109,11 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
         agent.observe((vis, f), agent.predict(u), known={3: w_real, 4: c2})
         where, choice = w_real, c2
         hist.append((where, choice, f))
-        steps.append(dict(look=BALLS[w2 - 1] if w2 else 'start', arrived=int(place), choice=int(c2), fb=int(f)))
+        qcol = agent.qs.reshape(3, 3, 3, 4, 4).sum((3, 4))
+        marg = [qcol.sum((1, 2)), qcol.sum((0, 2)), qcol.sum((0, 1))]   # P(colour) of left, centre, right ball
+        steps.append(dict(look=BALLS[w2 - 1] if w2 else 'start', arrived=int(place), choice=int(c2), fb=int(f),
+                          vis=int(vis), u=int(u), G=[round(float(g), 3) for g in G],
+                          q_cols=[[round(float(x), 3) for x in mg] for mg in marg]))
     rec = dict(cols=list(map(int, cols)), correct=sum(h[2] == 1 for h in hist), incorrect=sum(h[2] == 2 for h in hist),
                steps=steps)
     if learn and agent.committed is None:
@@ -120,7 +124,11 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
             fbm.a[f, idx] += q
         agent.refresh()
         m, lo = agent.ms.occam()
-        rec.update(best=int(m), log_odds=round(lo, 3))
+        lp = agent.ms.log_post()
+        top = np.argsort(-lp)[:8]
+        rec.update(best=int(m), log_odds=round(lo, 3),
+                   top_rules=[[int(i), round(float(np.exp(lp[i])), 4)] for i in top],
+                   n_plausible=int((lp > np.log(1e-3)).sum()))
         if lo > threshold:
             commit(agent, m)
             rec['commit'] = int(m)

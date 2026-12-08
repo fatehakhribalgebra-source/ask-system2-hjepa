@@ -79,6 +79,7 @@ def main():
     ap.add_argument('--game', choices=['tmaze', 'threeball'], required=True)
     ap.add_argument('--cond', required=True)
     ap.add_argument('--games', type=int, default=64)
+    ap.add_argument('--first', type=int, default=0, help='first game index (seeds are per game index)')
     ap.add_argument('--trials', type=int, default=None)
     ap.add_argument('--walker-p', type=float, default=0.0)
     ap.add_argument('--gamma', type=float, default=16.0)
@@ -88,7 +89,7 @@ def main():
     trials = a.trials or (32 if a.game == 'tmaze' else 64)
     out = a.out or str(ROOT / 'results' / 'friston_games' / ('R0' if a.walker_p == 0 else 'R1') /
                        f'{a.game}_{a.cond}_p{a.walker_p:g}')
-    jobs = [(a.game, a.cond, g, trials, a.walker_p, a.gamma, out) for g in range(a.games)]
+    jobs = [(a.game, a.cond, g, trials, a.walker_p, a.gamma, out) for g in range(a.first, a.first + a.games)]
     with ProcessPoolExecutor(a.workers) as ex:
         res = list(ex.map(run_game, jobs))
     if a.game == 'tmaze':

@@ -80,7 +80,9 @@ def play_trial(agent, walker, ctx, rng, max_moves=2, max_decisions=6, learn=True
         arrived = walker.walk(place, u)
         o = world_outcome(arrived, ctx, rng)
         agent.observe(o, agent.predict(u), known={0: arrived})
-        log.append(dict(go=int(u), arrived=int(arrived), o=list(o), G=[round(float(g), 3) for g in G]))
+        qc = [float(agent.qs @ sp.mask(1, k)) for k in range(2)]
+        log.append(dict(go=int(u), arrived=int(arrived), o=list(o), G=[round(float(g), 3) for g in G],
+                        p=[round(float(x), 3) for x in p], q_ctx=[round(x, 4) for x in qc]))
         if arrived != place:
             moves += 1
         place = arrived
@@ -97,8 +99,13 @@ def play_trial(agent, walker, ctx, rng, max_moves=2, max_decisions=6, learn=True
                 m.a[oc, sp.index((C, 1))] += q_ctx[1]
         agent.d = agent.d + q_ctx
         agent.refresh()
+    m = agent.mods[0]
+    cue_counts = None
+    if m.learnable:                                               # what the cue means, as counts: rows = colour, cols = ctx
+        cue_counts = [[round(float(m.a[k, sp.index((C, c))]), 3) for c in range(2)] for k in (1, 2)]
     first = log[0]['go'] if log else None
     rew = log[-1]['o'][1] if log else 0
     return dict(ctx=int(ctx), first=int(first), cue_first=first == C, end=int(place),
                 food=rew == 1, arm_correct=(place == (A if ctx == 0 else B)), decisions=len(log),
-                q_ctx=[round(float(x), 4) for x in q_ctx], steps=log)
+                q_ctx=[round(float(x), 4) for x in q_ctx], d=[round(float(x), 3) for x in agent.d],
+                cue_counts=cue_counts, steps=log)

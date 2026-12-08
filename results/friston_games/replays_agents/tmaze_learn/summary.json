@@ -1,0 +1,22 @@
+{
+ "summary": {
+  "food": 0.5625,
+  "arm_correct": 0.5625,
+  "cue_first": 0.0938,
+  "game": "tmaze",
+  "cond": "learn",
+  "games": 1,
+  "trials": 32,
+  "walker_p": 0.0,
+  "gamma": 16.0
+ },
+ "games": [
+  {
+   "food": 0.5625,
+   "arm_correct": 0.5625,
+   "cue_first": 0.09375,
+   "game": 0,
+   "seconds": 0.1
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "summary": {
+  "discovery_mean": 14.0,
+  "discovery_median": 14.0,
+  "discovered": 1,
+  "wrong_commits": 0,
+  "score_mean": 161.0,
+  "game": "threeball",
+  "cond": "full",
+  "games": 1,
+  "trials": 64,
+  "walker_p": 0.0,
+  "gamma": 16.0
+ },
+ "games": [
+  {
+   "discovery": 14,
+   "discovered": true,
+   "wrong_commit": false,
+   "score": 161,
+   "committed": 32,
+   "committed_rule": "if centre is red -> left; green -> centre; blue -> right",
+   "game": 0,
+   "seconds": 133.2
+  }
+ ]
+}
