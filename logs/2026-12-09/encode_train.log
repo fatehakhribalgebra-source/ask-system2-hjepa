@@ -1,0 +1,47 @@
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+w00.h5 256/250000  total 256/1000000  320 frames/s
+w00.h5 25856/250000  total 25856/1000000  1713 frames/s
+w00.h5 51456/250000  total 51456/1000000  1749 frames/s
+w00.h5 77056/250000  total 77056/1000000  1787 frames/s
+w00.h5 102656/250000  total 102656/1000000  1808 frames/s
+w00.h5 128256/250000  total 128256/1000000  1827 frames/s
+w00.h5 153856/250000  total 153856/1000000  1823 frames/s
+w00.h5 179456/250000  total 179456/1000000  1588 frames/s
+w00.h5 205056/250000  total 205056/1000000  1521 frames/s
+w00.h5 230656/250000  total 230656/1000000  1438 frames/s
+w01.h5 256/250000  total 250256/1000000  1393 frames/s
+w01.h5 25856/250000  total 275856/1000000  906 frames/s
+w01.h5 51456/250000  total 301456/1000000  865 frames/s
+w01.h5 77056/250000  total 327056/1000000  884 frames/s
+w01.h5 102656/250000  total 352656/1000000  918 frames/s
+w01.h5 128256/250000  total 378256/1000000  951 frames/s
+w01.h5 153856/250000  total 403856/1000000  982 frames/s
+w01.h5 179456/250000  total 429456/1000000  1011 frames/s
+w01.h5 205056/250000  total 455056/1000000  1038 frames/s
+w01.h5 230656/250000  total 480656/1000000  1064 frames/s
+w02.h5 256/250000  total 500256/1000000  1083 frames/s
+w02.h5 25856/250000  total 525856/1000000  1106 frames/s
+w02.h5 51456/250000  total 551456/1000000  1127 frames/s
+w02.h5 77056/250000  total 577056/1000000  1147 frames/s
+w02.h5 102656/250000  total 602656/1000000  1167 frames/s
+w02.h5 128256/250000  total 628256/1000000  1184 frames/s
+w02.h5 153856/250000  total 653856/1000000  1202 frames/s
+w02.h5 179456/250000  total 679456/1000000  1218 frames/s
+w02.h5 205056/250000  total 705056/1000000  1235 frames/s
+w02.h5 230656/250000  total 730656/1000000  1250 frames/s
+w03.h5 256/250000  total 750256/1000000  1261 frames/s
+w03.h5 25856/250000  total 775856/1000000  1274 frames/s
+w03.h5 51456/250000  total 801456/1000000  1287 frames/s
+w03.h5 77056/250000  total 827056/1000000  1299 frames/s
+w03.h5 102656/250000  total 852656/1000000  1312 frames/s
+w03.h5 128256/250000  total 878256/1000000  1324 frames/s
+w03.h5 153856/250000  total 903856/1000000  1335 frames/s
+w03.h5 179456/250000  total 929456/1000000  1346 frames/s
+w03.h5 205056/250000  total 955056/1000000  1355 frames/s
+w03.h5 230656/250000  total 980656/1000000  1366 frames/s
+done 1000000 frames in 760 s -> C:\hjepa\data\mouse\maze0_train\dino_s14_g2.npy

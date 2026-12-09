@@ -1,0 +1,11 @@
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+C:\Users\TP130289/.cache\torch\hub\facebookresearch_dinov2_main\dinov2\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+w00.h5 256/10000  total 256/40000  835 frames/s
+w01.h5 256/10000  total 10256/40000  1887 frames/s
+w02.h5 256/10000  total 20256/40000  1897 frames/s
+w03.h5 256/10000  total 30256/40000  1902 frames/s
+done 40000 frames in 22 s -> C:\hjepa\data\mouse\maze0_val\dino_s14_g2.npy

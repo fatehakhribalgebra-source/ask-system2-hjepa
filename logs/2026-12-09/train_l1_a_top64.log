@@ -1,0 +1,279 @@
+C:\hjepa\experiments\mouse\train_mouse_l1.py:47: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:209.)
+  feats = torch.from_numpy(np.load(d / "dino_s14_g2.npy", mmap_mode="r")[:]).to(dv)
+train 1000000 frames / 950000 windows, val 40000 (loaded in 1 s)
+step 200  pred 2.4454  svreg 0.3511  slow 0.0634  gate 0.0922  39.1 it/s
+step 400  pred 2.0505  svreg 0.2999  slow 0.0450  gate 0.0871  41.8 it/s
+step 600  pred 2.0983  svreg 0.2696  slow 0.0440  gate 0.0837  42.7 it/s
+step 800  pred 1.9311  svreg 0.2208  slow 0.0432  gate 0.1018  43.3 it/s
+step 1000  pred 2.0230  svreg 0.1828  slow 0.0408  gate 0.1167  44.1 it/s
+step 1200  pred 1.8820  svreg 0.1515  slow 0.0432  gate 0.1269  44.9 it/s
+step 1400  pred 1.5561  svreg 0.1606  slow 0.0405  gate 0.1315  45.5 it/s
+step 1600  pred 1.7795  svreg 0.1389  slow 0.0451  gate 0.1355  45.9 it/s
+step 1800  pred 1.4592  svreg 0.1248  slow 0.0414  gate 0.1377  46.3 it/s
+step 2000  pred 1.7494  svreg 0.1080  slow 0.0435  gate 0.1404  46.6 it/s
+EVAL xy_r2 0.937  rho 0.111  J 2.891  PR 52.750  pred_rel 0.047  copy_rel 0.122  food_auc 0.695  food_acc 0.606  food_dist_eat 4.032  food_dist_walk 5.587  step 2000  minutes 0.748  train_pred 1.749  train_svreg 0.108  train_slow 0.044  train_gate 0.140
+step 2200  pred 1.5611  svreg 0.1113  slow 0.0410  gate 0.1415  44.9 it/s
+step 2400  pred 1.6234  svreg 0.1243  slow 0.0423  gate 0.1424  45.3 it/s
+step 2600  pred 1.5853  svreg 0.1372  slow 0.0428  gate 0.1435  45.6 it/s
+step 2800  pred 1.3344  svreg 0.1132  slow 0.0400  gate 0.1447  45.8 it/s
+step 3000  pred 1.4909  svreg 0.1249  slow 0.0404  gate 0.1453  46.0 it/s
+step 3200  pred 1.3607  svreg 0.0983  slow 0.0375  gate 0.1449  46.2 it/s
+step 3400  pred 1.2712  svreg 0.0835  slow 0.0357  gate 0.1454  46.4 it/s
+step 3600  pred 1.3615  svreg 0.1031  slow 0.0387  gate 0.1449  46.5 it/s
+step 3800  pred 1.2849  svreg 0.0835  slow 0.0410  gate 0.1446  46.5 it/s
+step 4000  pred 1.2906  svreg 0.1046  slow 0.0334  gate 0.1448  46.4 it/s
+EVAL xy_r2 0.934  rho 0.098  J 2.906  PR 53.770  pred_rel 0.035  copy_rel 0.125  food_auc 0.761  food_acc 0.636  food_dist_eat 4.178  food_dist_walk 6.167  step 4000  minutes 1.467  train_pred 1.291  train_svreg 0.105  train_slow 0.033  train_gate 0.145
+step 4200  pred 1.3120  svreg 0.0744  slow 0.0367  gate 0.1442  45.4 it/s
+step 4400  pred 1.1923  svreg 0.0911  slow 0.0374  gate 0.1432  45.4 it/s
+step 4600  pred 1.3519  svreg 0.0714  slow 0.0360  gate 0.1430  45.5 it/s
+step 4800  pred 1.1889  svreg 0.1024  slow 0.0346  gate 0.1427  45.6 it/s
+step 5000  pred 1.1424  svreg 0.0979  slow 0.0364  gate 0.1432  45.8 it/s
+step 5200  pred 1.1990  svreg 0.0822  slow 0.0366  gate 0.1429  45.9 it/s
+step 5400  pred 1.1677  svreg 0.0876  slow 0.0350  gate 0.1427  46.0 it/s
+step 5600  pred 1.1882  svreg 0.0704  slow 0.0402  gate 0.1427  46.1 it/s
+step 5800  pred 1.2620  svreg 0.0809  slow 0.0343  gate 0.1414  46.2 it/s
+step 6000  pred 1.1447  svreg 0.0771  slow 0.0341  gate 0.1412  46.3 it/s
+EVAL xy_r2 0.931  rho 0.091  J 2.915  PR 55.538  pred_rel 0.029  copy_rel 0.131  food_auc 0.774  food_acc 0.640  food_dist_eat 4.345  food_dist_walk 6.630  step 6000  minutes 2.190  train_pred 1.145  train_svreg 0.077  train_slow 0.034  train_gate 0.141
+step 6200  pred 1.1709  svreg 0.0691  slow 0.0341  gate 0.1404  45.7 it/s
+step 6400  pred 1.2175  svreg 0.0751  slow 0.0294  gate 0.1408  45.8 it/s
+step 6600  pred 1.1883  svreg 0.0586  slow 0.0344  gate 0.1398  46.0 it/s
+step 6800  pred 1.2343  svreg 0.0637  slow 0.0347  gate 0.1392  46.0 it/s
+step 7000  pred 1.0030  svreg 0.0722  slow 0.0324  gate 0.1390  46.1 it/s
+step 7200  pred 1.0939  svreg 0.0625  slow 0.0334  gate 0.1386  46.1 it/s
+step 7400  pred 1.3145  svreg 0.0713  slow 0.0333  gate 0.1384  46.1 it/s
+step 7600  pred 1.2124  svreg 0.0641  slow 0.0373  gate 0.1385  46.1 it/s
+step 7800  pred 1.1469  svreg 0.0730  slow 0.0350  gate 0.1372  46.0 it/s
+step 8000  pred 1.0594  svreg 0.0540  slow 0.0352  gate 0.1383  46.0 it/s
+EVAL xy_r2 0.934  rho 0.074  J 2.845  PR 56.145  pred_rel 0.026  copy_rel 0.129  food_auc 0.773  food_acc 0.634  food_dist_eat 4.529  food_dist_walk 6.853  step 8000  minutes 2.926  train_pred 1.059  train_svreg 0.054  train_slow 0.035  train_gate 0.138
+step 8200  pred 1.1139  svreg 0.0640  slow 0.0323  gate 0.1375  45.6 it/s
+step 8400  pred 1.0593  svreg 0.0582  slow 0.0307  gate 0.1371  45.7 it/s
+step 8600  pred 1.0522  svreg 0.0606  slow 0.0298  gate 0.1367  45.8 it/s
+step 8800  pred 1.0480  svreg 0.0589  slow 0.0277  gate 0.1372  45.8 it/s
+step 9000  pred 0.9753  svreg 0.0652  slow 0.0225  gate 0.1365  45.9 it/s
+step 9200  pred 1.0812  svreg 0.0591  slow 0.0287  gate 0.1359  46.0 it/s
+step 9400  pred 1.0485  svreg 0.0575  slow 0.0304  gate 0.1354  46.0 it/s
+step 9600  pred 1.1163  svreg 0.0638  slow 0.0307  gate 0.1354  46.1 it/s
+step 9800  pred 1.0240  svreg 0.0913  slow 0.0275  gate 0.1347  46.2 it/s
+step 10000  pred 1.0662  svreg 0.0732  slow 0.0287  gate 0.1343  46.2 it/s
+EVAL xy_r2 0.936  rho 0.088  J 2.853  PR 55.445  pred_rel 0.024  copy_rel 0.130  food_auc 0.776  food_acc 0.633  food_dist_eat 4.635  food_dist_walk 7.011  step 10000  minutes 3.636  train_pred 1.066  train_svreg 0.073  train_slow 0.029  train_gate 0.134
+step 10200  pred 0.9230  svreg 0.0726  slow 0.0311  gate 0.1337  45.9 it/s
+step 10400  pred 0.9938  svreg 0.0585  slow 0.0271  gate 0.1334  46.0 it/s
+step 10600  pred 1.0635  svreg 0.0345  slow 0.0267  gate 0.1328  46.0 it/s
+step 10800  pred 0.9777  svreg 0.0549  slow 0.0271  gate 0.1335  46.0 it/s
+step 11000  pred 0.9533  svreg 0.0600  slow 0.0279  gate 0.1326  46.0 it/s
+step 11200  pred 1.0017  svreg 0.0533  slow 0.0266  gate 0.1323  46.0 it/s
+step 11400  pred 0.9798  svreg 0.0594  slow 0.0266  gate 0.1316  45.9 it/s
+step 11600  pred 0.9991  svreg 0.0662  slow 0.0250  gate 0.1325  45.9 it/s
+step 11800  pred 1.0355  svreg 0.0614  slow 0.0243  gate 0.1319  46.0 it/s
+step 12000  pred 0.8938  svreg 0.0725  slow 0.0310  gate 0.1312  46.0 it/s
+EVAL xy_r2 0.935  rho 0.088  J 2.840  PR 56.262  pred_rel 0.022  copy_rel 0.133  food_auc 0.795  food_acc 0.648  food_dist_eat 4.683  food_dist_walk 7.320  step 12000  minutes 4.376  train_pred 0.894  train_svreg 0.072  train_slow 0.031  train_gate 0.131
+step 12200  pred 1.0223  svreg 0.0657  slow 0.0262  gate 0.1317  45.8 it/s
+step 12400  pred 0.9966  svreg 0.0683  slow 0.0236  gate 0.1310  45.8 it/s
+step 12600  pred 0.9328  svreg 0.0546  slow 0.0241  gate 0.1310  45.9 it/s
+step 12800  pred 1.0431  svreg 0.0601  slow 0.0253  gate 0.1304  45.9 it/s
+step 13000  pred 0.9638  svreg 0.0490  slow 0.0235  gate 0.1306  45.9 it/s
+step 13200  pred 0.9131  svreg 0.0565  slow 0.0237  gate 0.1304  46.0 it/s
+step 13400  pred 0.9661  svreg 0.0649  slow 0.0217  gate 0.1304  46.0 it/s
+step 13600  pred 0.9679  svreg 0.0703  slow 0.0231  gate 0.1301  46.1 it/s
+step 13800  pred 0.8941  svreg 0.0441  slow 0.0259  gate 0.1297  46.1 it/s
+step 14000  pred 0.8914  svreg 0.0550  slow 0.0247  gate 0.1298  46.2 it/s
+EVAL xy_r2 0.933  rho 0.082  J 2.836  PR 56.740  pred_rel 0.023  copy_rel 0.135  food_auc 0.783  food_acc 0.637  food_dist_eat 4.667  food_dist_walk 7.262  step 14000  minutes 5.084  train_pred 0.891  train_svreg 0.055  train_slow 0.025  train_gate 0.130
+step 14200  pred 0.8232  svreg 0.0922  slow 0.0199  gate 0.1297  45.9 it/s
+step 14400  pred 0.8294  svreg 0.0440  slow 0.0229  gate 0.1295  45.9 it/s
+step 14600  pred 1.0404  svreg 0.0402  slow 0.0240  gate 0.1296  45.9 it/s
+step 14800  pred 1.0241  svreg 0.0523  slow 0.0214  gate 0.1296  45.9 it/s
+step 15000  pred 0.8883  svreg 0.0356  slow 0.0203  gate 0.1288  45.9 it/s
+step 15200  pred 0.9453  svreg 0.0486  slow 0.0195  gate 0.1283  45.9 it/s
+step 15400  pred 1.1118  svreg 0.0355  slow 0.0209  gate 0.1282  46.0 it/s
+step 15600  pred 0.8994  svreg 0.0411  slow 0.0234  gate 0.1285  46.0 it/s
+step 15800  pred 0.9708  svreg 0.0475  slow 0.0199  gate 0.1281  46.0 it/s
+step 16000  pred 0.8560  svreg 0.0460  slow 0.0224  gate 0.1286  46.1 it/s
+EVAL xy_r2 0.935  rho 0.082  J 2.819  PR 56.308  pred_rel 0.022  copy_rel 0.133  food_auc 0.786  food_acc 0.643  food_dist_eat 4.854  food_dist_walk 7.539  step 16000  minutes 5.823  train_pred 0.856  train_svreg 0.046  train_slow 0.022  train_gate 0.129
+step 16200  pred 0.8413  svreg 0.0374  slow 0.0205  gate 0.1279  45.8 it/s
+step 16400  pred 0.9010  svreg 0.0664  slow 0.0214  gate 0.1267  45.8 it/s
+step 16600  pred 0.8319  svreg 0.0412  slow 0.0215  gate 0.1274  45.9 it/s
+step 16800  pred 0.8458  svreg 0.0523  slow 0.0213  gate 0.1275  45.9 it/s
+step 17000  pred 0.9217  svreg 0.0355  slow 0.0211  gate 0.1274  45.9 it/s
+step 17200  pred 0.9316  svreg 0.0716  slow 0.0204  gate 0.1265  46.0 it/s
+step 17400  pred 0.7886  svreg 0.0317  slow 0.0181  gate 0.1268  46.0 it/s
+step 17600  pred 0.8789  svreg 0.0581  slow 0.0219  gate 0.1277  46.0 it/s
+step 17800  pred 0.9473  svreg 0.0359  slow 0.0174  gate 0.1269  46.0 it/s
+step 18000  pred 0.9517  svreg 0.0362  slow 0.0190  gate 0.1266  46.0 it/s
+EVAL xy_r2 0.928  rho 0.079  J 2.862  PR 56.671  pred_rel 0.021  copy_rel 0.134  food_auc 0.795  food_acc 0.644  food_dist_eat 4.848  food_dist_walk 7.620  step 18000  minutes 6.554  train_pred 0.952  train_svreg 0.036  train_slow 0.019  train_gate 0.127
+step 18200  pred 0.8042  svreg 0.0553  slow 0.0168  gate 0.1266  45.7 it/s
+step 18400  pred 0.9090  svreg 0.0326  slow 0.0199  gate 0.1269  45.7 it/s
+step 18600  pred 0.9572  svreg 0.0368  slow 0.0206  gate 0.1260  45.7 it/s
+step 18800  pred 0.8658  svreg 0.0346  slow 0.0190  gate 0.1261  45.7 it/s
+step 19000  pred 0.9126  svreg 0.0480  slow 0.0227  gate 0.1262  45.8 it/s
+step 19200  pred 0.8851  svreg 0.0279  slow 0.0188  gate 0.1264  45.8 it/s
+step 19400  pred 0.9014  svreg 0.0478  slow 0.0194  gate 0.1259  45.8 it/s
+step 19600  pred 0.8611  svreg 0.0585  slow 0.0181  gate 0.1259  45.8 it/s
+step 19800  pred 0.8371  svreg 0.0565  slow 0.0230  gate 0.1259  45.8 it/s
+step 20000  pred 0.8972  svreg 0.0410  slow 0.0225  gate 0.1261  45.9 it/s
+EVAL xy_r2 0.913  rho 0.075  J 2.839  PR 57.604  pred_rel 0.019  copy_rel 0.134  food_auc 0.787  food_acc 0.639  food_dist_eat 4.879  food_dist_walk 7.572  step 20000  minutes 7.302  train_pred 0.897  train_svreg 0.041  train_slow 0.023  train_gate 0.126
+step 20200  pred 0.8382  svreg 0.0536  slow 0.0200  gate 0.1259  45.7 it/s
+step 20400  pred 0.8849  svreg 0.0536  slow 0.0202  gate 0.1264  45.7 it/s
+step 20600  pred 0.8473  svreg 0.0373  slow 0.0181  gate 0.1257  45.7 it/s
+step 20800  pred 0.8218  svreg 0.0494  slow 0.0188  gate 0.1252  45.7 it/s
+step 21000  pred 0.8577  svreg 0.0497  slow 0.0186  gate 0.1245  45.7 it/s
+step 21200  pred 0.9080  svreg 0.0305  slow 0.0159  gate 0.1249  45.8 it/s
+step 21400  pred 0.7634  svreg 0.0370  slow 0.0169  gate 0.1247  45.8 it/s
+step 21600  pred 0.7915  svreg 0.0447  slow 0.0170  gate 0.1251  45.7 it/s
+step 21800  pred 0.8100  svreg 0.0532  slow 0.0172  gate 0.1243  45.7 it/s
+step 22000  pred 0.9602  svreg 0.0408  slow 0.0192  gate 0.1235  45.7 it/s
+EVAL xy_r2 0.934  rho 0.079  J 2.875  PR 57.564  pred_rel 0.020  copy_rel 0.136  food_auc 0.793  food_acc 0.643  food_dist_eat 4.830  food_dist_walk 7.606  step 22000  minutes 8.060  train_pred 0.960  train_svreg 0.041  train_slow 0.019  train_gate 0.123
+step 22200  pred 0.8024  svreg 0.0387  slow 0.0153  gate 0.1243  45.5 it/s
+step 22400  pred 0.8480  svreg 0.0299  slow 0.0167  gate 0.1239  45.5 it/s
+step 22600  pred 0.8014  svreg 0.0997  slow 0.0182  gate 0.1236  45.5 it/s
+step 22800  pred 0.8453  svreg 0.0342  slow 0.0144  gate 0.1240  45.5 it/s
+step 23000  pred 0.7651  svreg 0.0389  slow 0.0152  gate 0.1243  45.5 it/s
+step 23200  pred 0.8548  svreg 0.0398  slow 0.0172  gate 0.1243  45.6 it/s
+step 23400  pred 0.7776  svreg 0.0307  slow 0.0164  gate 0.1240  45.6 it/s
+step 23600  pred 0.7762  svreg 0.0314  slow 0.0157  gate 0.1237  45.6 it/s
+step 23800  pred 0.8312  svreg 0.0499  slow 0.0180  gate 0.1239  45.6 it/s
+step 24000  pred 0.7993  svreg 0.0308  slow 0.0177  gate 0.1235  45.6 it/s
+EVAL xy_r2 0.935  rho 0.076  J 2.820  PR 57.356  pred_rel 0.019  copy_rel 0.137  food_auc 0.796  food_acc 0.646  food_dist_eat 4.894  food_dist_walk 7.755  step 24000  minutes 8.798  train_pred 0.799  train_svreg 0.031  train_slow 0.018  train_gate 0.124
+step 24200  pred 0.8032  svreg 0.0370  slow 0.0172  gate 0.1238  45.5 it/s
+step 24400  pred 0.8701  svreg 0.0398  slow 0.0183  gate 0.1236  45.5 it/s
+step 24600  pred 0.8371  svreg 0.0385  slow 0.0168  gate 0.1233  45.5 it/s
+step 24800  pred 0.9359  svreg 0.0395  slow 0.0182  gate 0.1234  45.5 it/s
+step 25000  pred 0.7704  svreg 0.0457  slow 0.0142  gate 0.1231  45.5 it/s
+step 25200  pred 0.8173  svreg 0.0534  slow 0.0161  gate 0.1227  45.5 it/s
+step 25400  pred 0.8030  svreg 0.0210  slow 0.0124  gate 0.1225  45.5 it/s
+step 25600  pred 0.8656  svreg 0.0346  slow 0.0169  gate 0.1226  45.5 it/s
+step 25800  pred 0.8570  svreg 0.0284  slow 0.0142  gate 0.1223  45.5 it/s
+step 26000  pred 0.7937  svreg 0.0459  slow 0.0189  gate 0.1221  45.5 it/s
+EVAL xy_r2 0.923  rho 0.070  J 2.839  PR 57.576  pred_rel 0.018  copy_rel 0.139  food_auc 0.793  food_acc 0.641  food_dist_eat 5.048  food_dist_walk 7.918  step 26000  minutes 9.555  train_pred 0.794  train_svreg 0.046  train_slow 0.019  train_gate 0.122
+step 26200  pred 0.9291  svreg 0.0450  slow 0.0165  gate 0.1218  45.4 it/s
+step 26400  pred 0.7605  svreg 0.0301  slow 0.0158  gate 0.1221  45.4 it/s
+step 26600  pred 0.7198  svreg 0.0516  slow 0.0136  gate 0.1217  45.4 it/s
+step 26800  pred 0.7694  svreg 0.0526  slow 0.0158  gate 0.1221  45.4 it/s
+step 27000  pred 0.7506  svreg 0.0327  slow 0.0140  gate 0.1214  45.4 it/s
+step 27200  pred 0.9245  svreg 0.0395  slow 0.0190  gate 0.1216  45.4 it/s
+step 27400  pred 0.7420  svreg 0.0457  slow 0.0171  gate 0.1222  45.5 it/s
+step 27600  pred 0.7358  svreg 0.0482  slow 0.0146  gate 0.1216  45.5 it/s
+step 27800  pred 0.8169  svreg 0.0410  slow 0.0143  gate 0.1212  45.5 it/s
+step 28000  pred 0.7037  svreg 0.0733  slow 0.0147  gate 0.1215  45.5 it/s
+EVAL xy_r2 0.932  rho 0.074  J 2.830  PR 57.588  pred_rel 0.017  copy_rel 0.134  food_auc 0.806  food_acc 0.648  food_dist_eat 4.966  food_dist_walk 8.050  step 28000  minutes 10.293  train_pred 0.704  train_svreg 0.073  train_slow 0.015  train_gate 0.122
+step 28200  pred 0.8315  svreg 0.0256  slow 0.0179  gate 0.1218  45.3 it/s
+step 28400  pred 0.7330  svreg 0.0338  slow 0.0141  gate 0.1218  45.4 it/s
+step 28600  pred 0.7502  svreg 0.0397  slow 0.0139  gate 0.1214  45.3 it/s
+step 28800  pred 0.7319  svreg 0.0428  slow 0.0145  gate 0.1213  45.3 it/s
+step 29000  pred 0.7431  svreg 0.0266  slow 0.0140  gate 0.1208  45.3 it/s
+step 29200  pred 0.7625  svreg 0.0600  slow 0.0169  gate 0.1208  45.3 it/s
+step 29400  pred 0.6707  svreg 0.0383  slow 0.0125  gate 0.1211  45.3 it/s
+step 29600  pred 0.7247  svreg 0.0418  slow 0.0141  gate 0.1211  45.3 it/s
+step 29800  pred 0.7287  svreg 0.0328  slow 0.0142  gate 0.1204  45.3 it/s
+step 30000  pred 0.7243  svreg 0.0347  slow 0.0158  gate 0.1204  45.3 it/s
+EVAL xy_r2 0.935  rho 0.077  J 2.834  PR 57.430  pred_rel 0.018  copy_rel 0.140  food_auc 0.806  food_acc 0.653  food_dist_eat 4.969  food_dist_walk 8.064  step 30000  minutes 11.060  train_pred 0.724  train_svreg 0.035  train_slow 0.016  train_gate 0.120
+step 30200  pred 0.7529  svreg 0.0384  slow 0.0152  gate 0.1206  45.2 it/s
+step 30400  pred 0.7874  svreg 0.0389  slow 0.0133  gate 0.1204  45.2 it/s
+step 30600  pred 0.7660  svreg 0.0450  slow 0.0148  gate 0.1198  45.2 it/s
+step 30800  pred 0.7492  svreg 0.0299  slow 0.0169  gate 0.1203  45.3 it/s
+step 31000  pred 0.7112  svreg 0.0335  slow 0.0160  gate 0.1197  45.3 it/s
+step 31200  pred 0.8391  svreg 0.0383  slow 0.0166  gate 0.1199  45.3 it/s
+step 31400  pred 0.7315  svreg 0.0450  slow 0.0175  gate 0.1196  45.3 it/s
+step 31600  pred 0.6732  svreg 0.0314  slow 0.0132  gate 0.1194  45.3 it/s
+step 31800  pred 0.7245  svreg 0.0299  slow 0.0167  gate 0.1195  45.3 it/s
+step 32000  pred 0.6613  svreg 0.0399  slow 0.0146  gate 0.1191  45.3 it/s
+EVAL xy_r2 0.932  rho 0.073  J 2.854  PR 57.211  pred_rel 0.019  copy_rel 0.146  food_auc 0.807  food_acc 0.652  food_dist_eat 5.026  food_dist_walk 8.100  step 32000  minutes 11.799  train_pred 0.661  train_svreg 0.040  train_slow 0.015  train_gate 0.119
+step 32200  pred 0.7007  svreg 0.0396  slow 0.0156  gate 0.1191  45.2 it/s
+step 32400  pred 0.7582  svreg 0.0535  slow 0.0134  gate 0.1193  45.2 it/s
+step 32600  pred 0.7623  svreg 0.0402  slow 0.0142  gate 0.1191  45.2 it/s
+step 32800  pred 0.8924  svreg 0.0349  slow 0.0201  gate 0.1194  45.2 it/s
+step 33000  pred 0.6724  svreg 0.0263  slow 0.0141  gate 0.1191  45.2 it/s
+step 33200  pred 0.6951  svreg 0.0483  slow 0.0159  gate 0.1195  45.2 it/s
+step 33400  pred 0.8056  svreg 0.0375  slow 0.0176  gate 0.1196  45.2 it/s
+step 33600  pred 0.6873  svreg 0.0371  slow 0.0145  gate 0.1190  45.2 it/s
+step 33800  pred 0.7060  svreg 0.0291  slow 0.0154  gate 0.1188  45.2 it/s
+step 34000  pred 0.6525  svreg 0.0502  slow 0.0146  gate 0.1195  45.2 it/s
+EVAL xy_r2 0.929  rho 0.086  J 2.838  PR 57.379  pred_rel 0.017  copy_rel 0.140  food_auc 0.807  food_acc 0.648  food_dist_eat 5.025  food_dist_walk 8.169  step 34000  minutes 12.566  train_pred 0.653  train_svreg 0.050  train_slow 0.015  train_gate 0.120
+step 34200  pred 0.7671  svreg 0.0373  slow 0.0149  gate 0.1194  45.1 it/s
+step 34400  pred 0.6800  svreg 0.0385  slow 0.0127  gate 0.1187  45.1 it/s
+step 34600  pred 0.7474  svreg 0.0582  slow 0.0171  gate 0.1184  45.1 it/s
+step 34800  pred 0.6953  svreg 0.0315  slow 0.0129  gate 0.1187  45.1 it/s
+step 35000  pred 0.6525  svreg 0.0285  slow 0.0135  gate 0.1186  45.2 it/s
+step 35200  pred 0.7084  svreg 0.0251  slow 0.0148  gate 0.1181  45.2 it/s
+step 35400  pred 0.6311  svreg 0.0319  slow 0.0133  gate 0.1191  45.2 it/s
+step 35600  pred 0.6664  svreg 0.0535  slow 0.0162  gate 0.1188  45.2 it/s
+step 35800  pred 0.6943  svreg 0.0256  slow 0.0129  gate 0.1186  45.2 it/s
+step 36000  pred 0.6870  svreg 0.0253  slow 0.0145  gate 0.1185  45.1 it/s
+EVAL xy_r2 0.932  rho 0.076  J 2.846  PR 56.979  pred_rel 0.017  copy_rel 0.144  food_auc 0.799  food_acc 0.642  food_dist_eat 5.127  food_dist_walk 8.248  step 36000  minutes 13.323  train_pred 0.687  train_svreg 0.025  train_slow 0.015  train_gate 0.119
+step 36200  pred 0.7315  svreg 0.0251  slow 0.0105  gate 0.1182  45.0 it/s
+step 36400  pred 0.6940  svreg 0.0370  slow 0.0133  gate 0.1178  45.0 it/s
+step 36600  pred 0.6763  svreg 0.0271  slow 0.0117  gate 0.1178  45.0 it/s
+step 36800  pred 0.8381  svreg 0.0256  slow 0.0150  gate 0.1177  45.0 it/s
+step 37000  pred 0.7140  svreg 0.0302  slow 0.0119  gate 0.1177  45.0 it/s
+step 37200  pred 0.6524  svreg 0.0271  slow 0.0143  gate 0.1174  45.1 it/s
+step 37400  pred 0.7278  svreg 0.0303  slow 0.0124  gate 0.1173  45.1 it/s
+step 37600  pred 0.6471  svreg 0.0322  slow 0.0134  gate 0.1179  45.1 it/s
+step 37800  pred 0.6372  svreg 0.0341  slow 0.0159  gate 0.1179  45.1 it/s
+step 38000  pred 0.7321  svreg 0.0432  slow 0.0162  gate 0.1174  45.1 it/s
+EVAL xy_r2 0.929  rho 0.074  J 2.853  PR 57.390  pred_rel 0.018  copy_rel 0.143  food_auc 0.803  food_acc 0.647  food_dist_eat 4.918  food_dist_walk 8.085  step 38000  minutes 14.072  train_pred 0.732  train_svreg 0.043  train_slow 0.016  train_gate 0.117
+step 38200  pred 0.6704  svreg 0.0312  slow 0.0135  gate 0.1175  45.0 it/s
+step 38400  pred 0.6272  svreg 0.0248  slow 0.0140  gate 0.1172  45.0 it/s
+step 38600  pred 0.7164  svreg 0.0254  slow 0.0145  gate 0.1170  45.0 it/s
+step 38800  pred 0.7963  svreg 0.0367  slow 0.0142  gate 0.1173  45.0 it/s
+step 39000  pred 0.6519  svreg 0.0272  slow 0.0154  gate 0.1172  45.1 it/s
+step 39200  pred 0.6435  svreg 0.0223  slow 0.0178  gate 0.1174  45.0 it/s
+step 39400  pred 0.6076  svreg 0.0363  slow 0.0127  gate 0.1171  45.0 it/s
+step 39600  pred 0.6126  svreg 0.0251  slow 0.0151  gate 0.1164  45.0 it/s
+step 39800  pred 0.7031  svreg 0.0413  slow 0.0148  gate 0.1169  45.0 it/s
+step 40000  pred 0.6561  svreg 0.0273  slow 0.0141  gate 0.1164  45.0 it/s
+EVAL xy_r2 0.930  rho 0.076  J 2.830  PR 57.589  pred_rel 0.016  copy_rel 0.143  food_auc 0.800  food_acc 0.643  food_dist_eat 5.118  food_dist_walk 8.261  step 40000  minutes 14.844  train_pred 0.656  train_svreg 0.027  train_slow 0.014  train_gate 0.116
+step 40200  pred 0.7183  svreg 0.0310  slow 0.0131  gate 0.1163  44.9 it/s
+step 40400  pred 0.6682  svreg 0.0362  slow 0.0163  gate 0.1164  44.9 it/s
+step 40600  pred 0.6787  svreg 0.0486  slow 0.0130  gate 0.1165  44.9 it/s
+step 40800  pred 0.6690  svreg 0.0266  slow 0.0122  gate 0.1164  44.9 it/s
+step 41000  pred 0.6778  svreg 0.0301  slow 0.0132  gate 0.1163  45.0 it/s
+step 41200  pred 0.7926  svreg 0.0500  slow 0.0157  gate 0.1154  45.0 it/s
+step 41400  pred 0.6981  svreg 0.0246  slow 0.0123  gate 0.1156  45.0 it/s
+step 41600  pred 0.6456  svreg 0.0276  slow 0.0124  gate 0.1155  45.0 it/s
+step 41800  pred 0.6800  svreg 0.0431  slow 0.0169  gate 0.1162  45.0 it/s
+step 42000  pred 0.6377  svreg 0.0289  slow 0.0135  gate 0.1162  45.0 it/s
+EVAL xy_r2 0.925  rho 0.069  J 2.813  PR 58.033  pred_rel 0.016  copy_rel 0.144  food_auc 0.807  food_acc 0.645  food_dist_eat 5.144  food_dist_walk 8.403  step 42000  minutes 15.582  train_pred 0.638  train_svreg 0.029  train_slow 0.013  train_gate 0.116
+step 42200  pred 0.7166  svreg 0.0188  slow 0.0154  gate 0.1158  44.9 it/s
+step 42400  pred 0.6749  svreg 0.0379  slow 0.0133  gate 0.1159  44.9 it/s
+step 42600  pred 0.7296  svreg 0.0241  slow 0.0115  gate 0.1153  44.9 it/s
+step 42800  pred 0.6747  svreg 0.0377  slow 0.0118  gate 0.1155  44.9 it/s
+step 43000  pred 0.6626  svreg 0.0299  slow 0.0128  gate 0.1153  44.9 it/s
+step 43200  pred 0.6804  svreg 0.0406  slow 0.0127  gate 0.1158  44.9 it/s
+step 43400  pred 0.7754  svreg 0.0371  slow 0.0184  gate 0.1153  44.9 it/s
+step 43600  pred 0.6064  svreg 0.0342  slow 0.0147  gate 0.1154  44.9 it/s
+step 43800  pred 0.7042  svreg 0.0318  slow 0.0142  gate 0.1151  44.9 it/s
+step 44000  pred 0.6273  svreg 0.0368  slow 0.0158  gate 0.1148  44.9 it/s
+EVAL xy_r2 0.928  rho 0.068  J 2.806  PR 57.585  pred_rel 0.016  copy_rel 0.148  food_auc 0.798  food_acc 0.641  food_dist_eat 5.195  food_dist_walk 8.368  step 44000  minutes 16.355  train_pred 0.627  train_svreg 0.037  train_slow 0.016  train_gate 0.115
+step 44200  pred 0.6732  svreg 0.0333  slow 0.0154  gate 0.1153  44.8 it/s
+step 44400  pred 0.6254  svreg 0.0355  slow 0.0177  gate 0.1157  44.9 it/s
+step 44600  pred 0.5432  svreg 0.0239  slow 0.0126  gate 0.1155  44.9 it/s
+step 44800  pred 0.6588  svreg 0.0298  slow 0.0144  gate 0.1153  44.9 it/s
+step 45000  pred 0.6267  svreg 0.0303  slow 0.0136  gate 0.1148  44.9 it/s
+step 45200  pred 0.6089  svreg 0.0402  slow 0.0147  gate 0.1154  44.9 it/s
+step 45400  pred 0.5992  svreg 0.0314  slow 0.0111  gate 0.1141  44.9 it/s
+step 45600  pred 0.6426  svreg 0.0365  slow 0.0127  gate 0.1144  44.9 it/s
+step 45800  pred 0.6375  svreg 0.0279  slow 0.0133  gate 0.1141  44.9 it/s
+step 46000  pred 0.6113  svreg 0.0312  slow 0.0146  gate 0.1143  44.9 it/s
+EVAL xy_r2 0.930  rho 0.072  J 2.843  PR 57.582  pred_rel 0.016  copy_rel 0.145  food_auc 0.808  food_acc 0.645  food_dist_eat 5.243  food_dist_walk 8.580  step 46000  minutes 17.097  train_pred 0.611  train_svreg 0.031  train_slow 0.015  train_gate 0.114
+step 46200  pred 0.6625  svreg 0.0301  slow 0.0161  gate 0.1144  44.8 it/s
+step 46400  pred 0.6357  svreg 0.0277  slow 0.0131  gate 0.1143  44.8 it/s
+step 46600  pred 0.6330  svreg 0.0317  slow 0.0157  gate 0.1142  44.8 it/s
+step 46800  pred 0.6438  svreg 0.0251  slow 0.0146  gate 0.1140  44.8 it/s
+step 47000  pred 0.7096  svreg 0.0172  slow 0.0155  gate 0.1143  44.8 it/s
+step 47200  pred 0.5723  svreg 0.0185  slow 0.0124  gate 0.1147  44.8 it/s
+step 47400  pred 0.6604  svreg 0.0323  slow 0.0140  gate 0.1147  44.8 it/s
+step 47600  pred 0.6526  svreg 0.0347  slow 0.0125  gate 0.1140  44.8 it/s
+step 47800  pred 0.6120  svreg 0.0240  slow 0.0117  gate 0.1134  44.8 it/s
+step 48000  pred 0.6501  svreg 0.0260  slow 0.0186  gate 0.1140  44.8 it/s
+EVAL xy_r2 0.928  rho 0.073  J 2.839  PR 57.387  pred_rel 0.016  copy_rel 0.142  food_auc 0.820  food_acc 0.658  food_dist_eat 5.109  food_dist_walk 8.607  step 48000  minutes 17.875  train_pred 0.650  train_svreg 0.026  train_slow 0.019  train_gate 0.114
+step 48200  pred 0.6042  svreg 0.0528  slow 0.0138  gate 0.1138  44.8 it/s
+step 48400  pred 0.6284  svreg 0.0285  slow 0.0154  gate 0.1141  44.8 it/s
+step 48600  pred 0.6702  svreg 0.0339  slow 0.0145  gate 0.1141  44.8 it/s
+step 48800  pred 0.6464  svreg 0.0342  slow 0.0159  gate 0.1139  44.8 it/s
+step 49000  pred 0.5823  svreg 0.0221  slow 0.0124  gate 0.1137  44.8 it/s
+step 49200  pred 0.6945  svreg 0.0281  slow 0.0136  gate 0.1130  44.8 it/s
+step 49400  pred 0.5891  svreg 0.0494  slow 0.0117  gate 0.1131  44.8 it/s
+step 49600  pred 0.5923  svreg 0.0257  slow 0.0141  gate 0.1135  44.8 it/s
+step 49800  pred 0.6554  svreg 0.0328  slow 0.0154  gate 0.1133  44.8 it/s
+step 50000  pred 0.5488  svreg 0.0251  slow 0.0110  gate 0.1140  44.8 it/s
+EVAL xy_r2 0.930  rho 0.070  J 2.827  PR 58.296  pred_rel 0.016  copy_rel 0.142  food_auc 0.815  food_acc 0.651  food_dist_eat 5.106  food_dist_walk 8.556  step 50000  minutes 18.629  train_pred 0.549  train_svreg 0.025  train_slow 0.011  train_gate 0.114
+done 50000 steps in 18.6 min -> C:\hjepa\checkpoints\mouse_l1\l1_a_top64.pt
