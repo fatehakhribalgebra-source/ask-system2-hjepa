@@ -238,7 +238,9 @@ class MouseWorld:
             conf += (f'<body name="cue" pos="{c[0]:.3f} {c[1]:.3f} 0"><geom type="cylinder" size=".02 .25" pos="0 0 .25" '
                      f'material="m_bark" contype="0" conaffinity="0"/><geom name="cueg" type="box" size=".005 .14 .1" '
                      f'pos="0 .14 .38" rgba="1 0 0 1" contype="0" conaffinity="0"/><geom name="cueg2" type="sphere" size=".09" '
-                     f'pos="0 0 .07" rgba="1 0 0 1" contype="0" conaffinity="0"/></body>')
+                     f'pos="0 0 .07" rgba="1 0 0 1" contype="0" conaffinity="0"/><geom name="cueg3" type="box" '
+                     f'size=".07 .07 .17" pos="0 0 .17" euler="0 0 .785" rgba="1 0 0 1" contype="0" conaffinity="0" '
+                     f'group="5"/></body>')
         conf += "".join(f'<body name="lamp{i}" mocap="true" pos="0 0 -5"><geom name="lampg{i}" type="sphere" size=".045" '
                         f'material="m_glow" contype="0" conaffinity="0"/></body>' for i in range(N_LAMPS))
         party = "".join(f'<light name="party{i}" pos="{0.35 * np.cos(i * 1.57):.3f} {0.35 * np.sin(i * 1.57):.3f} 0.6" '
@@ -333,10 +335,14 @@ class MouseWorld:
         self.data.mocap_pos[self.food_mocap[i]] = [0, 0, -5]
         self.food_active[i] = False
 
-    def set_cue(self, rgb):
-        """T-maze: colour of the cue flag and ball."""
-        for n in ("cueg", "cueg2"):
-            self.model.geom_rgba[mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, n)] = [*rgb, 1]
+    def set_cue(self, rgb, shape="ball"):
+        """T-maze cue: colour of the flag and of the cue object, and its shape ('ball' or 'block'). DINOv2 is nearly
+        colour-blind (trained with colour jitter), so the two cues must also differ in shape to be told apart."""
+        g = lambda n: mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, n)
+        for n in ("cueg", "cueg2", "cueg3"):
+            self.model.geom_rgba[g(n)] = [*rgb, 1]
+        self.model.geom_group[g("cueg2")] = 0 if shape == "ball" else 5      # group 5 is not rendered
+        self.model.geom_group[g("cueg3")] = 0 if shape == "block" else 5
 
     def reset(self, seed=None, start=None, yaw=None, food=None):
         """start: cell or None (random); food: list of cells / xy for the food, or None (random cells).

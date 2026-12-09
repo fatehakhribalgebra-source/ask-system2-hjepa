@@ -38,6 +38,7 @@ from system2.friston_games import tmaze
 
 PLACES = "HCAB"
 CUE_RGB = {0: (1.0, 0.65, 0.05), 1: (0.6, 0.2, 0.95)}       # amber = food in A, violet = food in B
+CUE_SHAPE = {0: "ball", 1: "block"}                          # and a shape DINOv2 can see (it is nearly colour-blind)
 
 
 class FoodSense:
@@ -61,13 +62,45 @@ class FoodSense:
         torch.cuda.empty_cache()
 
     @torch.no_grad()
+    def encode(self, frames, proprio):
+        f = features(self.dino, np.ascontiguousarray(frames), self.dv)
+        return self.model.encode(f, torch.as_tensor(np.asarray(proprio), device=self.dv, dtype=torch.float32)).float()
+
+    @torch.no_grad()
     def score(self, frames, proprio):
         """frames: uint8 (N, 224, 224, 3); proprio (N, 6) -> scores (N,) (> 0: closer to eating)."""
-        f = features(self.dino, np.ascontiguousarray(frames), self.dv)
-        z = self.model.encode(f, torch.as_tensor(np.asarray(proprio), device=self.dv, dtype=torch.float32)).float()
+        z = self.encode(frames, proprio)
         dw = torch.cdist(z, self.bank_walk).min(1).values
         df = torch.cdist(z, self.bank_food).min(1).values
         return (dw - df).cpu().numpy()
+
+
+class CueSense:
+    """The cue from the latent, without labels: System 2 looks at the cue a few times, splits the looks into two
+    groups (2-means on the mean latent of each look) and from then on reports the group (outcome 1 or 2). Which group
+    means which arm is NOT given: the cue-learning agent learns it from the food outcomes."""
+
+    def __init__(self):
+        self.centres = None
+
+    def fit(self, looks, iters=50, seed=0):
+        X = np.stack(looks)
+        rng = np.random.default_rng(seed)
+        best = None
+        for _ in range(10):
+            c = X[rng.choice(len(X), 2, replace=False)]
+            for _ in range(iters):
+                lab = np.argmin(((X[:, None] - c[None]) ** 2).sum(-1), 1)
+                c = np.stack([X[lab == k].mean(0) if (lab == k).any() else c[k] for k in range(2)])
+            inertia = ((X - c[lab]) ** 2).sum()
+            if best is None or inertia < best[0]:
+                best = (inertia, c, lab)
+        self.centres = best[1]
+        return best[2]
+
+    def read(self, z_mean):
+        d = ((self.centres - z_mean) ** 2).sum(-1)
+        return int(np.argmin(d)), float(np.sqrt(d.max()) - np.sqrt(d.min()))
 
 
 class MouseTWalker:
@@ -79,14 +112,16 @@ class MouseTWalker:
         self.sense, self.watch, self.min_frac, self.cap = sense, watch, min_frac, cap
         self.rng = np.random.default_rng(seed)
         self.frames, self.notes, self.last = [], [], {}
+        self.cue_sense, self.cue_log = None, []
 
     def new_trial(self, ctx):
         e = self.env
         e.reset(seed=int(self.rng.integers(1 << 30)), start=self.cells[0], yaw=np.pi / 2,
                 food=[e.lay.centre(*self.cells[2 if ctx == 0 else 3])])
-        e.set_cue(CUE_RGB[ctx])
+        e.set_cue(CUE_RGB[ctx], CUE_SHAPE[ctx])
         e.place_food(0, e.lay.centre(*self.cells[2 if ctx == 0 else 3]))
         self.place, self.frames, self.notes, self.last = 0, [], [], {}
+        self.ctx, self.last_cue = ctx, {}
 
     def _record(self, note):
         e = self.env
@@ -97,9 +132,32 @@ class MouseTWalker:
         k = int(np.argmin(d))
         return k if d[k] < 0.45 else None
 
+    def look_at_cue(self, n=8):
+        """At C: turn to face the flag, watch n frames, return the mean latent of the look."""
+        e = self.env
+        flag = e.lay.centre(*self.cells[1])
+        for _ in range(25):
+            d = flag - e.mouse_xy()
+            err = (np.arctan2(d[1], d[0]) - e.mouse_yaw() + np.pi) % (2 * np.pi) - np.pi
+            if abs(err) < 0.08:
+                break
+            e.step([0.0, np.clip(2 * err, -1, 1)])
+        frames, prop = [], []
+        for _ in range(n):
+            frames.append(e.render("ego")); prop.append(e.proprio())
+            e.step([0.0, 0.0])
+        # the cue is read from the frozen DINOv2 latent: the trained head (maze data, no cue in it) drops it
+        z = features(self.sense.dino, np.ascontiguousarray(np.stack(frames)), self.sense.dv).float().mean(0).cpu().numpy()
+        for fr in frames:
+            self.frames.append((fr, None, "at C: looking at the cue"))
+        return z
+
     def walk(self, src, dst):
         e = self.env
         tgt = e.lay.centre(*self.cells[dst])
+        if dst == 1:                                   # C: stop in front of the flag (on the H side), not on it
+            h = e.lay.centre(*self.cells[0])
+            tgt = tgt + 0.45 * (h - tgt) / np.linalg.norm(h - tgt)
         for t in range(self.cap):
             if np.linalg.norm(e.mouse_xy() - tgt) < 0.15 or e.eat_t >= 0:
                 break
@@ -107,7 +165,13 @@ class MouseTWalker:
             if t % 2 == 0:
                 self._record(f"go to {PLACES[dst]}")
         arrived = self.place_of(e.mouse_xy())
+        if dst == 1 and np.linalg.norm(e.mouse_xy() - tgt) < 0.25:     # the look-out spot is nearer H's centre
+            arrived = 1
         arrived = src if arrived is None else arrived
+        if arrived == 1 and self.cue_sense is not None and self.cue_sense.centres is not None:
+            grp, margin = self.cue_sense.read(self.look_at_cue())
+            self.last_cue = dict(group=grp, margin=margin, truth=self.ctx)
+            self.cue_log.append(self.last_cue)
         if arrived in (2, 3):                          # an arm: stop, watch, sense
             frames, prop, ate = [], [], False
             for t in range(self.watch):
@@ -144,6 +208,8 @@ def main():
     ap.add_argument("--trials", type=int, default=8)
     ap.add_argument("--cond", default="known")
     ap.add_argument("--min-frac", type=float, default=0.3)
+    ap.add_argument("--cue", choices=["symbol", "latent"], default="symbol")
+    ap.add_argument("--cue-looks", type=int, default=12, help="unlabeled looks at the cue before the games")
     ap.add_argument("--game-seed", type=int, default=0)
     ap.add_argument("--out", default="results/mouse/tmaze_food")
     a = ap.parse_args()
@@ -169,9 +235,28 @@ def main():
     res["sensor_accuracy"] = float(np.mean(ok)) if ok else None
     print(f"SENSOR accuracy {res['sensor_accuracy']} over {len(ok)} arm visits", flush=True)
 
+    # ---- phase 1b: the cue from the latent (unlabeled looks -> two groups)
+    if a.cue == "latent":
+        looks, truth = [], []
+        crng = np.random.default_rng(321)
+        for i in range(a.cue_looks):
+            ctx = int(crng.integers(2))
+            w.new_trial(ctx)
+            w.walk(0, 1)
+            looks.append(w.look_at_cue()); truth.append(ctx)
+        cs = CueSense()
+        lab = cs.fit(looks)
+        purity = max(np.mean(lab == np.array(truth)), np.mean(lab != np.array(truth)))
+        w.cue_sense = cs
+        res["cue_calibration"] = dict(looks=a.cue_looks, purity=float(purity), groups=lab.tolist(), truth=truth)
+        print(f"CUE groups from {a.cue_looks} unlabeled looks: purity {purity:.2f} (1 = groups match the colours)", flush=True)
+
     # ---- phase 2: System 2 plays, food outcome from the latent
     def outcome(place, ctx, rng_, p_reward=0.98):
-        cue = 1 + ctx if place == tmaze.C else 0
+        if place == tmaze.C and a.cue == "latent":
+            cue = 1 + w.last_cue["group"]                # which group the look fell in; its meaning is learned
+        else:
+            cue = 1 + ctx if place == tmaze.C else 0
         rew = (1 if w.last.get("food") else 2) if place in tmaze.ARMS else 0
         return (cue, rew)
     tmaze.world_outcome = outcome
@@ -181,7 +266,7 @@ def main():
         ctx = tmaze_ctx(a.cond, world_rng)
         w.new_trial(ctx)
         r = tmaze.play_trial(agent, w, ctx, world_rng)
-        r.update(trial=t + 1, sensed=w.last)
+        r.update(trial=t + 1, sensed=w.last, cue_read=w.last_cue)
         res["trials"].append(r)
         path = " -> ".join(PLACES[s["arrived"]] for s in r["steps"])
         print(f"trial {t + 1}: food in {'A' if ctx == 0 else 'B'}; H -> {path}; sensed food "
@@ -193,6 +278,10 @@ def main():
                           cue_first=float(np.mean([x["cue_first"] for x in tr])),
                           sensor_agrees=float(np.mean([x["sensed"].get("food") == x["sensed"].get("truth_ate")
                                                        for x in tr if x["sensed"]])))
+    if w.cue_log:                                       # do the reads keep one group per colour during the games?
+        g = np.array([c["group"] for c in w.cue_log]); tt = np.array([c["truth"] for c in w.cue_log])
+        res["summary"]["cue_consistent"] = float(max(np.mean(g == tt), np.mean(g != tt)))
+        res["summary"]["cue_reads"] = len(g)
     (out / "results.json").write_text(json.dumps(res, indent=1))
     print("SUMMARY", res["summary"], "sensor test", res["sensor_accuracy"])
 
