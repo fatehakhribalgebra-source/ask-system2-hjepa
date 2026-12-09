@@ -24,12 +24,16 @@ import torch.nn.functional as F
 
 
 # ----------------------------------------------------------------------------------------------------------- encoder
+def _norm(kind, c, groups=8):
+    return nn.BatchNorm2d(c) if kind == 'bn' else nn.GroupNorm(groups, c)
+
+
 class PreActBlock(nn.Module):
-    def __init__(self, cin, cout, stride, groups=8):
+    def __init__(self, cin, cout, stride, groups=8, norm='gn'):
         super().__init__()
-        self.n1 = nn.GroupNorm(groups, cin)
+        self.n1 = _norm(norm, cin, groups)
         self.c1 = nn.Conv2d(cin, cout, 3, stride, 1, bias=False)
-        self.n2 = nn.GroupNorm(groups, cout)
+        self.n2 = _norm(norm, cout, groups)
         self.c2 = nn.Conv2d(cout, cout, 3, 1, 1, bias=False)
         self.skip = None if (stride == 1 and cin == cout) else nn.Conv2d(cin, cout, 1, stride, bias=False)
 
@@ -55,25 +59,36 @@ class GeM(nn.Module):
 
 
 class Encoder(nn.Module):
-    """Pre-activation ResNet, 5 stages (each halves the resolution), GroupNorm, GeM, linear to D."""
+    """Pre-activation ResNet, 5 stages (each halves the resolution), linear to D.
 
-    def __init__(self, D=384, widths=(32, 64, 128, 256, 256), stem_stride=2):
+    Paper Table 6: Cube / PushT = GroupNorm + GeM readout (the default here); mazes and Reacher = BatchNorm + flatten
+    readout (norm='bn', readout='flatten'; GroupNorm failed on the mazes in their pilots). `img` is needed for flatten.
+    """
+
+    def __init__(self, D=384, widths=(32, 64, 128, 256, 256), stem_stride=2, norm='gn', readout='gem', img=224):
         super().__init__()
         # stride-2 stem: the paper does not give the stem; at 224 px a stride-1 stem made each step ~4x slower
         self.stem = nn.Conv2d(3, widths[0], 4 if stem_stride == 2 else 3, stem_stride, 1, bias=False)
         blocks, cin = [], widths[0]
         for w in widths:
-            blocks += [PreActBlock(cin, w, 2), PreActBlock(w, w, 1)]
+            blocks += [PreActBlock(cin, w, 2, norm=norm), PreActBlock(w, w, 1, norm=norm)]
             cin = w
         self.blocks = nn.Sequential(*blocks)
-        self.norm = nn.GroupNorm(8, cin)
-        self.pool = GeM(1.0)
-        self.proj = nn.Linear(cin, D)
+        self.norm = _norm(norm, cin)
+        self.readout = readout
+        if readout == 'flatten':
+            side = img // stem_stride // 2 ** len(widths)
+            assert side >= 1, f'image {img} too small for stem stride {stem_stride} and {len(widths)} stages'
+            self.pool = nn.Flatten()
+            self.proj = nn.Linear(cin * side * side, D)
+        else:
+            self.pool = GeM(1.0)
+            self.proj = nn.Linear(cin, D)
 
     def forward(self, x):                       # x: (N, 3, H, W) float in [0, 1]
         h = self.blocks(self.stem(x * 2 - 1))
         h = F.gelu(self.norm(h))
-        return self.proj(self.pool(F.relu(h)))
+        return self.proj(self.pool(F.relu(h) if self.readout == 'gem' else h))
 
 
 class ViTTinyEncoder(nn.Module):
@@ -174,6 +189,21 @@ def spectral_floor(z, top=None):
     return F.relu(1 - ev.clamp(min=0).sqrt()).pow(2).mean()
 
 
+def sigreg(z, n_dirs=256, knots=17, t_max=3.0):
+    """SIGReg (LeJEPA, Balestriero & LeCun 2025; used by H-JEPA): along random directions the 1-d projections should
+    be standard normal. Epps-Pulley statistic: N * int w(t) |phi_emp(t) - exp(-t^2/2)|^2 dt, w(t) = exp(-t^2/2),
+    t in [0, t_max] (the statistic is even in t). Two-sided, unlike the SVReg floor: it also pulls large or
+    non-Gaussian directions back. z: (N, D)."""
+    z = z.float()
+    u = F.normalize(torch.randn(z.shape[1], n_dirs, device=z.device), dim=0)
+    p = z @ u                                                    # (N, M)
+    t = torch.linspace(0, t_max, knots, device=z.device)
+    xt = p[..., None] * t                                        # (N, M, K)
+    gauss = torch.exp(-0.5 * t ** 2)
+    err = (xt.cos().mean(0) - gauss).pow(2) + xt.sin().mean(0).pow(2)
+    return torch.trapezoid(err * gauss, t, dim=-1).mean() * len(z)
+
+
 def slowness(b):
     """Variance-normalised slowness on the slow channels. b: (B, T, k)."""
     diff = (b[:, 1:] - b[:, :-1]).pow(2).sum(-1).mean()
@@ -222,6 +252,8 @@ class SlowSVReg(nn.Module):
         zf = z.reshape(-1, self.D)
         if self.floor == 'spectral':
             reg = spectral_floor(zf)
+        elif self.floor == 'sigreg':             # H-JEPA (T, N, D) grouping: one test per timestep, M = 1024
+            reg = torch.stack([sigreg(z[:, t], 1024) for t in range(z.shape[1])]).mean()
         elif self.floor.startswith('top'):
             reg = spectral_floor(zf, top=int(self.floor[3:]))
         else:
