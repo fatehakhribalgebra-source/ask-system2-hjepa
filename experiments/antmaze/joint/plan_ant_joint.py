@@ -99,6 +99,29 @@ class OurHJEPA(nn.Module):
             "proprio": dict(mean=st["pm"], std=st["ps"], count=0),
             "xy": dummy(2), "qpos": dummy(15), "qvel": dummy(14)}}   # not model inputs
 
+    @torch.no_grad()
+    def fill_action_queues(self, joint, n=4000, seed=0):
+        """H-JEPA's upper-level GD starts from the mean / std of a queue of the last 4000 macro-actions seen in
+        training (queue_size 4000, ant_hjepa_l3.yaml). We did not keep one, so we fill it after training: macro-actions
+        of the final model on random training clips, the first one of each clip (H-JEPA queues latent_actions[:, 0])."""
+        from train_ant_joint import TRAIN_H5, Clips
+        it = iter(Clips(str(TRAIN_H5), 16, 2, seed))
+        dv = next(self.parameters()).device
+        qs = [[] for _ in joint.ups]
+        while len(qs[0]) * 32 < n:
+            px, pr, ac = (t.to(dv) for t in next(it))
+            z, a = joint.l1.encode(px, pr), joint.l1.act(ac)
+            for i, u in enumerate(joint.ups):
+                m = (z[:, ::STRIDE].shape[1])
+                idx = torch.arange(m - 1, device=dv)[:, None] * STRIDE + torch.arange(STRIDE, device=dv)
+                lat = u.macro(a[:, idx])                    # (B, m-1, 4), before the action embedding
+                qs[i].append(lat[:, 0])
+                z, a = u.enc(z[:, ::STRIDE]), u.act(lat)
+        for lvl, q in zip(self.lv[1:], qs):
+            del lvl.latent_action_queue                   # a plain None attribute when built with queue size 0
+            lvl.configure_action_queue(n)
+            lvl._buffers["latent_action_queue"] = torch.cat(q)[:n]
+
     @property
     def num_levels(self):
         return len(self.lv)
@@ -121,6 +144,7 @@ def main():
     joint = Joint(args["mode"], args["D"], args["P"], args["encoder"], args["lam"], args["beta"])
     joint.load_state_dict(ck["model"])
     model = OurHJEPA(joint).cuda().eval()
+    model.fill_action_queues(joint)
     print(f"[{a.tag}] step {ck['step']}, {LEVELS} levels", flush=True)
 
     import planning_eval as pe                                   # H-JEPA, unchanged
