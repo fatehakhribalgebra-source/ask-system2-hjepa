@@ -1,0 +1,148 @@
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\torch\nn\modules\transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[j_svreg_s0] step 100000, 3 levels
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+2026-12-09 17:32:53.042 +08:00 | INFO     | stable_worldmodel.world:__init__:251 - 🌍🌍🌍 World swm/OGBAntMaze-v0 initialized 🌍🌍🌍
+2026-12-09 17:32:53.042 +08:00 | INFO     | stable_worldmodel.world:__init__:253 - 🕹️ 🕹️ 🕹️ Action space 🕹️ 🕹️ 🕹️
+2026-12-09 17:32:53.042 +08:00 | INFO     | stable_worldmodel.world:__init__:254 - Box(-1.0, 1.0, (10, 8), float32)
+2026-12-09 17:32:53.042 +08:00 | INFO     | stable_worldmodel.world:__init__:256 - 👁️ 👁️ 👁️ Observation space 👁️ 👁️ 👁️
+2026-12-09 17:32:53.042 +08:00 | INFO     | stable_worldmodel.world:__init__:257 - Box(0, 255, (10, 64, 64, 3), uint8)
+2026-12-09 17:32:53.042 +08:00 | INFO     | stable_worldmodel.world:__init__:260 - ⚗️ ⚗️ ⚗️ Variation space ⚗️ ⚗️ ⚗️
+agent:
+    color: Box(0.0, 1.0, (3,), float64)
+floor:
+    color: Box(0.0, 1.0, (2, 3), float64)
+    pixel_encoding: Discrete(2)
+light:
+    intensity: Box(0.0, 1.0, (1,), float64)
+wall:
+    color: Box(0.0, 1.0, (3,), float64)
+2026-12-09 17:32:53.055 +08:00 | INFO     | stable_worldmodel.world:_pad_loaded_eval_trajectories:187 - Padded loaded eval trajectories to length 116 from original lengths [62, 68, 70, 75, 78, 80, 89, 104, 113, 116].
+2026-12-09 17:32:53.055 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.056 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.056 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.056 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.056 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.056 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.056 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.056 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.056 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 17:32:53.057 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\gymnasium\utils\passive_env_checker.py:334: UserWarning: WARN: No render fps was declared in the environment (env.metadata['render_fps'] is None or not defined), rendering may occur at inconsistent fps.
+  logger.warn(
+policy call number: 1
+level 1 planning horizon: 23
+GradientSolver.solve completed in 122.6058 seconds.
+policy call number: 2
+level 1 planning horizon: 22
+GradientSolver.solve completed in 124.8657 seconds.
+policy call number: 3
+level 1 planning horizon: 21
+GradientSolver.solve completed in 124.1812 seconds.
+policy call number: 4
+level 1 planning horizon: 20
+GradientSolver.solve completed in 129.8189 seconds.
+policy call number: 5
+level 1 planning horizon: 19
+GradientSolver.solve completed in 98.9694 seconds.
+policy call number: 6
+level 1 planning horizon: 18
+GradientSolver.solve completed in 111.1217 seconds.
+policy call number: 7
+level 1 planning horizon: 17
+GradientSolver.solve completed in 104.8985 seconds.
+policy call number: 8
+level 1 planning horizon: 16
+GradientSolver.solve completed in 94.0142 seconds.
+policy call number: 9
+level 1 planning horizon: 15
+GradientSolver.solve completed in 85.2277 seconds.
+policy call number: 10
+level 1 planning horizon: 14
+GradientSolver.solve completed in 93.3753 seconds.
+policy call number: 11
+level 1 planning horizon: 13
+GradientSolver.solve completed in 73.4437 seconds.
+policy call number: 12
+level 1 planning horizon: 12
+GradientSolver.solve completed in 65.1991 seconds.
+policy call number: 13
+level 1 planning horizon: 12
+GradientSolver.solve completed in 70.3016 seconds.
+policy call number: 14
+level 1 planning horizon: 11
+GradientSolver.solve completed in 71.8377 seconds.
+policy call number: 15
+level 1 planning horizon: 11
+GradientSolver.solve completed in 77.3422 seconds.
+policy call number: 16
+level 1 planning horizon: 10
+GradientSolver.solve completed in 67.6921 seconds.
+policy call number: 17
+level 1 planning horizon: 10
+GradientSolver.solve completed in 68.0695 seconds.
+policy call number: 18
+level 1 planning horizon: 9
+GradientSolver.solve completed in 63.7086 seconds.
+policy call number: 19
+level 1 planning horizon: 9
+GradientSolver.solve completed in 62.5045 seconds.
+policy call number: 20
+level 1 planning horizon: 8
+GradientSolver.solve completed in 54.6307 seconds.
+policy call number: 21
+level 1 planning horizon: 8
+GradientSolver.solve completed in 54.6037 seconds.
+policy call number: 22
+level 1 planning horizon: 7
+GradientSolver.solve completed in 47.1389 seconds.
+policy call number: 23
+level 1 planning horizon: 7
+GradientSolver.solve completed in 47.4182 seconds.
+policy call number: 24
+level 1 planning horizon: 6
+GradientSolver.solve completed in 40.8814 seconds.
+policy call number: 25
+level 1 planning horizon: 6
+GradientSolver.solve completed in 41.2441 seconds.
+policy call number: 26
+level 1 planning horizon: 5
+GradientSolver.solve completed in 33.9190 seconds.
+policy call number: 27
+level 1 planning horizon: 5
+GradientSolver.solve completed in 34.1379 seconds.
+policy call number: 28
+level 1 planning horizon: 4
+GradientSolver.solve completed in 24.6017 seconds.
+policy call number: 29
+level 1 planning horizon: 4
+GradientSolver.solve completed in 27.1949 seconds.
+policy call number: 30
+level 1 planning horizon: 3
+GradientSolver.solve completed in 17.3928 seconds.
+policy call number: 31
+level 1 planning horizon: 3
+GradientSolver.solve completed in 18.6521 seconds.
+policy call number: 32
+level 1 planning horizon: 2
+GradientSolver.solve completed in 9.7122 seconds.
+policy call number: 33
+level 1 planning horizon: 2
+GradientSolver.solve completed in 9.7710 seconds.
+policy call number: 34
+level 1 planning horizon: 1
+GradientSolver.solve completed in 4.3947 seconds.
+policy call number: 35
+level 1 planning horizon: 1
+GradientSolver.solve completed in 4.7139 seconds.
+policy call number: 36
+level 1 planning horizon: 1
+GradientSolver.solve completed in 4.8562 seconds.
+policy call number: 37
+level 1 planning horizon: 1
+GradientSolver.solve completed in 4.8649 seconds.
+tasks 0-10: success_rate 0.0
+{'success_rate': 0.0, 'episode_successes': [False, False, False, False, False, False, False, False, False, False], 'seeds': None, 'wall_clock_to_success': [nan, nan, nan, nan, nan, nan, nan, nan, nan, nan], 'steps_to_success': [nan, nan, nan, nan, nan, nan, nan, nan, nan, nan], 'loaded_eval_original_lengths': [68, 116, 80, 89, 104, 78, 113, 75, 70, 62], 'steps_to_success_success_only': nan, 'evaluation_time': 2194.025942802429, 'chunk_size': 10}
+SUCCESS 0.0% over 10 tasks -> C:\hjepa\results\antmaze\joint\plan_j_svreg_s0_ant_flat_s42

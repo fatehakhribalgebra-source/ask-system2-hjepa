@@ -1,0 +1,255 @@
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\torch\nn\modules\transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[j_svreg_s0] step 100000, 3 levels
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+2026-12-09 16:25:29.449 +08:00 | INFO     | stable_worldmodel.world:__init__:251 - 🌍🌍🌍 World swm/OGBAntMaze-v0 initialized 🌍🌍🌍
+2026-12-09 16:25:29.449 +08:00 | INFO     | stable_worldmodel.world:__init__:253 - 🕹️ 🕹️ 🕹️ Action space 🕹️ 🕹️ 🕹️
+2026-12-09 16:25:29.449 +08:00 | INFO     | stable_worldmodel.world:__init__:254 - Box(-1.0, 1.0, (2, 8), float32)
+2026-12-09 16:25:29.449 +08:00 | INFO     | stable_worldmodel.world:__init__:256 - 👁️ 👁️ 👁️ Observation space 👁️ 👁️ 👁️
+2026-12-09 16:25:29.449 +08:00 | INFO     | stable_worldmodel.world:__init__:257 - Box(0, 255, (2, 64, 64, 3), uint8)
+2026-12-09 16:25:29.449 +08:00 | INFO     | stable_worldmodel.world:__init__:260 - ⚗️ ⚗️ ⚗️ Variation space ⚗️ ⚗️ ⚗️
+agent:
+    color: Box(0.0, 1.0, (3,), float64)
+floor:
+    color: Box(0.0, 1.0, (2, 3), float64)
+    pixel_encoding: Discrete(2)
+light:
+    intensity: Box(0.0, 1.0, (1,), float64)
+wall:
+    color: Box(0.0, 1.0, (3,), float64)
+2026-12-09 16:25:29.457 +08:00 | INFO     | stable_worldmodel.world:_pad_loaded_eval_trajectories:187 - Padded loaded eval trajectories to length 116 from original lengths [68, 116].
+2026-12-09 16:25:29.457 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+2026-12-09 16:25:29.458 +08:00 | WARNING  | stable_worldmodel.world:evaluate_from_dataset:1036 - Data type <class 'numpy.str_'> for column env_name not supported, yet skipping conversion
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\gymnasium\utils\passive_env_checker.py:334: UserWarning: WARN: No render fps was declared in the environment (env.metadata['render_fps'] is None or not defined), rendering may occur at inconsistent fps.
+  logger.warn(
+policy call number: 1
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.6242 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1527 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.2751 seconds.
+policy call number: 2
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.4009 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.3159 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.5360 seconds.
+policy call number: 3
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.6776 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.3191 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.6235 seconds.
+policy call number: 4
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.7073 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1327 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.4440 seconds.
+policy call number: 5
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.6575 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1645 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.8413 seconds.
+policy call number: 6
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.2381 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1361 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.7222 seconds.
+policy call number: 7
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.7723 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.3001 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.6212 seconds.
+policy call number: 8
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.2536 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1817 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.1035 seconds.
+policy call number: 9
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.0274 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.0925 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 3.0460 seconds.
+policy call number: 10
+level 3 planning horizon: 4
+GradientSolver.solve completed in 1.9643 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.0512 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.5685 seconds.
+policy call number: 11
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.0596 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.3150 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.4214 seconds.
+policy call number: 12
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.2627 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2013 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.4694 seconds.
+policy call number: 13
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.2191 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2686 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.4302 seconds.
+policy call number: 14
+level 3 planning horizon: 4
+GradientSolver.solve completed in 1.9673 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2971 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.4609 seconds.
+policy call number: 15
+level 3 planning horizon: 3
+GradientSolver.solve completed in 1.4651 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1791 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.3675 seconds.
+policy call number: 16
+level 3 planning horizon: 3
+GradientSolver.solve completed in 1.6961 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2717 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.3576 seconds.
+policy call number: 17
+level 3 planning horizon: 3
+GradientSolver.solve completed in 1.5207 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1900 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.7362 seconds.
+policy call number: 18
+level 3 planning horizon: 3
+GradientSolver.solve completed in 1.5856 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2663 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.3974 seconds.
+policy call number: 19
+level 3 planning horizon: 3
+GradientSolver.solve completed in 1.6956 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2380 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.6313 seconds.
+policy call number: 20
+level 3 planning horizon: 3
+GradientSolver.solve completed in 1.3189 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.9995 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.3642 seconds.
+policy call number: 21
+level 3 planning horizon: 3
+GradientSolver.solve completed in 1.4171 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1455 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.3220 seconds.
+policy call number: 22
+level 3 planning horizon: 2
+GradientSolver.solve completed in 1.1108 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2620 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.6635 seconds.
+policy call number: 23
+level 3 planning horizon: 2
+GradientSolver.solve completed in 1.1542 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2434 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.8731 seconds.
+policy call number: 24
+level 3 planning horizon: 2
+GradientSolver.solve completed in 1.1714 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1787 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.7048 seconds.
+policy call number: 25
+level 3 planning horizon: 2
+GradientSolver.solve completed in 1.1428 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1247 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 3.7020 seconds.
+policy call number: 26
+level 3 planning horizon: 2
+GradientSolver.solve completed in 1.1400 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2248 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.3919 seconds.
+policy call number: 27
+level 3 planning horizon: 2
+GradientSolver.solve completed in 1.1384 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.3294 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.4296 seconds.
+policy call number: 28
+level 3 planning horizon: 2
+GradientSolver.solve completed in 1.1958 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1583 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.5820 seconds.
+policy call number: 29
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2445 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.5756 seconds.
+policy call number: 30
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.1601 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.3323 seconds.
+policy call number: 31
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.2339 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.2007 seconds.
+policy call number: 32
+level 1 planning horizon: 4
+GradientSolver.solve completed in 6.8120 seconds.
+policy call number: 33
+level 1 planning horizon: 3
+GradientSolver.solve completed in 5.0117 seconds.
+policy call number: 34
+level 1 planning horizon: 2
+GradientSolver.solve completed in 2.5849 seconds.
+policy call number: 35
+level 1 planning horizon: 1
+GradientSolver.solve completed in 1.3144 seconds.
+policy call number: 36
+level 1 planning horizon: 1
+GradientSolver.solve completed in 1.3000 seconds.
+tasks 0-2: success_rate 0.0
+{'success_rate': 0.0, 'episode_successes': [False, False], 'seeds': None, 'wall_clock_to_success': [nan, nan], 'steps_to_success': [nan, nan], 'loaded_eval_original_lengths': [68, 116], 'steps_to_success_success_only': nan, 'evaluation_time': 171.69200158119202, 'chunk_size': 2}
+SUCCESS 0.0% over 2 tasks -> C:\hjepa\results\antmaze\joint\plan_j_svreg_s0_ant_l3_s900

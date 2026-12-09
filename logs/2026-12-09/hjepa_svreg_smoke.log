@@ -1,0 +1,1246 @@
+18:10:27 | INFO  | __init__.py | JAX version 0.10.2 available.
+18:10:28 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+[2026-12-09 18:10:28,549][root][INFO] - Cached 'action' from 'C:\hjepa\data\datasets\visual_antmaze_medium_explore_stitch_train.h5'
+[2026-12-09 18:10:28,630][root][INFO] - Cached 'xy' from 'C:\hjepa\data\datasets\visual_antmaze_medium_explore_stitch_train.h5'
+[2026-12-09 18:10:28,912][root][INFO] - Cached 'qpos' from 'C:\hjepa\data\datasets\visual_antmaze_medium_explore_stitch_train.h5'
+[2026-12-09 18:10:29,170][root][INFO] - Cached 'qvel' from 'C:\hjepa\data\datasets\visual_antmaze_medium_explore_stitch_train.h5'
+[2026-12-09 18:10:29,926][root][INFO] - Merged columns ['qpos[2:]', 'qvel'] into 'proprio' and cached it
+[2026-12-09 18:10:29,934][root][INFO] - Cached 'action' from 'C:\hjepa\data\datasets\visual_antmaze_medium_stitch_val.h5'
+[2026-12-09 18:10:29,938][root][INFO] - Cached 'xy' from 'C:\hjepa\data\datasets\visual_antmaze_medium_stitch_val.h5'
+[2026-12-09 18:10:29,952][root][INFO] - Cached 'qpos' from 'C:\hjepa\data\datasets\visual_antmaze_medium_stitch_val.h5'
+[2026-12-09 18:10:29,965][root][INFO] - Cached 'qvel' from 'C:\hjepa\data\datasets\visual_antmaze_medium_stitch_val.h5'
+[2026-12-09 18:10:30,006][root][INFO] - Merged columns ['qpos[2:]', 'qvel'] into 'proprio' and cached it
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\torch\nn\modules\transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+18:10:37 | INFO  | module.py   | Setting up DataModule
+18:10:37 | INFO  | utils.py    | ── Module ────────────────────────────────────────
+18:10:37 | WARN  | module.py   | ! No hyperparameters provided - hyperparameter logging is disabled.
+18:10:37 | INFO  | module.py   |   Setting custom forward method.
+18:10:37 | INFO  | module.py   |   Setting attribute: self.model = <class 'models.hjepa.HJEPA'>
+18:10:37 | INFO  | module.py   |   Setting attribute: self.optim = <class 'dict'>
+18:10:37 | INFO  | module.py   |   No metrics configuration provided - automatic metric tracking is disabled.
+18:10:37 | INFO  | main_hjepa.~| 🫆🫆🫆 Run ID: ant/svreg_smoke2 🫆🫆🫆
+18:10:37 | INFO  | main_hjepa.~| Saved training normalizer artifact to C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\normalizer.pt
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\fabric\connector.py:571: `precision=bf16` is supported for historical reasons but its usage is discouraged. Please set your precision to bf16-mixed instead!
+Using bfloat16 Automatic Mixed Precision (AMP)
+18:10:37 | INFO  | env_info.py |   EnvironmentDumpCallback initialized (filename=environment.json, async=True)
+18:10:37 | INFO  | utils.py    | ── HuggingFaceCheckpoint ─────────────────────────
+18:10:37 | INFO  | hf_models.py|   save_dir: <cyan>hf_exports</cyan>
+18:10:37 | INFO  | hf_models.py|   per_step: <cyan>False</cyan>  (False ⇒ overwrite single 'last/' subdir; True ⇒ keep step_N/)
+Adding 14 callbacks from entry point 'stablepretraining_callbacks': PrintProgressBar, ModuleRegistryCallback, LoggingCallback, EnvironmentDumpCallback, TrainerInfo, SklearnCheckpoint, WandbCheckpoint, TrackioCheckpoint, SwanLabCheckpoint, ModuleSummary, SLURMInfo, LogUnusedParametersOnce, HuggingFaceCheckpointCallback, HardwareMonitor
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+18:10:37 | INFO  | utils.py    | ── SIGTERM preempt handler — install ─────────────
+18:10:37 | INFO  | manager.py  |   SLURM_JOB_ID         = None
+18:10:37 | INFO  | manager.py  |   SLURM_RESTART_COUNT  = '0'
+18:10:37 | INFO  | manager.py  |   SLURM_PROCID         = '?'
+18:10:37 | INFO  | manager.py  |   SLURM_NODEID         = '?'
+18:10:37 | INFO  | manager.py  |   → not under SLURM (SLURM_JOB_ID unset); leaving SIGTERM handler as-is. Forwarding to submitit's USR signal would be a no-op since submitit isn't running upstream.
+18:10:37 | INFO  | manager.py  |   Manager init: ckpt_path=None, weights_only=True
+18:10:37 | INFO  | utils.py    | ── WorkingDirectory ──────────────────────────────
+18:10:37 | INFO  | manager.py  |   cwd: C:\hjepa\H-JEPA\h_jepa
+18:10:37 | INFO  | utils.py    | ── Seed ──────────────────────────────────────────
+18:10:37 | INFO  | manager.py  |   seed: 42
+Seed set to 42
+18:10:37 | INFO  | utils.py    | ── RunDirectory ──────────────────────────────────
+18:10:37 | INFO  | manager.py  |   cache_dir = C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt
+18:10:37 | INFO  | manager.py  |   ddp: launch_key=(single-process) rank=0 is_rank_zero=True
+18:10:37 | INFO  | utils.py    | ── RunDirectory: requeue probe ───────────────────
+18:10:37 | INFO  | manager.py  |   SLURM session key   = (no SLURM)
+18:10:37 | INFO  | manager.py  |   SLURM_RESTART_COUNT = 0
+18:10:37 | INFO  | manager.py  |   in_requeue          = False
+18:10:37 | INFO  | utils.py    | ── RunDirectory: fresh ───────────────────────────
+18:10:37 | INFO  | manager.py  |   no user ckpt_path — training from scratch / pretrained backbone.
+18:10:37 | INFO  | manager.py  |   created run_dir = C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70
+18:10:37 | INFO  | manager.py  |   wrote run_meta.json with run_id=559f07106f70
+18:10:37 | INFO  | manager.py  |   SLURM index = (no SLURM, skipped)
+18:10:37 | WARN  | manager.py  | ! cache_dir is set but the Trainer was passed as an already-instantiated object. Cannot override default_root_dir cleanly. Consider passing the trainer as a config dict instead.
+18:10:37 | WARN  | manager.py  | ! Hydra run.dir='C:\hjepa\data\datasets/ckpts/ant/svreg_smoke2/hydra' will be ignored for trainer outputs (cache_dir takes precedence).
+18:10:37 | WARN  | manager.py  | ! Hydra sweep.dir='multirun/2026-12-09/18-10-28' will be ignored for trainer outputs (cache_dir takes precedence).
+18:10:37 | INFO  | logger.py   | [RegistryLogger] run_id=559f07106f70 run_dir=C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70 — sidecar.json + summary.json + metrics.csv will live here
+18:10:37 | INFO  | utils.py    | ── RegistryLogger ────────────────────────────────
+18:10:37 | INFO  | manager.py  |   run_dir: C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70
+18:10:37 | INFO  | manager.py  |   run_id:  559f07106f70
+18:10:37 | INFO  | utils.py    | ── CSVLogger ─────────────────────────────────────
+18:10:37 | INFO  | manager.py  |   root_dir: C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70\
+18:10:37 | INFO  | manager.py  |   save_dir: C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70
+18:10:37 | INFO  | manager.py  |   log_dir: C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70\
+18:10:37 | INFO  | utils.py    | ── SignalHandlers (after submitit setup (spt SIGTERM installed in __init__)) ──
+18:10:37 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:37 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:37 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:37 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:37 | INFO  | utils.py    | ── Callbacks ─────────────────────────────────────
+18:10:37 | INFO  | manager.py  |   count: 22
+18:10:37 | INFO  | utils.py    | ── CacheDirCheckpointing ─────────────────────────
+18:10:37 | INFO  | manager.py  |   Saving checkpoints to: C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70\checkpoints
+18:10:37 | WARN  | manager.py  |   Redirecting HuggingFaceCheckpointCallback from 'hf_exports' to 'C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70\hf_exports' (cache_dir is active — prevents races on a shared cache)
+18:10:37 | INFO  | manager.py  |   Added requeue checkpoint (filename='last')
+18:10:37 | INFO  | utils.py    | ── LoadPath resolution ───────────────────────────
+18:10:37 | INFO  | manager.py  |   in_requeue = False
+18:10:37 | INFO  | manager.py  |   user ckpt_path = None
+18:10:37 | INFO  | manager.py  |   user weights_only = True
+18:10:37 | INFO  | manager.py  |   → no ckpt_path; training from scratch.
+18:10:37 | INFO  | utils.py    | ── TrainerFit ────────────────────────────────────
+18:10:37 | INFO  | manager.py  |   ckpt_path:     None
+18:10:37 | INFO  | manager.py  |   weights_only:  None
+18:10:37 | INFO  | utils.py    | ── SignalHandlers (before Trainer.fit() (handler installed in __init__)) ──
+18:10:37 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:37 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:37 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:37 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:37 | INFO  | manager.py  |   → entering Trainer.fit(); lightning's _SignalConnector will now register its own handlers. SIGTERM will become _HandlersCompose([_sigterm_notifier_fn, _sigterm_handler_fn, spt._handler]); USR-sig binding from submitit is preserved (lightning skips USR registration when one already exists).
+18:10:37 | OK    | module.py   | ✓ dataset for TrainerFn.FITTING loaded
+18:10:37 | INFO  | module.py   |   setup was done by user
+18:10:37 | INFO  | utils.py    | ── EnvironmentDump ───────────────────────────────
+18:10:37 | INFO  | env_info.py |   log_dir: C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt
+18:10:37 | INFO  | env_info.py |   Running environment dump in background thread (non-blocking)
+18:10:37 | INFO  | env_info.py |   Collecting environment information...
+18:10:37 | OK    | env_info.py | ✓ Python 3.11.13
+18:10:37 | OK    | env_info.py | ✓ Background thread started successfully
+18:10:37 | INFO  | trainer_inf~|   linking trainer to DataModule
+18:10:37 | INFO  | utils.py    | ── Callbacks (in order) ──────────────────────────
+18:10:37 | INFO  | utils.py    |     [ 0] DebugArtifactCleanupCallback
+18:10:37 | INFO  | utils.py    |     [ 1] ModelObjectCallBack
+18:10:37 | INFO  | utils.py    |     [ 2] PlanningEvalCallback
+18:10:37 | INFO  | utils.py    |     [ 3] FinalProbingDecodingEvalCallback
+18:10:37 | INFO  | utils.py    |     [ 4] LearningRateMonitor
+18:10:37 | INFO  | utils.py    |     [ 5] RichProgressBar
+18:10:37 | INFO  | utils.py    |     [ 6] RichModelSummary
+18:10:37 | INFO  | utils.py    |     [ 7] PrintProgressBar
+18:10:37 | INFO  | utils.py    |     [ 8] ModuleRegistryCallback
+18:10:37 | INFO  | utils.py    |     [ 9] LoggingCallback
+18:10:37 | INFO  | utils.py    |     [10] EnvironmentDumpCallback
+18:10:37 | INFO  | utils.py    |     [11] TrainerInfo
+18:10:37 | INFO  | utils.py    |     [12] SklearnCheckpoint
+18:10:37 | INFO  | utils.py    |     [13] WandbCheckpoint
+18:10:37 | INFO  | utils.py    |     [14] TrackioCheckpoint
+18:10:37 | INFO  | utils.py    |     [15] SwanLabCheckpoint
+18:10:37 | INFO  | utils.py    |     [16] ModuleSummary
+18:10:37 | INFO  | utils.py    |     [17] SLURMInfo
+18:10:37 | INFO  | utils.py    |     [18] LogUnusedParametersOnce
+18:10:37 | INFO  | utils.py    |     [19] HuggingFaceCheckpointCallback
+18:10:37 | INFO  | utils.py    |     [20] HardwareMonitor
+18:10:37 | INFO  | utils.py    |     [21] _RunDirCallback
+18:10:37 | INFO  | utils.py    |     [22] ModelCheckpoint
+18:10:37 | INFO  | utils.py    |   ⚑ marks order-sensitive callbacks; see AGENTS.md → Callback ordering for the full rules.
+18:10:37 | INFO  | utils.py    | ── SklearnCheckpoint ─────────────────────────────
+18:10:37 | INFO  | checkpoint_~|   Sklearn Modules:
+18:10:37 | INFO  | checkpoint_~| 
+┏━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┓
+┃ Module   ┃ Name   ┃ Type   ┃
+┣━━━━━━━━━━╋━━━━━━━━╋━━━━━━━━┫
+┗━━━━━━━━━━┻━━━━━━━━┻━━━━━━━━┛
+18:10:37 | INFO  | utils.py    | ── WandbCheckpoint ───────────────────────────────
+18:10:37 | INFO  | utils.py    | ── TrackioCheckpoint ─────────────────────────────
+18:10:37 | INFO  | utils.py    | ── SwanLabCheckpoint ─────────────────────────────
+18:10:37 | INFO  | utils.py    | ── PyTorch Modules ───────────────────────────────
+18:10:37 | WARN  | module.py   | ! You are calling self.parameters which also gives callbacks parameters, to remove them, pass `with_callbacks=False`
+18:10:37 | INFO  | trainer_inf~| \n+------------------------------------------------------------------------------------+----------------------+--------------------------+--------------------------+---------+
+| Module                                                                             | Trainable parameters | Non Trainable parameters | Uninitialized parameters | Buffers |
++------------------------------------------------------------------------------------+----------------------+--------------------------+--------------------------+---------+
+|                                                                                    |             34759986 |                        0 |                        0 |   16388 |
+| callbacks_modules                                                                  |                    0 |                        0 |                        0 |       0 |
+| callbacks_metrics                                                                  |                    0 |                        0 |                        0 |       0 |
+| model                                                                              |             34759986 |                        0 |                        0 |   16388 |
+| model.jepas                                                                        |             34759986 |                        0 |                        0 |   16388 |
+| model.jepas.0                                                                      |             12349594 |                        0 |                        0 |    8194 |
+| model.jepas.0.encoder                                                              |              6362368 |                        0 |                        0 |    4097 |
+| model.jepas.0.encoder.pixel_encoder                                                |              6321792 |                        0 |                        0 |    4097 |
+| model.jepas.0.encoder.pixel_encoder.encoder                                        |              5397888 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.embeddings                             |                59136 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.embeddings.patch_embeddings            |                 9408 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.embeddings.patch_embeddings.projection |                 9408 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.embeddings.dropout                     |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers                                 |              5338368 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.0.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.1.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.2.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.3.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.4.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.5.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.6.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.7.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.8.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9                               |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.attention                     |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.attention.q_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.attention.k_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.attention.v_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.attention.o_proj              |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.layernorm_before              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.layernorm_after               |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.mlp                           |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.mlp.activation_fn             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.mlp.fc1                       |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.mlp.fc2                       |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.9.dropout                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10                              |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.attention                    |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.attention.q_proj             |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.attention.k_proj             |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.attention.v_proj             |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.attention.o_proj             |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.layernorm_before             |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.layernorm_after              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.mlp                          |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.mlp.activation_fn            |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.mlp.fc1                      |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.mlp.fc2                      |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.10.dropout                      |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11                              |               444864 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.attention                    |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.attention.q_proj             |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.attention.k_proj             |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.attention.v_proj             |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.attention.o_proj             |                37056 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.layernorm_before             |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.layernorm_after              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.mlp                          |               295872 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.mlp.activation_fn            |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.mlp.fc1                      |               148224 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.mlp.fc2                      |               147648 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layers.11.dropout                      |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.encoder.layernorm                              |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.projector                                      |               923904 |                        0 |                        0 |    4097 |
+| model.jepas.0.encoder.pixel_encoder.projector.net                                  |               923904 |                        0 |                        0 |    4097 |
+| model.jepas.0.encoder.pixel_encoder.projector.net.0                                |               395264 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.projector.net.1                                |                 4096 |                        0 |                        0 |    4097 |
+| model.jepas.0.encoder.pixel_encoder.projector.net.2                                |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.projector.net.3                                |               524544 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.pixel_encoder.projector.final_norm                           |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder                                              |                40576 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder.encoder                                      |                40576 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder.encoder.net                                  |                40576 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder.encoder.net.0                                |                 7168 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder.encoder.net.1                                |                  512 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder.encoder.net.2                                |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder.encoder.net.3                                |                32896 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder.encoder.final_norm                           |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.proprio_encoder.projector                                    |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.encoder.projector                                                    |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor                                                            |              5379712 |                        0 |                        0 |    4097 |
+| model.jepas.0.predictor.predictor                                                  |              4193152 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.dropout                                          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer                                      |              4192000 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.norm                                 |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers                               |              4043776 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0                             |              1010944 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.attn                        |               393792 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.attn.norm                   |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.attn.to_qkv                 |               294912 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.attn.to_out                 |                98496 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.attn.to_out.0               |                98496 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.mlp                         |               394816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.mlp.net                     |               394816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.mlp.net.0                   |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.mlp.net.1                   |               197632 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.mlp.net.4                   |               196800 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.adaLN_modulation            |               222336 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.0.adaLN_modulation.1          |               222336 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1                             |              1010944 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.attn                        |               393792 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.attn.norm                   |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.attn.to_qkv                 |               294912 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.attn.to_out                 |                98496 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.attn.to_out.0               |                98496 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.mlp                         |               394816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.mlp.net                     |               394816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.mlp.net.0                   |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.mlp.net.1                   |               197632 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.mlp.net.4                   |               196800 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.adaLN_modulation            |               222336 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.1.adaLN_modulation.1          |               222336 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2                             |              1010944 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.attn                        |               393792 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.attn.norm                   |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.attn.to_qkv                 |               294912 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.attn.to_out                 |                98496 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.attn.to_out.0               |                98496 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.mlp                         |               394816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.mlp.net                     |               394816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.mlp.net.0                   |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.mlp.net.1                   |               197632 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.mlp.net.4                   |               196800 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.adaLN_modulation            |               222336 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.2.adaLN_modulation.1          |               222336 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3                             |              1010944 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.attn                        |               393792 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.attn.norm                   |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.attn.to_qkv                 |               294912 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.attn.to_out                 |                98496 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.attn.to_out.0               |                98496 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.mlp                         |               394816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.mlp.net                     |               394816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.mlp.net.0                   |                  384 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.mlp.net.1                   |               197632 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.mlp.net.4                   |               196800 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.adaLN_modulation            |               222336 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.layers.3.adaLN_modulation.1          |               222336 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.input_proj                           |                73920 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.cond_proj                            |                73920 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.predictor.transformer.output_proj                          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.projector                                                  |              1186176 |                        0 |                        0 |    4097 |
+| model.jepas.0.predictor.projector.net                                              |              1186176 |                        0 |                        0 |    4097 |
+| model.jepas.0.predictor.projector.net.0                                            |               395264 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.projector.net.1                                            |                 4096 |                        0 |                        0 |    4097 |
+| model.jepas.0.predictor.projector.net.2                                            |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.projector.net.3                                            |               786816 |                        0 |                        0 |       0 |
+| model.jepas.0.predictor.projector.final_norm                                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.action_embed                                                         |               607514 |                        0 |                        0 |       0 |
+| model.jepas.0.action_embed.patch_embed                                             |                  410 |                        0 |                        0 |       0 |
+| model.jepas.0.action_embed.embed                                                   |               607104 |                        0 |                        0 |       0 |
+| model.jepas.0.action_embed.embed.0                                                 |                16896 |                        0 |                        0 |       0 |
+| model.jepas.0.action_embed.embed.1                                                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.0.action_embed.embed.2                                                 |               590208 |                        0 |                        0 |       0 |
+| model.jepas.0.action_encoder                                                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1                                                                      |             11205196 |                        0 |                        0 |    4097 |
+| model.jepas.1.encoder                                                              |               296448 |                        0 |                        0 |       0 |
+| model.jepas.1.encoder.encoder                                                      |               296448 |                        0 |                        0 |       0 |
+| model.jepas.1.encoder.encoder.input_norm                                           |                  768 |                        0 |                        0 |       0 |
+| model.jepas.1.encoder.encoder.fc1                                                  |               147840 |                        0 |                        0 |       0 |
+| model.jepas.1.encoder.encoder.act                                                  |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.encoder.encoder.fc2                                                  |               147840 |                        0 |                        0 |       0 |
+| model.jepas.1.encoder.encoder.final_norm                                           |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.encoder.projector                                                    |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor                                                            |             10247936 |                        0 |                        0 |    4097 |
+| model.jepas.1.predictor.predictor                                                  |              8668160 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.dropout                                          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer                                      |              8667008 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.norm                                 |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers                               |              8407680 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.0.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.1.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.2.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.3.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.layers.4.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.input_proj                           |                86240 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.cond_proj                            |                86240 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.predictor.transformer.output_proj                          |                86400 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.projector                                                  |              1579392 |                        0 |                        0 |    4097 |
+| model.jepas.1.predictor.projector.net                                              |              1579392 |                        0 |                        0 |    4097 |
+| model.jepas.1.predictor.projector.net.0                                            |               788480 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.projector.net.1                                            |                 4096 |                        0 |                        0 |    4097 |
+| model.jepas.1.predictor.projector.net.2                                            |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.projector.net.3                                            |               786816 |                        0 |                        0 |       0 |
+| model.jepas.1.predictor.projector.final_norm                                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.action_embed                                                         |               597888 |                        0 |                        0 |       0 |
+| model.jepas.1.action_embed.embed                                                   |               597888 |                        0 |                        0 |       0 |
+| model.jepas.1.action_embed.embed.0                                                 |                 7680 |                        0 |                        0 |       0 |
+| model.jepas.1.action_embed.embed.1                                                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.action_embed.embed.2                                                 |               590208 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder                                                       |                62924 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.step_mlp                                              |                24640 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.step_mlp.fc1                                          |                24640 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder                                               |                33472 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers                                        |                33472 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0                                      |                33472 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.self_attn                            |                16640 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.self_attn.out_proj                   |                 4160 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.linear1                              |                 8320 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.dropout                              |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.linear2                              |                 8256 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.norm1                                |                  128 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.norm2                                |                  128 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.dropout1                             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.encoder.layers.0.dropout2                             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.head                                                  |                 4548 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.head.0                                                |                 4160 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.head.1                                                |                    0 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.head.2                                                |                  128 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.head.3                                                |                  260 |                        0 |                        0 |       0 |
+| model.jepas.1.action_encoder.final_ln                                              |                    8 |                        0 |                        0 |       0 |
+| model.jepas.2                                                                      |             11205196 |                        0 |                        0 |    4097 |
+| model.jepas.2.encoder                                                              |               296448 |                        0 |                        0 |       0 |
+| model.jepas.2.encoder.encoder                                                      |               296448 |                        0 |                        0 |       0 |
+| model.jepas.2.encoder.encoder.input_norm                                           |                  768 |                        0 |                        0 |       0 |
+| model.jepas.2.encoder.encoder.fc1                                                  |               147840 |                        0 |                        0 |       0 |
+| model.jepas.2.encoder.encoder.act                                                  |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.encoder.encoder.fc2                                                  |               147840 |                        0 |                        0 |       0 |
+| model.jepas.2.encoder.encoder.final_norm                                           |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.encoder.projector                                                    |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor                                                            |             10247936 |                        0 |                        0 |    4097 |
+| model.jepas.2.predictor.predictor                                                  |              8668160 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.dropout                                          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer                                      |              8667008 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.norm                                 |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers                               |              8407680 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.0.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.1.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.2.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.3.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4                             |              1681536 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.attn                        |               688800 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.attn.norm                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.attn.attend                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.attn.to_qkv                 |               516096 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.attn.to_out                 |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.attn.to_out.0               |               172256 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.attn.to_out.1               |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.mlp                         |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.mlp.net                     |               690336 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.mlp.net.0                   |                  448 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.mlp.net.1                   |               345600 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.mlp.net.2                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.mlp.net.3                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.mlp.net.4                   |               344288 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.mlp.net.5                   |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.norm1                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.norm2                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.adaLN_modulation            |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.adaLN_modulation.0          |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.layers.4.adaLN_modulation.1          |               302400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.input_proj                           |                86240 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.cond_proj                            |                86240 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.predictor.transformer.output_proj                          |                86400 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.projector                                                  |              1579392 |                        0 |                        0 |    4097 |
+| model.jepas.2.predictor.projector.net                                              |              1579392 |                        0 |                        0 |    4097 |
+| model.jepas.2.predictor.projector.net.0                                            |               788480 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.projector.net.1                                            |                 4096 |                        0 |                        0 |    4097 |
+| model.jepas.2.predictor.projector.net.2                                            |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.projector.net.3                                            |               786816 |                        0 |                        0 |       0 |
+| model.jepas.2.predictor.projector.final_norm                                       |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.action_embed                                                         |               597888 |                        0 |                        0 |       0 |
+| model.jepas.2.action_embed.embed                                                   |               597888 |                        0 |                        0 |       0 |
+| model.jepas.2.action_embed.embed.0                                                 |                 7680 |                        0 |                        0 |       0 |
+| model.jepas.2.action_embed.embed.1                                                 |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.action_embed.embed.2                                                 |               590208 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder                                                       |                62924 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.step_mlp                                              |                24640 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.step_mlp.fc1                                          |                24640 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder                                               |                33472 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers                                        |                33472 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0                                      |                33472 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.self_attn                            |                16640 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.self_attn.out_proj                   |                 4160 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.linear1                              |                 8320 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.dropout                              |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.linear2                              |                 8256 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.norm1                                |                  128 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.norm2                                |                  128 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.dropout1                             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.encoder.layers.0.dropout2                             |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.head                                                  |                 4548 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.head.0                                                |                 4160 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.head.1                                                |                    0 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.head.2                                                |                  128 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.head.3                                                |                  260 |                        0 |                        0 |       0 |
+| model.jepas.2.action_encoder.final_ln                                              |                    8 |                        0 |                        0 |       0 |
++------------------------------------------------------------------------------------+----------------------+--------------------------+--------------------------+---------+
+18:10:37 | OK    | env_info.py | ✓ System: Windows 10 (AMD64)
+18:10:37 | INFO  | utils.py    | ── SLURM ─────────────────────────────────────────
+18:10:37 | INFO  | env_info.py |   Hostname: LAB-52350057198
+18:10:37 | INFO  | trainer_inf~|   Job ID: N/A
+18:10:37 | INFO  | trainer_inf~|   Task ID: N/A
+18:10:37 | INFO  | trainer_inf~|   Job Name: N/A
+18:10:37 | INFO  | trainer_inf~|   Nodes: N/A
+18:10:37 | INFO  | trainer_inf~|   Tasks: N/A
+18:10:37 | INFO  | trainer_inf~|   CPUs per node: N/A
+18:10:37 | INFO  | trainer_inf~|   CPUs per task: N/A
+18:10:37 | INFO  | trainer_inf~|   Memory per node: N/A
+18:10:37 | INFO  | trainer_inf~|   Memory per CPU: N/A
+18:10:37 | INFO  | trainer_inf~|   Time limit: N/A
+18:10:37 | INFO  | trainer_inf~|   Partition: N/A
+18:10:37 | INFO  | trainer_inf~|   Node List: N/A
+18:10:37 | INFO  | trainer_inf~|   Submit Directory: N/A
+18:10:37 | INFO  | utils.py    | ── HardwareMonitor ───────────────────────────────
+18:10:37 | INFO  | hardware_mo~|   interval: 10.0s
+18:10:37 | INFO  | hardware_mo~|   prefix:   'hardware/'
+18:10:37 | INFO  | hardware_mo~|   metrics:  cpu=True ram=True disk=True net=True gpu=True
+18:10:37 | INFO  | hardware_mo~|   per-rank: rank 0 only
+18:10:37 | WARN  | hardware_mo~| HardwareMonitor: pynvml unavailable (ModuleNotFoundError("No module named 'pynvml'")); GPU metrics disabled.
+18:10:37 | OK    | env_info.py | ✓ Packages: 186 packages collected in 0.43s
+18:10:37 | OK    | env_info.py | ✓ NVIDIA Driver: 591.86
+18:10:38 | OK    | env_info.py | ✓ Environment: 3 relevant variables captured
+18:10:38 | INFO  | env_info.py |   Serializing environment data...
+18:10:38 | INFO  | env_info.py |   Save directory: C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt
+18:10:38 | INFO  | env_info.py |   Writing environment to temp file...
+18:10:38 | INFO  | env_info.py |   Moving to: environment.json
+18:10:38 | OK    | env_info.py | ✓ Environment file saved (13.3 KB)
+18:10:38 | OK    | env_info.py | ✓ Requirements file saved (4.1 KB)
+[2026-12-09 18:10:38,197][gcsfs][INFO] - gcsfs experimental features enabled via GCSFS_EXPERIMENTAL_ZB_HNS_SUPPORT.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+18:10:38 | INFO  | utils.py    | ── Optimizers ────────────────────────────────────
+18:10:38 | INFO  | module.py   |   Optimizer specified by Dict with keys ['model_opt']
+18:10:38 | INFO  | module.py   | 
+┏━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Optimizer   ┃ Pattern   ┃   Matched Modules ┃   Param Tensors ┃   Total Params ┃   RequiresGrad Tensors ┃
+┣━━━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ model_opt   ┃ model     ┃               604 ┃             511 ┃       34759986 ┃                    511 ┃
+┗━━━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━━━━━━━━┛
+18:10:38 | INFO  | main_hjepa.~| HJEPA optimizer parameter groups: [('level1', 5e-05, 283), ('level2', 1e-05, 114), ('level3', 1e-05, 114)]
+18:10:38 | INFO  | lr_schedule~| 	User provided a dict
+Loading `train_dataloader` to estimate number of stepping batches.
+18:10:38 | WARN  | module.py   | could not set pl_trainer to train dataset
+18:10:38 | ERROR | contextlib.~| 
+
+================================================================================
+💥 EXCEPTION CAUGHT
+================================================================================
+💥 EXCEPTION CAUGHT
+================================================================================
+================================================================================
+Type: TypeError
+Message: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+================================================================================
+TRACEBACK:
+Traceback (most recent call last):
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 30, in catch_errors
+    yield
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 72, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\module.py", line 770, in configure_optimizers
+Type: TypeError
+Message: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+================================================================================
+TRACEBACK:
+Traceback (most recent call last):
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 30, in catch_errors
+    yield
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 72, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\module.py", line 770, in configure_optimizers
+    scheduler = create_scheduler(opt, sched_config, module=self)
+    scheduler = create_scheduler(opt, sched_config, module=self)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\optim\lr_scheduler.py", line 193, in create_scheduler
+    return fn(optimizer, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+================================================================================
+
+
+================================================================================
+💥 EXCEPTION CAUGHT
+================================================================================
+Type: TypeError
+Message: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+================================================================================
+TRACEBACK:
+Traceback (most recent call last):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\optim\lr_scheduler.py", line 193, in create_scheduler
+    return fn(optimizer, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+================================================================================
+
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 30, in catch_errors
+    yield
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 72, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\module.py", line 770, in configure_optimizers
+    scheduler = create_scheduler(opt, sched_config, module=self)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\optim\lr_scheduler.py", line 193, in create_scheduler
+    return fn(optimizer, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+================================================================================
+
+18:10:38 | INFO  | logger.py   | [RegistryLogger] summary.json flushed (0 metrics, step=0, epoch=0) → C:\hjepa\data\datasets\ckpts\ant\svreg_smoke2\spt\runs\20261209\181037\559f07106f70\summary.json
+
+!!! TRAINER FIT FAILED — RuntimeError: Please call `iter(combined_loader)` first.
+    epoch=0/1, global_step=0
+
+
+Traceback (most recent call last):
+!!! TRAINER FIT FAILED — RuntimeError: Please call `iter(combined_loader)` first.
+    epoch=0/1, global_step=0
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 630, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1053, in _run
+    self.strategy.setup(self)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 159, in setup
+    self.setup_optimizers(trainer)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 139, in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\core\optimizer.py", line 180, in _init_optimizers_and_lr_schedulers
+    optim_conf = call._call_lightning_module_hook(model.trainer, "configure_optimizers", pl_module=model)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 177, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 72, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\module.py", line 770, in configure_optimizers
+    scheduler = create_scheduler(opt, sched_config, module=self)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\optim\lr_scheduler.py", line 193, in create_scheduler
+    return fn(optimizer, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\manager.py", line 1761, in __call__
+    self._trainer.fit(
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 584, in fit
+    call._call_and_handle_interrupt(
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 70, in _call_and_handle_interrupt
+    trainer._teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1106, in _teardown
+    loop.teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fit_loop.py", line 516, in teardown
+    self._data_fetcher.teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 80, in teardown
+    self.reset()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 142, in reset
+    super().reset()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 76, in reset
+    self.length = sized_len(self.combined_loader)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\fabric\utilities\data.py", line 52, in sized_len
+    length = len(dataloader)  # type: ignore [arg-type]
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\utilities\combined_loader.py", line 358, in __len__
+    raise RuntimeError("Please call `iter(combined_loader)` first.")
+RuntimeError: Please call `iter(combined_loader)` first.
+
+Traceback (most recent call last):
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 630, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1053, in _run
+    self.strategy.setup(self)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 159, in setup
+    self.setup_optimizers(trainer)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 139, in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\core\optimizer.py", line 180, in _init_optimizers_and_lr_schedulers
+    optim_conf = call._call_lightning_module_hook(model.trainer, "configure_optimizers", pl_module=model)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 177, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 72, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\module.py", line 770, in configure_optimizers
+    scheduler = create_scheduler(opt, sched_config, module=self)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\optim\lr_scheduler.py", line 193, in create_scheduler
+    return fn(optimizer, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\manager.py", line 1761, in __call__
+    self._trainer.fit(
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 584, in fit
+    call._call_and_handle_interrupt(
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 70, in _call_and_handle_interrupt
+    trainer._teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1106, in _teardown
+    loop.teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fit_loop.py", line 516, in teardown
+    self._data_fetcher.teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 80, in teardown
+    self.reset()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 142, in reset
+    super().reset()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 76, in reset
+    self.length = sized_len(self.combined_loader)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\fabric\utilities\data.py", line 52, in sized_len
+    length = len(dataloader)  # type: ignore [arg-type]
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\utilities\combined_loader.py", line 358, in __len__
+    raise RuntimeError("Please call `iter(combined_loader)` first.")
+RuntimeError: Please call `iter(combined_loader)` first.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\multiprocessing\spawn.py", line 113, in spawn_main
+    new_handle = reduction.duplicate(pipe_handle,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\multiprocessing\reduction.py", line 79, in duplicate
+    return _winapi.DuplicateHandle(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 6] The handle is invalid
+18:10:38 | ERROR | manager.py  | Trainer.fit raised — re-raising after loud log
+Traceback (most recent call last):
+
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           │           │       └ {}
+           │           └ (GradClipModule(
+           │               (callbacks_modules): ModuleDict()
+           │               (callbacks_metrics): ModuleDict()
+           │               (model): HJEPA(
+           │                 (jepas): Modul...
+           └ <bound method Trainer._fit_impl of <lightning.pytorch.trainer.trainer.Trainer object at 0x000002C105C0D7D0>>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 630, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+    │    │    │                │                       └ None
+    │    │    │                └ None
+    │    │    └ GradClipModule(
+    │    │        (callbacks_modules): ModuleDict()
+    │    │        (callbacks_metrics): ModuleDict()
+    │    │        (model): HJEPA(
+    │    │          (jepas): Module...
+    │    └ <function Trainer._run at 0x000002BD3FB78B80>
+    └ <lightning.pytorch.trainer.trainer.Trainer object at 0x000002C105C0D7D0>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1053, in _run
+    self.strategy.setup(self)
+    │    │              └ <lightning.pytorch.trainer.trainer.Trainer object at 0x000002C105C0D7D0>
+    │    └ <property object at 0x000002BD3FB71030>
+    └ <lightning.pytorch.trainer.trainer.Trainer object at 0x000002C105C0D7D0>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 159, in setup
+    self.setup_optimizers(trainer)
+    │    │                └ <lightning.pytorch.trainer.trainer.Trainer object at 0x000002C105C0D7D0>
+    │    └ <function Strategy.setup_optimizers at 0x000002BD3FA84400>
+    └ <lightning.pytorch.strategies.single_device.SingleDeviceStrategy object at 0x000002C105C0DC10>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 139, in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+    │    │           │    │                      │                                  │    └ <property object at 0x000002BD3FA73060>
+    │    │           │    │                      │                                  └ <lightning.pytorch.strategies.single_device.SingleDeviceStrategy object at 0x000002C105C0DC10>
+    │    │           │    │                      └ <function _init_optimizers_and_lr_schedulers at 0x000002BD3F94DBC0>
+    │    │           │    └ []
+    │    │           └ <lightning.pytorch.strategies.single_device.SingleDeviceStrategy object at 0x000002C105C0DC10>
+    │    └ <property object at 0x000002BD3FA72D40>
+    └ <lightning.pytorch.strategies.single_device.SingleDeviceStrategy object at 0x000002C105C0DC10>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\core\optimizer.py", line 180, in _init_optimizers_and_lr_schedulers
+    optim_conf = call._call_lightning_module_hook(model.trainer, "configure_optimizers", pl_module=model)
+                 │    │                           │     │                                          └ GradClipModule(
+                 │    │                           │     │                                              (callbacks_modules): ModuleDict()
+                 │    │                           │     │                                              (callbacks_metrics): ModuleDict()
+                 │    │                           │     │                                              (model): HJEPA(
+                 │    │                           │     │                                                (jepas): Module...
+                 │    │                           │     └ <property object at 0x000002BD3FB72FC0>
+                 │    │                           └ GradClipModule(
+                 │    │                               (callbacks_modules): ModuleDict()
+                 │    │                               (callbacks_metrics): ModuleDict()
+                 │    │                               (model): HJEPA(
+                 │    │                                 (jepas): Module...
+                 │    └ <function _call_lightning_module_hook at 0x000002BD3FA64400>
+                 └ <module 'lightning.pytorch.trainer.call' from 'C:\\Users\\TP130289\\Tools\\miniforge3\\envs\\hjepa\\Lib\\site-packages\\light...
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 177, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             │   │       └ {}
+             │   └ ()
+             └ <bound method Module.configure_optimizers of GradClipModule(
+                 (callbacks_modules): ModuleDict()
+                 (callbacks_metrics): Modul...
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 72, in wrapper
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ (GradClipModule(
+           │         (callbacks_modules): ModuleDict()
+           │         (callbacks_metrics): ModuleDict()
+           │         (model): HJEPA(
+           │           (jepas): Modul...
+           └ <function Module.configure_optimizers at 0x000002BD47C1AC00>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\module.py", line 770, in configure_optimizers
+    scheduler = create_scheduler(opt, sched_config, module=self)
+                │                │    │                    └ GradClipModule(
+                │                │    │                        (callbacks_modules): ModuleDict()
+                │                │    │                        (callbacks_metrics): ModuleDict()
+                │                │    │                        (model): HJEPA(
+                │                │    │                          (jepas): Module...
+                │                │    └ {'type': 'LinearWarmupCosineAnnealingLR'}
+                │                └ AdamW (
+                │                  Parameter Group 0
+                │                      amsgrad: False
+                │                      betas: (0.9, 0.999)
+                │                      capturable: False
+                │                      decoupled_weight_decay: True
+                │                   ...
+                └ <function create_scheduler at 0x000002BD4028D3A0>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\optim\lr_scheduler.py", line 193, in create_scheduler
+    return fn(optimizer, **params)
+           │  │            └ {}
+           │  └ AdamW (
+           │    Parameter Group 0
+           │        amsgrad: False
+           │        betas: (0.9, 0.999)
+           │        capturable: False
+           │        decoupled_weight_decay: True
+           │     ...
+           └ <class 'stable_pretraining.optim.lr_scheduler.LinearWarmupCosineAnnealingLR'>
+
+TypeError: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\hjepa\H-JEPA\h_jepa\main_hjepa.py", line 374, in <module>
+    run()
+    └ <function run at 0x000002BD47CBF7E0>
+
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\hydra\main.py", line 94, in decorated_main
+    _run_hydra(
+    └ <function _run_hydra at 0x000002BD6A9E4C20>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\hydra\_internal\utils.py", line 394, in _run_hydra
+    _run_app(
+    └ <function _run_app at 0x000002BD6A9E4CC0>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\hydra\_internal\utils.py", line 457, in _run_app
+    run_and_report(
+    └ <function run_and_report at 0x000002BD6A9E4B80>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\hydra\_internal\utils.py", line 220, in run_and_report
+    return func()
+           └ <function _run_app.<locals>.<lambda> at 0x000002BD45E05940>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\hydra\_internal\utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+            │     └ <function Hydra.run at 0x000002BD6AB7F7E0>
+            └ <hydra._internal.hydra.Hydra object at 0x000002BD47D0AFD0>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\hydra\_internal\hydra.py", line 119, in run
+    ret = run_job(
+          └ <function run_job at 0x000002BD68F4E020>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\hydra\core\utils.py", line 189, in run_job
+    ret.return_value = task_function(task_cfg)
+    │   │              │             └ {'data': {'dataset': {'name': 'visual_antmaze_medium_explore_stitch_train', 'subset_seed': '${seed}', 'val_name': 'visual_ant...
+    │   │              └ <function run at 0x000002BD47CBF740>
+    │   └ <property object at 0x000002BD691CC540>
+    └ JobReturn(overrides=['subdir=ant/svreg_smoke2', 'trainer.max_epochs=1', '+trainer.max_steps=300', '+trainer.limit_val_batches...
+
+  File "C:\hjepa\H-JEPA\h_jepa\main_hjepa.py", line 369, in run
+    manager()
+    └ <__main__.ResumableManager object at 0x000002C077273310>
+
+> File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\manager.py", line 1761, in __call__
+    self._trainer.fit(
+    │    │        └ <function Trainer.fit at 0x000002BD3FB78220>
+    │    └ <lightning.pytorch.trainer.trainer.Trainer object at 0x000002C105C0D7D0>
+    └ <__main__.ResumableManager object at 0x000002C077273310>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 584, in fit
+    call._call_and_handle_interrupt(
+    │    └ <function _call_and_handle_interrupt at 0x000002BD3FA35760>
+    └ <module 'lightning.pytorch.trainer.call' from 'C:\\Users\\TP130289\\Tools\\miniforge3\\envs\\hjepa\\Lib\\site-packages\\light...
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 70, in _call_and_handle_interrupt
+    trainer._teardown()
+    │       └ <function Trainer._teardown at 0x000002BD3FB78C20>
+    └ <lightning.pytorch.trainer.trainer.Trainer object at 0x000002C105C0D7D0>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1106, in _teardown
+    loop.teardown()
+    │    └ <function _FitLoop.teardown at 0x000002BD3FB17380>
+    └ <lightning.pytorch.loops.fit_loop._FitLoop object at 0x000002C105C0E450>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fit_loop.py", line 516, in teardown
+    self._data_fetcher.teardown()
+    │    │             └ <function _DataFetcher.teardown at 0x000002BD3FA00EA0>
+    │    └ <lightning.pytorch.loops.fetchers._PrefetchDataFetcher object at 0x000002BD47D2D4D0>
+    └ <lightning.pytorch.loops.fit_loop._FitLoop object at 0x000002C105C0E450>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 80, in teardown
+    self.reset()
+    │    └ <function _PrefetchDataFetcher.reset at 0x000002BD3FA01120>
+    └ <lightning.pytorch.loops.fetchers._PrefetchDataFetcher object at 0x000002BD47D2D4D0>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 142, in reset
+    super().reset()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 76, in reset
+    self.length = sized_len(self.combined_loader)
+    │    │        │         │    └ <property object at 0x000002BD3F9FE160>
+    │    │        │         └ <lightning.pytorch.loops.fetchers._PrefetchDataFetcher object at 0x000002BD47D2D4D0>
+    │    │        └ <function sized_len at 0x000002BD3F4A2660>
+    │    └ None
+    └ <lightning.pytorch.loops.fetchers._PrefetchDataFetcher object at 0x000002BD47D2D4D0>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\fabric\utilities\data.py", line 52, in sized_len
+    length = len(dataloader)  # type: ignore [arg-type]
+                 └ <lightning.pytorch.utilities.combined_loader.CombinedLoader object at 0x000002BD47D6E890>
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\utilities\combined_loader.py", line 358, in __len__
+    raise RuntimeError("Please call `iter(combined_loader)` first.")
+
+RuntimeError: Please call `iter(combined_loader)` first.
+18:10:38 | INFO  | utils.py    | ── SignalHandlers (after Trainer.fit() raised) ───
+18:10:38 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:38 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:38 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+18:10:38 | INFO  | manager.py  |   SIGTERM  → SIG_DFL (default OS action — terminate process)
+Error executing job with overrides: ['subdir=ant/svreg_smoke2', 'trainer.max_epochs=1', '+trainer.max_steps=300', '+trainer.limit_val_batches=5', 'planning_eval.enabled=false', 'resume_every_n_steps=0']
+
+Traceback (most recent call last):
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 630, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1053, in _run
+    self.strategy.setup(self)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 159, in setup
+    self.setup_optimizers(trainer)
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 139, in setup_optimizers
+    self.optimizers, self.lr_scheduler_configs = _init_optimizers_and_lr_schedulers(self.lightning_module)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\core\optimizer.py", line 180, in _init_optimizers_and_lr_schedulers
+    optim_conf = call._call_lightning_module_hook(model.trainer, "configure_optimizers", pl_module=model)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 177, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\utils\error_handling.py", line 72, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\module.py", line 770, in configure_optimizers
+    scheduler = create_scheduler(opt, sched_config, module=self)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\optim\lr_scheduler.py", line 193, in create_scheduler
+    return fn(optimizer, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: LinearWarmupCosineAnnealingLR.__init__() missing 2 required positional arguments: 'warmup_steps' and 'max_steps'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\hjepa\H-JEPA\h_jepa\main_hjepa.py", line 369, in run
+    manager()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\stable_pretraining\manager.py", line 1761, in __call__
+    self._trainer.fit(
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 584, in fit
+    call._call_and_handle_interrupt(
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\call.py", line 70, in _call_and_handle_interrupt
+    trainer._teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1106, in _teardown
+    loop.teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fit_loop.py", line 516, in teardown
+    self._data_fetcher.teardown()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 80, in teardown
+    self.reset()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 142, in reset
+    super().reset()
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\loops\fetchers.py", line 76, in reset
+    self.length = sized_len(self.combined_loader)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\fabric\utilities\data.py", line 52, in sized_len
+    length = len(dataloader)  # type: ignore [arg-type]
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\lightning\pytorch\utilities\combined_loader.py", line 358, in __len__
+    raise RuntimeError("Please call `iter(combined_loader)` first.")
+RuntimeError: Please call `iter(combined_loader)` first.
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
