@@ -52,10 +52,15 @@ def worker(k, a):
             ds["pixels_top"] = h.create_dataset("pixels_top", (N0, T, T, 3), np.uint8, chunks=(16, T, T, 3), compression="lzf")
         arr = {n: np.zeros((N0, *shp), np.float32) for n, shp in
                dict(action=(2,), proprio=(6,), xy=(2,), yaw=(), eating=(), eat_phase=(), food_eaten=(), food_dist=()).items()}
+        for key, v in arr.items():              # written after every episode: a crash keeps all finished episodes
+            h.create_dataset(key, (N0, *v.shape[1:]), np.float32, chunks=(min(N0, 4096), *v.shape[1:]))
+        for key in ("ep_offset", "ep_len"):
+            h.create_dataset(key, (0,), np.int64, maxshape=(None,))
         offs, lens, n, t0 = [], [], 0, time.time()
         for e in range(a.episodes):
             obs = env.reset(seed=int(rng.integers(1 << 30)))
             offs.append(n)
+            s0 = n
             mode, left, ou, goal, hist = "food", 0, np.zeros(2), None, []
             for t in range(a.steps):
                 # ---- record the frame first (state at t), then the action taken from it
@@ -101,13 +106,16 @@ def worker(k, a):
                     env.place_food(info["eat_done"], env.lay.centre(*c) + rng.uniform(-0.25, 0.25, 2))
                 n += 1
             lens.append(a.steps)
+            for key, v in arr.items():
+                h[key][s0:n] = v[s0:n]
+            for key, v in (("ep_offset", offs), ("ep_len", lens)):
+                h[key].resize((len(v),))
+                h[key][-1] = v[-1]
+            h.attrs["n_frames"] = n
+            h.flush()
             fps = n / (time.time() - t0)
             print(f"[w{k}] episode {e + 1}/{a.episodes}  frames {n}  {fps:.0f} fps  "
                   f"eating {arr['eating'][:n].mean():.1%}  meals {int(arr['food_eaten'][:n].sum())}", flush=True)
-        for key, v in arr.items():
-            h.create_dataset(key, data=v[:n])
-        h.create_dataset("ep_offset", data=np.array(offs, np.int64))
-        h.create_dataset("ep_len", data=np.array(lens, np.int64))
     return str(out)
 
 
