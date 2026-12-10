@@ -87,6 +87,24 @@ correct (expected 20 ± 3.7); 1830 env steps/s at 64 px.
   from the first debounced step.
 - colour game: each ball colour clear at its arm end at 64 px; the wrong ring is clearly visible.
 
+## T2: expert walks the maze, gate G1 — PASS (20/21)
+
+- Expert: OGBench `experts.tar.gz` (69 MB) from rail.eecs.berkeley.edu; only `ant/` kept (`params_400000.pkl`,
+  4.4 MB, `flags.json`) in `$HJEPA_HOME/ogbench_experts/ant`, with `HJEPA_HOME=C:\Users\TP130289\hjepa_home`
+  (set as a user environment variable). Not in git.
+- `envs/tmaze/sac_expert.py`: vendored unchanged from upstream H-JEPA (MIT) `stable_worldmodel/envs/ogbench/sac_expert.py`
+  at the pinned base commit 97054ec (the loader isn't in this repo). `envs/tmaze/expert.py`: the same shims and
+  restore as `LocomazeExplorePolicy._load_actor`; `Expert.act` = actor(qpos[2:] ‖ qvel ‖ BFS direction,
+  temperature 0) + N(0, σ), clipped; `walk_to(env, expert, goal_ij, ...)` with an `on_step` hook for the collector.
+  One addition: inside the goal cell the direction points at the goal itself (OGBench's oracle subgoal is then the
+  current cell centre).
+- Arrival = torso within 1.0 m of the arm-end cell centre (the eating distance). Flip = torso z < 0.3 at any step.
+- **G1** (`envs/tmaze/gate_g1.py`, σ = 0.2, 64 px, seeds 0–20, 7 per arm): **20/21 pass** (needed 19).
+  Mean 147 env steps to arrive (range 128–230). The one failure, seed 16 (right arm), dipped to torso z 0.25
+  about 2 m before the arm end at step 231. Seed 18 (right) also needed 230 steps. Paths: `docs/notes/img/g1_paths.png`,
+  per-episode numbers: `docs/notes/g1_results.json`.
+- **Peak RAM of this single process (env + JAX expert, 64 px): 0.93 GB.** About 1150 env steps/s with the expert in the loop.
+
 **Open**
 - `model_overview.png` was not among the downloaded files, so it is not in `docs/protocol/` yet. The protocol links to it.
 
