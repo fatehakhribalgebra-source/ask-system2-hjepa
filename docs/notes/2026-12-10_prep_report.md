@@ -319,8 +319,24 @@ H-JEPA needs **Python 3.11** (`requires-python <3.12`) and pins **MuJoCo 3.14.0*
 - **C** `tmaze_split_l3_seed1.yaml`: A, seed 1.
 - **D** `tmaze_svreg_l3.yaml`: `ant_hjepa_l3_svreg` (no split) on the T-maze data, seed 0.
 
-**Not done in T6 (session ended while torch was still installing):**
-- the 100-step smoke test of `tmaze_split_l3` (no line of the new H-JEPA code has run yet);
+**Smoke test, tried after the session ended (torch 2.7.1+cu128, CUDA OK on the RTX 5070 Ti, MuJoCo 3.14.0) — FAILS,
+to debug tomorrow.** Data: the 80-episode pilot as train and the 20-episode pilot as val, in `$HJEPA_HOME\smoke`.
+1. With the config as written: setup fails (`LinearWarmupCosineAnnealingLR missing warmup_steps/max_steps` after
+   `Please call iter(combined_loader) first`, plus `OSError: [WinError 6] The handle is invalid`), i.e. the loader
+   worker processes on Windows.
+2. With `num_workers=0 loader.persistent_workers=false loader.prefetch_factor=null` it reaches training, then
+   **CUDA out of memory at batch 64 (12 GB allocated)**. The released AntMaze config ran at batch 128 on this GPU
+   (RESTORE.md), so first check whether the new code (two-head predictor, split losses, eigvalsh) or the T-maze
+   settings cause it: try `tmaze_svreg_l3` (no split) with the same overrides, then batch 32.
+3. The run also hit `DefaultCPUAllocator: not enough memory` / `WinError 1455 paging file too small` under
+   `tools/capped.py --cap-gb 18`: the Job Object cap counts committed memory, and CUDA on Windows commits a lot.
+   For GPU training, raise the cap (or run uncapped with one job at a time) and watch RAM.
+
+Smoke command used (from `H-JEPA\h_jepa`, `HJEPA_HOME=$env:USERPROFILE\hjepa_home\smoke`):
+`..\..\.venv-hjepa\Scripts\python.exe main_hjepa.py --config-name tmaze_split_l3 +trainer.max_steps=100 +trainer.limit_val_batches=2 trainer.max_epochs=1 num_workers=0 loader.persistent_workers=false loader.prefetch_factor=null`
+
+**Not done in T6:**
+- a passing 100-step smoke test (see above);
 - the check that the T-maze env behaves the same under MuJoCo 3.14.0 (H-JEPA's pin) as under 4.1.0 (collector).
 
 ## End of session (section 8)
