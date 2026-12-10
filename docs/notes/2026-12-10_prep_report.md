@@ -45,6 +45,45 @@ Run sheet: `docs/protocol/MACHINE_RUNSHEET_2026-12-10.md`. Protocol: `docs/proto
 - Speed, 1 process: about 2000 env steps/s including the pixel render at both 64 and 224 px. That is about 20× the protocol's CPU figure, so collection will be far faster than planned; worker count still to be set from T4's measured peak.
 - Peak memory of that one process: 0.90 GB.
 
+## T1: environment — PASS
+
+`envs/tmaze/tmaze_env.py` (`make_tmaze_env(size)`), view sheet script `envs/tmaze/render_views.py`.
+
+- Three-arm PMAP (protocol 2.1), `wide` camera, `set_tasks()` override (start (1,3), goals at the three arm ends),
+  every reset goes through `task_info`.
+- T-maze game: red disc / amber box cue 1.8 m ahead of the start (exactly one shown); white food disc at the food
+  arm's end, or none. Colour game: 9 ball geoms `ball_<arm>_<colour>`, radius 0.6, 1 m beyond each arm-end cell,
+  three shown; choice = within 1.0 m for 10 env steps (2 L1 steps); `outcome='rule'` (centre ball: red → left,
+  green → centre, blue → right) or `'random'` (correct with p = 1/3).
+- Eating (protocol 2.4): EAT_STEPS = 40, zero action applied and returned in `info['action']`, food hue cycles and
+  radius pulses 1.0 → 1.3, global light flashes, terminate at the end. "Wrong": grey ring under the ant for 20 env
+  steps, then terminate.
+- Info keys (all ints/floats, −1 = none): `game, eating, eat_phase, cue_id, food_arm, ball_colours, chosen_ball,
+  outcome, wrong, xy, action`, plus `seed` at reset.
+- Image size is a constructor argument (64 / 224); observation space follows it.
+
+**Choices not fixed by the protocol**
+- Arm index order everywhere: 0 left, 1 centre, 2 right (`food_arm`, `chosen_ball`, ball order).
+- The action is also zeroed while the "wrong" ring shows, so "wrong" is a still state like eating.
+- Reset is **fully seeded** (protocol 2.5 said OGBench's reset noise is not): the position noise and the warm-up
+  actions now use generators seeded from `seed`. Checked: the same seed gives the same start state.
+- Colour game, correct choice: food appears at the chosen arm's end and eating starts at once (no walk onto the food).
+
+**Smoke test** (one process, peak 0.77 GB): physics unchanged (nq 15, nv 14, timestep 0.02, frame skip 5); eating
+terminates after 40 steps with all applied actions zero; no-food trial never terminates; rule outcomes right for a
+correct (centre) and a wrong (left) choice, with the expected step counts (10 + 40, 10 + 20); random outcome 14/60
+correct (expected 20 ± 3.7); 1830 env steps/s at 64 px.
+
+**View sheet** `docs/notes/img/tmaze_views.png` (top 64 px ×4, bottom 224 px), looked at:
+- red and amber cues readable at the start at 64 px; they are partly under the ant there (it starts about 1 m from the
+  cue) and fully visible from the stem. Amber renders yellow-ish, still unlike anything else in the scene.
+- junction: all three arms in view; no food and no balls visible from there (food and ball colours are only seen at
+  the arm end, as the protocol intends).
+- food: white disc clear at the arm end. Mid-eating: unmistakable (whole scene flashes orange, food turns colour).
+  Note the flash also changes the floor colours that carry the xy signal; protocol 5.1 already takes eating's where
+  from the first debounced step.
+- colour game: each ball colour clear at its arm end at 64 px; the wrong ring is clearly visible.
+
 **Open**
 - `model_overview.png` was not among the downloaded files, so it is not in `docs/protocol/` yet. The protocol links to it.
 

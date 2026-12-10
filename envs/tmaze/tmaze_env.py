@@ -1,0 +1,315 @@
+"""Three-arm ("psi") maze for the OGBench ant: the T-maze game and the colour game in one env.
+
+Protocol: docs/protocol/PROTOCOL_FINAL_cue_food_tmaze.md, sections 2 and 5b. Run sheet T1.
+
+    env = make_tmaze_env(size=64)                       # 64 for H-JEPA, 224 for DINO
+    ob, info = env.reset(seed=3, options=dict(game='tmaze', cue='red', food_arm='left'))
+    ob, info = env.reset(seed=4, options=dict(game='colour', ball_colours=('red', 'green', 'blue'), outcome='rule'))
+    ob, r, terminated, truncated, info = env.step(action)   # info['action'] = the action actually applied
+
+Layout (x = 4j - 4, y = 4i - 4; the ant walks toward +y, the 'wide' camera looks toward +y, so -x is screen-left):
+
+    i=1  start (1,3)          T-maze cue 1.8 m ahead of the start
+    i=4  junction (4,3)       arm ends: left (4,1), right (4,5)
+    i=6  centre arm end (6,3)
+
+Everything added (cues, food, balls, the "wrong" ring) is visual only (contype = conaffinity = 0): the physics, and
+so the walking expert, are those of the plain OGBench ant. Episode length limits belong to the caller.
+
+Design choices not fixed by the protocol (also listed in the prep report):
+- While the "wrong" ring shows (20 env steps), the action is zeroed as during eating, so "wrong" is a still state.
+- Reset is fully seeded: OGBench's position noise uses the global np.random and its warm-up actions use the action
+  space's own RNG; both are replaced by generators seeded from `seed`.
+"""
+import colorsys
+import os
+import xml.etree.ElementTree as ET
+
+import mujoco
+import numpy as np
+from gymnasium.spaces import Box
+
+if os.name != "nt":
+    os.environ.setdefault("MUJOCO_GL", "egl")
+
+from ogbench.locomaze.maze import make_maze_env  # noqa: E402
+
+PMAP = [[1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]]
+UNIT = 4.0
+START_IJ = (1, 3)
+JUNCTION_IJ = (4, 3)
+STEM_MID_IJ = (2, 3)
+
+ARMS = ("left", "centre", "right")                 # index order used everywhere (ball order too)
+ARM_END_IJ = {"left": (4, 1), "centre": (6, 3), "right": (4, 5)}
+ARM_DIR = {"left": (-1.0, 0.0), "centre": (0.0, 1.0), "right": (1.0, 0.0)}   # outward direction at the arm end
+CUES = ("red", "amber")
+COLOURS = ("red", "green", "blue")
+COLOUR_RGBA = {"red": ".9 .1 .1 1", "green": ".1 .75 .1 1", "blue": ".1 .3 .95 1"}
+
+CUE_AHEAD = 1.8          # m ahead of the start
+FOOD_RADIUS = 1.0
+EAT_DIST = 1.0           # torso within this of the food centre starts eating
+EAT_STEPS = 40           # env steps (4 s)
+BALL_RADIUS = 0.6
+BALL_BEYOND = 1.0        # m beyond the arm-end cell centre
+CHOOSE_DIST = 1.0        # torso within this of a ball ...
+CHOOSE_STEPS = 10        # ... for 2 L1 steps (= 10 env steps) chooses it
+WRONG_STEPS = 20         # env steps the grey ring shows
+RING_RADIUS = 1.1
+RING_SEGMENTS = 16
+
+
+def ij_to_xy(ij):
+    return np.array([ij[1] * UNIT - 4.0, ij[0] * UNIT - 4.0])
+
+
+def ball_xy(arm):
+    return ij_to_xy(ARM_END_IJ[arm]) + BALL_BEYOND * np.array(ARM_DIR[arm])
+
+
+def rule_correct_arm(ball_colours):
+    """The true rule (paper's rule 65): the centre ball is the context; red -> left, green -> centre, blue -> right."""
+    return ARMS[COLOURS.index(ball_colours[1])]
+
+
+_CLASS_CACHE = {}
+
+
+def _base_class():
+    if "base" not in _CLASS_CACHE:
+        probe = make_maze_env("ant", "maze", maze_type="arena", ob_type="states")
+        _CLASS_CACHE["base"] = type(probe)
+        probe.close()
+    return _CLASS_CACHE["base"]
+
+
+def make_tmaze_env(size=64, camera_name="wide", ob_type="pixels"):
+    """The env at `size` x `size` px (64 for H-JEPA, 224 for DINO)."""
+    cls = _CLASS_CACHE.get("tmaze")
+    if cls is None:
+        cls = _CLASS_CACHE["tmaze"] = type("TMazeEnv", (_TMazeMixin, _base_class()), {})
+    return cls(maze_type="arena", ob_type=ob_type, width=size, height=size, camera_name=camera_name,
+               terminate_at_goal=False)
+
+
+class _TMazeMixin:
+    # ------------------------------------------------------------------------------------------------ build
+    def update_tree(self, tree):
+        self.maze_map = np.array(PMAP)
+        super().update_tree(tree)
+        wb = tree.find(".//worldbody")
+        torso = tree.find('.//body[@name="torso"]')
+        ET.SubElement(torso, "camera", name="wide", pos="0 -5 10", xyaxes="1 0 0 0 2 1", mode="trackcom")
+
+        def vis(parent, **kw):
+            return ET.SubElement(parent, "geom", contype="0", conaffinity="0", **kw)
+
+        sx, sy = ij_to_xy(START_IJ)
+        vis(wb, name="cue_red", type="cylinder", size=".98 .02", pos=f"{sx} {sy + CUE_AHEAD} .02", rgba=".9 .1 .1 0")
+        vis(wb, name="cue_amber", type="box", size=".7 .7 .02", pos=f"{sx} {sy + CUE_AHEAD} .02", rgba="1 .65 0 0")
+        for arm in ARMS:
+            x, y = ij_to_xy(ARM_END_IJ[arm])
+            vis(wb, name=f"food_{arm}", type="cylinder", size=f"{FOOD_RADIUS} .03", pos=f"{x} {y} .03", rgba="1 1 1 0")
+            bx, by = ball_xy(arm)
+            for c in COLOURS:
+                rgba = COLOUR_RGBA[c][:-1] + "0"
+                vis(wb, name=f"ball_{arm}_{c}", type="sphere", size=f"{BALL_RADIUS}", pos=f"{bx} {by} {BALL_RADIUS}",
+                    rgba=rgba)
+        ring = ET.SubElement(wb, "body", name="wrong_ring", mocap="true", pos="0 0 -5")
+        for k in range(RING_SEGMENTS):
+            a0, a1 = 2 * np.pi * k / RING_SEGMENTS, 2 * np.pi * (k + 0.8) / RING_SEGMENTS
+            p0 = RING_RADIUS * np.array([np.cos(a0), np.sin(a0)])
+            p1 = RING_RADIUS * np.array([np.cos(a1), np.sin(a1)])
+            vis(ring, type="capsule", size=".13", rgba=".3 .3 .3 1",
+                fromto=f"{p0[0]:.3f} {p0[1]:.3f} .05 {p1[0]:.3f} {p1[1]:.3f} .05")
+
+    def set_tasks(self):
+        # Only valid cells: the arena's built-in task can start the ant inside a wall of this map.
+        self.task_infos = [dict(task_name=f"task{k + 1}", init_ij=START_IJ, init_xy=ij_to_xy(START_IJ),
+                                goal_ij=ARM_END_IJ[a], goal_xy=ij_to_xy(ARM_END_IJ[a])) for k, a in enumerate(ARMS)]
+        self._rng = np.random.default_rng(0)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self._ob_type == "pixels":
+            self.observation_space = Box(0, 255, (self.height, self.width, 3), np.uint8)
+        m = self.model
+        gid = lambda n: m.geom(n).id
+        self._g_cue = {c: gid(f"cue_{c}") for c in CUES}
+        self._g_food = {a: gid(f"food_{a}") for a in ARMS}
+        self._g_ball = {(a, c): gid(f"ball_{a}_{c}") for a in ARMS for c in COLOURS}
+        self._ring_mocap = m.body_mocapid[m.body("wrong_ring").id]
+        self._light = m.light("global").id
+        self._base_light_diffuse = m.light_diffuse[self._light].copy()
+        self._base_food_size = m.geom_size[self._g_food["left"]].copy()
+        self._new_episode_state(game="none")
+
+    # ------------------------------------------------------------------------------------------------ helpers
+    def add_noise(self, xy):  # OGBench's version uses the global np.random; this one is seeded per episode
+        r = self._rng.uniform(-self._noise, self._noise, size=2) * self._maze_unit / 4
+        return xy[0] + r[0], xy[1] + r[1]
+
+    def _alpha(self, g, a):
+        self.model.geom_rgba[g, 3] = a
+
+    def _new_episode_state(self, game):
+        self.game = game
+        self.cue = None
+        self.food_arm = None
+        self.ball_colours = None
+        self.outcome_mode = None
+        self.eating, self.eat_t = False, 0
+        self.wrong, self.wrong_t = False, 0
+        self.chosen_ball, self.outcome = None, None
+        self.near_count = {a: 0 for a in ARMS}
+        self.terminated = False
+
+    def _restore_look(self):
+        m = self.model
+        for g in list(self._g_cue.values()) + list(self._g_food.values()) + list(self._g_ball.values()):
+            self._alpha(g, 0.0)
+        for g in self._g_food.values():
+            m.geom_size[g] = self._base_food_size
+            m.geom_rgba[g, :3] = 1.0
+        m.light_diffuse[self._light] = self._base_light_diffuse
+        self.data.mocap_pos[self._ring_mocap] = [0, 0, -5]
+
+    def _show_food(self, arm):
+        self._alpha(self._g_food[arm], 1.0)
+
+    def _celebrate(self):
+        """Food hue cycles, radius pulses 1.0 -> 1.3, the global light flashes colour (as envs/mouse/world.py)."""
+        t, m = self.eat_t, self.model
+        g = self._g_food[self._eat_arm]
+        hue = (t * 0.11) % 1.0
+        pulse = 0.5 + 0.5 * np.sin(t * 0.9)
+        m.geom_rgba[g, :3] = colorsys.hsv_to_rgb(hue, 0.85, 1.0)
+        m.geom_size[g, 0] = FOOD_RADIUS * (1.0 + 0.3 * pulse)
+        r, gg, b = colorsys.hsv_to_rgb((hue + 0.5) % 1.0, 0.8, 1.0)
+        m.light_diffuse[self._light] = np.array([r, gg, b]) * (0.6 + 0.6 * pulse)
+
+    def _start_eating(self, arm):
+        self.eating, self.eat_t, self._eat_arm = True, 0, arm
+        self._show_food(arm)
+        self._celebrate()
+
+    # ------------------------------------------------------------------------------------------------ API
+    def reset(self, seed=None, options=None):
+        """options: game='tmaze' with cue in CUES and food_arm in {'left', 'right', None/'none'};
+        or game='colour' with ball_colours (3 names in COLOURS, order left/centre/right; random if absent)
+        and outcome in {'rule', 'random'}. Optional init_ij / goal_ij (default: start, and the food arm or junction)."""
+        o = dict(options or {})
+        game = o.get("game", "tmaze")
+        self._rng = np.random.default_rng(seed)
+        self.action_space.seed(None if seed is None else int(seed))
+        self._new_episode_state(game)
+        self._restore_look()
+        if game == "tmaze":
+            self.cue = o.get("cue") or CUES[self._rng.integers(2)]
+            fa = o.get("food_arm", "left")
+            self.food_arm = None if fa in (None, "none") else fa
+            assert self.cue in CUES and self.food_arm in (None, "left", "right")
+            self._alpha(self._g_cue[self.cue], 1.0)
+            if self.food_arm is not None:
+                self._show_food(self.food_arm)
+            goal_ij = ARM_END_IJ[self.food_arm] if self.food_arm else JUNCTION_IJ
+        elif game == "colour":
+            bc = o.get("ball_colours")
+            if bc is None:
+                bc = tuple(COLOURS[k] for k in self._rng.integers(3, size=3))
+            self.ball_colours = tuple(bc)
+            self.outcome_mode = o.get("outcome", "random")
+            assert len(self.ball_colours) == 3 and all(c in COLOURS for c in self.ball_colours)
+            assert self.outcome_mode in ("rule", "random")
+            for arm, c in zip(ARMS, self.ball_colours):
+                self._alpha(self._g_ball[(arm, c)], 1.0)
+            goal_ij = JUNCTION_IJ
+        else:
+            raise ValueError(f"unknown game {game!r}")
+        task_info = dict(init_ij=o.get("init_ij", START_IJ), goal_ij=o.get("goal_ij", goal_ij))
+        ob, info = super().reset(seed=seed, options=dict(task_info=task_info))
+        mujoco.mj_forward(self.model, self.data)
+        ob = self.get_ob()
+        info.update(self._info(np.zeros(self.action_space.shape)))
+        info["seed"] = -1 if seed is None else int(seed)
+        return ob, info
+
+    def step(self, action):
+        assert not self.terminated, "episode is over: call reset()"
+        action = np.asarray(action, dtype=np.float64)
+        if self.eating or self.wrong:
+            action = np.zeros_like(action)          # the ant stands; this zero is what is returned and stored
+        ob, reward, _, truncated, info = super().step(action)
+        xy = self.get_xy()
+        changed = False
+
+        if self.eating:
+            self.eat_t += 1
+            if self.eat_t >= EAT_STEPS:
+                self._alpha(self._g_food[self._eat_arm], 0.0)
+                self.terminated = True
+            else:
+                self._celebrate()
+            changed = True
+        elif self.wrong:
+            self.wrong_t += 1
+            self.data.mocap_pos[self._ring_mocap] = [xy[0], xy[1], 0.0]
+            if self.wrong_t >= WRONG_STEPS:
+                self.data.mocap_pos[self._ring_mocap] = [0, 0, -5]
+                self.terminated = True
+            changed = True
+        elif self.game == "tmaze":
+            if self.food_arm is not None and np.linalg.norm(xy - ij_to_xy(ARM_END_IJ[self.food_arm])) < EAT_DIST:
+                self._start_eating(self.food_arm)
+                changed = True
+        elif self.game == "colour":
+            for arm in ARMS:
+                near = np.linalg.norm(xy - ball_xy(arm)) < CHOOSE_DIST
+                self.near_count[arm] = self.near_count[arm] + 1 if near else 0
+                if self.near_count[arm] >= CHOOSE_STEPS:
+                    self._choose(arm, xy)
+                    changed = True
+                    break
+
+        if changed and self._ob_type == "pixels":
+            mujoco.mj_forward(self.model, self.data)
+            ob = self.get_ob()
+        info.update(self._info(action))
+        return ob, 0.0, self.terminated, truncated, info
+
+    def _choose(self, arm, xy):
+        self.chosen_ball = arm
+        if self.outcome_mode == "rule":
+            correct = arm == rule_correct_arm(self.ball_colours)
+        else:                                        # data: correct with prob 1/3, independent of the rule
+            correct = bool(self._rng.random() < 1 / 3)
+        self.outcome = "correct" if correct else "wrong"
+        if correct:
+            self._start_eating(arm)
+        else:
+            self.wrong, self.wrong_t = True, 0
+            self.data.mocap_pos[self._ring_mocap] = [xy[0], xy[1], 0.0]
+
+    def _info(self, action):
+        """Probe-only keys (never model inputs). Integers so they store cleanly in H5; -1 = none."""
+        return dict(
+            game=self.game,
+            eating=bool(self.eating),
+            eat_phase=(self.eat_t / EAT_STEPS) if self.eating else -1.0,
+            cue_id=CUES.index(self.cue) if self.cue else -1,
+            food_arm=ARMS.index(self.food_arm) if self.food_arm else -1,
+            ball_colours=np.array([COLOURS.index(c) for c in self.ball_colours] if self.ball_colours else [-1] * 3),
+            chosen_ball=ARMS.index(self.chosen_ball) if self.chosen_ball else -1,
+            outcome={None: -1, "wrong": 0, "correct": 1}[self.outcome],
+            wrong=bool(self.wrong),
+            xy=self.get_xy(),
+            action=np.asarray(action, dtype=np.float32),
+        )
