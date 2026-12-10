@@ -1,0 +1,31 @@
+{
+ "path": "C:\\Users\\TP130289\\hjepa_home\\pilot\\tmaze_cue_food_224.part-000000-000004.h5",
+ "image_size": 224,
+ "episodes": 5,
+ "frames": 1460,
+ "file_MB": 53.74,
+ "KB_per_frame": 37.69,
+ "mean_episode_len": 292.0,
+ "tmaze_episodes": 2,
+ "colour_episodes": 3,
+ "tmaze_with_food": 2,
+ "tmaze_ate": 2,
+ "colour_outcome_correct": 1,
+ "colour_outcome_wrong": 2,
+ "colour_no_outcome": 0,
+ "flipped": 0,
+ "sigma_05": 0,
+ "L1_windows": 1285,
+ "share_windows_with_eating": 0.0957,
+ "share_windows_with_wrong": 0.0327,
+ "G3_pass": true,
+ "format": {
+  "index_consistent": true,
+  "last_action_nan_each_episode": true,
+  "no_nan_action_elsewhere": true,
+  "actions_zero_while_eating": true,
+  "actions_zero_while_wrong": true,
+  "ep_idx_matches_index": true,
+  "step_idx_restarts": true
+ }
+}

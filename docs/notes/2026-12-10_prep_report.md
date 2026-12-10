@@ -135,6 +135,71 @@ Videos in `docs/notes/video/` (`*_64x4.mp4` = 64 px upscaled ×4, `*_224.mp4`; 2
 **Env fix found here**: after eating, the light stayed on its last flash colour, so the terminal frame was tinted.
 The end of eating now restores the light and the food's size and colour (`tmaze_env.py`).
 
+## T4: collector, low-memory pilot — G3 PASS
+
+Code: `envs/tmaze/collect.py` (collector, `--workers K` splits the seed range over K single-threaded processes),
+`envs/tmaze/merge.py` (streams part files into one H5), `envs/tmaze/check_dataset.py` (G3 + format checks).
+
+**Format** = H-JEPA's `World.record_dataset` (read in upstream `stable_worldmodel/world.py` and `data/dataset.py`):
+one H5 per dataset with flat per-step arrays plus `ep_offset` / `ep_len`; row t = (o_t, a_t), last action of each
+episode NaN (H-JEPA's loader turns NaN into 0); `pixels` uint8 Blosc-lz4, chunks of 100 frames; `step_idx`, `ep_idx`
+per step. Keys: `pixels action xy qpos qvel` (proprio = qpos[2:] ‖ qvel = 27, as `base/ant.yaml` merges it), the
+probe-only info keys (`eating eat_phase wrong cue_id food_arm ball_colours chosen_ball outcome`) and per-episode
+values repeated per step (`ep_seed ep_sigma ep_game ep_flipped`), so no key breaks H-JEPA's per-row slicing.
+Every episode is fully determined by its seed (env reset, episode plan and expert noise).
+
+**Deviation from the run sheet: colour-game episodes get up to 600 env steps (T-maze stays 400).** In the first
+pilot, 7 of 12 colour episodes hit 400 steps before any outcome: the first look takes about 140 steps, each further
+look about 100, so 3 looks + the choice need about 450. The protocol says a colour episode ends at the outcome, and
+600 is its test-trial cap. With 600: 11 of 12 had an outcome (the 12th flipped).
+
+**Pilot, 1 worker, 20 episodes, 64 px** (seeds 0–19): peak RAM **0.95 GB**; **1120 frames/s**; **5.37 KB per
+frame**; mean episode 357 rows. 8 T-maze (6 with food, 4 ate), 12 colour (4 correct, 7 wrong, 1 none), 1 flip, 5 at
+σ = 0.5. **G3: 5.1 % of L1 windows (8 model steps at frame skip 5) contain eating** (≥ 3 % needed); 2.3 % contain
+"wrong". Format checks all pass (index, last action NaN and no other NaN, actions zero while eating / wrong,
+`ep_idx`, `step_idx`).
+
+**Resume**: dropping the last 2 episodes from the index and cutting `pixels` mid-episode (a simulated crash), then
+re-running the same command, gives a byte-identical dataset (sha256 of all arrays equal).
+
+**224 px, 1 worker, 5 episodes**: peak 1.01 GB, 832 frames/s, **37.7 KB per frame**.
+
+**8 workers, 80 episodes, 64 px** (seeds 1000–1079, cap 18 GB): **total peak 4.13 GB** (about 0.5 GB per worker,
+single-threaded JAX); about 670 frames/s per worker, **≈ 5400 frames/s together**; 80 episodes in 11 s wall.
+Merged file passes all checks: 80 episodes, 28 235 rows, 5.31 KB/frame, eating windows 4.4 %, wrong 2.5 %, 2 flips.
+
+**Worker count**: floor(0.6 × 31.1 GB / 0.95 GB) = 19 → **8** (run sheet maximum). Measured 8-worker peak 4.1 GB,
+far inside the 18 GB cap.
+
+**Full run estimate** (3000 train + 150 val, about 355 rows per episode ≈ **1.12 M frames**; the protocol guessed
+0.6 M because most episodes run to their step cap):
+
+| | 64 px | 224 px (next week) |
+|---|---|---|
+| time with 8 workers | ≈ 4 min | ≈ 6 min (832 vs 1120 frames/s per worker) |
+| disk, final H5 | ≈ 5.7 GB | ≈ 40 GB |
+| disk during merge (parts + merged) | ≈ 11.5 GB | ≈ 80 GB (delete the parts after a successful check) |
+
+Free disk now: 166 GB on C:.
+
+**Not started today** (run sheet: only if the machine stays on overnight; this one is deleted when closed and there
+is no shared storage, so the data would be lost). Collection takes minutes, so it is the first thing tomorrow.
+
+**Commands for tomorrow** (PowerShell, repo root, after Setup; train and val are separate files by seed range,
+so the split is by episode):
+
+```powershell
+$env:HJEPA_HOME = "$env:USERPROFILE\hjepa_home"; $py = ".\.venv\Scripts\python.exe"; $D = "$env:HJEPA_HOME\datasets"
+& $py tools\capped.py --cap-gb 18 -- $py envs\tmaze\collect.py --size 64 --name tmaze_cue_food_64 --seed-start 0 --episodes 3000 --workers 8 --out-dir $D
+& $py tools\capped.py --cap-gb 18 -- $py envs\tmaze\collect.py --size 64 --name tmaze_cue_food_64_val --seed-start 3000 --episodes 150 --workers 8 --out-dir $D
+& $py envs\tmaze\merge.py --out-dir $D --name tmaze_cue_food_64
+& $py envs\tmaze\merge.py --out-dir $D --name tmaze_cue_food_64_val
+& $py envs\tmaze\check_dataset.py $D\tmaze_cue_food_64.h5 --json $D\tmaze_cue_food_64.check.json
+& $py envs\tmaze\check_dataset.py $D\tmaze_cue_food_64_val.h5 --json $D\tmaze_cue_food_64_val.check.json
+```
+
+If a command is interrupted, run the same command again: each worker resumes its own part file.
+
 **Open**
 - `model_overview.png` was not among the downloaded files, so it is not in `docs/protocol/` yet. The protocol links to it.
 
