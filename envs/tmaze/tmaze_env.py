@@ -253,8 +253,12 @@ class _TMazeMixin:
 
         if self.eating:
             self.eat_t += 1
-            if self.eat_t >= EAT_STEPS:
-                self._alpha(self._g_food[self._eat_arm], 0.0)
+            if self.eat_t >= EAT_STEPS:                 # food eaten: hide it, restore the normal look
+                g = self._g_food[self._eat_arm]
+                self._alpha(g, 0.0)
+                self.model.geom_size[g] = self._base_food_size
+                self.model.geom_rgba[g, :3] = 1.0
+                self.model.light_diffuse[self._light] = self._base_light_diffuse
                 self.terminated = True
             else:
                 self._celebrate()

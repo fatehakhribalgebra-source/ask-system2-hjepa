@@ -1,0 +1,54 @@
+{
+ "1_red_food_left": {
+  "steps": 183,
+  "terminated": true,
+  "same_trajectory_64_vs_224": true,
+  "cue_pixels_first_frame_64": 83,
+  "eating_steps": 41,
+  "mean_abs_frame_change_at_eating_64": 84.5,
+  "actions_zero_after_eating_started": true,
+  "drift_first_5_steps_eating_m": 0.342,
+  "drift_after_step_5_eating_m": 0.118,
+  "outcome": "none"
+ },
+ "2_amber_food_right": {
+  "steps": 179,
+  "terminated": true,
+  "same_trajectory_64_vs_224": true,
+  "cue_pixels_first_frame_64": 51,
+  "eating_steps": 41,
+  "mean_abs_frame_change_at_eating_64": 88.7,
+  "actions_zero_after_eating_started": true,
+  "drift_first_5_steps_eating_m": 0.41,
+  "drift_after_step_5_eating_m": 0.22,
+  "outcome": "none"
+ },
+ "3_red_no_food": {
+  "steps": 188,
+  "terminated": false,
+  "same_trajectory_64_vs_224": true,
+  "cue_pixels_first_frame_64": 83,
+  "outcome": "none"
+ },
+ "4_colour_correct": {
+  "steps": 210,
+  "terminated": true,
+  "same_trajectory_64_vs_224": true,
+  "eating_steps": 41,
+  "mean_abs_frame_change_at_eating_64": 88.7,
+  "actions_zero_after_eating_started": true,
+  "drift_first_5_steps_eating_m": 0.173,
+  "drift_after_step_5_eating_m": 0.095,
+  "outcome": "correct"
+ },
+ "5_colour_wrong": {
+  "steps": 155,
+  "terminated": true,
+  "same_trajectory_64_vs_224": true,
+  "wrong_steps": 21,
+  "actions_zero_after_wrong_started": true,
+  "drift_first_5_steps_wrong_m": 0.341,
+  "drift_after_step_5_wrong_m": 0.065,
+  "outcome": "wrong"
+ }
+}

@@ -105,6 +105,36 @@ correct (expected 20 ± 3.7); 1830 env steps/s at 64 px.
   per-episode numbers: `docs/notes/g1_results.json`.
 - **Peak RAM of this single process (env + JAX expert, 64 px): 0.93 GB.** About 1150 env steps/s with the expert in the loop.
 
+## T3: eating videos, gate G2 — PASS
+
+`envs/tmaze/gate_g2.py`: five expert-driven episodes (σ = 0.2), each run at 64 px and at 224 px with the same seed.
+Videos in `docs/notes/video/` (`*_64x4.mp4` = 64 px upscaled ×4, `*_224.mp4`; 240–590 KB each), numbers in
+`docs/notes/g2_results.json`, key frames (start, half-way, before the event, 5 steps in, last) in
+`docs/notes/img/g2_keyframes.png`. Peak RAM 1.17 GB (two envs + expert).
+
+| episode | steps | event | actions zero after it started | drift: first 5 steps / rest |
+|---|---|---|---|---|
+| 1 red + food left | 183 | eats 40 steps, ends | yes | 0.34 / 0.12 m |
+| 2 amber + food right | 179 | eats 40 steps, ends | yes | 0.41 / 0.22 m |
+| 3 red + no food | 188 | goes to the left arm end and back to the junction; never ends on its own | – | – |
+| 4 colour, correct (centre red → left) | 210 | chooses left, food appears, eats, ends | yes | 0.17 / 0.10 m |
+| 5 colour, wrong (chooses right) | 155 | ring 20 steps, ends | yes | 0.34 / 0.07 m |
+
+- **Cues visible at the start**: yes (83 red / 51 amber cue pixels in the first 64 px frame; seen in the key frames).
+- **Food visible at the arm end**: yes, white disc in the frame before eating (key frames; numbers in T1).
+- **Eating obvious at 64 px**: yes; mean absolute pixel change 85–89 (of 255) five steps into eating.
+- **Ant still while eating**: yes after it stops. Zero action = zero motor torque, so the walking momentum carries the
+  ant 0.17–0.41 m in the first 5 steps (0.5 s), then it creeps at most 0.22 m over the remaining 3.5 s (about one
+  pixel at 64 px). It looks still in the videos.
+- **Stored actions zero while eating**: yes, for every step after the one that started eating. The `eating` flag is
+  already set on that first step, whose action is the expert's last step onto the food (it is what caused eating).
+  The collector stores the action applied at each step, so this is consistent; H-JEPA windows see "walk onto food →
+  then zeros".
+- **Same trajectory at 64 and 224 px**: yes in all 5 episodes, so the 64 and 224 px datasets can share seeds row for row.
+
+**Env fix found here**: after eating, the light stayed on its last flash colour, so the terminal frame was tinted.
+The end of eating now restores the light and the food's size and colour (`tmaze_env.py`).
+
 **Open**
 - `model_overview.png` was not among the downloaded files, so it is not in `docs/protocol/` yet. The protocol links to it.
 
