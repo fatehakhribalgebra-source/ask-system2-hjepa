@@ -1,0 +1,15 @@
+# Run B (run sheet section 9): as run A (tmaze_split_l3) but gamma = 0: no where/what independence term.
+defaults:
+- tmaze_split_l3
+- _self_
+output_model_name: tmaze_split_l3_nogamma
+level2:
+  loss:
+    embed:
+      indep:
+        enabled: false
+level3:
+  loss:
+    embed:
+      indep:
+        enabled: false

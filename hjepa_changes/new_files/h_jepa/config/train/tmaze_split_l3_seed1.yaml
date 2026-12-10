@@ -1,0 +1,6 @@
+# Run C (run sheet section 9): as run A (tmaze_split_l3), seed 1. Is the result stable?
+defaults:
+- tmaze_split_l3
+- _self_
+output_model_name: tmaze_split_l3
+seed: 1

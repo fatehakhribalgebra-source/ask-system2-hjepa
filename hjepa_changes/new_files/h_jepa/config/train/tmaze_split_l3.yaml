@@ -1,0 +1,56 @@
+# Run A (protocol 4.1-4.2, run sheet section 9): split-latent H-JEPA, 3 levels, ViT-tiny at 64 px, on the T-maze data.
+#   z = [z_sv | z_sig], D = 384, z_sv = 32 dims ("where"), z_sig = 352 dims ("what"); random init, no stop-gradient.
+#   Loss per level: prediction (sv + sig) + lambda * top-3 eigen floor on z_sv + beta * slowness(z_sv)
+#                   + 0.09 * SIGReg(z_sig) + gamma(step) * ||Cov(z_sv, z_sig)||_F^2 (levels 2-3, ramped from 0).
+#   Predictor: two heads, z_sv' = z_sv + c * f_sv (c0 = 0.1), z_sig' = f_sig.
+#   Planning cost: a ||z_sv - z_sv*||^2 + b ||z_sig - z_sig*||^2 with a = 1, b = 0 (protocol 5.3: b small or 0).
+# Weights: lambda and beta as in ant_hjepa_l3_svreg (10/384 and (1/10)/384; H-JEPA's MSE is the paper loss / 384).
+# gamma = 1e-3, ramped over 5000 steps: small on purpose (some useful facts are where x what conjunctions).
+defaults:
+- ant_hjepa_l3
+- base/tmaze
+- _self_
+output_model_name: tmaze_split_l3
+seed: 0
+level1:
+  split: &split
+    sv_dim: 32
+    sv_gate_init: 0.1
+    cost_sv_weight: 1.0
+    cost_sig_weight: 0.0
+  loss:
+    embed:
+      sigreg:
+        enabled: true
+        weight: 0.09
+      svreg:
+        enabled: true
+        weight: 0.026041666666666668   # 10 / 384
+        floor: 1.0
+        top: 3
+      slow:
+        enabled: true
+        weight: 0.00026041666666666666 # (1 / 10) / 384
+level2:
+  split: *split
+  loss:
+    embed: &upper_loss
+      sigreg:
+        enabled: true
+        weight: 0.09
+      svreg:
+        enabled: true
+        weight: 0.026041666666666668
+        floor: 1.0
+        top: 3
+      slow:
+        enabled: true
+        weight: 0.00026041666666666666
+      indep:
+        enabled: true
+        weight: 0.001
+        ramp_steps: 5000
+level3:
+  split: *split
+  loss:
+    embed: *upper_loss
