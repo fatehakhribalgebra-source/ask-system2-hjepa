@@ -124,8 +124,9 @@ class Expert:
         return np.clip(a, -1.0, 1.0)
 
 
-def walk_to(env, expert, goal_ij=None, goal_xy=None, sigma=None, max_steps=300, on_step=None):
-    """Walk to a cell centre (or an xy). Stops on arrival, a flip, termination, or max_steps.
+def walk_to(env, expert, goal_ij=None, goal_xy=None, sigma=None, max_steps=300, on_step=None,
+            arrive_dist=ARRIVE_DIST):
+    """Walk to a cell centre (or an xy). Stops on arrival (within arrive_dist), a flip, termination, or max_steps.
     on_step(ob, info) is called after every env step (e.g. to write the step to a dataset)."""
     goal_xy = np.asarray(ij_to_xy(goal_ij) if goal_xy is None else goal_xy, dtype=float)
     min_z, steps, terminated, info = float(env.data.qpos[2]), 0, False, {}
@@ -136,10 +137,10 @@ def walk_to(env, expert, goal_ij=None, goal_xy=None, sigma=None, max_steps=300, 
         if on_step is not None:
             on_step(ob, info)
         dist = float(np.linalg.norm(env.get_xy() - goal_xy))
-        if dist < ARRIVE_DIST or min_z < FLIP_Z or terminated:
+        if dist < arrive_dist or min_z < FLIP_Z or terminated:
             break
     dist = float(np.linalg.norm(env.get_xy() - goal_xy))
-    return dict(arrived=dist < ARRIVE_DIST, steps=steps, final_dist=dist, min_z=min_z,
+    return dict(arrived=dist < arrive_dist, steps=steps, final_dist=dist, min_z=min_z,
                 flipped=min_z < FLIP_Z, terminated=bool(terminated), info=info)
 
 

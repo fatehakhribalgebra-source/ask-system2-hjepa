@@ -245,6 +245,49 @@ always the rule arm; 1 = right from the start.) Curve: `docs/notes/img/t5_learni
   Soft kernels will matter only with learned, noisy labels.
 - The remaining failures are flips of the expert (5 per 120 trials at σ = 0.2, about 4 %), not choices.
 
+## T5b: the colour game with priors, oracle labels — PASS (commits to the true rule in 3/3 runs)
+
+Code: `system2/rule_memory.py` (81 rules, evidence, Occam commit, information-gain policy; `PairCounter` baseline),
+`system2/loop_colour_oracle.py`, `system2/plot_t5b.py`, `tests/test_rule_memory.py` (7 tests; all 15 tests pass).
+`envs/tmaze/expert.walk_to` got an `arrive_dist` argument (default unchanged).
+
+**Reused from `system2/friston_games/three_ball.py`** (branches of 8–9 Dec): the 81-rule space (3 context balls × 3³
+colour → ball maps), the likelihood (count 1 on the predicted feedback, 1/32 on none / the other, normalised), the
+uniform prior, the Occam commit (best rule's log odds against all others > 16 nats), and the preferences
+(0, +2, −6). **Embodied difference**: in v1 the choice was a colour symbol; here it is a ball (walk to it), correct iff
+it is the ball the rule names for the context ball's colour (as the env implements the true rule).
+
+**Policy.** Before commit (flat preferences): look at an unseen ball when that raises the best achievable information
+gain of the choice (one-step look-ahead over its colour), else choose the ball with the largest expected information
+gain about the rule; exact ties go to the nearest ball (walking distance), so the ant does not cross the maze for
+nothing. After commit: look at the rule's context ball if unseen, then choose the ball the rule names. Unseen colours
+are marginalised in the evidence. Labels: what = the true colour while the torso is within 2 m of the ball, plus the
+outcome; where = the arm; how = the expert. A trial ends at the outcome or 600 env steps.
+
+**Results** (60 trials, new random colours each trial, `outcome='rule'`, empty event list; 3 seeds; 37 s with 6
+processes, peak 3.1 GB):
+
+| agent | seed | accuracy (all / last 20) | commit trial (0-based) | committed rule | acc before / after commit | looks per trial before / after | centre looked before / after |
+|---|---|---|---|---|---|---|---|
+| 81-rule prior | 0 | 0.78 / 0.95 | 27 | **true** | 0.57 / 0.97 | 2.29 / 1.00 | 0.96 / 1.00 |
+| 81-rule prior | 1 | 0.73 / 0.95 | 34 | **true** | 0.57 / 0.96 | 2.00 / 1.00 | 1.00 / 1.00 |
+| 81-rule prior | 2 | 0.77 / 1.00 | 30 | **true** | 0.55 / 1.00 | 2.00 / 1.00 | 1.00 / 1.00 |
+| no prior (counts over ball × own colour) | 0–2 | 0.40, 0.55, 0.60 / 0.60, 0.65, 0.65 | never | – | – | 2.9 always | 0.92–1.00 |
+
+- Every miss after commit is a flip of the expert (no outcome), not a wrong choice. Flips/no-outcome: 1–6 per 60
+  trials (colour trials walk further than T-maze trials). One unintended choice (lingering near a ball while looking)
+  in 360 trials, now handled as a real choice.
+- Before commit, accuracy first rises (about 0.8 around trials 10–20) and then falls to about 0.45 just before the
+  commit: with flat preferences the agent picks the most informative ball, which near the end is often one it expects
+  to be wrong. Evidence grows in steps of about ln 32 ≈ 3.5 nats per informative trial (`t5b_colour_game.png`, right).
+- After commit it looks only at the centre (context) ball and goes straight to the rule's ball (1 look per trial).
+- The no-prior baseline cannot express "the centre ball decides", so it stays at 0.4–0.65 (it learns the one pair the
+  rule makes constant: centre ball green → centre).
+- Symbolic check (no ant, 5 seeds): commit at trials 18–28, always the true rule, accuracy 1.00 after commit.
+- Not run today: the 8 Dec discrete agent with symbols (v1) as the upper bound; it needs the full v1 game master.
+
+Plot: `docs/notes/img/t5b_colour_game.png`; all trials: `docs/notes/t5b_results.json`.
+
 **Open**
 - `model_overview.png` was not among the downloaded files, so it is not in `docs/protocol/` yet. The protocol links to it.
 
