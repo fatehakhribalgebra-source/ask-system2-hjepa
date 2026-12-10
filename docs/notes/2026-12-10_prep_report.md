@@ -189,7 +189,7 @@ is no shared storage, so the data would be lost). Collection takes minutes, so i
 so the split is by episode):
 
 ```powershell
-$env:HJEPA_HOME = "$env:USERPROFILE\hjepa_home"; $py = ".\.venv\Scripts\python.exe"; $D = "$env:HJEPA_HOME\datasets"
+$env:HJEPA_HOME = "$env:USERPROFILE\hjepa_home"; $py = ".\.venv\Scripts\python.exe"; $D = $env:HJEPA_HOME   # H-JEPA reads $HJEPA_HOME\<name>.h5
 & $py tools\capped.py --cap-gb 18 -- $py envs\tmaze\collect.py --size 64 --name tmaze_cue_food_64 --seed-start 0 --episodes 3000 --workers 8 --out-dir $D
 & $py tools\capped.py --cap-gb 18 -- $py envs\tmaze\collect.py --size 64 --name tmaze_cue_food_64_val --seed-start 3000 --episodes 150 --workers 8 --out-dir $D
 & $py envs\tmaze\merge.py --out-dir $D --name tmaze_cue_food_64
@@ -288,8 +288,81 @@ processes, peak 3.1 GB):
 
 Plot: `docs/notes/img/t5b_colour_game.png`; all trials: `docs/notes/t5b_results.json`.
 
-**Open**
-- `model_overview.png` was not among the downloaded files, so it is not in `docs/protocol/` yet. The protocol links to it.
+## T6: H-JEPA split-latent code + tomorrow's configs (no training)
+
+**H-JEPA setup.** `hjepa_changes/` now holds the 9 Dec version (from `antmaze-resnet-2026-12-09`: SVReg, slowness,
+gated residual predictor, `ant_hjepa_l3_svreg`) plus today's changes; `tools/save_hjepa_changes.ps1` regenerates the
+patch and `new_files/` from a working `H-JEPA/` checkout (the patch was checked to apply cleanly to upstream 97054ec).
+H-JEPA needs **Python 3.11** (`requires-python <3.12`) and pins **MuJoCo 3.14.0**: a separate env `.venv-hjepa`
+(Python 3.11 from winget, per user, no admin) with `pip install -e ".[train,env]"` and torch cu128.
+
+**The four code changes** (all switched on by config only; existing configs, including run D's, are unchanged):
+1. **Slicing** (`hjepa_utils.hjepa_forward`, `loss.SVReg`): with `level<n>.split.sv_dim = 32`, SVReg and slowness act on
+   z_sv = z[..., :32] and SIGReg on z_sig = z[..., 32:]. SVReg has the `top` option of protocol A2 (floor on the top-3
+   eigenvalues of Cov(z_sv), fp32); with a split, slowness covers the whole z_sv slice.
+2. **Two-head predictor** (`models/jepa.ProjectedPredictor`, built in `create_world_model`): a 'where' head
+   z_sv' = z_sv + c ⊙ f_sv(z, a) (c per dim, c₀ = 0.1) and a plain 'what' head z_sig' = f_sig(z, a); two separate
+   projector MLPs on the shared AR predictor.
+3. **Independence term** (`loss.cross_cov_penalty`): γ(step)·‖Cov(z_sv, z_sig)‖_F² on levels 2–3,
+   γ(step) = γ·min(1, step / ramp_steps) (`loss.embed.indep`); logged as `indep_loss_level<n>` and `indep_gamma_level<n>`.
+4. **Planner criterion** (`models/jepa.JEPA.criterion`): a·‖ẑ_sv − z_sv*‖² + b·‖ẑ_sig − z_sig*‖² at every level
+   (`split.cost_sv_weight` a = 1, `split.cost_sig_weight` b = 0 by default; per-call override through the planner's
+   info dict). All levels share the split, so it also holds when the hierarchical solver compares in the level above.
+
+**Configs** (`h_jepa/config/train/`):
+- `base/tmaze.yaml`: dataset `tmaze_cue_food_64` / `tmaze_cue_food_64_val` (whole val file), 2 loader workers,
+  no pinned memory, batch 64 + gradient accumulation 2, final probing/decoding eval off, planning eval off (its task
+  set is AntMaze; the T-maze and colour tests run separately).
+- **A** `tmaze_split_l3.yaml`: split 32/352, top-3 floor λ = 10/384, slowness β = (1/10)/384, SIGReg 0.09 on z_sig,
+  γ = 1e-3 ramped over 5000 steps on L2–L3, seed 0.
+- **B** `tmaze_split_l3_nogamma.yaml`: A without the independence term.
+- **C** `tmaze_split_l3_seed1.yaml`: A, seed 1.
+- **D** `tmaze_svreg_l3.yaml`: `ant_hjepa_l3_svreg` (no split) on the T-maze data, seed 0.
+
+**Not done in T6 (session ended while torch was still installing):**
+- the 100-step smoke test of `tmaze_split_l3` (no line of the new H-JEPA code has run yet);
+- the check that the T-maze env behaves the same under MuJoCo 3.14.0 (H-JEPA's pin) as under 4.1.0 (collector).
+
+## End of session (section 8)
+
+| task | result |
+|---|---|
+| Setup | done; no admin, so WSL2 replaced by a Job Object memory cap (`tools/capped.py`, 18 GB) |
+| T1 env | PASS |
+| T2 expert, G1 | PASS 20/21 |
+| T3 videos, G2 | PASS |
+| T4 collector, G3 | PASS (5.1 % eating windows); colour episodes capped at 600 steps (deviation) |
+| T5 T-maze loop | PASS: each cue right from its 1st–2nd trial, late success 97 % |
+| T5b colour game | PASS: commits to the true rule at trials 27–34 in 3/3 runs |
+| T6 H-JEPA code + configs | written and pushed, **untested** |
+| T7 DINO | not started |
+
+**Peak RAM**: 0.95 GB per collector worker, 4.1 GB for 8 workers, under 4 GB for the System 2 runs. Worker count: 8.
+
+**Tomorrow, in order** (a fresh Windows machine; follow Setup above):
+1. Setup: Git, gh, Python 3.12 venv `.venv` (collector) and Python 3.11 venv `.venv-hjepa` (H-JEPA:
+   `pip install -e ".[train,env]" --extra-index-url https://download.pytorch.org/whl/cu128` inside `H-JEPA/`, after
+   cloning upstream at `BASE_COMMIT.txt`, `git apply ..\hjepa_changes\hjepa_modified_files.patch` and copying
+   `hjepa_changes\new_files\h_jepa` into `H-JEPA\h_jepa`); expert into `$HJEPA_HOME\ogbench_experts\ant`.
+2. **Before collecting**: decide the MuJoCo version (collect with the same version H-JEPA will evaluate with).
+3. Collection: the commands in T4 (writes into `$HJEPA_HOME`).
+4. Smoke test (100 steps), then run A:
+   ```powershell
+   cd H-JEPA\h_jepa
+   ..\..\.venv-hjepa\Scripts\python.exe ..\..\tools\capped.py --cap-gb 18 -- ..\..\.venv-hjepa\Scripts\python.exe main_hjepa.py --config-name tmaze_split_l3 +trainer.max_steps=100
+   ..\..\.venv-hjepa\Scripts\python.exe ..\..\tools\capped.py --cap-gb 18 -- ..\..\.venv-hjepa\Scripts\python.exe main_hjepa.py --config-name tmaze_split_l3
+   ```
+   Runs B, C, D on other machines: `--config-name tmaze_split_l3_nogamma`, `tmaze_split_l3_seed1`, `tmaze_svreg_l3`.
+
+**Open problems**
+- T6 code untested (smoke test first, tomorrow).
+- MuJoCo 3.14 (H-JEPA) vs 4.1 (today's collector).
+- η needs ≥ about 6 to change any choice (Beta variance ≤ 1/12); η = 1 does nothing.
+- Expert flips: about 4 % of T-maze trials, more in the longer colour trials.
+- `model_overview.png` was not among the downloaded files, so it is not in `docs/protocol/` yet.
+
+**Next week (DINO, stage B)**: collector with `--size 224` (37.7 KB/frame, about 40 GB final for 3150 episodes,
+80 GB during the merge); the head from T7 (not written); the DINOv2 ViT-S/14 weights.
 
 **Notes on the design files**
 - `psi_both.png` shows the balls under the ant at the arm ends; protocol 5b puts them 1 m beyond the arm-end cell. Check in T1.
