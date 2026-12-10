@@ -79,7 +79,10 @@ correct (expected 20 ± 3.7); 1830 env steps/s at 64 px.
   cue) and fully visible from the stem. Amber renders yellow-ish, still unlike anything else in the scene.
 - junction: all three arms in view; no food and no balls visible from there (food and ball colours are only seen at
   the arm end, as the protocol intends).
-- food: white disc clear at the arm end. Mid-eating: unmistakable (whole scene flashes orange, food turns colour).
+- food: white disc clear at the arm end. Measured along the route (food pixels, with food minus without, 64 px):
+  0 at the start, stem and junction and up to 6 m from the food; first seen 5 m away (44 px), about 106 px from
+  4 m to 2 m, 55 px when standing on it (the ant covers part). Same pattern at 224 px. So the arm choice at the
+  junction cannot come from seeing the food. Mid-eating: unmistakable (whole scene flashes orange, food turns colour).
   Note the flash also changes the floor colours that carry the xy signal; protocol 5.1 already takes eating's where
   from the first debounced step.
 - colour game: each ball colour clear at its arm end at 64 px; the wrong ring is clearly visible.
