@@ -9,3 +9,6 @@ results/crafter_smoke/
 
 # Cloned third-party code (see RESTORE.md for the pinned commits)
 third_party/
+
+# local Python env
+.venv/
