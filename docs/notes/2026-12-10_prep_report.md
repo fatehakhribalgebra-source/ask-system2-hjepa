@@ -200,6 +200,51 @@ $env:HJEPA_HOME = "$env:USERPROFILE\hjepa_home"; $py = ".\.venv\Scripts\python.e
 
 If a command is interrupted, run the same command again: each worker resumes its own part file.
 
+## T5: the latest loop with oracle labels — PASS (learns as expected)
+
+Code: `system2/event_memory.py` (record list, hard / Gaussian kernels, Beta belief, G and p*, 2-step `Debounce`,
+`TrialBuilder`), `system2/loop_oracle.py` (the loop), `system2/plot_t5.py`, `tests/test_event_memory.py`.
+`system2/__init__.py` now exports lazily, so importing `system2.event_memory` does not need torch (the old exports
+still work the same way).
+
+**Unit tests: 8 passed** — hard kernels reproduce hand-counted n, m; two identical records count 2; a one-step flicker
+(of where and of what) does not count; eating is counted once per trial, at the where of its first debounced step;
+plus: debounce returns the first step's index, ties are broken the same way on every re-decision, soft kernels give
+partial credit 0.5 m away, η prefers the less-tried arm.
+
+**Loop**: where = cell centre from xy; what = the cue while the torso is within 3 m of it, food while eating, else
+walk (what labels are colour vectors so soft kernels have a metric); why = argmin G over the two arm ends; how = the
+expert, re-decided every L1 step (5 env steps); trial ends at eating or 600 env steps; memory starts empty and gets one
+record per trial. Exact ties (empty memory) are broken by a random order fixed for the trial. Soft kernels:
+σ_sv = 1 m (cells are 4 m apart), σ_sig = 0.2 (colour units). 40 trials (20 per cue, random order), 3 seeds per
+condition; 7 conditions in 56 s with 8 processes, peak 3.9 GB.
+
+| condition | success (all / first 10 / last 10) | wrong first arm per run (red, amber) | always right from cue-trial (red; amber), per seed | failures: wrong arm / flipped (3 runs) |
+|---|---|---|---|---|
+| det, hard, η = 0 | 0.94 / 0.87 / 0.97 | 0.7, 0.3 | 1, 2, 2; 2, 1, 1 | 2 / 5 |
+| det, hard, η = 1 | 0.94 / 0.87 / 0.97 | 0.7, 0.3 | 1, 2, 2; 2, 1, 1 | 2 / 5 |
+| det, soft, η = 1 | 0.94 / 0.87 / 0.97 | 0.7, 0.3 | 1, 2, 2; 2, 1, 1 | 2 / 5 |
+| det, hard, η = 8 | 0.92 / 0.77 / 0.97 | 1.0, 1.0 | 3, 2, 2; 2, 3, 3 | 5 / 5 |
+| det, random arm | 0.45 / 0.50 / 0.53 | 10.3, 10.7 | never | 50 / 16 |
+| 80/20, hard, η = 0 | 0.82 / 0.80 / 0.83 | 1.0, 0.3 | 1, 2, 7; 2, 1, 1 | 17 / 5 |
+| 80/20, hard, η = 1 | 0.82 / 0.80 / 0.83 | 1.0, 0.3 | 1, 2, 7; 2, 1, 1 | 17 / 5 |
+
+("always right from": the cue's trial, counting only trials that entered an arm, from which the first arm entered is
+always the rule arm; 1 = right from the start.) Curve: `docs/notes/img/t5_learning_curve.png`; all trials:
+`docs/notes/t5_results.json`.
+
+**Reading**
+- As expected: the first trial per cue is a coin flip (empty memory), then each cue is right from its 1st–2nd trial;
+  late success ≈ 97 %; random arm ≈ 45 %. With 80/20 food, success ≈ 82 %, at the 80 % ceiling of always taking the
+  rule arm (the memory updates only between trials, so a trial that finds the rule arm empty ends empty).
+- **η = 1 changes nothing here**: Beta variances are at most 1/12, so η·Var never outweighs a difference in E. After one
+  success the chosen arm is Beta(2,1) (E = .67) against an untried Beta(1,1) (E = .5); η must reach about 6 before the
+  untried arm wins. With **η = 8** the agent deliberately tries the other arm once per cue (exactly 1 wrong first arm
+  per cue in every run) and pays for it early (first-10 success .77 vs .87); late success is the same.
+- **Soft = hard** here, as it should be: cells are 4 m apart (σ_sv = 1 m) and red/amber are far apart in colour.
+  Soft kernels will matter only with learned, noisy labels.
+- The remaining failures are flips of the expert (5 per 120 trials at σ = 0.2, about 4 %), not choices.
+
 **Open**
 - `model_overview.png` was not among the downloaded files, so it is not in `docs/protocol/` yet. The protocol links to it.
 
