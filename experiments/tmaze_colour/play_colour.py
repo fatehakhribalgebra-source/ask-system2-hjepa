@@ -100,8 +100,8 @@ def main():
             from system2.friston_games.fast_l3_cost import use_fast_l3
             use_fast_l3(w, load_head(a.head, w.torch))           # its own copy: the screen head stays untouched
         # ---- screen check: record at the map's 20 poses, test at 20 new settled poses
-        rec_infos = [i for k in sorted(w.ex) for i in w.ex[k]]
-        test_infos = [w.loco.settled_info_from_xy(w.xy[k], render_pixels=True) for k in sorted(w.xy) for _ in range(5)]
+        rec_infos = [i for k in range(4) for i in w.ex[k]]          # the four places only
+        test_infos = [w.loco.settled_info_from_xy(w.xy[k], render_pixels=True) for k in range(4) for _ in range(5)]
         screen = ColourScreen(w, head, mode='static')
         screen.rec_infos = rec_infos
         report = dict(static=check(screen, test_infos))
