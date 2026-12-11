@@ -1,0 +1,460 @@
+{
+ "game": "tmaze",
+ "cond": "known",
+ "outcomes": "colour screen",
+ "screen": {
+  "mode": "static",
+  "space": "fast"
+ },
+ "summary": {
+  "trials": 4,
+  "food": 1.0,
+  "cue_first": 1.0,
+  "arm_correct": 1.0,
+  "screens_read_right": "9/9"
+ },
+ "trials": [
+  {
+   "ctx": 0,
+   "first": 1,
+   "cue_first": true,
+   "end": 2,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 2,
+   "q_ctx": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    2.0,
+    1.0
+   ],
+   "cue_counts": null,
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 1,
+     "o": [
+      1,
+      0
+     ],
+     "G": [
+      5.438,
+      2.529,
+      5.439,
+      5.439
+     ],
+     "p": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "q_ctx": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "go": 2,
+     "arrived": 2,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      3.222,
+      3.222,
+      0.342,
+      11.862
+     ],
+     "p": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "q_ctx": [
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   "trial": 1,
+   "walks": [
+    0,
+    1
+   ],
+   "screens": [
+    {
+     "place": "C",
+     "shown": "amber",
+     "read": "amber",
+     "ok": true,
+     "d": {
+      "none": 20.447,
+      "amber": 0.403,
+      "violet": 94.536,
+      "food": 82.241,
+      "nofood": 61.516
+     }
+    },
+    {
+     "place": "A",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 56.873,
+      "amber": 81.676,
+      "violet": 91.33,
+      "food": 0.814,
+      "nofood": 55.511
+     }
+    }
+   ]
+  },
+  {
+   "ctx": 1,
+   "first": 1,
+   "cue_first": true,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 2,
+   "q_ctx": [
+    0.0,
+    1.0
+   ],
+   "d": [
+    2.0,
+    2.0
+   ],
+   "cue_counts": null,
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 1,
+     "o": [
+      2,
+      0
+     ],
+     "G": [
+      4.599,
+      2.585,
+      3.574,
+      7.414
+     ],
+     "p": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "q_ctx": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      3.222,
+      3.222,
+      11.862,
+      0.342
+     ],
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_ctx": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "trial": 2,
+   "walks": [
+    3,
+    4
+   ],
+   "screens": [
+    {
+     "place": "C",
+     "shown": "violet",
+     "read": "violet",
+     "ok": true,
+     "d": {
+      "none": 54.537,
+      "amber": 94.786,
+      "violet": 1.176,
+      "food": 92.999,
+      "nofood": 65.307
+     }
+    },
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 57.724,
+      "amber": 81.864,
+      "violet": 92.329,
+      "food": 0.362,
+      "nofood": 56.444
+     }
+    }
+   ]
+  },
+  {
+   "ctx": 0,
+   "first": 1,
+   "cue_first": true,
+   "end": 2,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 2,
+   "q_ctx": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    3.0,
+    2.0
+   ],
+   "cue_counts": null,
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 1,
+     "o": [
+      1,
+      0
+     ],
+     "G": [
+      5.438,
+      2.529,
+      5.439,
+      5.439
+     ],
+     "p": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "q_ctx": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "go": 2,
+     "arrived": 2,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      3.222,
+      3.222,
+      0.342,
+      11.862
+     ],
+     "p": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "q_ctx": [
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   "trial": 3,
+   "walks": [
+    6,
+    7
+   ],
+   "screens": [
+    {
+     "place": "C",
+     "shown": "amber",
+     "read": "amber",
+     "ok": true,
+     "d": {
+      "none": 20.638,
+      "amber": 0.201,
+      "violet": 94.531,
+      "food": 82.479,
+      "nofood": 61.725
+     }
+    },
+    {
+     "place": "A",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 58.363,
+      "amber": 82.631,
+      "violet": 92.614,
+      "food": 0.355,
+      "nofood": 57.038
+     }
+    }
+   ]
+  },
+  {
+   "ctx": 0,
+   "first": 1,
+   "cue_first": true,
+   "end": 2,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 3,
+   "q_ctx": [
+    1.0,
+    0.0
+   ],
+   "d": [
+    4.0,
+    2.0
+   ],
+   "cue_counts": null,
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 1,
+     "o": [
+      1,
+      0
+     ],
+     "G": [
+      4.95,
+      2.549,
+      4.307,
+      6.611
+     ],
+     "p": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "q_ctx": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "go": 2,
+     "arrived": 0,
+     "o": [
+      0,
+      0
+     ],
+     "G": [
+      3.222,
+      3.222,
+      0.342,
+      11.862
+     ],
+     "p": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "q_ctx": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "go": 2,
+     "arrived": 2,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      3.222,
+      3.222,
+      0.342,
+      11.862
+     ],
+     "p": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "q_ctx": [
+      1.0,
+      0.0
+     ]
+    }
+   ],
+   "trial": 4,
+   "walks": [
+    9,
+    10,
+    11
+   ],
+   "screens": [
+    {
+     "place": "C",
+     "shown": "amber",
+     "read": "amber",
+     "ok": true,
+     "d": {
+      "none": 20.887,
+      "amber": 0.575,
+      "violet": 94.391,
+      "food": 82.532,
+      "nofood": 61.938
+     }
+    },
+    {
+     "place": "H",
+     "shown": "none",
+     "read": "none",
+     "ok": true,
+     "d": {
+      "none": 17.646,
+      "amber": 44.046,
+      "violet": 72.801,
+      "food": 61.383,
+      "nofood": 19.364
+     }
+    },
+    {
+     "place": "A",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 48.215,
+      "amber": 75.78,
+      "violet": 86.238,
+      "food": 9.58,
+      "nofood": 46.943
+     }
+    }
+   ]
+  }
+ ]
+}

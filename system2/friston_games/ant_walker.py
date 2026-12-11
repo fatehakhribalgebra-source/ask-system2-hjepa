@@ -151,6 +151,7 @@ class AntWalker:
         with self.torch.enable_grad():
             for steps in range(1, self.budget + 1):
                 self.world.infos.update(deepcopy(goal_step))
+                self.world.envs.unwrapped._autoreset_envs = np.zeros((1,))   # also before: a failed leg can leave it set
                 self.world.step()
                 self.world.envs.unwrapped._autoreset_envs = np.zeros((1,))
                 if steps % self.frame_every == 0:
