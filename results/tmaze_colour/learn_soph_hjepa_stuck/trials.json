@@ -1,0 +1,1336 @@
+{
+ "game": "tmaze",
+ "cond": "learn_soph",
+ "outcomes": "colour screen",
+ "walker": "ant",
+ "resettle": true,
+ "screen": {
+  "mode": "static",
+  "space": "fast"
+ },
+ "summary": {
+  "trials": 15,
+  "food": 0.5333333333333333,
+  "cue_first": 0.3333333333333333,
+  "arm_correct": 0.5333333333333333,
+  "screens_read_right": "20/20",
+  "commit_at": null
+ },
+ "trials": [
+  {
+   "ctx": 1,
+   "first": 1,
+   "cue_first": true,
+   "end": 2,
+   "food": false,
+   "arm_correct": false,
+   "decisions": 2,
+   "q_ctx": [
+    0.02,
+    0.98
+   ],
+   "d": [
+    1.02,
+    1.98
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.02,
+     1.98
+    ]
+   ],
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 1,
+     "o": [
+      2,
+      0
+     ],
+     "G": [
+      5.507,
+      5.267,
+      5.439,
+      5.439
+     ],
+     "p": [
+      0.019,
+      0.87,
+      0.055,
+      0.055
+     ],
+     "q_ctx": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "go": 2,
+     "arrived": 2,
+     "o": [
+      0,
+      2
+     ],
+     "G": [
+      2.905,
+      2.868,
+      2.264,
+      2.264
+     ],
+     "p": [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ],
+     "q_ctx": [
+      0.02,
+      0.98
+     ]
+    }
+   ],
+   "trial": 1,
+   "walks": [
+    0,
+    1
+   ],
+   "screens": [
+    {
+     "place": "C",
+     "shown": "violet",
+     "read": "violet",
+     "ok": true,
+     "d": {
+      "none": 53.053,
+      "amber": 93.752,
+      "violet": 0.865,
+      "food": 91.392,
+      "nofood": 63.859
+     }
+    },
+    {
+     "place": "A",
+     "shown": "nofood",
+     "read": "nofood",
+     "ok": true,
+     "d": {
+      "none": 7.561,
+      "amber": 63.996,
+      "violet": 64.357,
+      "food": 56.129,
+      "nofood": 1.933
+     }
+    }
+   ],
+   "p_amber_A": 0.495,
+   "p_violet_B": 0.664,
+   "commit_at": null
+  },
+  {
+   "ctx": 0,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": false,
+   "arm_correct": false,
+   "decisions": 2,
+   "q_ctx": [
+    0.9619,
+    0.0381
+   ],
+   "d": [
+    1.982,
+    2.018
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.02,
+     1.98
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 0,
+     "o": [
+      0,
+      0
+     ],
+     "G": [
+      4.633,
+      4.445,
+      7.333,
+      3.646
+     ],
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_ctx": [
+      0.34,
+      0.66
+     ]
+    },
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      2
+     ],
+     "G": [
+      4.633,
+      4.445,
+      7.333,
+      3.646
+     ],
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_ctx": [
+      0.9619,
+      0.0381
+     ]
+    }
+   ],
+   "trial": 2,
+   "walks": [
+    3,
+    4
+   ],
+   "screens": [
+    {
+     "place": "H",
+     "shown": "none",
+     "read": "none",
+     "ok": true,
+     "d": {
+      "none": 0.094,
+      "amber": 61.03,
+      "violet": 67.546,
+      "food": 57.629,
+      "nofood": 5.479
+     }
+    },
+    {
+     "place": "B",
+     "shown": "nofood",
+     "read": "nofood",
+     "ok": true,
+     "d": {
+      "none": 7.154,
+      "amber": 60.51,
+      "violet": 64.942,
+      "food": 54.414,
+      "nofood": 3.397
+     }
+    }
+   ],
+   "p_amber_A": 0.495,
+   "p_violet_B": 0.664,
+   "commit_at": null
+  },
+  {
+   "ctx": 0,
+   "first": 1,
+   "cue_first": true,
+   "end": 3,
+   "food": false,
+   "arm_correct": false,
+   "decisions": 1,
+   "q_ctx": [
+    0.9796,
+    0.0204
+   ],
+   "d": [
+    2.962,
+    2.038
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.02,
+     1.98
+    ]
+   ],
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 3,
+     "o": [
+      0,
+      2
+     ],
+     "G": [
+      5.497,
+      4.844,
+      5.492,
+      5.387
+     ],
+     "p": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "q_ctx": [
+      0.9796,
+      0.0204
+     ]
+    }
+   ],
+   "trial": 3,
+   "walks": [
+    6
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "nofood",
+     "read": "nofood",
+     "ok": true,
+     "d": {
+      "none": 5.479,
+      "amber": 61.308,
+      "violet": 64.637,
+      "food": 57.901,
+      "nofood": 0.813
+     }
+    }
+   ],
+   "p_amber_A": 0.495,
+   "p_violet_B": 0.664,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 2,
+   "cue_first": false,
+   "end": 2,
+   "food": false,
+   "arm_correct": false,
+   "decisions": 1,
+   "q_ctx": [
+    0.0288,
+    0.9712
+   ],
+   "d": [
+    2.99,
+    3.01
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.02,
+     1.98
+    ]
+   ],
+   "steps": [
+    {
+     "go": 2,
+     "arrived": 2,
+     "o": [
+      0,
+      2
+     ],
+     "G": [
+      4.991,
+      4.789,
+      4.392,
+      6.519
+     ],
+     "p": [
+      0.0,
+      0.002,
+      0.998,
+      0.0
+     ],
+     "q_ctx": [
+      0.0288,
+      0.9712
+     ]
+    }
+   ],
+   "trial": 4,
+   "walks": [
+    8
+   ],
+   "screens": [
+    {
+     "place": "A",
+     "shown": "nofood",
+     "read": "nofood",
+     "ok": true,
+     "d": {
+      "none": 8.242,
+      "amber": 62.492,
+      "violet": 65.926,
+      "food": 53.901,
+      "nofood": 3.134
+     }
+    }
+   ],
+   "p_amber_A": 0.495,
+   "p_violet_B": 0.664,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 1,
+   "cue_first": true,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 2,
+   "q_ctx": [
+    0.0151,
+    0.9849
+   ],
+   "d": [
+    3.005,
+    3.995
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.035,
+     2.965
+    ]
+   ],
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 1,
+     "o": [
+      2,
+      0
+     ],
+     "G": [
+      5.506,
+      4.847,
+      5.458,
+      5.421
+     ],
+     "p": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "q_ctx": [
+      0.429,
+      0.571
+     ]
+    },
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      2.965,
+      2.903,
+      2.753,
+      1.935
+     ],
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_ctx": [
+      0.0151,
+      0.9849
+     ]
+    }
+   ],
+   "trial": 5,
+   "walks": [
+    10,
+    11
+   ],
+   "screens": [
+    {
+     "place": "C",
+     "shown": "violet",
+     "read": "violet",
+     "ok": true,
+     "d": {
+      "none": 54.105,
+      "amber": 94.592,
+      "violet": 0.169,
+      "food": 92.439,
+      "nofood": 64.96
+     }
+    },
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 57.868,
+      "amber": 82.212,
+      "violet": 92.162,
+      "food": 0.153,
+      "nofood": 56.553
+     }
+    }
+   ],
+   "p_amber_A": 0.491,
+   "p_violet_B": 0.748,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 1,
+   "cue_first": true,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 2,
+   "q_ctx": [
+    0.0103,
+    0.9897
+   ],
+   "d": [
+    3.016,
+    4.984
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 1,
+     "o": [
+      2,
+      0
+     ],
+     "G": [
+      5.109,
+      4.552,
+      6.263,
+      4.635
+     ],
+     "p": [
+      0.0,
+      0.791,
+      0.0,
+      0.209
+     ],
+     "q_ctx": [
+      0.3369,
+      0.6631
+     ]
+    },
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      2.995,
+      2.914,
+      3.359,
+      1.479
+     ],
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_ctx": [
+      0.0103,
+      0.9897
+     ]
+    }
+   ],
+   "trial": 6,
+   "walks": [
+    13,
+    14
+   ],
+   "screens": [
+    {
+     "place": "C",
+     "shown": "violet",
+     "read": "violet",
+     "ok": true,
+     "d": {
+      "none": 54.913,
+      "amber": 95.065,
+      "violet": 1.402,
+      "food": 93.385,
+      "nofood": 65.699
+     }
+    },
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 57.63,
+      "amber": 81.952,
+      "violet": 92.123,
+      "food": 0.261,
+      "nofood": 56.316
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 0,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": false,
+   "arm_correct": false,
+   "decisions": 1,
+   "q_ctx": [
+    0.9674,
+    0.0326
+   ],
+   "d": [
+    3.983,
+    5.017
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      2
+     ],
+     "G": [
+      4.826,
+      4.339,
+      6.886,
+      4.051
+     ],
+     "p": [
+      0.0,
+      0.01,
+      0.0,
+      0.99
+     ],
+     "q_ctx": [
+      0.9674,
+      0.0326
+     ]
+    }
+   ],
+   "trial": 7,
+   "walks": [
+    16
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "nofood",
+     "read": "nofood",
+     "ok": true,
+     "d": {
+      "none": 6.472,
+      "amber": 62.523,
+      "violet": 64.921,
+      "food": 56.229,
+      "nofood": 0.516
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 1,
+   "cue_first": true,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 1,
+   "q_ctx": [
+    0.0159,
+    0.9841
+   ],
+   "d": [
+    3.999,
+    6.001
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 1,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      5.182,
+      4.42,
+      6.107,
+      4.784
+     ],
+     "p": [
+      0.0,
+      0.997,
+      0.0,
+      0.003
+     ],
+     "q_ctx": [
+      0.0159,
+      0.9841
+     ]
+    }
+   ],
+   "trial": 8,
+   "walks": [
+    18
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 58.087,
+      "amber": 82.609,
+      "violet": 92.3,
+      "food": 0.127,
+      "nofood": 56.744
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 1,
+   "q_ctx": [
+    0.0134,
+    0.9866
+   ],
+   "d": [
+    4.012,
+    6.988
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      4.949,
+      4.365,
+      6.612,
+      4.306
+     ],
+     "p": [
+      0.0,
+      0.278,
+      0.0,
+      0.722
+     ],
+     "q_ctx": [
+      0.0134,
+      0.9866
+     ]
+    }
+   ],
+   "trial": 9,
+   "walks": [
+    20
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 58.005,
+      "amber": 82.327,
+      "violet": 92.366,
+      "food": 0.24,
+      "nofood": 56.704
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 1,
+   "q_ctx": [
+    0.0116,
+    0.9884
+   ],
+   "d": [
+    4.024,
+    7.976
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      4.762,
+      4.325,
+      7.033,
+      3.917
+     ],
+     "p": [
+      0.0,
+      0.001,
+      0.0,
+      0.999
+     ],
+     "q_ctx": [
+      0.0116,
+      0.9884
+     ]
+    }
+   ],
+   "trial": 10,
+   "walks": [
+    22
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 57.796,
+      "amber": 81.811,
+      "violet": 92.439,
+      "food": 0.512,
+      "nofood": 56.53
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 0,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": false,
+   "arm_correct": false,
+   "decisions": 1,
+   "q_ctx": [
+    0.9611,
+    0.0389
+   ],
+   "d": [
+    4.985,
+    8.015
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      2
+     ],
+     "G": [
+      4.609,
+      4.294,
+      7.389,
+      3.595
+     ],
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_ctx": [
+      0.9611,
+      0.0389
+     ]
+    }
+   ],
+   "trial": 11,
+   "walks": [
+    24
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "nofood",
+     "read": "nofood",
+     "ok": true,
+     "d": {
+      "none": 8.039,
+      "amber": 62.754,
+      "violet": 65.432,
+      "food": 54.578,
+      "nofood": 2.475
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 1,
+   "q_ctx": [
+    0.0125,
+    0.9875
+   ],
+   "d": [
+    4.998,
+    9.002
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      4.861,
+      4.346,
+      6.808,
+      4.123
+     ],
+     "p": [
+      0.0,
+      0.027,
+      0.0,
+      0.973
+     ],
+     "q_ctx": [
+      0.0125,
+      0.9875
+     ]
+    }
+   ],
+   "trial": 12,
+   "walks": [
+    26
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 57.877,
+      "amber": 82.017,
+      "violet": 92.468,
+      "food": 0.365,
+      "nofood": 56.601
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 0,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": false,
+   "arm_correct": false,
+   "decisions": 1,
+   "q_ctx": [
+    0.9645,
+    0.0355
+   ],
+   "d": [
+    5.962,
+    9.038
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      2
+     ],
+     "G": [
+      4.721,
+      4.316,
+      7.127,
+      3.832
+     ],
+     "p": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "q_ctx": [
+      0.9645,
+      0.0355
+     ]
+    }
+   ],
+   "trial": 13,
+   "walks": [
+    28
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "nofood",
+     "read": "nofood",
+     "ok": true,
+     "d": {
+      "none": 5.688,
+      "amber": 60.399,
+      "violet": 64.327,
+      "food": 57.182,
+      "nofood": 1.182
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 1,
+   "q_ctx": [
+    0.0133,
+    0.9867
+   ],
+   "d": [
+    5.975,
+    10.025
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      4.936,
+      4.363,
+      6.641,
+      4.279
+     ],
+     "p": [
+      0.0,
+      0.207,
+      0.0,
+      0.793
+     ],
+     "q_ctx": [
+      0.0133,
+      0.9867
+     ]
+    }
+   ],
+   "trial": 14,
+   "walks": [
+    30
+   ],
+   "screens": [
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 58.034,
+      "amber": 82.396,
+      "violet": 92.373,
+      "food": 0.118,
+      "nofood": 56.715
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  },
+  {
+   "ctx": 1,
+   "first": 3,
+   "cue_first": false,
+   "end": 3,
+   "food": true,
+   "arm_correct": true,
+   "decisions": 2,
+   "q_ctx": [
+    0.012,
+    0.988
+   ],
+   "d": [
+    5.988,
+    11.012
+   ],
+   "cue_counts": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.045,
+     3.955
+    ]
+   ],
+   "steps": [
+    {
+     "go": 3,
+     "arrived": 0,
+     "o": [
+      0,
+      0
+     ],
+     "G": [
+      4.808,
+      4.335,
+      6.928,
+      4.013
+     ],
+     "p": [
+      0.0,
+      0.006,
+      0.0,
+      0.994
+     ],
+     "q_ctx": [
+      0.3735,
+      0.6265
+     ]
+    },
+    {
+     "go": 3,
+     "arrived": 3,
+     "o": [
+      0,
+      1
+     ],
+     "G": [
+      4.808,
+      4.335,
+      6.928,
+      4.013
+     ],
+     "p": [
+      0.0,
+      0.006,
+      0.0,
+      0.994
+     ],
+     "q_ctx": [
+      0.012,
+      0.988
+     ]
+    }
+   ],
+   "trial": 15,
+   "walks": [
+    32,
+    33
+   ],
+   "screens": [
+    {
+     "place": "H",
+     "shown": "none",
+     "read": "none",
+     "ok": true,
+     "d": {
+      "none": 0.09,
+      "amber": 61.075,
+      "violet": 67.444,
+      "food": 57.592,
+      "nofood": 5.382
+     }
+    },
+    {
+     "place": "B",
+     "shown": "food",
+     "read": "food",
+     "ok": true,
+     "d": {
+      "none": 57.721,
+      "amber": 82.03,
+      "violet": 92.203,
+      "food": 0.274,
+      "nofood": 56.425
+     }
+    }
+   ],
+   "p_amber_A": 0.489,
+   "p_violet_B": 0.798,
+   "commit_at": null
+  }
+ ]
+}

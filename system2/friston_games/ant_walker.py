@@ -36,7 +36,7 @@ class AntWalker:
     OPEN_CAP = 700                                                   # "open" budget: safety cap per leg only
 
     def __init__(self, seed=42, levels=3, budget=0, tol=1.5, n_exemplars=5, settle_seed=0, log=None, frame_every=5,
-                 checkpoints=True):
+                 checkpoints=True, ckpt=None):
         """budget = env steps per leg; 0 = open (walk until the place is reached, safety cap OPEN_CAP)."""
         self.open_budget = budget <= 0
         budget = self.OPEN_CAP if budget <= 0 else budget
@@ -54,7 +54,7 @@ class AntWalker:
         cfg = OmegaConf.load(HJ / 'config' / 'eval' / f'ant_l{levels}.yaml')
         cfg.seed = seed
         name = f'ant_hjepa_l{levels}'
-        cfg.policy = str(ROOT / 'data' / 'ckpts' / 'ant' / name / f'seed{seed}' / f'{name}_object.ckpt')
+        cfg.policy = str(ckpt or ROOT / 'data' / 'ckpts' / 'ant' / name / f'seed{seed}' / f'{name}_object.ckpt')
         cfg.cache_dir = os.environ['HJEPA_HOME']
         cfg.eval.eval_budget = budget
         cfg.world.max_episode_steps = 10 ** 7                      # one long life: no truncation between walks
@@ -105,12 +105,16 @@ class AntWalker:
             emb = self.solver._encode_all_levels(out, key='pixels')
         return {k: v[0, -1].float().cpu().numpy() for k, v in emb.items() if k.startswith('embed_')}
 
+    @staticmethod
+    def _pname(k):
+        return PLACES[k] if isinstance(k, (int, np.integer)) else f'cell{tuple(int(x) for x in k)}'
+
     def cur_xy(self):
         return np.asarray(self.loco.env.get_xy(), float)
 
     def nearest_place(self, xy=None):
         xy = self.cur_xy() if xy is None else xy
-        d = {k: float(np.linalg.norm(xy - p)) for k, p in self.xy.items()}
+        d = {k: float(np.linalg.norm(xy - p)) for k, p in self.xy.items() if k in PLACE_IJ}   # places only
         k = min(d, key=d.get)
         return k, d[k]
 
@@ -172,7 +176,7 @@ class AntWalker:
         for leg_dst in self.route(src, dst):
             ok, n, g = self._leg(leg_dst, frames, path)
             steps += n
-            legs.append(dict(to=PLACES[leg_dst], reached=ok, steps=n))
+            legs.append(dict(to=self._pname(leg_dst), reached=ok, steps=n))
             goals.append(g); cuts.append(len(frames))
             reached = ok
             if not ok:
@@ -194,7 +198,7 @@ class AntWalker:
     def save_map(self, path):
         """What System 2 holds: per place, the exemplar frames, their xy and latents z1-z3."""
         d = {}
-        for k in self.ex:
+        for k in PLACE_IJ:
             d[f'{PLACES[k]}_frames'] = np.stack([np.asarray(i['pixels'], np.uint8) for i in self.ex[k]])
             d[f'{PLACES[k]}_xy'] = np.stack([np.asarray(i['xy'], np.float32) for i in self.ex[k]])
             for lv in ('embed_1', 'embed_2', 'embed_3'):

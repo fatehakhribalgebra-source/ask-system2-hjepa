@@ -1,0 +1,33 @@
+{
+ "l3": "l3svreg",
+ "summary": {
+  "l3": "l3svreg",
+  "ckpt": "C:/Users/TP130289/Downloads/hi/ask-system2-hjepa/data/datasets/ckpts/ant/l3svreg/ant_hjepa_l3_l3svreg_step6000_object.ckpt",
+  "reached": "1/1",
+  "median_steps_reached": 207.0,
+  "total_steps": 207,
+  "seconds": 109.1
+ },
+ "walks": [
+  {
+   "src": "H",
+   "dst": "C",
+   "reached": true,
+   "arrived": "C",
+   "steps": 207,
+   "legs": [
+    {
+     "to": "C",
+     "reached": true,
+     "steps": 207
+    }
+   ],
+   "seconds": 109.1,
+   "xy": [
+    5.08,
+    7.06
+   ],
+   "latent_place": "C"
+  }
+ ]
+}

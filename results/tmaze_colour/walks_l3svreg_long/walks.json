@@ -1,0 +1,98 @@
+{
+ "l3": "l3svreg",
+ "summary": {
+  "l3": "l3svreg",
+  "ckpt": "C:/Users/TP130289/Downloads/hi/ask-system2-hjepa/data/datasets/ckpts/ant/l3svreg/ant_hjepa_l3_l3svreg_step6000_object.ckpt",
+  "reached": "3/4",
+  "median_steps_reached": 351.0,
+  "total_steps": 1970,
+  "seconds": 785.2
+ },
+ "walks": [
+  {
+   "src": "H",
+   "dst": "C",
+   "reached": true,
+   "arrived": "C",
+   "steps": 207,
+   "legs": [
+    {
+     "to": "C",
+     "reached": true,
+     "steps": 207
+    }
+   ],
+   "seconds": 109.5,
+   "xy": [
+    5.08,
+    7.06
+   ],
+   "latent_place": "C"
+  },
+  {
+   "src": "C",
+   "dst": "A",
+   "reached": true,
+   "arrived": "A",
+   "steps": 712,
+   "legs": [
+    {
+     "to": "H",
+     "reached": true,
+     "steps": 181
+    },
+    {
+     "to": "A",
+     "reached": true,
+     "steps": 531
+    }
+   ],
+   "seconds": 285.9,
+   "xy": [
+    14.68,
+    3.39
+   ],
+   "latent_place": "A"
+  },
+  {
+   "src": "A",
+   "dst": "H",
+   "reached": true,
+   "arrived": "H",
+   "steps": 351,
+   "legs": [
+    {
+     "to": "H",
+     "reached": true,
+     "steps": 351
+    }
+   ],
+   "seconds": 135.8,
+   "xy": [
+    12.48,
+    6.58
+   ],
+   "latent_place": "H"
+  },
+  {
+   "src": "H",
+   "dst": "B",
+   "reached": false,
+   "arrived": "H",
+   "steps": 700,
+   "legs": [
+    {
+     "to": "B",
+     "reached": false,
+     "steps": 700
+    }
+   ],
+   "seconds": 254.0,
+   "xy": [
+    11.28,
+    7.43
+   ],
+   "latent_place": "H"
+  }
+ ]
+}

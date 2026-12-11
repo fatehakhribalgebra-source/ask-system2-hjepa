@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.friston_games.run_agents import TMAZE, tmaze_ctx  # noqa: E402
 from system2.friston_games import tmaze  # noqa: E402
 from system2.friston_games.ant_walker import PLACES, AntWalker  # noqa: E402
+from system2.friston_games.route_walker import RouteWalker  # noqa: E402
 from system2.friston_games.colour_screen import OUTCOME, SYMBOL_OF, SYMBOLS, ColourScreen  # noqa: E402
 
 
@@ -77,6 +78,11 @@ def main():
     ap.add_argument('--mode', default='auto', choices=['auto', 'static', 'flash'])
     ap.add_argument('--check-only', action='store_true')
     ap.add_argument('--l3', default='hjepa', choices=['hjepa', 'fast'], help="walker's level-3 cost: H-JEPA's z3 or the fast head")
+    ap.add_argument('--after-commit', type=int, default=-1, help='cue learning: stop this many trials after the commit')
+    ap.add_argument('--commit-p', type=float, default=0.8,
+                    help='commit = P(amber | food in A) and P(violet | food in B) from the cue counts both >= this')
+    ap.add_argument('--cells', action='store_true', help='route System 2: a checkpoint at every maze cell on the way')
+    ap.add_argument('--ckpt', default=None, help='another H-JEPA checkpoint for the walker (e.g. L3 retrained)')
     ap.add_argument('--resettle', action='store_true', help='after a failed walk, put the ant back settled at its nearest place')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
@@ -84,7 +90,8 @@ def main():
     world_rng = np.random.default_rng(1000 + a.game_seed)
     agent_rng = np.random.default_rng(5000 + a.game_seed)
     log = []
-    w = AntWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints)
+    W = RouteWalker if a.cells else AntWalker
+    w = W(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints, ckpt=a.ckpt)
     w.save_map(out / 'map.npz')
     try:
         head = load_head(a.head, w.torch)
@@ -130,7 +137,7 @@ def main():
 
         w.place_at(0)
         agent = tmaze.build(rng=agent_rng, **TMAZE[a.cond])
-        recs = []
+        recs, commit_at = [], None
         for t in range(a.trials):
             if w.place != 0:
                 w.walk(w.place, 0)
@@ -144,16 +151,24 @@ def main():
             r['trial'] = t + 1
             r['walks'] = list(range(n0, len(log)))
             r['screens'] = seen[s0:]
+            if r.get('cue_counts'):                               # rows amber, violet; cols food in A, food in B
+                (aa, ab), (va, vb) = r['cue_counts']
+                r['p_amber_A'], r['p_violet_B'] = round(aa / (aa + va), 3), round(vb / (ab + vb), 3)
+                if commit_at is None and min(r['p_amber_A'], r['p_violet_B']) >= a.commit_p:
+                    commit_at = t + 1
+                r['commit_at'] = commit_at
             recs.append(r)
             print(json.dumps({k: v for k, v in r.items() if k not in ('steps',)}), flush=True)
             summary = dict(trials=len(recs), food=float(np.mean([x['food'] for x in recs])),
                            cue_first=float(np.mean([x['cue_first'] for x in recs])),
                            arm_correct=float(np.mean([x['arm_correct'] for x in recs])),
-                           screens_read_right=f"{sum(s['ok'] for s in seen)}/{len(seen)}")
+                           screens_read_right=f"{sum(s['ok'] for s in seen)}/{len(seen)}", commit_at=commit_at)
             (out / 'trials.json').write_text(json.dumps(dict(game='tmaze', cond=a.cond, outcomes='colour screen', walker=w.name, resettle=a.resettle,
                                                              screen=report['used'], summary=summary, trials=recs), indent=1))
             (out / 'walks.json').write_text(json.dumps(log, indent=1))
             w.save_walks(out / 'walks.npz')
+            if a.after_commit >= 0 and commit_at is not None and t + 1 >= commit_at + a.after_commit:
+                break
         print('SUMMARY', json.dumps(summary), flush=True)
     finally:
         w.close()

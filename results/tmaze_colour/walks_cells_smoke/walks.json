@@ -1,0 +1,88 @@
+{
+ "l3": "hjepa",
+ "summary": {
+  "l3": "hjepa",
+  "ckpt": null,
+  "reached": "3/3",
+  "median_steps_reached": 198.0,
+  "total_steps": 623,
+  "seconds": 354.5
+ },
+ "walks": [
+  {
+   "src": "H",
+   "dst": "A",
+   "reached": true,
+   "arrived": "A",
+   "steps": 162,
+   "legs": [
+    {
+     "to": "cell(2, 4)",
+     "reached": true,
+     "steps": 66
+    },
+    {
+     "to": "A",
+     "reached": true,
+     "steps": 96
+    }
+   ],
+   "seconds": 93.3,
+   "xy": [
+    14.57,
+    4.35
+   ],
+   "latent_place": "A"
+  },
+  {
+   "src": "A",
+   "dst": "H",
+   "reached": true,
+   "arrived": "H",
+   "steps": 198,
+   "legs": [
+    {
+     "to": "cell(2, 4)",
+     "reached": true,
+     "steps": 40
+    },
+    {
+     "to": "H",
+     "reached": true,
+     "steps": 158
+    }
+   ],
+   "seconds": 110.2,
+   "xy": [
+    11.62,
+    6.57
+   ],
+   "latent_place": "H"
+  },
+  {
+   "src": "H",
+   "dst": "B",
+   "reached": true,
+   "arrived": "B",
+   "steps": 263,
+   "legs": [
+    {
+     "to": "cell(4, 4)",
+     "reached": true,
+     "steps": 93
+    },
+    {
+     "to": "B",
+     "reached": true,
+     "steps": 170
+    }
+   ],
+   "seconds": 151.0,
+   "xy": [
+    12.81,
+    14.76
+   ],
+   "latent_place": "B"
+  }
+ ]
+}
