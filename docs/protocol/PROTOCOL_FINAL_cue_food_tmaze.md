@@ -1,25 +1,35 @@
 # Final protocol: where / what / why / how in a cue–food T-maze for the ant
 
-Final version, 10 Dec 2026. It replaces `PROTOCOL_cue_food_tmaze_env.md`.
+Final version, 11 Dec 2026. It replaces all earlier versions of this file.
 
-- **Goal:** a real legged ant (OGBench) plays two games in one three-arm maze. In the **T-maze game**, a cue (red or
-  amber) says which arm has food. In the **colour game** (three balls, hidden rule; Friston et al. 2025), the colour
-  of the centre ball says which ball is correct.
-- **World model:** a split-latent hierarchical JEPA learns *where* and *what*.
-- **System 2:** learns *why* (which cue predicts food where) from an event list.
-- **System 1:** the hierarchical planner provides *how* (the actions that get there).
-- **Only hand-given thing:** the preference C for the food.
+**Scope now:** 64 px H-JEPA only, trained **light** (4.2b). DINO at 224 px (4.3) only if 64 px works and there is
+compute. System 2 = the 8 Dec agents with normal counts; the only change is that outcomes come from vision. Kernels
+and soft counts come later (5.6 says what to keep from the PDFs).
+
+- **Goal:** a real legged ant (OGBench) plays **Friston's two games, as in the papers**, in one three-arm maze:
+  - **T-maze** (Friston et al. 2015/2016): the agent starts at the junction (H). The cue is at the end of the centre
+    arm (C). Food is in one of the side arms (A or B). The side arms are absorbing.
+  - **Colour game** (three balls, hidden rule; Friston et al. 2025): one ball at the end of each arm.
+- **World model:** a split-latent hierarchical JEPA learns *where* and *what* from 64 px pixels (H-JEPA ViT-tiny).
+- **System 2:** **the 8 Dec discrete agents, unchanged** (`system2/friston_games/tmaze.py`, `tmaze2016.py`,
+  `three_ball.py`), with their normal counts. **The only change: the outcomes they receive come from vision** (the
+  world model's latent labels) instead of a game master. Kernels and latent event records come later.
+- **System 1:** the hierarchical planner provides *how*: it walks to the place the agent chose.
+- **Given by hand:** the preferences (log-preferences over outcomes, as in the papers) and the agents' structure
+  (for example "the cue is about the food arm", or the 81-rule family). Everything the agents *learn* comes from
+  latent records.
 
 **[verified]** marks steps run on 10 Dec 2026 in a cloud container: Python 3.12, `ogbench`, `dm_control 1.0.53`,
-MuJoCo 4.1.0, CPU rendering. Everything else is plan, checked by a gate before the next stage. Today's preparation
-tasks are in `TODAY_prep_tasks.md`.
+MuJoCo 4.1.0, CPU rendering. Everything else is plan, checked by a gate before the next stage. Today's tasks are in
+`MACHINE_RUNSHEET_2026-12-11.md`.
 
 ![The whole model](model_overview.png)
 
 *Figure (`model_overview.png`, keep it next to this file):*
-- *LEARN: DINOv2 (blocks 1–10 frozen, 11–12 trainable) feeds a head with separate "where" and "what" queries,
-  giving z = [z_sv | z_sig]. Three levels run at 0.5 s, 1 s and 2 s; the loss terms are on the right.*
-- *ACT: perceive → label → why → choose → how → act, every 0.5 s, with all weights frozen.*
+- *LEARN: the figure shows the later DINO encoder; for now the encoder is H-JEPA's ViT-tiny at 64 px. The split
+  z = [z_sv | z_sig], the three levels l1–l3 (0.5 s, 1 s, 2 s) and the loss terms are the same.*
+- *ACT: the game loop. The figure's System 2 text (event list, Dirichlet over arms, G) shows the direction; what
+  runs now is section 5: the 8 Dec agent with outcomes from vision.*
 
 ---
 
@@ -28,8 +38,8 @@ tasks are in `TODAY_prep_tasks.md`.
 | word | what it is | where it lives |
 |---|---|---|
 | **where** | the place, a smooth 2–3-D map | z_sv (geometry half of the latent), labels k_sv |
-| **what** | content: walking, the cue colour, food, eating | z_sig (content half), labels k_sig |
-| **why** | a link "cue-what → food-what at a where", learned by counting | System 2 event list + Beta beliefs + C |
+| **what** | content: walking, cue colour, food, eating, the grey "no food" ring, ball colours | z_sig (content half), labels k_sig |
+| **why** | a link "cue-what → food-what at a where", learned by counting | System 2: the 8 Dec agents' Dirichlet counts, over symbols read from vision |
 | **how** | a link "where-now → where*" made of actions | System 1: predictors + hierarchical planner |
 
 where and what are **nodes** (states). why and how are **links** between them, never stored as states.
@@ -50,27 +60,31 @@ where and what are **nodes** (states). why and how are **links** between them, n
 
 ## 2. The environment
 
-### 2.1 Layout: one three-arm ("ψ") maze for both games [verified]
+### 2.1 Layout: one three-arm ("ψ") maze, mapped onto Friston's four places [verified render]
 
-Cameras use `mode="trackcom"` with a fixed world direction looking toward **+y**, so the ant walks toward +y.
-`x = j·4 − 4`, `y = i·4 − 4`; one cell is 4 m.
+Cameras use `mode="trackcom"` with a fixed world direction looking toward **+y**. `x = j·4 − 4`, `y = i·4 − 4`; one
+cell is 4 m.
 
 ```
 PMAP = [[1,1,1,1,1,1,1],     # i=0
-        [1,1,1,0,1,1,1],     # i=1  start (1,3); T-maze cue 1.8 m ahead of the start
+        [1,1,1,0,1,1,1],     # i=1  stem bottom (1,3): extra start cell, training data only
         [1,1,1,0,1,1,1],     # i=2  stem
         [1,1,1,0,1,1,1],     # i=3  stem
-        [1,0,0,0,0,0,1],     # i=4  junction (4,3); arm ends (4,1) left, (4,5) right
+        [1,0,0,0,0,0,1],     # i=4  junction (4,3) = H; arm ends (4,1) = A (left), (4,5) = B (right)
         [1,1,1,0,1,1,1],     # i=5  centre arm
-        [1,1,1,0,1,1,1],     # i=6  centre arm end (6,3)
+        [1,1,1,0,1,1,1],     # i=6  centre arm end (6,3) = C
         [1,1,1,1,1,1,1]]
 ```
 
-- **T-maze game:** uses the left and right arms; the centre arm is empty.
-- **Colour game:** one ball at the end of each arm.
+| Friston's place | here | T-maze game | colour game |
+|---|---|---|---|
+| H (centre, start) | junction (4,3) | start; "stay" = stay here | start |
+| C (lower arm) | centre-arm end (6,3) | **the cue** | centre ball |
+| A (left arm) | left-arm end (4,1) | food or no food; **absorbing** | left ball |
+| B (right arm) | right-arm end (4,5) | food or no food; **absorbing** | right ball |
 
-**[verified]** From the junction all three arms are in view, and at each arm end the ball's colour is clear at
-224 px and at 64 px.
+**[verified]** From the junction, all three arms are in view, but the arm ends are not. So the cue, the food and the
+balls can only be seen by going there, as in the papers.
 
 ### 2.2 Camera [verified]
 
@@ -78,24 +92,22 @@ Add `<camera name="wide" pos="0 -5 10" xyaxes="1 0 0 0 2 1" mode="trackcom"/>` t
 `back` camera is too close to see the junction.
 
 What `wide` shows, at both 224 px and 64 px:
-- the cue, from the start;
-- the junction, from the middle of the stem;
-- the food, at the arm end.
+- the three arms, from the junction H;
+- the cue, the food or a ball, only once the ant is at that arm's end.
 
-The food is **not** visible from the junction. That's intended: the arm choice must come from System 2's memory.
+Nothing at an arm end is visible from H. That's intended: to know, the agent must go and look.
 OGBench's position-coloured floor gives a visual xy signal for z_sv.
 
-### 2.3 Cue and food [verified: geoms, alpha toggling]
+### 2.3 Cue, food, "no food", balls [verified: geoms, alpha toggling]
 
-Visual-only geoms (`contype=0 conaffinity=0`), so the physics and the expert are untouched.
-- **Cue (a what):**
-  - red: disc of radius 1.0, colour `.9 .1 .1`;
-  - amber: box 1.4 × 1.4, colour `1.0 .65 0`.
-
-  Both centred 1.8 m ahead of the start. Show exactly one per episode.
-- **Food (a what):** a flat **white** disc (`1 1 1`), radius 1.0, at each arm end. Show at most one per episode.
-  It's white so it can't be confused with the green ball.
-- Toggle with `model.geom_rgba[id, 3] = 1 or 0`. A sphere hid the ant, so use flat shapes.
+Visual-only geoms (`contype=0 conaffinity=0`), so the physics and the expert are untouched. Toggle with
+`model.geom_rgba[id, 3] = 1 or 0`. Use flat shapes for floor items: a sphere hid the ant.
+- **Cue (a what), at C:** red disc (radius 1.0, `.9 .1 .1`) or amber box (1.4 × 1.4, `1.0 .65 0`). One per trial.
+- **Food (a what), at A and B:** a flat **white** disc (`1 1 1`), radius 1.0. In the baited arm it shows with
+  p = 0.98 (as in the papers).
+- **No food (a what):** a **grey ring** flashing under the ant for 20 env steps when it reaches an arm with no food.
+- **Balls (colour game), at A, C and B:** spheres `ball_<arm>_<colour>`, radius 0.6, colours red / green / blue,
+  1 m beyond the arm-end cell centre.
 
 ### 2.4 Eating (implement, then check at gate G2)
 
@@ -112,13 +124,18 @@ if eating:
 ```
 
 **EAT_STEPS = 40 env steps (4 s).** One env step is 0.1 s (0.02 s × frame skip 5).
-- **30 would already work.** The upper encoders are per-frame MLPs, so any eating frame encodes up to L3, and
-  at inference z³ is computed every L1 step. Training subsamples every 4th L1 step for L3, and 30 env steps
-  (6 L1 steps) always contain at least 1 L3 sample.
-- **40 is margin.** It's 8 L1 steps, which always contain 2 L3 samples, so L3 also learns "eating → still eating"
+- **30 would already work.** The upper encoders are per-frame MLPs, so any eating frame encodes up to l3, and
+  at inference z³ is computed every l1 step. Training subsamples every 4th l1 step for l3, and 30 env steps
+  (6 l1 steps) always contain at least 1 l3 sample.
+- **40 is margin.** It's 8 l1 steps, which always contain 2 l3 samples, so l3 also learns "eating → still eating"
   (a stable goal state), and z³* averages more frames.
 
-Info keys (for probes only, never model inputs): `eating`, `eat_phase`, `cue_id`, `food_arm`, `xy`.
+**Absorbing arms (T-maze game):** the ant "enters" A or B when it is within 1.0 m of the arm end for 2 l1 steps.
+Then the outcome shows (eating 40 env steps, or the grey ring 20 env steps) and the episode ends. C and H are not
+absorbing.
+
+Info keys (for probes and the oracle runs only, never model inputs): `game`, `place` (H/C/A/B/none), `eating`,
+`eat_phase`, `no_food`, `cue_id`, `context` (baited arm), `ball_colours`, `chosen_ball`, `outcome`, `xy`.
 
 ### 2.5 Pitfalls already found [verified]
 
@@ -154,23 +171,23 @@ action    = clip(actor(agent_ob, temperature=0) + N(0, σ), −1, 1)
 
 ### 3.2 Episodes (one episode = one trial)
 
-- **Start:** reset at (1,3) with OGBench reset noise.
-- **Cue:** red or amber, 50/50.
-- **Food:** in 70 % of episodes, in one arm chosen **independently of the cue**; in 30 %, no food. The cue → arm rule
-  exists only in the test.
-- **Expert goals:** 1–2 random waypoints (start, stem middle, junction, an arm end), then an arm end. This gives
-  varied walking, wrong-arm visits and turning back.
-- **Noise:** σ = 0.2 in 80 % of episodes, 0.5 in 20 %.
-- **End:** eating (2.4), or 400 env steps.
+- **Start:** at the junction H (80 %) or the stem bottom (20 %, for variety), with OGBench reset noise.
 - **Two kinds of episode, 50/50:**
-  - **T-maze episodes:** as above.
-  - **Colour-game episodes (5b):** random ball colours; the expert looks at 1–3 balls, then chooses one. The outcome
-    is correct with probability 1/3, independent of the rule (food + eating, or the "wrong" ring). The episode ends
-    at the outcome.
+  - **T-maze episodes:**
+    - cue at C: red or amber, 50/50;
+    - baited arm A or B, 50/50, chosen **independently of the cue** (the cue → arm rule exists only in the test);
+    - the expert visits 0–2 places among {C, H} (looking), then enters A or B;
+    - the outcome shows (food with p = 0.98 in the baited arm, else the grey ring) and the episode ends.
+  - **Colour-game episodes:**
+    - random ball colours at A, C and B;
+    - the expert looks at 1–3 balls, then touches one;
+    - the outcome is correct with probability 1/3, **independent of the rule** (food + eating, or the grey ring);
+    - the episode ends at the outcome.
+- **Noise:** σ = 0.2 in 80 % of episodes, 0.5 in 20 %. **End:** at the outcome, or after 400 env steps.
 - **Size:** 3000 train + 150 validation episodes in total (about 0.6 M frames). Split by episode, never by frame.
 
 **G3:**
-- at least 3 % of L1 training windows (8 model steps) contain eating (expected about 7 %);
+- at least 3 % of l1 training windows (8 model steps) contain eating, and at least 2 % contain the grey ring;
 - KB per frame has been measured on the pilot.
 
 ### 3.3 Files: H-JEPA's dataset keys
@@ -178,16 +195,16 @@ action    = clip(actor(agent_ob, temperature=0) + N(0, σ), −1, 1)
 H-JEPA's AntMaze loader reads `pixels`, `action`, `xy`, `qpos`, `qvel`, and builds `proprio = qpos[2:] ‖ qvel`
 (27 numbers, no xy). Use exactly these key names (`action`, singular), plus `ep_offset`, `ep_len` and the info keys.
 
-Write two datasets with the same rows:
-- `tmaze_cue_food_64` with `pixels` at 64 px, for stage A;
-- `tmaze_cue_food_224` with `pixels` at 224 px, for stage B.
+Write `tmaze_cue_food_64` with `pixels` at 64 px. (`--size 224` stays in the collector for later; don't collect it
+now.)
 
 Store `action` as the action actually applied (zeros while eating). Measure KB per frame on the pilot before the
 full run.
 
-**G2 (before the full run):** 3 episodes as videos at 224 and 64 px. Check, and look at the frames yourself:
-- both cue colours/shapes are visible at the start;
-- food is visible at the arm end;
+**G2 (before the full run):** 5 episodes as videos at 224 and 64 px (T-maze: red + baited A, amber + baited B, a
+wrong arm; colour game: one correct, one wrong). Check, and look at the frames yourself:
+- the cue is visible at C, and not from H;
+- the food and the grey ring are visible at the arm end;
 - eating is obvious at 64 px;
 - the ant stands still while eating;
 - the stored actions are zeros while eating.
@@ -202,25 +219,25 @@ z = [z_sv | z_sig], D = 384: z_sv is 32 dims (where), z_sig is 352 (what).
 Random init, no warm start, no stop-gradient, no EMA.
 
 **Hierarchy** (H-JEPA AntMaze config; checked in the code):
-- **L1:** one step = 5 env steps = 0.5 s; the predictor has 3 steps of history.
-- **L2 and L3:** stride 2 each (1 s and 2 s per step).
+- **l1:** one step = 5 env steps = 0.5 s; the predictor has 3 steps of history.
+- **l2 and l3:** stride 2 each (1 s and 2 s per step).
 - **Upper encoders E₂ and E₃:** MLPs on **one** lower latent (`window_size: 1`).
 - **Macro-action encoders A₂ and A₃:** read **3 consecutive** lower latents (stride + 1) and output a 4-dim
   macro-action.
-- At inference, z², z³ are computed from the current z¹ every L1 step.
+- At inference, z², z³ are computed from the current z¹ every l1 step.
 
 **Predictor at each level, two heads:**
 - ẑ_sv = z_sv + c ⊙ f_sv(z, a), gated residual with c₀ = 0.1;
 - ẑ_sig = f_sig(z, a), a plain head. Try a gate with c₀ = 1.0 only later.
 
-**Loss** (each level; total = L1 + L2 + L3, plus the anchor in stage B):
+**Loss** (each level; total = l1 + l2 + l3, plus the anchor in stage B):
 
 ```
 ‖ẑ_sv − z_sv‖² + ‖ẑ_sig − z_sig‖²                         prediction (targets from the same encoder, gradient flows)
 + λ · ⅓ Σ_{i=1..3} relu(1 − √e_i)²                        e_i = top-3 eigenvalues of Cov(z_sv), fp32; needs B·T > 32
 + β · ‖z_sv,t+1 − z_sv,t‖²                                slow
 + 0.09 · SIGReg(z_sig)                                     two-sided; keeps content alive
-+ γ(step) · KL(p(z_sv, z_sig) ‖ p(z_sv) p(z_sig))          L2 and L3 only, ramped from 0
++ γ(step) · KL(p(z_sv, z_sig) ‖ p(z_sv) p(z_sig))          l2 and l3 only, ramped from 0
       Gaussian form: ½[log det Σ_sv + log det Σ_sig − log det Σ]
       cheaper alternative: ‖Cov(z_sv, z_sig)‖_F²  (start with this; KL or HSIC if dependence remains)
 ```
@@ -235,160 +252,173 @@ Keep γ small: some useful facts are where × what conjunctions ("food is in the
 4. **Planner criterion:** split into a·‖ẑ_sv − z_sv*‖² + b·‖ẑ_sig − z_sig*‖², at every level
    (`hierarchical_solver.py`; the comparisons happen in the space of the level above).
 
-### 4.2 Stage A: H-JEPA ViT-tiny at 64 px
+### 4.2 Stage A: H-JEPA ViT-tiny at 64 px (the only training for now)
 
-Train on `tmaze_cue_food_64`. This is the de-risk stage, using a pipeline we already know.
+Train on `tmaze_cue_food_64`. **This is the whole training plan until it works.** DINO (4.3) waits until 64 px
+passes G4 and there is compute to spare.
 
 **G4 gate:**
 - top-3 std of z_sv ≥ 1;
 - xy probe R² ≥ 0.9 from z_sv;
 - PR(z_sig) > 3;
-- linear probe from z_sig for walk / red / amber / eat, each ≥ 0.9;
-- k-means clusters on z_sig line up with those 4 situations;
-- upper-level probes: z_sig weak for xy, z_sv weak for cue/eat.
+- linear probe from z_sig for walk / red / amber / food / grey ring / ball red / green / blue, each ≥ 0.9;
+- k-means on z_sig lines up with those situations, and k-means on z_sv with H / C / A / B;
+- upper-level probes: z_sig weak for xy, z_sv weak for cue/food.
 
-Check at step ~2000 and stop early if the PR is about 3.
+Check at step ~2000 and stop early if PR(z_sig) is about 3.
 
-### 4.3 Stage B: DINOv2 at 224 px, last 2 blocks unfrozen, split head
+### 4.2b Light training (must: yesterday's run crashed the machine)
 
-**DINOv2 ViT-S/14:**
-- blocks 1–10 frozen and run under no_grad;
-- blocks 11–12 and the final norm trainable.
+The crash was host RAM, not GPU memory: a GPU out-of-memory is only an error, while host RAM running out freezes
+Windows. Everything below keeps host RAM low and makes a crash cheap.
 
-**Drift guards:**
-- 5k warm-up steps with DINO fully frozen;
-- learning rate 1e-5 on the unfrozen blocks, weight decay 0.05;
-- anchor λₐ‖f_θ − f₀‖² on the outputs of blocks 11–12 (λₐ = 0.1);
-- if the PR of DINO's output tokens drops more than 30 %, refreeze.
+**Data loading** (where the host RAM goes):
+- `num_workers: 2` (the AntMaze config has 6), `persistent_workers: true`, `pin_memory: false`;
+- read frames lazily from the H5 file per sample;
+- `keys_to_cache` = only the small arrays (`action`, `xy`, `qpos`, `qvel`). **Never cache `pixels`.**
 
-Run DINO live; caching would take about 120 GB.
+**Compute:**
+- bf16 autocast (H-JEPA default), with the top-3 eigenvalues in fp32;
+- if GPU memory is short: half the batch + gradient accumulation 2 (same training);
+- `torch.compile` off (compile can spike memory).
 
-**Head** (replaces the level-1 ViT-tiny; L2 and L3 are unchanged):
+**Evaluation off during training:**
+- `planning_eval.enabled: false` and `final_probing_decoding_eval.enabled: false`;
+- `trainer.limit_val_batches` small (e.g. 20);
+- probes and planning run **afterwards**, as separate jobs, in chunks.
 
-```
-X  = 256 patch tokens ‖ CLS ‖ proprio token  (proprio MLP 27→128→384) + type embedding
-X  = 2 × transformer block (384, 6 heads, pre-LN)
-z_sv  = MLP(flatten(CrossAttn(Q_sv ∈ R^{4×384}, X)))  → 32     (where queries)
-z_sig = MLP(flatten(CrossAttn(Q_sig ∈ R^{4×384}, X))) → 352    (what queries)
-no LayerNorm on the outputs
-```
+**Measure before the real run:**
+- a 300-step smoke run, recording peak host RAM (`psutil`) and GPU memory;
+- the full run starts only if peak host RAM is under 60 % of the machine.
 
-**G4 gate,** plus a comparison of stage A vs B-frozen vs B-unfrozen on the same probes.
+**Hard cap and saving:**
+- run inside WSL2 with `.wslconfig` `memory = 60 % of RAM` (an overflow kills only WSL, not Windows);
+- one heavy job at a time: never collect data and train together;
+- checkpoints every 1000 steps (`resume_every_n_steps`) to **persistent storage**;
+- metrics and logs pushed to git every 2 hours.
 
----
+**If it is still too heavy, shrink in this order:**
+1. fewer episodes: 1500 first (≈ 0.3 M frames), the rest later;
+2. a shorter predictor history (3 → 2);
+3. level 3 off for a first run (2 levels), then add it back.
 
-## 5. System 2 and the T-maze test
+### 4.3 Stage B: DINOv2 at 224 px (later, only if 64 px works and compute allows)
 
-### 5.1 Labels (nodes)
-
-Codebooks are fit on training **z¹**:
-- `k_sv = argmin_k ‖z¹_sv − μ_sv,k‖` gives the **where**;
-- `k_sig = argmin_j ‖z¹_sig − μ_sig,j‖` gives the **what**.
-
-Check that the k_sig clusters line up with walk / red / amber / eat. Don't add noise to z.
-
-**Debounce:** a label counts only after holding for **2 consecutive L1 steps**. This applies to the cue, to entering
-a where, and to eating. For eating, use the k_sv of the first of the two steps.
-
-### 5.2 Why-links: an event list, not counters
-
-```
-memory = []                                         # a LIST of records (never a set of z values)
-on trial end:
-    memory.append(dict(id=trial, cue=z_sig at the debounced cue,
-                       seen=[z_sv at each debounced where reached],    # each where once per trial
-                       food=z_sv where eating started, or None))       # at most once: eating ends the trial
-belief(cue c, where p):
-    w_r = K_sig(r.cue, c)
-    m   = Σ_r w_r · max_j K_sv(r.seen[j], p)        # trials that reached p
-    n   = Σ_r w_r · K_sv(r.food, p)                 # trials that ate at p
-    return Beta(1 + n, 1 + m − n)
-G(p) = − C · E[p] − η · Var[p]                      # why go: pragmatic + epistemic
-p*   = argmin_p G(p)   over candidate wheres (z_sv centroids)
-```
-
-- **Hard kernels first:** K = 1 for the same codebook cell, else 0. This reproduces the counters n[c,k], m[c,k]
-  exactly; check it against a hand count.
-- **Then soft kernels:** Gaussian, σ_sv = median spread of z_sv within one maze cell, σ_sig = spread within one cue
-  colour. Ablate σ × 0.5 and × 2.
-- **Why no noise is needed:** identical z's from two trials are two records and count twice.
-
-### 5.3 Goal: top level only
-
-**z³* = mean of z³ over training frames whose L1 labels are k_sv = p* and k_sig = eat.** Precompute it for every place.
-- The L3 planner gets z³* with the split cost a·‖ẑ_sv − z_sv*‖² + b·‖ẑ_sig − z_sig*‖² (b small or 0).
-- L2 and L1 only follow subgoals from the level above.
-- Never use a level-1 centroid as the L3 goal: it comes from a different space.
-
-### 5.4 How-links: the planner
-
-H-JEPA's gradient-descent planner (eval config `ant_l3`; L3 uses 400 samples):
-- **L3:** rolls out P₃ from z³ₜ and compares with z³*.
-- **L2:** rolls out P₂, encodes up with E₃, and compares with the L3 subgoal.
-- **L1:** rolls out P₁, encodes up with E₂, and compares with the L2 subgoal.
-
-Execute the first action (5 env steps) and replan every L1 step.
-
-### 5.5 The test
-
-- **Rule:** red → food in the left arm, amber → right arm. Deterministic first, then 80/20.
-- **Trials:** 40 (20 per cue, random order), with an empty memory at the start. A trial ends at eating or after
-  600 env steps.
-- **Measure:**
-  - success per trial;
-  - for each cue, the trial after which the first arm entered is always correct;
-  - the failure reason for each trial: wrong arm, planner did not arrive, or flipped.
-- **Expected:** about 50 % success early for each cue, then near 100 %.
-- **Baselines:**
-  - η = 0;
-  - b = 0 vs b > 0;
-  - hard vs soft kernels;
-  - random arm choice.
+Not part of the current plan. Kept here so nothing is lost:
+- DINOv2 ViT-S/14, blocks 1–10 frozen, blocks 11–12 trainable at lr 1e-5 after a 5k warm-up;
+- anchor λₐ‖f_θ − f₀‖² (λₐ = 0.1); refreeze if PR drops > 30 %;
+- head: 2 transformer blocks over patch tokens + proprio token, 4 "where" and 4 "what" cross-attention queries →
+  z_sv (32), z_sig (352), no LayerNorm on the outputs;
+- needs the collector at `--size 224` (about 197 KB of DINO tokens per frame if cached, so run DINO live).
 
 ---
 
-## 5b. The colour game (three balls, hidden rule): same loop, plus priors
+## 5. System 2: the 8 Dec discrete agents, with outcomes from vision
 
-This game is played in the same maze, with the same world model and the same loop. Only System 2 changes: it gets a
-**prior over rules** (a hypothesis space) instead of learning each why-link from scratch.
+The decision-making is **not** re-implemented. The agents from 8 Dec (`system2/friston_games/`, on GitHub branches
+`tmaze-games-2026-12-08` and `antmaze-resnet-2026-12-09`) stay exactly as they are:
+- `tmaze2016.py`: the 2016 paper's agent;
+- `tmaze.py`: the general T-maze agent, with the cue known or learned, and optional sophisticated learning;
+- `three_ball.py`: the 2025 colour game, 81 rules, commit at 16 nats.
 
-**Env** (verified render: `ball_<arm>_<colour>` spheres, radius 0.6, alpha-toggled):
-- Each trial, the three balls (left, centre, right) get independent random colours from {red, green, blue}.
-- Each ball sits 1 m beyond its arm-end cell centre, so the ant sees it ahead instead of standing on it.
-- **Choosing a ball** = walking to it and staying within 1.0 m for 2 L1 steps.
-  - **correct:** white food appears and eating follows (2.4), a "what = food";
-  - **wrong:** a grey ring flashes under the ant for 20 env steps, a "what = wrong";
-  - the trial ends either way.
-- **True rule** (the paper's rule 65): the context ball is the centre one; red → left, green → centre, blue → right.
+They are already exact replications of the papers, with their own expected free energy (risk + ambiguity, novelty
+or model information gain, policy depth, γ, α) and their own counting. One thing around them changes: perception.
 
-**Training data:** colour-game episodes are part of tomorrow's dataset (3.2). There the outcome of a choice is
-random (correct with probability 1/3), **independent of the rule**, so the world model learns what balls, food and
-"wrong" look like, but not the rule. The rule exists only in the test.
+### 5.1 Perception replaces the game master
 
-**System 2 with priors** (reuse the logic of `system2/friston_games/three_ball.py`, on the 8–9 Dec branches):
-- **Hypotheses:** 81 rules = 3 possible context balls × 3³ maps from colour to the correct ball. Uniform prior.
-- **Event list:** one record per trial: the colour label seen at each ball (k_sig from z¹ at that where; soft
-  kernel weights later), the chosen where, and the feedback what (food or wrong).
-- **Evidence:** log p(records | rule) for every rule, summed over records. The posterior over rules is that evidence
-  plus the log prior.
-- **Before committing:**
-  - flat preferences;
-  - actions chosen by expected information gain about the rule (go and look at the balls whose colours are still
-    unknown);
-  - then choose a ball.
-- **Commit** when the best rule's log odds pass **16 nats** (paper). From then on, use preferences (0, +2, −6) nats
-  for (none, correct, wrong) and pick the ball the rule says.
-- **Hard labels first** (codebook cells), then soft kernels, as in 5.2.
+On 8 Dec a game master handed the agents symbols (`world_outcome`, `feedback_of`). Now every symbol is read from the
+world model's latent labels. Codebooks are fit on training z¹; a label counts only after holding for 2 consecutive
+l1 steps (debounce).
 
-**Test:**
-- 60 trials, new random colours each trial, empty event list at the start.
-- **Measure:**
-  - accuracy per trial;
-  - the trial at which it commits, and whether the committed rule is the true one;
-  - how often it looks at the centre (context) ball before choosing.
-- **Baselines:**
-  - no prior (pure counting over colour × ball pairs);
-  - the 8 Dec discrete agent with symbols (v1 game master) as the upper bound.
+| what the agent receives | 8 Dec (game master) | now (perception) |
+|---|---|---|
+| where the ant is (H, C, A, B) | the walker's report | k_sv: nearest z_sv place centroid, mapped to H/C/A/B |
+| T-maze cue (none / red / amber) | `1 + ctx` at C | k_sig at C: which cue cluster |
+| reward (none / food / no food) | sampled from the context | k_sig at the arm: eating → food, grey ring → no food |
+| colour-game visual (none / red / green / blue) | the true colour of the looked-at ball | k_sig at that arm: which ball-colour cluster |
+| colour-game feedback (none / correct / incorrect) | `feedback_of(rule, …)` | k_sig: eating → correct, grey ring → incorrect |
+
+**Choosing in the colour game:** the agent's action "choose colour X" (paper: report the criterion ball's colour)
+becomes "walk to the ball the agent believes is colour X and touch it". Correct means the touched ball has the
+criterion ball's colour.
+
+### 5.2 Learning: the agents' own counts, unchanged (kernel later)
+
+The agents learn exactly as on 8 Dec. `play_trial` updates their Dirichlet counts at the end of each trial:
+- T-maze: `a` (what the cue means) and `d` (context prior), weighted by the end-of-trial context belief;
+- colour game: the feedback counts that score the 81 rules.
+
+**The only difference: the symbols they count come from vision** (5.1), not from the game master. No event records
+and no kernels for now.
+
+**Later (not part of this protocol run):** replace the counters with a list of latent event records and kernel sums
+(hard kernels reproduce these counts exactly; soft kernels generalise). Design notes are kept separately.
+
+### 5.3 How: walking to the chosen place
+
+Each agent action is "go to place j ∈ {H, C, A, B}". The **walker** turns it into actions:
+- **today (oracle runs):** the OGBench expert with BFS directions;
+- **tomorrow:** the H-JEPA planner, with the goal z³*_j = mean z³ of training frames whose l1 label is place j
+  (top level only; l2 and l1 follow subgoals).
+
+The walker reports where the ant actually arrived (k_sv). A failed walk gives the agent another decision, exactly as
+`play_trial` already does.
+
+### 5.4 Gate G5: vision must give the agents the same symbols
+
+Run both versions on **the same trial schedule, the same contexts, the same random seeds**:
+- **D:** the 8 Dec `play_trial`, with symbols from the env info (the game master);
+- **V:** the same `play_trial`, with symbols from the perception module (5.1).
+
+| when | V's labels from | pass |
+|---|---|---|
+| today (T5) | the env info routed through the perception module (place from `xy`, the cue / food / ring / ball from the info keys, with the 2-step debounce) | **bit-identical** to D: every trial's beliefs, G, action probabilities and choices, and the final counts (`a`, `d`, the 81-rule log posterior, the commit trial) |
+| after training | the world model's k_sv and k_sig | per-step label accuracy ≥ 98 %; choices agree with D on ≥ 95 % of decisions; every difference traced to a wrong label |
+
+### 5.5 The test runs (compare with the 8 Dec results in `results/friston_games/R0`)
+
+**T-maze:**
+- the agent variants of R0: cue known (`tmaze_known`), cue learned (`tmaze_learn`), cue learned with sophisticated
+  learning (`tmaze_learn_soph`), context learning (`tmaze2016`, `tmaze_dlearn`);
+- schedules: `fig4` (32 trials), `reversal` (64 trials), random;
+- **measure:**
+  - cue-first rate;
+  - food rate;
+  - the trial from which it always looks at the cue first (learned-cue variants);
+  - adaptation after the reversal;
+  - the failure reason per trial (wrong arm, walk failed, flipped).
+
+**Colour game:**
+- `threeball_full` (and the R0 ablations), 60 trials, new random colours each trial;
+- **measure:**
+  - accuracy;
+  - the commit trial, and whether the committed rule is the true one (rule 65: centre ball; red → left,
+    green → centre, blue → right);
+  - how often it looks at the centre ball before choosing.
+
+**Expected:** with correct labels, the same numbers as R0 (that is G5). With learned labels, close to R0; any gap
+is explained by label errors or failed walks, logged per trial.
+
+### 5.6 The two PDFs ("Exact" and "Soft latent"): what we keep, what we correct
+
+They were checked against Friston's process theory and the 8 Dec code. **Don't implement them as written.** Use
+the 8 Dec agents (today) and these corrections (later, for the soft version).
+
+| item in the PDFs | verdict | what to do |
+|---|---|---|
+| Ā = a / a₀ (expected likelihood) | ✔ | keep |
+| G = − epistemic − novelty − pragmatic | ✔ Friston's form | keep; the 8 Dec agents already compute it |
+| novelty = ½ Σ (1/a − 1/a₀) | ✔ Friston's W term (SPM `spm_wnorm`) | keep |
+| P(π) = softmax(−γG + ln E) | ✔ | keep (plus action precision α as in the code) |
+| state update with Ā | ✘ for learning | Friston uses exp(ψ(a) − ψ(a₀)) when A is learned; use whatever the 8 Dec code uses |
+| **context = "which single edge is active"** over all edge families (PDF 1, eq. 1) | ✘ | the context is a **per-trial state** (which arm is baited), with prior D and counts d; stable links (what the cue means) are **parameters** (A counts a); rule families go in a model space (three-ball game) |
+| A for content → content edges | ✘ undefined | each edge must say what is observed at each place; with the fix above this disappears |
+| D and the context transition | ✘ missing | add D (learned d), identity within a trial, reset between trials |
+| bilinear likelihood Σ w^sig w^sv Ā (PDF 2, eq. 2) | ✔ as a soft assignment | fine for Bayes over the context (only ratios matter); assumes the where and what weights are independent |
+| soft counts summed over **every** step τ (PDF 2, eq. 4) | ✘ | count only at **events** (arrival at a place, debounced), as the agents do; summing every step lets walking frames and long trials dominate |
+| place-transition counts b (PDF 2, eq. 5) | not needed now | the agents use known moves (B); the walker reports where it arrived |
+| ln P(o\|C) from the distance to the eating latent (PDF 2, eq. 8) | design choice | keep the papers' table (+3 / −3) for G5; the distance form is for later |
+| "mass-conserving: exactly η per step" | ✔ arithmetic | but see the events-only correction above |
 
 ---
 
@@ -396,21 +426,23 @@ random (correct with probability 1/3), **independent of the rule**, so the world
 
 | # | step | gate |
 |---|---|---|
-| 1 | env subclass, both cues, food, eating, cameras | screenshots match 2.2; G2 videos |
-| 2 | expert walks the T-maze | **G1** |
+| 1 | env subclass: ψ map, H/C/A/B, cue at C, food + grey ring, absorbing arms, balls, wide camera | screenshots; **G2** videos |
+| 2 | expert walks to every place | **G1** |
 | 3 | pilot of 50 episodes → full 3000 + 150 | **G3**, KB per frame |
-| 4 | stage A, 64 px | **G4** |
-| 5 | stage B, DINO 224 | **G4** + A vs B |
-| 6 | System 2 T-maze test | learning curve + failure reasons |
-| 7 | colour game with priors (5b) | commit trial, accuracy, right rule |
+| 4 | the 8 Dec agents with outcomes through the perception module (oracle labels) | **G5** bit-identical |
+| 5 | stage A, 64 px, light (4.2b) | smoke run: peak host RAM < 60 %; then **G4** |
+| 6 | stage B, DINO 224 | **only if** 5 passed and compute allows |
+| 7 | both games with labels from the world model and the H-JEPA planner | G5 (learned) + R0 comparison |
+| later | latent event records + kernels instead of counters | hard kernels = these counts; then soft |
 
 ---
 
 ## Appendix A1: verified env subclass (rendering)
 
-A1 shows the first verified version: a T-only map and a green food disc. Build the final env with **PMAP from 2.1**
-(three arms), **white food**, and one sphere geom per arm per colour, named `ball_<arm>_<colour>`, radius 0.6,
-1 m beyond the arm-end cell centre. All are alpha-toggled the same way. The three-arm render was verified the same day.
+A1 shows the first verified version (a T-only map, green food, the cue at the start). Build the final env from 2.1–2.4:
+**PMAP** (three arms), start at H, **the cue at C**, **white food** at A and B, the **grey ring**, the balls
+`ball_<arm>_<colour>` (radius 0.6, 1 m beyond the arm-end cell centre), and **absorbing A and B**. All objects are
+alpha-toggled the same way. The three-arm render with balls was verified the same day.
 
 ```python
 import os, numpy as np, mujoco
@@ -452,10 +484,13 @@ img = u.render()                                          # (224, 224, 3)
 ```
 
 Still to add:
-- the amber box cue (a second geom, toggled like the food);
+- the PMAP and the H/C/A/B places;
+- the cue at C (red disc + amber box);
+- the grey ring;
+- the balls;
 - the `set_tasks()` override;
-- per-episode `reset(cue, food_arm)`;
-- the eating logic in `step()`.
+- `reset(seed, game, ...)`;
+- the eating, no-food and absorbing logic in `step()`.
 
 ## Appendix A2: top-k floor (H-JEPA `loss.py`, class `SVReg`)
 
