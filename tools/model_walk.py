@@ -31,7 +31,8 @@ class L1:
     def __init__(self, ckpt, dev, sv_dim=32):
         m = torch.load(ckpt, map_location="cpu", weights_only=False)
         m = getattr(m, "model", m).float().eval().to(dev)
-        self.j, self.dev, self.sv = m.get_level(1), dev, sv_dim
+        self.m, self.j, self.dev, self.sv = m, m.get_level(1), dev, sv_dim
+        self.jl = {L: m.get_level(L) for L in (1, 2, 3)}
         self.set_weights(1.0, 0.0)
         st = torch.load(Path(ckpt).parent / "normalizer.pt", map_location="cpu", weights_only=False)["stats"]
         self.zn = {k: ZNorm(torch.from_numpy(np.asarray(st[k]["mean"])).float().to(dev),
@@ -50,6 +51,80 @@ class L1:
         """cost weights per dimension: a on z_sv, b on z_sig (b = 0: z_sv only, as config cost_sig_weight)"""
         self.w = torch.full((dim,), float(b_sig), device=self.dev)
         self.w[: self.sv] = float(a_sv)
+
+    # ---- upper levels (3-level planner, as H-JEPA: each level's cost is measured in the space of the level above)
+    def up(self, z, L):
+        """level-L state of level-(L-1) states: z (..., 384) -> (..., 384); differentiable"""
+        sh = z.shape
+        out = self.jl[L].encode({"embed": z.reshape(-1, 1, sh[-1])}, key="embed")["embed_0"][:, 0]
+        return out.reshape(*sh[:-1], out.shape[-1])
+
+    def up_to(self, z1, L):
+        """level-1 states -> level-L states"""
+        z = z1
+        for k in range(2, L + 1):
+            z = self.up(z, k)
+        return z
+
+    def rollout_upper_level(self, L, zL, u, target, target_level):
+        """Level-L imagination from state zL (D,) with latent actions u (S, H, 4); predicted states (S, H, D) and the
+        cost of the last one against `target`, compared in level `target_level` space (L itself or L + 1)."""
+        S, H = u.shape[:2]
+        z = zL[None, None].expand(S, 1, -1)
+        e = self.jl[L].action_embed(u)
+        preds = []
+        for t in range(H):
+            zp = self.jl[L].predict(z[:, -3:], e[:, max(0, t - 2):t + 1])[:, -1:]
+            preds.append(zp)
+            z = torch.cat([z, zp], 1)
+        p = torch.cat(preds, 1)
+        last = p[:, -1] if target_level == L else self.up(p[:, -1], target_level)
+        return (((last - target) ** 2) * self.w).sum(-1), p
+
+    def rollout_cost_in_l2(self, hist_z, hist_a, cand, sub2, last_n=2):
+        """Level-1 GD cost in level-2 space: the last `last_n` predicted level-1 states, mapped up, vs sub2."""
+        S, H = cand.shape[:2]
+        z = hist_z[None].expand(S, -1, -1)
+        a = torch.cat([hist_a[None].expand(S, -1, -1), cand[:, :1]], 1)
+        preds = []
+        for t in range(H):
+            zp = self.j.predict(z[:, -3:], self.j.action_embed(a[:, -3:]))[:, -1:]
+            preds.append(zp)
+            z = torch.cat([z, zp], 1)
+            if t + 1 < H:
+                a = torch.cat([a, cand[:, t + 1:t + 2]], 1)
+        p2 = self.up(torch.cat(preds, 1)[:, -last_n:], 2)
+        return (((p2 - sub2) ** 2) * self.w).sum((1, 2))
+
+    def latent_action_stats(self, home, data, clips=256, seed=0):
+        """Mean and std of the 4-d latent actions of levels 2 and 3 on real validation clips (the planners search
+        within mean +- clip_sigma * std, like H-JEPA's action clipping)."""
+        import stable_worldmodel as swm
+        up_ = dict(frameskip=2, num_steps=4, window_size=1)
+        ds = swm.data.HDF5Dataset(name=data, cache_dir=home,
+                                  keys_to_load=["pixels", "action", "xy", "qpos", "qvel", "proprio"],
+                                  keys_to_cache=["action", "xy", "qpos", "qvel"],
+                                  keys_to_merge={"proprio": [{"key": "qpos", "start": 2}, "qvel"]},
+                                  level1=dict(frameskip=FS, num_steps=4, window_size=1), level2=up_, level3=up_)
+        got = {2: [], 3: []}
+        hooks = [self.jl[L].action_encoder.register_forward_hook(
+            lambda mod, inp, out, L=L: got[L].append(out.detach().reshape(-1, out.shape[-1]))) for L in (2, 3)]
+        rng = np.random.default_rng(seed)
+        with torch.no_grad():
+            for k in range(0, clips, 64):
+                items = [ds[int(i)] for i in rng.choice(len(ds), 64, replace=False)]
+                n = items[0]["action_level1"].shape[0]
+                batch = {"pixels_level1": torch.stack([s["pixels_level1"] for s in items]).to(self.dev).float()
+                         .div(255.0).sub(IM_MEAN.to(self.dev)).div(IM_STD.to(self.dev)),
+                         "proprio_level1": torch.stack([self.zn["proprio"](s["proprio_level1"].to(self.dev))
+                                                        for s in items]),
+                         "action_level1": torch.stack([self.zn["action"](s["action_level1"].to(self.dev)
+                                                                         .reshape(n, FS, -1)).reshape(n, -1)
+                                                       for s in items])}
+                self.m.encode_hierarchical(batch)
+        for h in hooks:
+            h.remove()
+        return {L: (torch.cat(v).mean(0), torch.cat(v).std(0)) for L, v in got.items()}
 
     def act_norm(self, raw):
         """raw (..., FS*8) in [-1, 1] -> the normalised 40-d level-1 action the model was trained on"""
@@ -101,7 +176,7 @@ def prototype(model, home, data, place, n=600, seed=0):
     g = z.mean(0)
     # arrival threshold, the model's own: 90 % of real frames AT this place are this close to its prototype
     thr = float(torch.quantile((((z - g) ** 2) * model.w).sum(-1), 0.9))
-    return g, len(rows), thr
+    return g, len(rows), thr, z
 
 
 def main():
@@ -119,9 +194,11 @@ def main():
     ap.add_argument("--elites", type=int, default=30)
     ap.add_argument("--iters", type=int, default=5)
     ap.add_argument("--max-steps", type=int, default=600, help="env steps")
-    ap.add_argument("--planner", choices=["gd", "cem"], default="gd",
+    ap.add_argument("--planner", choices=["gd", "cem", "h3"], default="gd",
                     help="gd = H-JEPA's GradientSolver settings (config/eval/ant_l2 level 1); cem = sampling")
     ap.add_argument("--gd-samples", type=int, default=25)
+    ap.add_argument("--upper-samples", type=int, default=200, help="h3: plans per upper level (H-JEPA level 2: 200)")
+    ap.add_argument("--h3-horizon", type=int, default=4, help="h3: level-3 steps of 2 s")
     ap.add_argument("--gd-steps", type=int, default=90)
     ap.add_argument("--gd-lr", type=float, default=0.06)
     ap.add_argument("--receding", type=int, default=2, help="level-1 blocks executed per plan (H-JEPA: 2)")
@@ -135,12 +212,44 @@ def main():
     model.set_weights(1.0, a.sig_weight)
     route = a.goals.split(",") if a.goals else [a.goal]
     protos = [prototype(model, home, a.proto_data, p) for p in route]
-    for p, (_, n_p, thr) in zip(route, protos):
+    for p, (_, n_p, thr, _z) in zip(route, protos):
         print(f"goal {p}: prototype from {n_p} real frames, arrival threshold {thr:.2f}; device {dev}")
     gi, near = 0, 0
     goal, thr = protos[0][0], protos[0][2]
     legs = []
     food = route[-1] if route[-1] in "AB" else "A"
+    if a.planner == "h3":
+        with torch.no_grad():                                      # the same real frames, seen by levels 2 and 3
+            goals_up = [(model.up_to(pz, 2).mean(0), model.up_to(pz, 3).mean(0)) for (_, _, _, pz) in protos]
+        lstats = model.latent_action_stats(home, a.proto_data)
+        lat_sig = a.clip_sigma or 2.0
+        lat_box = {L: (mu - lat_sig * sd, mu + lat_sig * sd, mu, sd) for L, (mu, sd) in lstats.items()}
+        print("latent action std, level 2:", [round(v, 3) for v in lstats[2][1].tolist()],
+              "level 3:", [round(v, 3) for v in lstats[3][1].tolist()])
+
+    def gd(cost_fn, init, lo_, hi_, n_samples, noise):
+        """H-JEPA GradientSolver: n_samples plans from init + noise, AdamW, clip to [lo, hi], early stop; best plan."""
+        x = init[None] + noise * torch.randn(n_samples, *init.shape, device=dev)
+        x[0] = init
+        x = torch.max(torch.min(x, hi_), lo_).requires_grad_(True)
+        opt = torch.optim.AdamW([x], lr=a.gd_lr)
+        best_score, stall = float("inf"), 0
+        for it in range(a.gd_steps):
+            c = cost_fn(x)
+            c.sum().backward()
+            opt.step(); opt.zero_grad(set_to_none=True)
+            with torch.no_grad():
+                x.data = torch.max(torch.min(x.data, hi_), lo_)
+            sc = float(c.min())
+            if sc < best_score * (1 - 1e-2):
+                best_score, stall = sc, 0
+            else:
+                stall += 1
+                if it + 1 >= 30 and stall >= 5:
+                    break
+        with torch.no_grad():
+            k = cost_fn(x).argmin()
+        return x[k].detach()
 
     env = make_tmaze_env(size=64)
     ob, info = env.reset(seed=a.seed, options=dict(game="tmaze", context=food, food_shown=True))
@@ -169,7 +278,34 @@ def main():
         hist_z = (hist_z + [z])[-3:]
         hz = torch.stack(hist_z)
         ha = torch.stack(hist_a[-(len(hist_z) - 1):]) if len(hist_z) > 1 else torch.zeros(0, FS * 8, device=dev)
-        if a.planner == "gd":
+        if a.planner == "h3":
+            if plan is None or k_in_plan >= a.receding:            # replan all three levels (every 10 env steps)
+                g2, g3 = goals_up[gi]
+                with torch.no_grad():
+                    z2 = model.up(z, 2)
+                    z3 = model.up(z2, 3)
+                # level 3: 4 steps of 2 s (8 s) toward the goal, compared in level-3 space
+                lo3, hi3, mu3, _ = lat_box[3]
+                u3 = gd(lambda u: model.rollout_upper_level(3, z3, u, g3, 3)[0],
+                        mu3.expand(a.h3_horizon, -1).clone(), lo3, hi3, a.upper_samples, lstats[3][1])
+                with torch.no_grad():
+                    sub3 = model.rollout_upper_level(3, z3, u3[None], g3, 3)[1][0, 0]     # 2 s ahead
+                # level 2: 2 steps of 1 s, whose end (mapped to level 3) should reach the level-3 subgoal
+                lo2, hi2, mu2, _ = lat_box[2]
+                u2 = gd(lambda u: model.rollout_upper_level(2, z2, u, sub3, 3)[0],
+                        mu2.expand(2, -1).clone(), lo2, hi2, a.upper_samples, lstats[2][1])
+                with torch.no_grad():
+                    sub2 = model.rollout_upper_level(2, z2, u2[None], sub3, 3)[1][0, -1]  # 2 s ahead, level 2
+                # level 1: torques for 2 s, whose end (mapped to level 2) should reach the level-2 subgoal
+                warm = (torch.cat([plan[k_in_plan:], torch.zeros(k_in_plan, FS * 8, device=dev)])
+                        if plan is not None else torch.zeros(a.horizon, FS * 8, device=dev))
+                plan = gd(lambda x: model.rollout_cost_in_l2(hz, ha, x, sub2), warm, lo, hi, a.gd_samples,
+                          torch.ones(1, device=dev))
+                k_in_plan = 0
+            act_norm = plan[k_in_plan]
+            k_in_plan += 1
+            raw = (act_norm * s_a + m_a).clamp(-1, 1)
+        elif a.planner == "gd":
             if plan is None or k_in_plan >= a.receding:            # replan (receding horizon)
                 warm = (torch.cat([plan[k_in_plan:], torch.zeros(k_in_plan, FS * 8, device=dev)])
                         if plan is not None else torch.zeros(a.horizon, FS * 8, device=dev))
