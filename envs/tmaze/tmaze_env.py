@@ -130,19 +130,29 @@ def _base_class():
     return _CLASS_CACHE["base"]
 
 
-def make_tmaze_env(size=64, camera_name="wide", ob_type="pixels"):
-    """The env at `size` x `size` px (64 for H-JEPA, 224 for DINO)."""
+LAYOUTS = ("tmaze", "medium")    # info['layout'] index; 'medium' = OGBench antmaze-medium (the H-JEPA paper's maze)
+OBJ_SLOTS = ("cue", "spot_left", "spot_right", "ball_left", "ball_centre", "ball_right")   # info['obj_xy'] rows
+OBJ_JITTER = 1.0                 # random_objects: offset (m, each axis) of an object from its cell centre
+
+
+def make_tmaze_env(size=64, camera_name="wide", ob_type="pixels", layout="tmaze"):
+    """The env at `size` x `size` px (64 for H-JEPA, 224 for DINO). layout 'tmaze' (the three-arm maze) or 'medium'
+    (OGBench antmaze-medium). The fixed places of the T-maze only exist in 'tmaze'; in 'medium' use
+    reset(options=dict(random_objects=True, init_ij=...))."""
+    assert layout in LAYOUTS
     cls = _CLASS_CACHE.get("tmaze")
     if cls is None:
         cls = _CLASS_CACHE["tmaze"] = type("TMazeEnv", (_TMazeMixin, _base_class()), {})
-    return cls(maze_type="arena", ob_type=ob_type, width=size, height=size, camera_name=camera_name,
-               terminate_at_goal=False)
+    return cls(maze_type="arena" if layout == "tmaze" else layout, ob_type=ob_type, width=size, height=size,
+               camera_name=camera_name, terminate_at_goal=False)
 
 
 class _TMazeMixin:
     # ------------------------------------------------------------------------------------------------ build
     def update_tree(self, tree):
-        self.maze_map = np.array(PMAP)
+        self.layout = "tmaze" if self._maze_type == "arena" else self._maze_type
+        if self.layout == "tmaze":
+            self.maze_map = np.array(PMAP)
         super().update_tree(tree)
         wb = tree.find(".//worldbody")
         torso = tree.find('.//body[@name="torso"]')
@@ -193,18 +203,72 @@ class _TMazeMixin:
         self._base_food_size = m.geom_size[self._g_food["left"]].copy()
         self._init_noise_pending = False
         self.food_draw = None          # optional world draw at arm entry (see _enter)
-        self.absorb_terminate = True   # False: an outcome in A/B does not end the episode (see repeat_outcome)        self._new_episode_state(game="none")
+        self.absorb_terminate = True   # False: an outcome in A/B does not end the episode (see repeat_outcome)
+        self._base_geom_pos = m.geom_pos.copy()
+        self._new_episode_state(game="none")
+        self._fixed_objects()
 
     # ------------------------------------------------------------------------------------------------ helpers
     def add_noise(self, xy):  # OGBench's version uses the global np.random; this one is seeded per episode
         r = self._rng.uniform(-self._noise, self._noise, size=2) * self._maze_unit / 4
-        if self._init_noise_pending:          # OGBench's first call is the start position: never shift it toward C
-            r[1] = -abs(r[1])                 # (from 1 m into the centre arm the cue's edge shows; T1 check)
+        if self._init_noise_pending and not self.random_objects:   # fixed layout, start position: never shift it
+            r[1] = -abs(r[1])                 # toward C (from 1 m into the centre arm the cue's edge shows; T1 check)
             self._init_noise_pending = False
         return xy[0] + r[0], xy[1] + r[1]
 
     def _alpha(self, g, a):
         self.model.geom_rgba[g, 3] = a
+
+    # ------------------------------------------------------------------------------------------------ object layout
+    def _fixed_objects(self):
+        """The T-maze's fixed layout (protocol 11 Dec): cue at C, food at the arm ends A/B, balls past the arm ends."""
+        self.model.geom_pos[:] = self._base_geom_pos
+        self.random_objects = False
+        self.cue_xy = ij_to_xy(PLACE_IJ["C"]) + CUE_BEYOND * np.array(ARM_DIR["centre"])
+        self.spot_xy = {a: ij_to_xy(ARM_END_IJ[a]) for a in ARMS}          # food spots (left = A, right = B)
+        self.ball_pos = {a: ball_xy(a) for a in ARMS}
+        self.place_ij = dict(PLACE_IJ) if self.layout == "tmaze" else {}
+
+    def _random_objects(self, init_ij):
+        """Every object in its own random free cell (never the start cell), offset up to OBJ_JITTER m from the cell
+        centre in x and y. Places follow the objects: C = the cue's cell, A/B = the food spots' cells (also the left /
+        right balls' cells in the colour game), H = the start cell."""
+        free = [tuple(int(v) for v in c) for c in np.argwhere(self.maze_map == 0) if tuple(c) != tuple(init_ij)]
+        cells = [free[k] for k in self._rng.permutation(len(free))[:6]]
+        jit = self._rng.uniform(-OBJ_JITTER, OBJ_JITTER, size=(6, 2))
+        xy = [ij_to_xy(c) + j for c, j in zip(cells, jit)]
+        self.model.geom_pos[:] = self._base_geom_pos
+        self.random_objects = True
+        self.cue_xy = xy[0]
+        self.spot_xy = {"left": xy[1], "right": xy[2], "centre": xy[0]}
+        self.ball_pos = {"left": xy[3], "centre": xy[4], "right": xy[5]}
+        if self.game == "colour":                      # A/B/C = the balls' cells
+            self.place_ij = {"H": tuple(init_ij), "C": cells[4], "A": cells[3], "B": cells[5]}
+        else:
+            self.place_ij = {"H": tuple(init_ij), "C": cells[0], "A": cells[1], "B": cells[2]}
+        m = self.model
+        for g in self._g_cue.values():
+            m.geom_pos[g, :2] = self.cue_xy
+        for a, g in self._g_food.items():
+            m.geom_pos[g, :2] = self.spot_xy[a]
+        for (a, _), g in self._g_ball.items():
+            m.geom_pos[g, :2] = self.ball_pos[a]
+
+    def _place_of(self, xy):
+        ij = self.xy_to_ij(xy)
+        for p in PLACES:                               # H first: with random objects H may share no cell with others
+            if self.place_ij.get(p) == ij:
+                return p
+        return None
+
+    def obj_xy(self):
+        """(6, 2) positions of OBJ_SLOTS this episode; NaN for objects the current game does not show."""
+        out = np.full((6, 2), np.nan, np.float32)
+        if self.game == "tmaze":
+            out[0], out[1], out[2] = self.cue_xy, self.spot_xy["left"], self.spot_xy["right"]
+        elif self.game == "colour":
+            out[3], out[4], out[5] = self.ball_pos["left"], self.ball_pos["centre"], self.ball_pos["right"]
+        return out
 
     def _new_episode_state(self, game):
         self.game = game
@@ -264,6 +328,14 @@ class _TMazeMixin:
         self.action_space.seed(None if seed is None else int(seed))
         self._new_episode_state(game)
         self._restore_look()
+        init_ij = tuple(o.get("init_ij", START_IJ))
+        if o.get("random_objects", self.layout != "tmaze"):
+            # drawn from a separate stream so the game draws below stay those of the fixed layout for the same seed
+            rng, self._rng = self._rng, np.random.default_rng([0 if seed is None else int(seed), 11])
+            self._random_objects(init_ij)
+            self._rng = rng
+        else:
+            self._fixed_objects()
         if game == "tmaze":
             self.cue = o.get("cue") or CUES[self._rng.integers(2)]
             if "food_arm" in o and "context" not in o:           # legacy call
@@ -281,7 +353,7 @@ class _TMazeMixin:
             self._alpha(self._g_cue[self.cue], 1.0)
             if self.food_arm is not None:
                 self._show_food(self.food_arm)
-            goal_ij = PLACE_IJ["C"]
+            goal_ij = self.xy_to_ij(self.cue_xy)
         elif game == "colour":
             bc = o.get("ball_colours")
             if bc is None:
@@ -292,10 +364,10 @@ class _TMazeMixin:
             assert self.outcome_mode in ("rule", "random")
             for arm, c in zip(ARMS, self.ball_colours):
                 self._alpha(self._g_ball[(arm, c)], 1.0)
-            goal_ij = JUNCTION_IJ
+            goal_ij = init_ij
         else:
             raise ValueError(f"unknown game {game!r}")
-        task_info = dict(init_ij=o.get("init_ij", START_IJ), goal_ij=o.get("goal_ij", goal_ij))
+        task_info = dict(init_ij=init_ij, goal_ij=o.get("goal_ij", goal_ij))
         self._init_noise_pending = True
         ob, info = super().reset(seed=seed, options=dict(task_info=task_info))
         self._init_noise_pending = False
@@ -335,7 +407,7 @@ class _TMazeMixin:
             changed = True
         elif self.game == "tmaze" and self.outcome is None:   # A and B are absorbing
             for arm in ("left", "right"):
-                near = np.linalg.norm(xy - ij_to_xy(ARM_END_IJ[arm])) < ENTER_DIST
+                near = np.linalg.norm(xy - self.spot_xy[arm]) < ENTER_DIST
                 self.near_count[arm] = self.near_count[arm] + 1 if near else 0
                 if self.near_count[arm] >= ENTER_STEPS:
                     self._enter(arm, xy)
@@ -343,7 +415,7 @@ class _TMazeMixin:
                     break
         elif self.game == "colour" and self.outcome is None:
             for arm in ARMS:
-                near = np.linalg.norm(xy - ball_xy(arm)) < CHOOSE_DIST
+                near = np.linalg.norm(xy - self.ball_pos[arm]) < CHOOSE_DIST
                 self.near_count[arm] = self.near_count[arm] + 1 if near else 0
                 if self.near_count[arm] >= CHOOSE_STEPS:
                     self._choose(arm, xy)
@@ -416,9 +488,12 @@ class _TMazeMixin:
         """Probe-only keys (never model inputs). Integers so they store cleanly in H5; -1 = none.
         Arm indices follow ARMS (0 left = A, 1 centre = C, 2 right = B); place indices follow PLACES (H, C, A, B)."""
         xy = self.get_xy()
-        p = place_of(xy)
+        p = self._place_of(xy)
         return dict(
             game=self.game,
+            layout=LAYOUTS.index(self.layout),
+            random_objects=bool(self.random_objects),
+            obj_xy=self.obj_xy(),
             place=PLACES.index(p) if p else -1,
             eating=bool(self.eating),
             eat_phase=(self.eat_t / EAT_STEPS) if self.eating else -1.0,
