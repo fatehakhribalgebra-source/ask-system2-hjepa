@@ -32,6 +32,7 @@ class L1:
         m = torch.load(ckpt, map_location="cpu", weights_only=False)
         m = getattr(m, "model", m).float().eval().to(dev)
         self.j, self.dev, self.sv = m.get_level(1), dev, sv_dim
+        self.set_weights(1.0, 0.0)
         st = torch.load(Path(ckpt).parent / "normalizer.pt", map_location="cpu", weights_only=False)["stats"]
         self.zn = {k: ZNorm(torch.from_numpy(np.asarray(st[k]["mean"])).float().to(dev),
                             torch.from_numpy(np.asarray(st[k]["std"])).float().to(dev)) for k in ("action", "proprio")}
@@ -44,6 +45,11 @@ class L1:
         pr = self.zn["proprio"](torch.as_tensor(proprio, device=self.dev, dtype=torch.float32))[:, None]
         out = self.j.encode({"pixels": px, "proprio": pr})
         return out["embed_0"][:, 0]
+
+    def set_weights(self, a_sv, b_sig, dim=384):
+        """cost weights per dimension: a on z_sv, b on z_sig (b = 0: z_sv only, as config cost_sig_weight)"""
+        self.w = torch.full((dim,), float(b_sig), device=self.dev)
+        self.w[: self.sv] = float(a_sv)
 
     def act_norm(self, raw):
         """raw (..., FS*8) in [-1, 1] -> the normalised 40-d level-1 action the model was trained on"""
@@ -63,8 +69,8 @@ class L1:
             z = torch.cat([z, zp], 1)
             if t + 1 < H:
                 a = torch.cat([a, cand[:, t + 1:t + 2]], 1)
-        p = torch.cat(preds, 1)[:, -last_n:, : self.sv]
-        return ((p - goal) ** 2).sum((1, 2))
+        p = torch.cat(preds, 1)[:, -last_n:]
+        return (((p - goal) ** 2) * self.w).sum((1, 2))
 
     @torch.no_grad()
     def rollout_cost(self, hist_z, hist_a, cand, goal):
@@ -75,7 +81,7 @@ class L1:
         cost = torch.zeros(S, device=self.dev)
         for t in range(H):
             zp = self.j.predict(z[:, -3:], self.j.action_embed(a[:, -3:]))[:, -1:]
-            cost += ((zp[:, 0, : self.sv] - goal) ** 2).sum(-1)
+            cost += (((zp[:, 0] - goal) ** 2) * self.w).sum(-1)
             z = torch.cat([z, zp], 1)
             if t + 1 < H:
                 a = torch.cat([a, self.act_norm(cand[:, t + 1:t + 2])], 1)
@@ -90,11 +96,11 @@ def prototype(model, home, data, place, n=600, seed=0):
         prop = np.concatenate([f["qpos"][rows][:, 2:], f["qvel"][rows]], 1)
     zs = []
     for k in range(0, len(rows), 200):
-        zs.append(model.encode(px[k:k + 200], prop[k:k + 200])[:, : model.sv])
+        zs.append(model.encode(px[k:k + 200], prop[k:k + 200]))
     z = torch.cat(zs)
     g = z.mean(0)
     # arrival threshold, the model's own: 90 % of real frames AT this place are this close to its prototype
-    thr = float(torch.quantile(((z - g) ** 2).sum(-1), 0.9))
+    thr = float(torch.quantile((((z - g) ** 2) * model.w).sum(-1), 0.9))
     return g, len(rows), thr
 
 
@@ -102,6 +108,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--goal", default="A")
+    ap.add_argument("--sig-weight", type=float, default=0.0, help="weight b on z_sig in goal cost and arrival (z_sv weight 1)")
     ap.add_argument("--goals", default=None,
                     help="a route, e.g. C,H,A: walk to each prototype in turn; a leg is done when the model's own "
                          "distance to it stays under that place's threshold for 2 planning steps")
@@ -125,6 +132,7 @@ def main():
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(a.seed)
     model = L1(a.ckpt, dev)
+    model.set_weights(1.0, a.sig_weight)
     route = a.goals.split(",") if a.goals else [a.goal]
     protos = [prototype(model, home, a.proto_data, p) for p in route]
     for p, (_, n_p, thr) in zip(route, protos):
@@ -149,7 +157,7 @@ def main():
     while steps < a.max_steps:
         prop = np.concatenate([env.data.qpos[2:], env.data.qvel])[None]
         z = model.encode(ob[None], prop)[0]
-        dists.append(float(((z[: model.sv] - goal) ** 2).sum()))
+        dists.append(float((((z - goal) ** 2) * model.w).sum()))
         if gi < len(route) - 1:                                    # route: has the model arrived at this leg's goal?
             near = near + 1 if dists[-1] < thr else 0
             if near >= 2:
