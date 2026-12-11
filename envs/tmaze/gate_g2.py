@@ -2,13 +2,14 @@
 
     python tools/capped.py -- python envs/tmaze/gate_g2.py
 
-Episodes: red + food left, amber + food right, red + no food, colour game correct choice, colour game wrong choice.
+Episodes (11 Dec): red + baited A going H->C->A; amber + baited B going H->C->B; red + baited A entering B (ring);
+colour game correct choice; colour game wrong choice.
 Each episode is run twice with the same seed, once per image size (the env and the expert are fully seeded, so both
 runs must give the same trajectory; this is checked). Writes docs/notes/video/*.mp4, docs/notes/g2_results.json and
 a contact sheet docs/notes/img/g2_keyframes.png.
 
 Numeric checks (looking at the videos is still required):
-- cue visible at the start: cue-coloured pixels in the first 64 px frame;
+- cue not visible at H (first 64 px frame) and visible at C: cue-coloured pixels per frame;
 - food visible at the arm end: not counted here (the pale background outside the walls is white too); see the T1
   food-visibility measurement (with food minus without) and look at the key frames;
 - eating obvious at 64 px: mean absolute frame change from the frame before eating;
@@ -25,18 +26,19 @@ import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
 from envs.tmaze.expert import Expert, walk_to  # noqa: E402
-from envs.tmaze.tmaze_env import ARM_END_IJ, JUNCTION_IJ, ball_xy, ij_to_xy, make_tmaze_env  # noqa: E402
+from envs.tmaze.tmaze_env import JUNCTION_IJ, PLACE_IJ, ball_xy, ij_to_xy, make_tmaze_env  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 MAX_STEPS = 400
 
-EPISODES = [
-    dict(name="1_red_food_left", seed=101, options=dict(game="tmaze", cue="red", food_arm="left"),
-         route=[("ij", ARM_END_IJ["left"])]),
-    dict(name="2_amber_food_right", seed=102, options=dict(game="tmaze", cue="amber", food_arm="right"),
-         route=[("ij", ARM_END_IJ["right"])]),
-    dict(name="3_red_no_food", seed=103, options=dict(game="tmaze", cue="red", food_arm="none"),
-         route=[("ij", ARM_END_IJ["left"]), ("ij", JUNCTION_IJ)], stay=False),   # visit the empty arm, turn back
+EPISODES = [   # 11 Dec run sheet T3; all start at H
+    dict(name="1_red_baitA_HCA", seed=101, options=dict(game="tmaze", cue="red", context="A", food_shown=True),
+         route=[("ij", PLACE_IJ["C"]), ("ij", PLACE_IJ["A"])]),
+    dict(name="2_amber_baitB_HCB", seed=102, options=dict(game="tmaze", cue="amber", context="B", food_shown=True),
+         route=[("ij", PLACE_IJ["C"]), ("ij", PLACE_IJ["B"])]),
+    dict(name="3_red_baitA_wrong_arm_HCB", seed=103,          # enters the empty arm: grey ring, episode ends
+         options=dict(game="tmaze", cue="red", context="A", food_shown=True),
+         route=[("ij", PLACE_IJ["C"]), ("ij", PLACE_IJ["B"])]),
     # rule: the centre ball is red -> the left ball is correct
     dict(name="4_colour_correct", seed=104,
          options=dict(game="colour", ball_colours=("blue", "red", "green"), outcome="rule"),
@@ -101,13 +103,16 @@ def checks(r64, r224, ep):
     out = dict(steps=int(len(eat) - 1), terminated=bool(r64["terminated"]),
                same_trajectory_64_vs_224=bool(len(r64["xy"]) == len(r224["xy"]) and
                                               np.allclose(r64["xy"], r224["xy"], atol=1e-6)))
-    f0 = r64["frames"][0].astype(int)
     if ep["options"]["game"] == "tmaze":
+        fr = r64["frames"].astype(int)
         if ep["options"]["cue"] == "red":
-            cue_px = np.sum((f0[..., 0] > 170) & (f0[..., 1] < 70) & (f0[..., 2] < 70))
+            cue_px = np.sum((fr[..., 0] > 170) & (fr[..., 1] < 70) & (fr[..., 2] < 70), axis=(1, 2))
         else:
-            cue_px = np.sum((f0[..., 0] > 200) & (f0[..., 1] > 120) & (f0[..., 2] < 60))
-        out["cue_pixels_first_frame_64"] = int(cue_px)
+            cue_px = np.sum((fr[..., 0] > 200) & (fr[..., 1] > 120) & (fr[..., 2] < 60), axis=(1, 2))
+        ev = np.flatnonzero(eat | wrong)
+        k_ev = int(ev[0]) if len(ev) else len(fr)              # the eating flash can look cue-coloured: stop before
+        out["cue_pixels_first_frame_64"] = int(cue_px[0])      # at H: must be 0
+        out["cue_pixels_max_before_outcome_64"] = int(cue_px[:k_ev].max())   # at C: must be clearly > 0
     if eat.any():
         k = int(np.argmax(eat))                   # first eating step
         before = r64["frames"][k - 1].astype(int)

@@ -8,12 +8,15 @@ Each worker writes `D/<name>.part-<first seed>-<last seed>.h5`, appending every 
 resumes where it stopped (episodes already in its part file are skipped; a half-written episode is cut off).
 `merge.py` then streams the parts into the single `D/<name>.h5` that H-JEPA's HDF5Dataset reads.
 
-Episode = one trial, fully determined by its seed (env reset, episode plan and expert noise):
+Episode = one trial, fully determined by its seed (env reset, episode plan and expert noise). 11 Dec version
+(protocol 3.2):
 - game: colour with probability --game-mix (default 0.5), else T-maze;
+- start: H (80 %) or the stem bottom (20 %), with OGBench's reset noise;
 - sigma 0.2 (80 %) or 0.5 (20 %);
-- T-maze: cue red/amber 50/50; food in 70 % (left/right 50/50, independent of the cue), none in 30 %;
-  route = 1-2 random waypoints (start, stem middle, junction, an arm end), then an arm end, then random waypoints
-  until the episode ends (eating) or 400 env steps;
+- T-maze: cue red/amber 50/50 at C; baited arm A/B 50/50, independent of the cue (food shows there with p = 0.98);
+  the expert visits 0-2 places among {C, H} (looking), then enters A or B (50/50, independent of cue and context)
+  and stays until the outcome (eating 40 env steps, or the grey ring 20 env steps) ends the episode; at most
+  400 env steps;
 - colour game: random ball colours, look at 1-3 balls (walk to 2 m in front of each), then walk to one ball and
   stay there until the outcome (`outcome='random'`: correct with p = 1/3, independent of the rule), at most
   600 env steps. (Deviation from the run sheet's 400 for all episodes: in the pilot, 7 of 12 colour episodes hit
@@ -39,21 +42,21 @@ import hdf5plugin  # noqa: E402
 import numpy as np  # noqa: E402
 
 from envs.tmaze.expert import Expert, walk_to  # noqa: E402
-from envs.tmaze.tmaze_env import (ARM_DIR, ARM_END_IJ, ARMS, COLOURS, CUES, JUNCTION_IJ, START_IJ,  # noqa: E402
-                                  STEM_MID_IJ, ball_xy, ij_to_xy, make_tmaze_env)
+from envs.tmaze.tmaze_env import (ARM_DIR, ARMS, COLOURS, CUES, PLACE_IJ, STEM_BOTTOM_IJ,  # noqa: E402
+                                  ball_xy, ij_to_xy, make_tmaze_env)
 
-MAX_STEPS = {"tmaze": 400, "colour": 600}   # colour: 1-3 looks + a choice need up to ~470 steps (pilot, T4)
+MAX_STEPS = {"tmaze": 400, "colour": 600}   # colour: 1-3 looks + a choice need up to ~470 steps (pilot, 10 Dec)
 LEG_MAX_STEPS = 200
 LOOK_BACK = 2.0                      # look at a ball from this far in front of it
-WAYPOINTS = [START_IJ, STEM_MID_IJ, JUNCTION_IJ] + [ARM_END_IJ[a] for a in ARMS]
 GAME_ID = {"tmaze": 0, "colour": 1}
 
 # key -> (per-step shape, dtype); pixels added with the image size
 STEP_KEYS = {
     "action": ((8,), np.float32), "xy": ((2,), np.float32), "qpos": ((15,), np.float32), "qvel": ((14,), np.float32),
     "step_idx": ((), np.int32), "ep_idx": ((), np.int32),
-    "eating": ((), np.uint8), "eat_phase": ((), np.float32), "wrong": ((), np.uint8),
-    "cue_id": ((), np.int8), "food_arm": ((), np.int8), "ball_colours": ((3,), np.int8),
+    "place": ((), np.int8), "eating": ((), np.uint8), "eat_phase": ((), np.float32), "wrong": ((), np.uint8),
+    "no_food": ((), np.uint8), "cue_id": ((), np.int8), "context": ((), np.int8), "food_arm": ((), np.int8),
+    "ball_colours": ((3,), np.int8),
     "chosen_ball": ((), np.int8), "outcome": ((), np.int8),
     "ep_seed": ((), np.int64), "ep_sigma": ((), np.float32), "ep_game": ((), np.int8), "ep_flipped": ((), np.uint8),
 }
@@ -63,21 +66,26 @@ def plan_episode(seed, game_mix):
     rng = np.random.default_rng([seed, 7])
     game = "colour" if rng.random() < game_mix else "tmaze"
     sigma = 0.5 if rng.random() < 0.2 else 0.2
+    init_ij = STEM_BOTTOM_IJ if rng.random() < 0.2 else PLACE_IJ["H"]
     if game == "tmaze":
         cue = CUES[rng.integers(2)]
-        food = ("left", "right")[rng.integers(2)] if rng.random() < 0.7 else "none"
-        options = dict(game="tmaze", cue=cue, food_arm=food)
-        wps = [WAYPOINTS[k] for k in rng.choice(len(WAYPOINTS), size=rng.integers(1, 3), replace=False)]
-        legs = [ij_to_xy(w) for w in wps] + [ij_to_xy(ARM_END_IJ[ARMS[rng.integers(3)]])]
-        stay = False
+        context = "AB"[rng.integers(2)]                      # baited arm, independent of the cue
+        options = dict(game="tmaze", cue=cue, context=context)
+        n_look = int(rng.integers(3))                        # 0-2 places among {C, H}
+        looks = ["C", "H"] if rng.random() < 0.5 else ["H", "C"]
+        looks = looks[:n_look]
+        if looks and looks[0] == "H" and init_ij == PLACE_IJ["H"]:
+            looks = looks[1:]                                # already at H
+        legs = [ij_to_xy(PLACE_IJ[p]) for p in looks]
+        legs.append(ij_to_xy(PLACE_IJ["AB"[rng.integers(2)]]))   # enter A or B, independent of cue and context
     else:
         colours = tuple(COLOURS[k] for k in rng.integers(3, size=3))
         options = dict(game="colour", ball_colours=colours, outcome="random")
         looked = [ARMS[k] for k in rng.permutation(3)[: rng.integers(1, 4)]]
         legs = [ball_xy(a) - LOOK_BACK * np.array(ARM_DIR[a]) for a in looked]
         legs.append(ball_xy(ARMS[rng.integers(3)]))
-        stay = True
-    return dict(seed=seed, game=game, sigma=sigma, options=options, legs=legs, stay=stay, rng=rng)
+    options["init_ij"] = init_ij
+    return dict(seed=seed, game=game, sigma=sigma, options=options, legs=legs, stay=True, rng=rng)
 
 
 def run_episode(env, expert, plan):
@@ -103,14 +111,12 @@ def run_episode(env, expert, plan):
     while steps < max_steps and not terminated and not flipped:
         if legs:
             goal = np.asarray(legs.pop(0), float)
-        elif plan["stay"]:
+        else:                                          # last leg done: stay on the arm end / ball until the outcome
             ob, _, terminated, _, info = env.step(expert.act(env, goal, plan["sigma"]))
             on_step(ob, info)
             steps += 1
             flipped = env.data.qpos[2] < 0.3
             continue
-        else:                                          # keep walking between random waypoints
-            goal = np.asarray(ij_to_xy(WAYPOINTS[plan["rng"].integers(len(WAYPOINTS))]), float)
         r = walk_to(env, expert, goal_xy=goal, sigma=plan["sigma"], max_steps=min(LEG_MAX_STEPS, max_steps - steps),
                     on_step=on_step)
         steps += r["steps"]
@@ -127,10 +133,13 @@ def run_episode(env, expert, plan):
         "qpos": np.asarray(rows["qpos"], np.float32),
         "qvel": np.asarray(rows["qvel"], np.float32),
         "step_idx": np.arange(n, dtype=np.int32),
+        "place": np.asarray([i["place"] for i in inf], np.int8),
         "eating": np.asarray([i["eating"] for i in inf], np.uint8),
         "eat_phase": np.asarray([i["eat_phase"] for i in inf], np.float32),
         "wrong": np.asarray([i["wrong"] for i in inf], np.uint8),
+        "no_food": np.asarray([i["no_food"] for i in inf], np.uint8),
         "cue_id": np.asarray([i["cue_id"] for i in inf], np.int8),
+        "context": np.asarray([i["context"] for i in inf], np.int8),
         "food_arm": np.asarray([i["food_arm"] for i in inf], np.int8),
         "ball_colours": np.asarray([i["ball_colours"] for i in inf], np.int8),
         "chosen_ball": np.asarray([i["chosen_ball"] for i in inf], np.int8),

@@ -192,6 +192,8 @@ class _TMazeMixin:
         self._base_light_diffuse = m.light_diffuse[self._light].copy()
         self._base_food_size = m.geom_size[self._g_food["left"]].copy()
         self._init_noise_pending = False
+        self.food_draw = None          # optional world draw at arm entry (see _enter)
+        self.absorb_terminate = True   # False: an outcome in A/B does not end the episode (see repeat_outcome)
         self._new_episode_state(game="none")
 
     # ------------------------------------------------------------------------------------------------ helpers
@@ -216,6 +218,7 @@ class _TMazeMixin:
         self.wrong, self.wrong_t = False, 0
         self.chosen_ball, self.outcome = None, None
         self.near_count = {a: 0 for a in ARMS}
+        self.entered_arm = None
         self.terminated = False
 
     def _restore_look(self):
@@ -320,7 +323,7 @@ class _TMazeMixin:
                 self.model.geom_size[g] = self._base_food_size
                 self.model.geom_rgba[g, :3] = 1.0
                 self.model.light_diffuse[self._light] = self._base_light_diffuse
-                self.terminated = True
+                self._outcome_over()
             else:
                 self._celebrate()
             changed = True
@@ -329,9 +332,9 @@ class _TMazeMixin:
             self.data.mocap_pos[self._ring_mocap] = [xy[0], xy[1], 0.0]
             if self.wrong_t >= WRONG_STEPS:
                 self.data.mocap_pos[self._ring_mocap] = [0, 0, -5]
-                self.terminated = True
+                self._outcome_over()
             changed = True
-        elif self.game == "tmaze":                        # A and B are absorbing
+        elif self.game == "tmaze" and self.outcome is None:   # A and B are absorbing
             for arm in ("left", "right"):
                 near = np.linalg.norm(xy - ij_to_xy(ARM_END_IJ[arm])) < ENTER_DIST
                 self.near_count[arm] = self.near_count[arm] + 1 if near else 0
@@ -355,8 +358,20 @@ class _TMazeMixin:
         return ob, 0.0, self.terminated, truncated, info
 
     def _enter(self, arm, xy):
-        """T-maze: the ant entered arm A or B. Food there -> eating; else the grey ring. Either way the episode ends."""
+        """T-maze: the ant entered arm A or B. Food there -> eating; else the grey ring. Either way the episode ends
+        (unless absorb_terminate is False: then the ant stays in the arm and the outcome can show again, see
+        repeat_outcome()).
+
+        If `self.food_draw` is set (a callable arm -> bool, e.g. the 8 Dec game's world draw with its own rng), it
+        decides at this moment whether food shows in the entered arm, instead of the draw made at reset."""
         self.chosen_ball = arm                       # the arm entered (T-maze) or the ball touched (colour game)
+        self.entered_arm = arm
+        if self.food_draw is not None:
+            for a in ("left", "right"):
+                self._alpha(self._g_food[a], 0.0)
+            self.food_arm = arm if self.food_draw(arm) else None
+            if self.food_arm is not None:
+                self._show_food(arm)
         if self.food_arm == arm:
             self.outcome = "correct"
             self._start_eating(arm)
@@ -364,6 +379,20 @@ class _TMazeMixin:
             self.outcome = "wrong"
             self.wrong, self.wrong_t = True, 0
             self.data.mocap_pos[self._ring_mocap] = [xy[0], xy[1], 0.0]
+
+    def _outcome_over(self):
+        if self.game == "tmaze" and not self.absorb_terminate:
+            self.eating, self.wrong = False, False      # the ant stays in the arm; repeat_outcome() shows it again
+        else:
+            self.terminated = True
+
+    def repeat_outcome(self):
+        """Only with absorb_terminate = False: the ant stays in the arm it entered for another time step; it enters
+        it again (10 env steps within 1 m), and the outcome shows again (with a new food_draw if one is set).
+        Used for the 2016 agent, whose policies can 'stay' in an absorbing arm and get a new outcome there."""
+        assert not self.absorb_terminate and self.entered_arm is not None
+        self.outcome = None
+        self.near_count = {a: 0 for a in ARMS}
 
     def _choose(self, arm, xy):
         self.chosen_ball = arm

@@ -1,0 +1,1071 @@
+{
+ "summary": {
+  "tmaze2016": {
+   "identical": "12/12",
+   "D_cue_first": 0.5417,
+   "V_cue_first": 0.5417,
+   "D_food": 0.9023,
+   "V_food": 0.9023,
+   "walks": 1024,
+   "walks_failed": 0,
+   "per_schedule": {
+    "fig4": "4/4",
+    "reversal": "4/4",
+    "random": "4/4"
+   }
+  },
+  "tmaze_known": {
+   "identical": "12/12",
+   "D_cue_first": 0.5,
+   "V_cue_first": 0.5,
+   "D_food": 0.9062,
+   "V_food": 0.9062,
+   "walks": 749,
+   "walks_failed": 0,
+   "per_schedule": {
+    "fig4": "4/4",
+    "reversal": "4/4",
+    "random": "4/4"
+   }
+  },
+  "tmaze_learn": {
+   "identical": "12/12",
+   "D_cue_first": 0.2708,
+   "V_cue_first": 0.2708,
+   "D_food": 0.582,
+   "V_food": 0.582,
+   "walks": 633,
+   "walks_failed": 0,
+   "per_schedule": {
+    "fig4": "4/4",
+    "reversal": "4/4",
+    "random": "4/4"
+   }
+  },
+  "tmaze_learn_soph": {
+   "identical": "12/12",
+   "D_cue_first": 0.3073,
+   "V_cue_first": 0.3073,
+   "D_food": 0.7734,
+   "V_food": 0.7734,
+   "walks": 637,
+   "walks_failed": 0,
+   "per_schedule": {
+    "fig4": "4/4",
+    "reversal": "4/4",
+    "random": "4/4"
+   }
+  }
+ },
+ "jobs": [
+  {
+   "variant": "tmaze2016",
+   "schedule": "fig4",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.28125,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 0.28125,
+    "food": 0.96875
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.7
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "fig4",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.28125,
+    "food": 1.0
+   },
+   "V": {
+    "cue_first": 0.28125,
+    "food": 1.0
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.7
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "fig4",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.28125,
+    "food": 1.0
+   },
+   "V": {
+    "cue_first": 0.28125,
+    "food": 1.0
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.7
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "fig4",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.28125,
+    "food": 1.0
+   },
+   "V": {
+    "cue_first": 0.28125,
+    "food": 1.0
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.7
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "reversal",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.375,
+    "food": 0.75
+   },
+   "V": {
+    "cue_first": 0.375,
+    "food": 0.75
+   },
+   "walks": 128,
+   "walks_failed": 0,
+   "seconds": 1.1
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "reversal",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.359375,
+    "food": 0.75
+   },
+   "V": {
+    "cue_first": 0.359375,
+    "food": 0.75
+   },
+   "walks": 128,
+   "walks_failed": 0,
+   "seconds": 1.1
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "reversal",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.359375,
+    "food": 0.765625
+   },
+   "V": {
+    "cue_first": 0.359375,
+    "food": 0.765625
+   },
+   "walks": 128,
+   "walks_failed": 0,
+   "seconds": 1.1
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "reversal",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.34375,
+    "food": 0.71875
+   },
+   "V": {
+    "cue_first": 0.34375,
+    "food": 0.71875
+   },
+   "walks": 128,
+   "walks_failed": 0,
+   "seconds": 1.1
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "random",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 1.0,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 1.0,
+    "food": 0.96875
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "random",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.9375,
+    "food": 0.9375
+   },
+   "V": {
+    "cue_first": 0.9375,
+    "food": 0.9375
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "random",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 1.0,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 1.0,
+    "food": 0.96875
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze2016",
+   "schedule": "random",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 1.0,
+    "food": 1.0
+   },
+   "V": {
+    "cue_first": 1.0,
+    "food": 1.0
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "fig4",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.21875,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 0.21875,
+    "food": 0.96875
+   },
+   "walks": 39,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "fig4",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.21875,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 0.21875,
+    "food": 0.96875
+   },
+   "walks": 39,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "fig4",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.21875,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 0.21875,
+    "food": 0.96875
+   },
+   "walks": 39,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "fig4",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.21875,
+    "food": 1.0
+   },
+   "V": {
+    "cue_first": 0.21875,
+    "food": 1.0
+   },
+   "walks": 39,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "reversal",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.34375,
+    "food": 0.796875
+   },
+   "V": {
+    "cue_first": 0.34375,
+    "food": 0.796875
+   },
+   "walks": 86,
+   "walks_failed": 0,
+   "seconds": 0.5
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "reversal",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.34375,
+    "food": 0.796875
+   },
+   "V": {
+    "cue_first": 0.34375,
+    "food": 0.796875
+   },
+   "walks": 86,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "reversal",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.375,
+    "food": 0.796875
+   },
+   "V": {
+    "cue_first": 0.375,
+    "food": 0.796875
+   },
+   "walks": 88,
+   "walks_failed": 0,
+   "seconds": 0.5
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "reversal",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.34375,
+    "food": 0.765625
+   },
+   "V": {
+    "cue_first": 0.34375,
+    "food": 0.765625
+   },
+   "walks": 86,
+   "walks_failed": 0,
+   "seconds": 0.5
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "random",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 1.0,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 1.0,
+    "food": 0.96875
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "random",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.71875,
+    "food": 0.875
+   },
+   "V": {
+    "cue_first": 0.71875,
+    "food": 0.875
+   },
+   "walks": 55,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "random",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 1.0,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 1.0,
+    "food": 0.96875
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze_known",
+   "schedule": "random",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 1.0,
+    "food": 1.0
+   },
+   "V": {
+    "cue_first": 1.0,
+    "food": 1.0
+   },
+   "walks": 64,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "fig4",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.1875,
+    "food": 0.8125
+   },
+   "V": {
+    "cue_first": 0.1875,
+    "food": 0.8125
+   },
+   "walks": 38,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "fig4",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.15625,
+    "food": 0.84375
+   },
+   "V": {
+    "cue_first": 0.15625,
+    "food": 0.84375
+   },
+   "walks": 37,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "fig4",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.125,
+    "food": 0.84375
+   },
+   "V": {
+    "cue_first": 0.125,
+    "food": 0.84375
+   },
+   "walks": 36,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "fig4",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.125,
+    "food": 0.875
+   },
+   "V": {
+    "cue_first": 0.125,
+    "food": 0.875
+   },
+   "walks": 36,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "reversal",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.140625,
+    "food": 0.484375
+   },
+   "V": {
+    "cue_first": 0.140625,
+    "food": 0.484375
+   },
+   "walks": 73,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "reversal",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.15625,
+    "food": 0.5
+   },
+   "V": {
+    "cue_first": 0.15625,
+    "food": 0.5
+   },
+   "walks": 74,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "reversal",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.09375,
+    "food": 0.4375
+   },
+   "V": {
+    "cue_first": 0.09375,
+    "food": 0.4375
+   },
+   "walks": 70,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "reversal",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.109375,
+    "food": 0.4375
+   },
+   "V": {
+    "cue_first": 0.109375,
+    "food": 0.4375
+   },
+   "walks": 71,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "random",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.78125,
+    "food": 0.625
+   },
+   "V": {
+    "cue_first": 0.78125,
+    "food": 0.625
+   },
+   "walks": 57,
+   "walks_failed": 0,
+   "seconds": 0.3
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "random",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.53125,
+    "food": 0.3125
+   },
+   "V": {
+    "cue_first": 0.53125,
+    "food": 0.3125
+   },
+   "walks": 49,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "random",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.34375,
+    "food": 0.4375
+   },
+   "V": {
+    "cue_first": 0.34375,
+    "food": 0.4375
+   },
+   "walks": 43,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_learn",
+   "schedule": "random",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.5,
+    "food": 0.375
+   },
+   "V": {
+    "cue_first": 0.5,
+    "food": 0.375
+   },
+   "walks": 49,
+   "walks_failed": 0,
+   "seconds": 0.2
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "fig4",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.0625,
+    "food": 0.9375
+   },
+   "V": {
+    "cue_first": 0.0625,
+    "food": 0.9375
+   },
+   "walks": 34,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "fig4",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.03125,
+    "food": 0.9375
+   },
+   "V": {
+    "cue_first": 0.03125,
+    "food": 0.9375
+   },
+   "walks": 33,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "fig4",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.0625,
+    "food": 0.90625
+   },
+   "V": {
+    "cue_first": 0.0625,
+    "food": 0.90625
+   },
+   "walks": 34,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "fig4",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.0625,
+    "food": 0.96875
+   },
+   "V": {
+    "cue_first": 0.0625,
+    "food": 0.96875
+   },
+   "walks": 34,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "reversal",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.03125,
+    "food": 0.53125
+   },
+   "V": {
+    "cue_first": 0.03125,
+    "food": 0.53125
+   },
+   "walks": 66,
+   "walks_failed": 0,
+   "seconds": 0.8
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "reversal",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.09375,
+    "food": 0.546875
+   },
+   "V": {
+    "cue_first": 0.09375,
+    "food": 0.546875
+   },
+   "walks": 70,
+   "walks_failed": 0,
+   "seconds": 0.8
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "reversal",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.046875,
+    "food": 0.515625
+   },
+   "V": {
+    "cue_first": 0.046875,
+    "food": 0.515625
+   },
+   "walks": 67,
+   "walks_failed": 0,
+   "seconds": 0.8
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "reversal",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.046875,
+    "food": 0.53125
+   },
+   "V": {
+    "cue_first": 0.046875,
+    "food": 0.53125
+   },
+   "walks": 67,
+   "walks_failed": 0,
+   "seconds": 0.8
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "random",
+   "game": 0,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.875,
+    "food": 0.84375
+   },
+   "V": {
+    "cue_first": 0.875,
+    "food": 0.84375
+   },
+   "walks": 60,
+   "walks_failed": 0,
+   "seconds": 0.5
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "random",
+   "game": 1,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.5,
+    "food": 0.75
+   },
+   "V": {
+    "cue_first": 0.5,
+    "food": 0.75
+   },
+   "walks": 48,
+   "walks_failed": 0,
+   "seconds": 0.4
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "random",
+   "game": 2,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.9375,
+    "food": 0.875
+   },
+   "V": {
+    "cue_first": 0.9375,
+    "food": 0.875
+   },
+   "walks": 62,
+   "walks_failed": 0,
+   "seconds": 0.5
+  },
+  {
+   "variant": "tmaze_learn_soph",
+   "schedule": "random",
+   "game": 3,
+   "walker": "perfect",
+   "identical": true,
+   "trials_differing": [],
+   "first_diff": null,
+   "params_identical": true,
+   "D": {
+    "cue_first": 0.9375,
+    "food": 0.9375
+   },
+   "V": {
+    "cue_first": 0.9375,
+    "food": 0.9375
+   },
+   "walks": 62,
+   "walks_failed": 0,
+   "seconds": 0.5
+  }
+ ],
+ "seconds": 3.4
+}

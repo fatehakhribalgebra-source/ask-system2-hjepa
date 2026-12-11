@@ -145,3 +145,46 @@ def walk_to(env, expert, goal_ij=None, goal_xy=None, sigma=None, max_steps=300, 
 
 
 ARM_GOALS = {arm: ARM_END_IJ[arm] for arm in ARM_END_IJ}
+
+
+def walk_to_place(env, expert, place, sigma=None, max_steps=300, on_step=None, dwell=0):
+    """Run sheet 11 Dec, T2: walk to place 'H', 'C', 'A' or 'B' (its cell centre, = the arm end for A/B).
+
+    After arriving, keep stepping toward the place for up to `dwell` env steps or until the episode terminates
+    (entering A or B in the T-maze takes 10 env steps within 1 m, then the outcome runs to termination).
+    Returns walk_to's dict plus 'place': the place the ant is actually at (place_of(xy), None if between places)."""
+    from envs.tmaze.tmaze_env import PLACE_IJ, place_of
+    goal_xy = ij_to_xy(PLACE_IJ[place])
+    r = walk_to(env, expert, goal_xy=goal_xy, sigma=sigma, max_steps=max_steps, on_step=on_step)
+    k = 0
+    while r["arrived"] and not r["terminated"] and not r["flipped"] and k < dwell:
+        ob, _, term, _, info = env.step(expert.act(env, goal_xy, sigma))
+        k += 1
+        r["min_z"] = min(r["min_z"], float(env.data.qpos[2]))
+        r["flipped"] = r["min_z"] < FLIP_Z
+        r["terminated"], r["info"] = bool(term), info
+        if on_step is not None:
+            on_step(ob, info)
+    r["dwell_steps"] = k
+    r["place"] = place_of(env.get_xy())
+    return r
+
+
+class ExpertWalker:
+    """The 8 Dec agents' walker interface (`walk(src, dst) -> arrived place index`, places H, C, A, B = 0..3) on the
+    real ant: the OGBench expert with oracle BFS directions. `last` keeps the last walk's details."""
+    name = "expert"
+
+    def __init__(self, env, expert, sigma=None, max_steps=300, dwell=0, on_step=None):
+        self.env, self.expert, self.sigma = env, expert, sigma
+        self.max_steps, self.dwell, self.on_step = max_steps, dwell, on_step
+        self.last = None
+
+    def walk(self, src, dst):
+        from envs.tmaze.tmaze_env import PLACES
+        if src == dst:
+            return dst
+        self.last = walk_to_place(self.env, self.expert, PLACES[dst], sigma=self.sigma, max_steps=self.max_steps,
+                                  on_step=self.on_step, dwell=self.dwell)
+        p = self.last["place"]
+        return PLACES.index(p) if (p is not None and not self.last["flipped"]) else src
