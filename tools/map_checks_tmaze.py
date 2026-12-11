@@ -110,6 +110,60 @@ def encode_set(model, zn, home, name, n_eps, frames):
     return out, lab
 
 
+def figures(a, test, lab, cell=1.0, n_walks=4):
+    """maps_<tag>.png: per level, z_sv PC1/PC2 and z_sig PC1 (cell means, 1 m cells) painted over the maze floor.
+    walks_<tag>.png: validation walks, the real xy path and the z_sv path (PC1-PC2 of that level) side by side,
+    coloured by time (dark = start)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    out = Path(a.out_dir)
+    fig, ax = plt.subplots(3, 3, figsize=(10, 10))
+    pcs = {}
+    for L in (1, 2, 3):
+        z = np.concatenate([e[L][0] for e in test])
+        xy = lab["xy"][np.concatenate([e[L][1] for e in test])]
+        for c, (part, sl, k) in enumerate((("z_sv", slice(0, a.sv_dim), 0), ("z_sv", slice(0, a.sv_dim), 1),
+                                           ("z_sig", slice(a.sv_dim, None), 0))):
+            x = z[:, sl] - z[:, sl].mean(0)
+            V = np.linalg.svd(x, full_matrices=False)[2]
+            pcs[(L, part)] = (z[:, sl].mean(0), V[:2])
+            p = x @ V[k]
+            ij = np.floor((xy + 2.0) / cell).astype(int)
+            keys, inv = np.unique(ij, axis=0, return_inverse=True)
+            inv = inv.ravel()
+            m = np.bincount(inv, p) / np.bincount(inv)
+            axx = ax[L - 1, c]
+            sc = axx.scatter(keys[:, 0] * cell - 2.0, keys[:, 1] * cell - 2.0, c=m, cmap="viridis", marker="s", s=22)
+            axx.set_title(f"L{L} {part} PC{k + 1}", fontsize=9)
+            axx.set_aspect("equal"); axx.set_xticks([]); axx.set_yticks([])
+            plt.colorbar(sc, ax=axx, fraction=0.04)
+    fig.suptitle(f"place -> latent maps ({a.tag}): cell-mean principal component over the maze floor")
+    fig.tight_layout(); fig.savefig(out / f"maps_{a.tag}.png", dpi=90); plt.close(fig)
+
+    longest = sorted(range(len(test)), key=lambda i: -len(test[i][1][0]))[:n_walks]
+    fig, ax = plt.subplots(n_walks, 4, figsize=(12, 3 * n_walks))
+    for r, i in enumerate(longest):
+        e = test[i]
+        xy = lab["xy"][e[1][1]]
+        t = np.linspace(0, 1, len(xy))
+        ax[r, 0].scatter(xy[:, 0], xy[:, 1], c=t, cmap="plasma", s=6); ax[r, 0].plot(xy[:, 0], xy[:, 1], lw=.5, c="k")
+        ax[r, 0].set_title(f"walk {i}: real xy ({len(xy) * 5} env steps)", fontsize=8)
+        for L in (1, 2, 3):
+            mu, V = pcs[(L, "z_sv")]
+            q = (e[L][0][:, : a.sv_dim] - mu) @ V.T
+            tt = np.linspace(0, 1, len(q))
+            ax[r, L].scatter(q[:, 0], q[:, 1], c=tt, cmap="plasma", s=6); ax[r, L].plot(q[:, 0], q[:, 1], lw=.5, c="k")
+            ax[r, L].set_title(f"L{L} z_sv (PC1, PC2), J {jaggedness(e[L][0][:, : a.sv_dim]):.1f}", fontsize=8)
+        for c in range(4):
+            ax[r, c].set_xticks([]); ax[r, c].set_yticks([])
+    ax[0, 0].text(0, 1.25, f"J (1 = smooth): real path {jaggedness(lab['xy'][test[longest[0]][1][1]]):.1f} for walk "
+                  f"{longest[0]}", transform=ax[0, 0].transAxes, fontsize=8)
+    fig.suptitle(f"ant walks ({a.tag}): real path vs the z_sv path at each level, colour = time (dark = start)")
+    fig.tight_layout(); fig.savefig(out / f"walks_{a.tag}.png", dpi=90); plt.close(fig)
+    print("wrote", out / f"maps_{a.tag}.png", out / f"walks_{a.tag}.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
@@ -169,6 +223,7 @@ def main():
             res[f"L{L}_{part}"] = {k: round(v, 3) for k, v in r.items()}
             print(f"{L:>3} {part:>6} {r['xy_r2']:6.3f} {r['rho']:6.3f} {r['J']:6.2f} {r['PR']:6.1f} | "
                   f"{r['eat']:5.2f} {r['ring']:5.2f} {r['place']:5.2f} {r['cue']:5.2f}")
+    figures(a, test, labt)
     js = [jaggedness(labt["xy"][e[1][1]]) for e in test]
     print(f"real xy path J (level 1): {np.nanmean(js):.2f}")
     res["xy_path_J_L1"] = round(float(np.nanmean(js)), 3)
