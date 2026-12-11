@@ -193,8 +193,7 @@ class _TMazeMixin:
         self._base_food_size = m.geom_size[self._g_food["left"]].copy()
         self._init_noise_pending = False
         self.food_draw = None          # optional world draw at arm entry (see _enter)
-        self.absorb_terminate = True   # False: an outcome in A/B does not end the episode (see repeat_outcome)
-        self._new_episode_state(game="none")
+        self.absorb_terminate = True   # False: an outcome in A/B does not end the episode (see repeat_outcome)        self._new_episode_state(game="none")
 
     # ------------------------------------------------------------------------------------------------ helpers
     def add_noise(self, xy):  # OGBench's version uses the global np.random; this one is seeded per episode
@@ -342,7 +341,7 @@ class _TMazeMixin:
                     self._enter(arm, xy)
                     changed = True
                     break
-        elif self.game == "colour":
+        elif self.game == "colour" and self.outcome is None:
             for arm in ARMS:
                 near = np.linalg.norm(xy - ball_xy(arm)) < CHOOSE_DIST
                 self.near_count[arm] = self.near_count[arm] + 1 if near else 0
@@ -381,8 +380,13 @@ class _TMazeMixin:
             self.data.mocap_pos[self._ring_mocap] = [xy[0], xy[1], 0.0]
 
     def _outcome_over(self):
-        if self.game == "tmaze" and not self.absorb_terminate:
-            self.eating, self.wrong = False, False      # the ant stays in the arm; repeat_outcome() shows it again
+        if not self.absorb_terminate:
+            # the episode goes on: T-maze, the ant stays in the arm and repeat_outcome() shows the outcome again;
+            # colour game, the ant can look and touch again (the 8 Dec agent can choose at several time points)
+            self.eating, self.wrong = False, False
+            if self.game == "colour":
+                self.outcome = None
+                self.near_count = {a: 0 for a in ARMS}
         else:
             self.terminated = True
 
@@ -396,8 +400,9 @@ class _TMazeMixin:
 
     def _choose(self, arm, xy):
         self.chosen_ball = arm
-        if self.outcome_mode == "rule":
-            correct = arm == rule_correct_arm(self.ball_colours)
+        if self.outcome_mode == "rule":             # protocol 5.1: correct = the touched ball has the criterion ball's
+            crit = rule_correct_arm(self.ball_colours)   # colour (two balls can share a colour)
+            correct = self.ball_colours[ARMS.index(arm)] == self.ball_colours[ARMS.index(crit)]
         else:                                        # data: correct with prob 1/3, independent of the rule
             correct = bool(self._rng.random() < 1 / 3)
         self.outcome = "correct" if correct else "wrong"

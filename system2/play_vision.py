@@ -155,6 +155,121 @@ def play_trial_vision(agent, world, ctx, world_rng, seed, **kw):
     return rec
 
 
+LOOK_BACK = 2.0            # colour game: look at a ball from this far in front of it (touching needs 1 m)
+
+
+class ColourWorld(AntWorld):
+    """The colour game (three_ball.py, T5b) on the ant. Each of the agent's time steps is an action u = (where w2,
+    choice c2). The ant walks to look at w2's ball (from LOOK_BACK m) or to H; perception reads the ball's colour
+    (`vis`). If c2 = colour X (1..3), the ant then walks to the ball the agent believes is X (argmax of the agent's
+    belief over that ball's colour at decision time; ties go to the ball just looked at, then left/centre/right) and
+    touches it; the env judges the touch (correct = that ball has the criterion ball's colour) and perception reads
+    eating (correct) or the ring (incorrect) as the feedback. The walker reports the place of the look."""
+
+    def new_trial(self, cols, seed):
+        from envs.tmaze.tmaze_env import COLOURS
+        env = self.env
+        env.absorb_terminate = False
+        env.food_draw = None
+        _, info = env.reset(seed=seed, options=dict(game="colour", ball_colours=tuple(COLOURS[c] for c in cols),
+                                                    outcome="rule"))
+        if self.expert is not None:
+            self.expert.set_seed(seed)
+        self.perc.reset(info)
+        self.walks, self.seen, self.step_feedback = [], {}, 0
+        self.last_u, self.last_q = None, None
+
+    def wrap(self, agent):
+        """Record the agent's action and its belief at decision time (the agent itself is untouched)."""
+        act = agent.act
+
+        def recorded_act(*a, **k):
+            self.last_q = agent.qs.copy()
+            u, G, p = act(*a, **k)
+            self.last_u = int(u)
+            return u, G, p
+        return recorded_act
+
+    def _goto_xy(self, xy, place):
+        if self.walker_kind == "perfect":
+            self.env.set_xy(np.asarray(xy, float))
+            self.env.data.qvel[:] = 0.0
+            mujoco.mj_forward(self.env.model, self.env.data)
+            return dict(arrived_xy=True)
+        from envs.tmaze.expert import walk_to
+        r = walk_to(self.env, self.expert, goal_xy=xy, sigma=self.sigma, max_steps=self.max_steps,
+                    on_step=lambda ob, info: self.perc.on_step(info))
+        return dict(arrived_xy=r["arrived"] and not r["flipped"], steps=r["steps"], flipped=r["flipped"])
+
+    def walk(self, src, dst):
+        from envs.tmaze.tmaze_env import ARM_DIR, ARMS, ball_xy
+        place = PLACES[dst]
+        rec = dict(src=PLACES[src], dst=place, kind=self.walker_kind)
+        self.step_feedback = 0
+        # 1) look: H, or LOOK_BACK m in front of the ball at this place
+        arm = PLACE_ARM.get(place)
+        xy = ij_to_xy(PLACE_IJ["H"]) if arm is None else ball_xy(arm) - LOOK_BACK * np.array(ARM_DIR[arm])
+        rec.update(self._goto_xy(xy, place))
+        self._settle()
+        got = self.perc.place_index
+        rec["arrived"] = None if got is None else PLACES[got]
+        if arm is not None and got == dst and self.perc.vis.value > 0:
+            self.seen[ARMS.index(arm)] = self.perc.vis.value - 1
+        # 2) choose: touch the ball the agent believes has colour X
+        c2 = self.last_u % 4 if self.last_u is not None else 0
+        if c2:
+            q = self.last_q.reshape(3, 3, 3, 4, 4).sum((3, 4))
+            marg = [q.sum((1, 2)), q.sum((0, 2)), q.sum((0, 1))]         # P(colour) of left, centre, right ball
+            pb = np.array([m[c2 - 1] for m in marg])
+            order = sorted(range(3), key=lambda b: (-round(float(pb[b]), 12), b != (ARMS.index(arm) if arm else -1), b))
+            b = order[0]
+            events0 = self.perc.reward_events
+            r2 = self._goto_xy(ball_xy(ARMS[b]), place)
+            seen = self._wait_outcome(events0, goal_xy=None if self.walker_kind == "perfect" else ball_xy(ARMS[b]))
+            self.step_feedback = self.perc.reward.value if seen else 0
+            for _ in range(MAX_WAIT):                                     # let the outcome end before moving on
+                if self.perc.reward.value == 0:
+                    break
+                self._step(np.zeros(8))
+            rec.update(touch=ARMS[b], touch_p=round(float(pb[b]), 4), feedback=int(self.step_feedback),
+                       touch_arrived=r2["arrived_xy"])
+        self.walks.append(rec)
+        return src if got is None else got
+
+
+class PerceivedCols:
+    """Stands in for the ball colours inside three_ball.play_trial: ball k's colour as perception saw it this trial
+    (-1 if not seen). play_trial uses it for `vis` at the place it looked at, which perception has just seen."""
+
+    def __init__(self, world):
+        self.world = world
+
+    def __getitem__(self, k):
+        return self.world.seen.get(int(k), -1)
+
+    def __len__(self):
+        return 3
+
+    def __iter__(self):
+        return iter(self[k] for k in range(3))
+
+
+def play_trial_vision_colour(agent, world, cols, seed, **kw):
+    """three_ball.play_trial, unchanged, with vis and feedback from perception and the ant as walker and chooser."""
+    from system2.friston_games import three_ball
+    world.new_trial(cols, seed)
+    act = agent.act
+    agent.act = world.wrap(agent)
+    try:
+        with _swap(three_ball, "feedback_of", lambda rule, c, choice: 0 if choice == 0 else world.step_feedback):
+            rec = three_ball.play_trial(agent, world, PerceivedCols(world), **kw)
+    finally:
+        agent.act = act
+    rec["walks"] = world.walks
+    rec["true_cols"] = list(map(int, cols))
+    return rec
+
+
 def play_trial_vision_2016(agent, world, ctx, world_rng, seed, **kw):
     """tmaze2016.play_trial, unchanged, with outcomes from perception and the ant as the walker."""
     world.new_trial(ctx, world_rng, seed)
