@@ -1,0 +1,62 @@
+{
+ "ckpt": "C:\\Users\\TP130289\\hjepa_home\\ckpts\\ant\\tmaze_split_l3\\seed0\\tmaze_split_l3_epoch_1_object.ckpt",
+ "data": "tmaze_cue_food_64_val",
+ "episodes": 16,
+ "frames": 40,
+ "results": {
+  "L1_xy": {
+   "J": 0.595,
+   "cos": 0.762,
+   "path_over_chord": 1.354,
+   "n": 16
+  },
+  "L1_z_sig": {
+   "J": 1.661,
+   "cos": -0.362,
+   "path_over_chord": 4.969,
+   "n": 16
+  },
+  "L1_z_sv": {
+   "J": 0.762,
+   "cos": 0.689,
+   "path_over_chord": 1.992,
+   "n": 16
+  },
+  "L2_xy": {
+   "J": 0.636,
+   "cos": 0.711,
+   "path_over_chord": 1.278,
+   "n": 16
+  },
+  "L2_z_sig": {
+   "J": 1.227,
+   "cos": 0.29,
+   "path_over_chord": 1.944,
+   "n": 16
+  },
+  "L2_z_sv": {
+   "J": 1.498,
+   "cos": -0.07,
+   "path_over_chord": 2.903,
+   "n": 16
+  },
+  "L3_xy": {
+   "J": 0.84,
+   "cos": 0.543,
+   "path_over_chord": 1.148,
+   "n": 16
+  },
+  "L3_z_sig": {
+   "J": 1.494,
+   "cos": -0.041,
+   "path_over_chord": 1.455,
+   "n": 16
+  },
+  "L3_z_sv": {
+   "J": 1.62,
+   "cos": -0.267,
+   "path_over_chord": 1.673,
+   "n": 16
+  }
+ }
+}
