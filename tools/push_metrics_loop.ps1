@@ -11,11 +11,13 @@ function Push-Metrics([string]$why) {
     git commit -q -m "T6 full run: metrics ($why, $(Get-Date -Format 'HH:mm'))"
     git push -q 2>&1
 }
+$log = "logs\train_$Run.log"   # the guard appends: earlier runs' end lines are already there
+$endsBefore = @(Select-String -Path $log -Pattern "PEAK_TREE_RSS_GB").Count
 while ($true) {
     $deadline = (Get-Date).AddSeconds($EverySec)
     while ((Get-Date) -lt $deadline) {
         Start-Sleep 60
-        if (Select-String -Path "logs\train_$Run.log" -Pattern "PEAK_TREE_RSS_GB" -Quiet) { Push-Metrics "run ended"; exit 0 }
+        if (@(Select-String -Path $log -Pattern "PEAK_TREE_RSS_GB").Count -gt $endsBefore) { Push-Metrics "run ended"; exit 0 }
     }
     Push-Metrics "2-hourly"
 }
