@@ -275,7 +275,7 @@ index dd00289..afa5fc7 100644
      def __init__(self, state_dim, hidden_dim, action_dim):
          super().__init__()
 diff --git a/h_jepa/main_hjepa.py b/h_jepa/main_hjepa.py
-index c826b5b..b8d9a1e 100644
+index c826b5b..ec18551 100644
 --- a/h_jepa/main_hjepa.py
 +++ b/h_jepa/main_hjepa.py
 @@ -1,6 +1,12 @@
@@ -313,7 +313,7 @@ index c826b5b..b8d9a1e 100644
          if value.ndim < 4 or value.size(-3) != 3:
              raise ValueError(
                  f"Expected uint8 pixel tensor '{key}' to have channel-first RGB "
-@@ -199,6 +213,23 @@ def run(cfg):
+@@ -199,6 +213,24 @@ def run(cfg):
  
      normalizer_artifact = build_normalizer_artifact(cfg, train_dataset)
      world_model, losses = create_world_model(cfg)
@@ -327,6 +327,7 @@ index c826b5b..b8d9a1e 100644
 +            old_action_dim=int(cfg.init_from.old_action_dim),
 +            new_action_dim=int(cfg.level1.wm.action_dim),
 +            frameskip=int(cfg.data.dataset.level1.frameskip),
++            levels=cfg.init_from.get("levels", None),
 +        )
 +    for lv in cfg.get("freeze_levels", None) or []:        # H-JEPA v2: fine-tune upper levels only
 +        world_model.jepas[int(lv) - 1].requires_grad_(False)

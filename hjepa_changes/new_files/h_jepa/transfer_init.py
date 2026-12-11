@@ -17,11 +17,19 @@ def _map_cols(old_dim: int, new_dim: int, frameskip: int) -> list[tuple[int, int
 
 
 @torch.no_grad()
-def init_from_pretrained(model, ckpt_path: str, old_action_dim: int, new_action_dim: int, frameskip: int):
+def init_from_pretrained(model, ckpt_path: str, old_action_dim: int, new_action_dim: int, frameskip: int,
+                         levels=None):
+    """levels: copy only these levels (1-based, e.g. [1]: warm-start level 1, upper levels stay at their fresh init);
+    None copies every level."""
     src = torch.load(ckpt_path, map_location='cpu', weights_only=False)
+    src = getattr(src, 'model', src)
     src_sd, dst_sd = src.state_dict(), model.state_dict()
+    prefixes = None if levels is None else tuple(f'jepas.{int(lv) - 1}.' for lv in levels)
     copied, skipped = 0, []
     for k, v in dst_sd.items():
+        if prefixes is not None and not k.startswith(prefixes):
+            skipped.append(k)
+            continue
         if k in src_sd and src_sd[k].shape == v.shape:
             v.copy_(src_sd[k]); copied += 1
         else:
