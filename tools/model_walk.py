@@ -91,13 +91,20 @@ def prototype(model, home, data, place, n=600, seed=0):
     zs = []
     for k in range(0, len(rows), 200):
         zs.append(model.encode(px[k:k + 200], prop[k:k + 200])[:, : model.sv])
-    return torch.cat(zs).mean(0), len(rows)
+    z = torch.cat(zs)
+    g = z.mean(0)
+    # arrival threshold, the model's own: 90 % of real frames AT this place are this close to its prototype
+    thr = float(torch.quantile(((z - g) ** 2).sum(-1), 0.9))
+    return g, len(rows), thr
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--goal", default="A")
+    ap.add_argument("--goals", default=None,
+                    help="a route, e.g. C,H,A: walk to each prototype in turn; a leg is done when the model's own "
+                         "distance to it stays under that place's threshold for 2 planning steps")
     ap.add_argument("--proto-data", default="tmaze_cue_food_64_val")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--horizon", type=int, default=4)
@@ -118,11 +125,17 @@ def main():
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(a.seed)
     model = L1(a.ckpt, dev)
-    goal, n_proto = prototype(model, home, a.proto_data, a.goal)
-    print(f"goal: prototype of {a.goal} from {n_proto} real frames; device {dev}")
+    route = a.goals.split(",") if a.goals else [a.goal]
+    protos = [prototype(model, home, a.proto_data, p) for p in route]
+    for p, (_, n_p, thr) in zip(route, protos):
+        print(f"goal {p}: prototype from {n_p} real frames, arrival threshold {thr:.2f}; device {dev}")
+    gi, near = 0, 0
+    goal, thr = protos[0][0], protos[0][2]
+    legs = []
+    food = route[-1] if route[-1] in "AB" else "A"
 
     env = make_tmaze_env(size=64)
-    ob, info = env.reset(seed=a.seed, options=dict(game="tmaze", context=a.goal, food_shown=True))
+    ob, info = env.reset(seed=a.seed, options=dict(game="tmaze", context=food, food_shown=True))
     frames, xys, dists, evs = [ob.copy()], [info["xy"].tolist()], [], []
     hist_z, hist_a = [], []
     m_a = model.zn["action"].mean.reshape(-1)[:8].repeat(FS)
@@ -137,6 +150,14 @@ def main():
         prop = np.concatenate([env.data.qpos[2:], env.data.qvel])[None]
         z = model.encode(ob[None], prop)[0]
         dists.append(float(((z[: model.sv] - goal) ** 2).sum()))
+        if gi < len(route) - 1:                                    # route: has the model arrived at this leg's goal?
+            near = near + 1 if dists[-1] < thr else 0
+            if near >= 2:
+                legs.append(dict(goal=route[gi], env_step=steps, xy=[round(v, 2) for v in xys[-1]]))
+                if evs:
+                    evs[-1] += f"  [model: arrived at {route[gi]}, next goal {route[gi + 1]}]"
+                gi, near, plan = gi + 1, 0, None
+                goal, thr = protos[gi][0], protos[gi][2]
         hist_z = (hist_z + [z])[-3:]
         hz = torch.stack(hist_z)
         ha = torch.stack(hist_a[-(len(hist_z) - 1):]) if len(hist_z) > 1 else torch.zeros(0, FS * 8, device=dev)
@@ -200,9 +221,8 @@ def main():
             outcome = "flipped"
             break
     dt = time.time() - t0
-    res = dict(goal=a.goal, seed=a.seed, outcome=outcome, env_steps=steps, seconds=round(dt, 1),
-               start_dist=round(dists[0], 3), end_dist=round(dists[-1], 3), final_xy=xys[-1],
-               goal_xy=env.spot_xy["left" if a.goal == "A" else "right"].tolist() if a.goal in "AB" else None)
+    res = dict(route=route, seed=a.seed, outcome=outcome, legs_done=legs, last_goal=route[gi], env_steps=steps,
+               seconds=round(dt, 1), start_dist=round(dists[0], 3), end_dist=round(dists[-1], 3), final_xy=xys[-1])
     print(json.dumps(res))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -212,7 +232,7 @@ def main():
     def b64(img):
         b = io.BytesIO(); Image.fromarray(img).save(b, format="PNG"); return base64.b64encode(b.getvalue()).decode()
     payload = dict(frames=[b64(f) for f in frames], xy=xys, dist=dists, ev=[""] + evs,
-                   title=f"The model walks the ant to the {a.goal} prototype (no expert): {outcome}, {steps} env steps")
+                   title=f"The model walks the ant (no expert), route {' -> '.join(route)}: legs done {[l['goal'] for l in legs]}, outcome {outcome}, {steps} env steps")
     out.with_name(out.name + ".html").write_text(HTML.replace("__DATA__", json.dumps(payload)), encoding="utf-8")
     print("wrote", out.with_name(out.name + ".html"))
 
@@ -228,7 +248,7 @@ HTML = """<!DOCTYPE html>
 <div class="row">
 <div><div class="lab">the ant's camera (the model plans from this + body state)</div><img id="cam"><div class="lab" id="ev"></div></div>
 <div><div class="lab">top view (A = left arm end, B = right, C = top)</div><canvas id="maze" width="256" height="292"></canvas></div>
-<div><div class="lab">||z_sv - goal prototype||^2 (the model's own distance)</div><canvas id="plot" width="360" height="256"></canvas></div>
+<div><div class="lab">||z_sv - current goal prototype||^2 (the model's own distance; jumps when it switches goal)</div><canvas id="plot" width="360" height="256"></canvas></div>
 </div>
 <script>
 const D=__DATA__, n=D.frames.length; let t=0, playing=true;
