@@ -186,6 +186,9 @@ class AntWalker:
                              legs=legs, seconds=round(time.time() - t0, 1),
                              xy=[round(float(x), 2) for x in self.cur_xy()], latent_place=PLACES[self.latent_place()]))
         self.place = arrived
+        if not reached and getattr(self, 'resettle_on_fail', False):
+            self.place_at(arrived)                                     # a stuck ant is put back, settled, at its nearest place
+            self.log[-1]['resettled'] = PLACES[arrived]
         return arrived
 
     def save_map(self, path):

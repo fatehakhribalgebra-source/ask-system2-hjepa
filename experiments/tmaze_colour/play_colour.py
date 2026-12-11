@@ -76,6 +76,8 @@ def main():
     ap.add_argument('--space', default='fast', choices=['fast', 'z3'])
     ap.add_argument('--mode', default='auto', choices=['auto', 'static', 'flash'])
     ap.add_argument('--check-only', action='store_true')
+    ap.add_argument('--l3', default='hjepa', choices=['hjepa', 'fast'], help="walker's level-3 cost: H-JEPA's z3 or the fast head")
+    ap.add_argument('--resettle', action='store_true', help='after a failed walk, put the ant back settled at its nearest place')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -86,6 +88,10 @@ def main():
     w.save_map(out / 'map.npz')
     try:
         head = load_head(a.head, w.torch)
+        w.resettle_on_fail = a.resettle
+        if a.l3 == 'fast':
+            from system2.friston_games.fast_l3_cost import use_fast_l3
+            use_fast_l3(w, load_head(a.head, w.torch))           # its own copy: the screen head stays untouched
         # ---- screen check: record at the map's 20 poses, test at 20 new settled poses
         rec_infos = [i for k in sorted(w.ex) for i in w.ex[k]]
         test_infos = [w.loco.settled_info_from_xy(w.xy[k], render_pixels=True) for k in sorted(w.xy) for _ in range(5)]
@@ -144,7 +150,7 @@ def main():
                            cue_first=float(np.mean([x['cue_first'] for x in recs])),
                            arm_correct=float(np.mean([x['arm_correct'] for x in recs])),
                            screens_read_right=f"{sum(s['ok'] for s in seen)}/{len(seen)}")
-            (out / 'trials.json').write_text(json.dumps(dict(game='tmaze', cond=a.cond, outcomes='colour screen',
+            (out / 'trials.json').write_text(json.dumps(dict(game='tmaze', cond=a.cond, outcomes='colour screen', walker=w.name, resettle=a.resettle,
                                                              screen=report['used'], summary=summary, trials=recs), indent=1))
             (out / 'walks.json').write_text(json.dumps(log, indent=1))
             w.save_walks(out / 'walks.npz')

@@ -1,0 +1,32 @@
+# 11 Dec (T-maze colour screens): the released 3-level AntMaze H-JEPA with ONLY level 3 retrained with SVReg.
+# Levels 1 and 2 frozen as released; level 3 (encoder, action encoder, predictor) warm-started from the released
+# weights, SIGReg replaced by SVReg (no slowness: plain SVReg, as the PointMaze fast level). Data: the val split
+# (the only AntMaze data on this machine; the T-maze walks are not the eval tasks).
+defaults:
+- ant_hjepa_l3
+- _self_
+output_model_name: ant_hjepa_l3_l3svreg
+init_from:
+  ckpt: ${oc.env:HJEPA_HOME}/ckpts/ant/ant_hjepa_l3/seed${seed}/ant_hjepa_l3_object.ckpt
+  old_action_dim: 8
+freeze_levels: [1, 2]
+data:
+  dataset:
+    name: visual_antmaze_medium_stitch_val
+trainer:
+  max_epochs: 2
+planning_eval:
+  enabled: false
+final_probing_decoding_eval:
+  enabled: false
+level3:
+  loss:
+    embed:
+      sigreg:
+        enabled: false
+      svreg:
+        enabled: true
+        weight: 1.0
+        num_proj: 256
+        floor: 1.0
+num_workers: 2          # Windows: 6 loader workers failed on 10 Dec; 2 as on 9 Dec
