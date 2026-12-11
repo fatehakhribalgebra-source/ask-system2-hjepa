@@ -1,0 +1,32 @@
+{
+ "l3": "fast",
+ "summary": {
+  "l3": "fast",
+  "reached": "1/1",
+  "median_steps_reached": 247.0,
+  "total_steps": 247,
+  "seconds": 111.6
+ },
+ "walks": [
+  {
+   "src": "H",
+   "dst": "C",
+   "reached": true,
+   "arrived": "C",
+   "steps": 247,
+   "legs": [
+    {
+     "to": "C",
+     "reached": true,
+     "steps": 247
+    }
+   ],
+   "seconds": 111.6,
+   "xy": [
+    5.38,
+    8.21
+   ],
+   "latent_place": "C"
+  }
+ ]
+}

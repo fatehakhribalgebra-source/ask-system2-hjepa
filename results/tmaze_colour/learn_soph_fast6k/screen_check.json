@@ -1,0 +1,94 @@
+{
+ "static": {
+  "z3": {
+   "acc": 1.0,
+   "confusion": {
+    "none": {
+     "none": 20,
+     "amber": 0,
+     "violet": 0,
+     "food": 0,
+     "nofood": 0
+    },
+    "amber": {
+     "none": 0,
+     "amber": 20,
+     "violet": 0,
+     "food": 0,
+     "nofood": 0
+    },
+    "violet": {
+     "none": 0,
+     "amber": 0,
+     "violet": 20,
+     "food": 0,
+     "nofood": 0
+    },
+    "food": {
+     "none": 0,
+     "amber": 0,
+     "violet": 0,
+     "food": 20,
+     "nofood": 0
+    },
+    "nofood": {
+     "none": 0,
+     "amber": 0,
+     "violet": 0,
+     "food": 0,
+     "nofood": 20
+    }
+   },
+   "min_margin": 1.307,
+   "median_margin": 79.333,
+   "between_over_within": 5.46
+  },
+  "fast": {
+   "acc": 1.0,
+   "confusion": {
+    "none": {
+     "none": 20,
+     "amber": 0,
+     "violet": 0,
+     "food": 0,
+     "nofood": 0
+    },
+    "amber": {
+     "none": 0,
+     "amber": 20,
+     "violet": 0,
+     "food": 0,
+     "nofood": 0
+    },
+    "violet": {
+     "none": 0,
+     "amber": 0,
+     "violet": 20,
+     "food": 0,
+     "nofood": 0
+    },
+    "food": {
+     "none": 0,
+     "amber": 0,
+     "violet": 0,
+     "food": 20,
+     "nofood": 0
+    },
+    "nofood": {
+     "none": 0,
+     "amber": 0,
+     "violet": 0,
+     "food": 0,
+     "nofood": 20
+    }
+   },
+   "min_margin": 3.809,
+   "median_margin": 239.83,
+   "between_over_within": 1.72
+  }
+ },
+ "used": {
+  "mode": "static",
+  "space": "fast"
+ }
+}

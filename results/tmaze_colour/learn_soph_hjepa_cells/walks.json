@@ -1,0 +1,336 @@
+[
+ {
+  "src": "H",
+  "dst": "C",
+  "reached": true,
+  "arrived": "C",
+  "steps": 229,
+  "legs": [
+   {
+    "to": "cell(3, 3)",
+    "reached": true,
+    "steps": 64
+   },
+   {
+    "to": "C",
+    "reached": true,
+    "steps": 165
+   }
+  ],
+  "seconds": 134.5,
+  "xy": [
+   4.9,
+   6.83
+  ],
+  "latent_place": "C"
+ },
+ {
+  "src": "C",
+  "dst": "A",
+  "reached": true,
+  "arrived": "A",
+  "steps": 352,
+  "legs": [
+   {
+    "to": "cell(3, 3)",
+    "reached": true,
+    "steps": 96
+   },
+   {
+    "to": "H",
+    "reached": true,
+    "steps": 112
+   },
+   {
+    "to": "cell(2, 4)",
+    "reached": true,
+    "steps": 41
+   },
+   {
+    "to": "A",
+    "reached": true,
+    "steps": 103
+   }
+  ],
+  "seconds": 204.6,
+  "xy": [
+   14.65,
+   3.38
+  ],
+  "latent_place": "A"
+ },
+ {
+  "src": "A",
+  "dst": "H",
+  "reached": true,
+  "arrived": "H",
+  "steps": 75,
+  "legs": [
+   {
+    "to": "cell(2, 4)",
+    "reached": true,
+    "steps": 26
+   },
+   {
+    "to": "H",
+    "reached": true,
+    "steps": 49
+   }
+  ],
+  "seconds": 35.9,
+  "xy": [
+   11.57,
+   6.63
+  ],
+  "latent_place": "H",
+  "return": true
+ },
+ {
+  "src": "H",
+  "dst": "B",
+  "reached": true,
+  "arrived": "B",
+  "steps": 404,
+  "legs": [
+   {
+    "to": "cell(4, 4)",
+    "reached": true,
+    "steps": 93
+   },
+   {
+    "to": "B",
+    "reached": true,
+    "steps": 311
+   }
+  ],
+  "seconds": 217.5,
+  "xy": [
+   10.56,
+   16.1
+  ],
+  "latent_place": "B"
+ },
+ {
+  "src": "B",
+  "dst": "H",
+  "reached": true,
+  "arrived": "H",
+  "steps": 299,
+  "legs": [
+   {
+    "to": "cell(4, 4)",
+    "reached": true,
+    "steps": 112
+   },
+   {
+    "to": "H",
+    "reached": true,
+    "steps": 187
+   }
+  ],
+  "seconds": 165.5,
+  "xy": [
+   12.07,
+   9.49
+  ],
+  "latent_place": "H",
+  "return": true
+ },
+ {
+  "src": "H",
+  "dst": "C",
+  "reached": true,
+  "arrived": "C",
+  "steps": 223,
+  "legs": [
+   {
+    "to": "cell(3, 3)",
+    "reached": true,
+    "steps": 116
+   },
+   {
+    "to": "C",
+    "reached": true,
+    "steps": 107
+   }
+  ],
+  "seconds": 147.3,
+  "xy": [
+   5.42,
+   7.77
+  ],
+  "latent_place": "C"
+ },
+ {
+  "src": "C",
+  "dst": "A",
+  "reached": true,
+  "arrived": "A",
+  "steps": 761,
+  "legs": [
+   {
+    "to": "cell(3, 3)",
+    "reached": true,
+    "steps": 53
+   },
+   {
+    "to": "H",
+    "reached": true,
+    "steps": 125
+   },
+   {
+    "to": "cell(2, 4)",
+    "reached": true,
+    "steps": 81
+   },
+   {
+    "to": "A",
+    "reached": true,
+    "steps": 502
+   }
+  ],
+  "seconds": 408.9,
+  "xy": [
+   15.09,
+   2.95
+  ],
+  "latent_place": "A"
+ },
+ {
+  "src": "A",
+  "dst": "H",
+  "reached": true,
+  "arrived": "H",
+  "steps": 221,
+  "legs": [
+   {
+    "to": "cell(2, 4)",
+    "reached": true,
+    "steps": 85
+   },
+   {
+    "to": "H",
+    "reached": true,
+    "steps": 136
+   }
+  ],
+  "seconds": 128.7,
+  "xy": [
+   12.55,
+   6.61
+  ],
+  "latent_place": "H",
+  "return": true
+ },
+ {
+  "src": "H",
+  "dst": "A",
+  "reached": true,
+  "arrived": "A",
+  "steps": 299,
+  "legs": [
+   {
+    "to": "cell(2, 4)",
+    "reached": true,
+    "steps": 23
+   },
+   {
+    "to": "A",
+    "reached": true,
+    "steps": 276
+   }
+  ],
+  "seconds": 161.7,
+  "xy": [
+   14.59,
+   3.65
+  ],
+  "latent_place": "A"
+ },
+ {
+  "src": "A",
+  "dst": "H",
+  "reached": true,
+  "arrived": "H",
+  "steps": 89,
+  "legs": [
+   {
+    "to": "cell(2, 4)",
+    "reached": true,
+    "steps": 22
+   },
+   {
+    "to": "H",
+    "reached": true,
+    "steps": 67
+   }
+  ],
+  "seconds": 49.6,
+  "xy": [
+   11.76,
+   6.53
+  ],
+  "latent_place": "H",
+  "return": true
+ },
+ {
+  "src": "H",
+  "dst": "C",
+  "reached": true,
+  "arrived": "C",
+  "steps": 232,
+  "legs": [
+   {
+    "to": "cell(3, 3)",
+    "reached": true,
+    "steps": 54
+   },
+   {
+    "to": "C",
+    "reached": true,
+    "steps": 178
+   }
+  ],
+  "seconds": 122.8,
+  "xy": [
+   5.05,
+   9.07
+  ],
+  "latent_place": "C"
+ },
+ {
+  "src": "C",
+  "dst": "B",
+  "reached": true,
+  "arrived": "B",
+  "steps": 436,
+  "legs": [
+   {
+    "to": "cell(3, 3)",
+    "reached": true,
+    "steps": 99
+   },
+   {
+    "to": "H",
+    "reached": true,
+    "steps": 143
+   },
+   {
+    "to": "cell(4, 4)",
+    "reached": true,
+    "steps": 100
+   },
+   {
+    "to": "B",
+    "reached": true,
+    "steps": 94
+   }
+  ],
+  "seconds": 256.0,
+  "xy": [
+   11.6,
+   14.65
+  ],
+  "latent_place": "B"
+ }
+]

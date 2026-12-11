@@ -1,0 +1,237 @@
+[32m2026-12-11 16:25:33.648 +08:00[0m | [1mINFO    [0m | [36mstable_worldmodel.world[0m:[36m__init__[0m:[36m251[0m - [1m🌍🌍🌍 World swm/OGBAntMaze-v0 initialized 🌍🌍🌍[0m
+[32m2026-12-11 16:25:33.649 +08:00[0m | [1mINFO    [0m | [36mstable_worldmodel.world[0m:[36m__init__[0m:[36m253[0m - [1m🕹️ 🕹️ 🕹️ Action space 🕹️ 🕹️ 🕹️[0m
+[32m2026-12-11 16:25:33.649 +08:00[0m | [1mINFO    [0m | [36mstable_worldmodel.world[0m:[36m__init__[0m:[36m254[0m - [1mBox(-1.0, 1.0, (1, 8), float32)[0m
+[32m2026-12-11 16:25:33.649 +08:00[0m | [1mINFO    [0m | [36mstable_worldmodel.world[0m:[36m__init__[0m:[36m256[0m - [1m👁️ 👁️ 👁️ Observation space 👁️ 👁️ 👁️[0m
+[32m2026-12-11 16:25:33.649 +08:00[0m | [1mINFO    [0m | [36mstable_worldmodel.world[0m:[36m__init__[0m:[36m257[0m - [1mBox(0, 255, (1, 64, 64, 3), uint8)[0m
+[32m2026-12-11 16:25:33.649 +08:00[0m | [1mINFO    [0m | [36mstable_worldmodel.world[0m:[36m__init__[0m:[36m260[0m - [1m⚗️ ⚗️ ⚗️ Variation space ⚗️ ⚗️ ⚗️[0m
+agent:
+    color: Box(0.0, 1.0, (3,), float64)
+floor:
+    color: Box(0.0, 1.0, (2, 3), float64)
+    pixel_encoding: Discrete(2)
+light:
+    intensity: Box(0.0, 1.0, (1,), float64)
+wall:
+    color: Box(0.0, 1.0, (3,), float64)
+C:\Users\TP130289\Tools\miniforge3\envs\hjepa\Lib\site-packages\gymnasium\utils\passive_env_checker.py:334: UserWarning: [33mWARN: No render fps was declared in the environment (env.metadata['render_fps'] is None or not defined), rendering may occur at inconsistent fps.[0m
+  logger.warn(
+SCREEN CHECK {"static": {"z3": {"acc": 1.0, "min_margin": 1.438, "median_margin": 89.903, "between_over_within": 4.41}, "fast": {"acc": 1.0, "min_margin": 4.921, "median_margin": 208.077, "between_over_within": 1.37}}} used {'mode': 'static', 'space': 'z3'}
+policy call number: 1
+level 3 planning horizon: 5
+GradientSolver.solve completed in 4.4260 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5253 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.4872 seconds.
+policy call number: 2
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.6743 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 1.0079 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.6979 seconds.
+policy call number: 3
+level 3 planning horizon: 5
+GradientSolver.solve completed in 3.8118 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.4982 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.9510 seconds.
+policy call number: 4
+level 3 planning horizon: 5
+GradientSolver.solve completed in 5.0710 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5411 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.9359 seconds.
+policy call number: 5
+level 3 planning horizon: 5
+GradientSolver.solve completed in 4.9344 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5656 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.4776 seconds.
+policy call number: 6
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.2577 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.8599 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.0681 seconds.
+policy call number: 7
+level 3 planning horizon: 5
+GradientSolver.solve completed in 3.2077 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.9949 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.9298 seconds.
+policy call number: 8
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.3584 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.4856 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.4415 seconds.
+policy call number: 9
+level 3 planning horizon: 5
+GradientSolver.solve completed in 4.4704 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5562 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.5580 seconds.
+policy call number: 10
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.9013 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.8959 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.5603 seconds.
+policy call number: 11
+level 3 planning horizon: 5
+GradientSolver.solve completed in 3.4706 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.9032 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.8540 seconds.
+policy call number: 12
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.6583 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.6428 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.2036 seconds.
+policy call number: 13
+level 3 planning horizon: 5
+GradientSolver.solve completed in 3.1997 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.6522 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.6322 seconds.
+policy call number: 14
+level 3 planning horizon: 5
+GradientSolver.solve completed in 3.1446 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5154 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.8576 seconds.
+policy call number: 15
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.5577 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5016 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.4454 seconds.
+policy call number: 16
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.4881 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.6762 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.0245 seconds.
+policy call number: 17
+level 3 planning horizon: 4
+GradientSolver.solve completed in 3.8708 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.6086 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.8576 seconds.
+policy call number: 18
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.5590 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.6518 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.4959 seconds.
+policy call number: 19
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.7985 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.6077 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.9918 seconds.
+policy call number: 20
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.5841 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5247 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.4958 seconds.
+policy call number: 21
+level 3 planning horizon: 4
+GradientSolver.solve completed in 3.0767 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.8649 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.5669 seconds.
+policy call number: 22
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.1561 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.4722 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.5117 seconds.
+policy call number: 23
+level 3 planning horizon: 4
+GradientSolver.solve completed in 3.2519 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5850 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.4703 seconds.
+policy call number: 24
+level 3 planning horizon: 4
+GradientSolver.solve completed in 2.8948 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.6352 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.4766 seconds.
+policy call number: 1
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.3478 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5282 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.6153 seconds.
+policy call number: 2
+level 3 planning horizon: 5
+GradientSolver.solve completed in 3.0831 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5114 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.2199 seconds.
+policy call number: 3
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.8046 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.9092 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 1.3566 seconds.
+policy call number: 4
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.6759 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5618 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.8222 seconds.
+policy call number: 5
+level 3 planning horizon: 5
+GradientSolver.solve completed in 3.0643 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.4750 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.8513 seconds.
+policy call number: 6
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.8415 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.4705 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.6467 seconds.
+policy call number: 7
+level 3 planning horizon: 5
+GradientSolver.solve completed in 2.8185 seconds.
+level 2 planning horizon: 2
+GradientSolver.solve completed in 0.5527 seconds.
+level 1 planning horizon: 2
+GradientSolver.solve completed in 0.7679 seconds.
+policy call number: 8
+level 3 planning horizon: 5
