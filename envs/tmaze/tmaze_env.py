@@ -1,17 +1,26 @@
 """Three-arm ("psi") maze for the OGBench ant: the T-maze game and the colour game in one env.
 
-Protocol: docs/protocol/PROTOCOL_FINAL_cue_food_tmaze.md, sections 2 and 5b. Run sheet T1.
+Protocol: docs/protocol/PROTOCOL_FINAL_cue_food_tmaze.md (11 Dec), section 2. Run sheet 11 Dec, T1.
 
-    env = make_tmaze_env(size=64)                       # 64 for H-JEPA, 224 for DINO
-    ob, info = env.reset(seed=3, options=dict(game='tmaze', cue='red', food_arm='left'))
+    env = make_tmaze_env(size=64)                       # 64 for H-JEPA, 224 for DINO (later)
+    ob, info = env.reset(seed=3, options=dict(game='tmaze', cue='red', context='A'))
     ob, info = env.reset(seed=4, options=dict(game='colour', ball_colours=('red', 'green', 'blue'), outcome='rule'))
     ob, r, terminated, truncated, info = env.step(action)   # info['action'] = the action actually applied
 
-Layout (x = 4j - 4, y = 4i - 4; the ant walks toward +y, the 'wide' camera looks toward +y, so -x is screen-left):
+Layout (x = 4j - 4, y = 4i - 4; the ant walks toward +y, the 'wide' camera looks toward +y, so -x is screen-left),
+mapped onto Friston's four places:
 
-    i=1  start (1,3)          T-maze cue 1.8 m ahead of the start
-    i=4  junction (4,3)       arm ends: left (4,1), right (4,5)
-    i=6  centre arm end (6,3)
+    H = junction (4,3)        default start; "stay"
+    C = centre-arm end (6,3)  T-maze: the cue (red disc or amber box);   colour game: centre ball
+    A = left-arm end (4,1)    T-maze: food or no food, absorbing;        colour game: left ball
+    B = right-arm end (4,5)   T-maze: food or no food, absorbing;        colour game: right ball
+    stem bottom (1,3)         extra start cell, training data only
+
+T-maze game: the baited arm (`context`) shows white food with p = 0.98 (as in the papers), the other arm none.
+Entering A or B (torso within 1.0 m of the arm end for 2 L1 steps = 10 env steps) absorbs: the ant eats for 40 env
+steps if the food shows there, else the grey ring shows for 20 env steps; then the episode ends. C and H are not
+absorbing. Colour game: touching a ball (within 1.0 m for 2 L1 steps) gives food + eating if correct, else the ring;
+then the episode ends.
 
 Everything added (cues, food, balls, the "wrong" ring) is visual only (contype = conaffinity = 0): the physics, and
 so the walking expert, are those of the plain OGBench ant. Episode length limits belong to the caller.
@@ -43,32 +52,62 @@ PMAP = [[1, 1, 1, 1, 1, 1, 1],
         [1, 1, 1, 0, 1, 1, 1],
         [1, 1, 1, 1, 1, 1, 1]]
 UNIT = 4.0
-START_IJ = (1, 3)
-JUNCTION_IJ = (4, 3)
+JUNCTION_IJ = (4, 3)                               # H
+START_IJ = JUNCTION_IJ                             # default start = H
+STEM_BOTTOM_IJ = (1, 3)                            # extra start cell (training data only)
 STEM_MID_IJ = (2, 3)
 
 ARMS = ("left", "centre", "right")                 # index order used everywhere (ball order too)
 ARM_END_IJ = {"left": (4, 1), "centre": (6, 3), "right": (4, 5)}
 ARM_DIR = {"left": (-1.0, 0.0), "centre": (0.0, 1.0), "right": (1.0, 0.0)}   # outward direction at the arm end
+
+PLACES = ("H", "C", "A", "B")                      # info['place'] = index here, -1 = none
+PLACE_IJ = {"H": JUNCTION_IJ, "C": ARM_END_IJ["centre"], "A": ARM_END_IJ["left"], "B": ARM_END_IJ["right"]}
+PLACE_ARM = {"A": "left", "C": "centre", "B": "right"}
+ARM_PLACE = {v: k for k, v in PLACE_ARM.items()}
+
 CUES = ("red", "amber")
 COLOURS = ("red", "green", "blue")
 COLOUR_RGBA = {"red": ".9 .1 .1 1", "green": ".1 .75 .1 1", "blue": ".1 .3 .95 1"}
 
-CUE_AHEAD = 1.8          # m ahead of the start
+CUE_BEYOND = 1.0         # m past the C cell centre (as the centre ball)
 FOOD_RADIUS = 1.0
-EAT_DIST = 1.0           # torso within this of the food centre starts eating
+FOOD_P = 0.98            # the baited arm shows food with this probability (as in the papers)
+ENTER_DIST = 1.0         # torso within this of an arm end (T-maze) or a ball (colour game) ...
+ENTER_STEPS = 10         # ... for 2 L1 steps (= 10 env steps) enters the arm / touches the ball
+EAT_DIST = ENTER_DIST    # kept for older imports
 EAT_STEPS = 40           # env steps (4 s)
 BALL_RADIUS = 0.6
 BALL_BEYOND = 1.0        # m beyond the arm-end cell centre
-CHOOSE_DIST = 1.0        # torso within this of a ball ...
-CHOOSE_STEPS = 10        # ... for 2 L1 steps (= 10 env steps) chooses it
-WRONG_STEPS = 20         # env steps the grey ring shows
+CHOOSE_DIST = ENTER_DIST
+CHOOSE_STEPS = ENTER_STEPS
+WRONG_STEPS = 20         # env steps the grey "no food" ring shows
 RING_RADIUS = 1.1
 RING_SEGMENTS = 16
 
 
 def ij_to_xy(ij):
     return np.array([ij[1] * UNIT - 4.0, ij[0] * UNIT - 4.0])
+
+
+def xy_to_ij(xy):
+    return int(np.floor((xy[1] + 4.0) / UNIT + 0.5)), int(np.floor((xy[0] + 4.0) / UNIT + 0.5))
+
+
+def place_of(xy):
+    """'H', 'C', 'A', 'B' when the torso is in that place's cell, else None."""
+    ij = xy_to_ij(xy)
+    for p, pij in PLACE_IJ.items():
+        if ij == tuple(pij):
+            return p
+    return None
+
+
+def _arm(x):
+    """Accept 'A'/'B'/'C' or 'left'/'centre'/'right'; None/'none' -> None."""
+    if x in (None, "none"):
+        return None
+    return PLACE_ARM.get(x, x)
 
 
 def ball_xy(arm):
@@ -112,9 +151,11 @@ class _TMazeMixin:
         def vis(parent, **kw):
             return ET.SubElement(parent, "geom", contype="0", conaffinity="0", **kw)
 
-        sx, sy = ij_to_xy(START_IJ)
-        vis(wb, name="cue_red", type="cylinder", size=".98 .02", pos=f"{sx} {sy + CUE_AHEAD} .02", rgba=".9 .1 .1 0")
-        vis(wb, name="cue_amber", type="box", size=".7 .7 .02", pos=f"{sx} {sy + CUE_AHEAD} .02", rgba="1 .65 0 0")
+        # The cue lies at C (end of the centre arm), CUE_BEYOND m past the cell centre like the centre ball: at the
+        # cell centre its far edge showed at the top of the view from H (T1 view sheet, 11 Dec).
+        cx, cy = ij_to_xy(PLACE_IJ["C"]) + CUE_BEYOND * np.array(ARM_DIR["centre"])
+        vis(wb, name="cue_red", type="cylinder", size="1.0 .02", pos=f"{cx} {cy} .02", rgba=".9 .1 .1 0")
+        vis(wb, name="cue_amber", type="box", size=".7 .7 .02", pos=f"{cx} {cy} .02", rgba="1 .65 0 0")
         for arm in ARMS:
             x, y = ij_to_xy(ARM_END_IJ[arm])
             vis(wb, name=f"food_{arm}", type="cylinder", size=f"{FOOD_RADIUS} .03", pos=f"{x} {y} .03", rgba="1 1 1 0")
@@ -134,7 +175,7 @@ class _TMazeMixin:
     def set_tasks(self):
         # Only valid cells: the arena's built-in task can start the ant inside a wall of this map.
         self.task_infos = [dict(task_name=f"task{k + 1}", init_ij=START_IJ, init_xy=ij_to_xy(START_IJ),
-                                goal_ij=ARM_END_IJ[a], goal_xy=ij_to_xy(ARM_END_IJ[a])) for k, a in enumerate(ARMS)]
+                                goal_ij=PLACE_IJ[p], goal_xy=ij_to_xy(PLACE_IJ[p])) for k, p in enumerate("CAB")]
         self._rng = np.random.default_rng(0)
 
     def __init__(self, *args, **kwargs):
@@ -150,11 +191,15 @@ class _TMazeMixin:
         self._light = m.light("global").id
         self._base_light_diffuse = m.light_diffuse[self._light].copy()
         self._base_food_size = m.geom_size[self._g_food["left"]].copy()
+        self._init_noise_pending = False
         self._new_episode_state(game="none")
 
     # ------------------------------------------------------------------------------------------------ helpers
     def add_noise(self, xy):  # OGBench's version uses the global np.random; this one is seeded per episode
         r = self._rng.uniform(-self._noise, self._noise, size=2) * self._maze_unit / 4
+        if self._init_noise_pending:          # OGBench's first call is the start position: never shift it toward C
+            r[1] = -abs(r[1])                 # (from 1 m into the centre arm the cue's edge shows; T1 check)
+            self._init_noise_pending = False
         return xy[0] + r[0], xy[1] + r[1]
 
     def _alpha(self, g, a):
@@ -163,7 +208,8 @@ class _TMazeMixin:
     def _new_episode_state(self, game):
         self.game = game
         self.cue = None
-        self.food_arm = None
+        self.context = None                          # T-maze: the baited arm
+        self.food_arm = None                         # T-maze: the arm where food actually shows (p = 0.98), or None
         self.ball_colours = None
         self.outcome_mode = None
         self.eating, self.eat_t = False, 0
@@ -203,9 +249,13 @@ class _TMazeMixin:
 
     # ------------------------------------------------------------------------------------------------ API
     def reset(self, seed=None, options=None):
-        """options: game='tmaze' with cue in CUES and food_arm in {'left', 'right', None/'none'};
-        or game='colour' with ball_colours (3 names in COLOURS, order left/centre/right; random if absent)
-        and outcome in {'rule', 'random'}. Optional init_ij / goal_ij (default: start, and the food arm or junction)."""
+        """options (task_info is always passed to OGBench's reset):
+        - game='tmaze': cue in CUES (random if absent); context = the baited arm, 'A'/'B' (or 'left'/'right'; random
+          if absent). Food shows there with p = FOOD_P; `food_shown` (True/False) overrides the draw.
+          Legacy: food_arm='left'/'right'/'none' sets the shown arm directly (context = it, or random if 'none').
+        - game='colour': ball_colours (3 names in COLOURS, order left/centre/right; random if absent),
+          outcome in {'rule', 'random'}.
+        Optional init_ij (default H) / goal_ij."""
         o = dict(options or {})
         game = o.get("game", "tmaze")
         self._rng = np.random.default_rng(seed)
@@ -214,13 +264,22 @@ class _TMazeMixin:
         self._restore_look()
         if game == "tmaze":
             self.cue = o.get("cue") or CUES[self._rng.integers(2)]
-            fa = o.get("food_arm", "left")
-            self.food_arm = None if fa in (None, "none") else fa
-            assert self.cue in CUES and self.food_arm in (None, "left", "right")
+            if "food_arm" in o and "context" not in o:           # legacy call
+                fa = _arm(o["food_arm"])
+                self.context = fa or ("left", "right")[self._rng.integers(2)]
+                self.food_arm = fa
+            else:
+                ctx = _arm(o.get("context")) or ("left", "right")[self._rng.integers(2)]
+                shown = o.get("food_shown")
+                if shown is None:
+                    shown = bool(self._rng.random() < FOOD_P)
+                self.context = ctx
+                self.food_arm = ctx if shown else None
+            assert self.cue in CUES and self.context in ("left", "right") and self.food_arm in (None, "left", "right")
             self._alpha(self._g_cue[self.cue], 1.0)
             if self.food_arm is not None:
                 self._show_food(self.food_arm)
-            goal_ij = ARM_END_IJ[self.food_arm] if self.food_arm else JUNCTION_IJ
+            goal_ij = PLACE_IJ["C"]
         elif game == "colour":
             bc = o.get("ball_colours")
             if bc is None:
@@ -235,7 +294,9 @@ class _TMazeMixin:
         else:
             raise ValueError(f"unknown game {game!r}")
         task_info = dict(init_ij=o.get("init_ij", START_IJ), goal_ij=o.get("goal_ij", goal_ij))
+        self._init_noise_pending = True
         ob, info = super().reset(seed=seed, options=dict(task_info=task_info))
+        self._init_noise_pending = False
         mujoco.mj_forward(self.model, self.data)
         ob = self.get_ob()
         info.update(self._info(np.zeros(self.action_space.shape)))
@@ -270,10 +331,14 @@ class _TMazeMixin:
                 self.data.mocap_pos[self._ring_mocap] = [0, 0, -5]
                 self.terminated = True
             changed = True
-        elif self.game == "tmaze":
-            if self.food_arm is not None and np.linalg.norm(xy - ij_to_xy(ARM_END_IJ[self.food_arm])) < EAT_DIST:
-                self._start_eating(self.food_arm)
-                changed = True
+        elif self.game == "tmaze":                        # A and B are absorbing
+            for arm in ("left", "right"):
+                near = np.linalg.norm(xy - ij_to_xy(ARM_END_IJ[arm])) < ENTER_DIST
+                self.near_count[arm] = self.near_count[arm] + 1 if near else 0
+                if self.near_count[arm] >= ENTER_STEPS:
+                    self._enter(arm, xy)
+                    changed = True
+                    break
         elif self.game == "colour":
             for arm in ARMS:
                 near = np.linalg.norm(xy - ball_xy(arm)) < CHOOSE_DIST
@@ -289,6 +354,17 @@ class _TMazeMixin:
         info.update(self._info(action))
         return ob, 0.0, self.terminated, truncated, info
 
+    def _enter(self, arm, xy):
+        """T-maze: the ant entered arm A or B. Food there -> eating; else the grey ring. Either way the episode ends."""
+        self.chosen_ball = arm                       # the arm entered (T-maze) or the ball touched (colour game)
+        if self.food_arm == arm:
+            self.outcome = "correct"
+            self._start_eating(arm)
+        else:
+            self.outcome = "wrong"
+            self.wrong, self.wrong_t = True, 0
+            self.data.mocap_pos[self._ring_mocap] = [xy[0], xy[1], 0.0]
+
     def _choose(self, arm, xy):
         self.chosen_ball = arm
         if self.outcome_mode == "rule":
@@ -303,17 +379,23 @@ class _TMazeMixin:
             self.data.mocap_pos[self._ring_mocap] = [xy[0], xy[1], 0.0]
 
     def _info(self, action):
-        """Probe-only keys (never model inputs). Integers so they store cleanly in H5; -1 = none."""
+        """Probe-only keys (never model inputs). Integers so they store cleanly in H5; -1 = none.
+        Arm indices follow ARMS (0 left = A, 1 centre = C, 2 right = B); place indices follow PLACES (H, C, A, B)."""
+        xy = self.get_xy()
+        p = place_of(xy)
         return dict(
             game=self.game,
+            place=PLACES.index(p) if p else -1,
             eating=bool(self.eating),
             eat_phase=(self.eat_t / EAT_STEPS) if self.eating else -1.0,
+            no_food=bool(self.wrong),
+            wrong=bool(self.wrong),                  # same as no_food (older name)
             cue_id=CUES.index(self.cue) if self.cue else -1,
+            context=ARMS.index(self.context) if self.context else -1,
             food_arm=ARMS.index(self.food_arm) if self.food_arm else -1,
             ball_colours=np.array([COLOURS.index(c) for c in self.ball_colours] if self.ball_colours else [-1] * 3),
             chosen_ball=ARMS.index(self.chosen_ball) if self.chosen_ball else -1,
             outcome={None: -1, "wrong": 0, "correct": 1}[self.outcome],
-            wrong=bool(self.wrong),
-            xy=self.get_xy(),
+            xy=xy,
             action=np.asarray(action, dtype=np.float32),
         )

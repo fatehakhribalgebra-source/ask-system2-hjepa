@@ -10,8 +10,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
-from envs.tmaze.tmaze_env import (ARM_END_IJ, ARM_DIR, JUNCTION_IJ, STEM_MID_IJ, make_tmaze_env, ball_xy,  # noqa: E402
-                                  ij_to_xy)
+from envs.tmaze.tmaze_env import (ARM_DIR, ENTER_STEPS, JUNCTION_IJ, PLACE_IJ, ball_xy, ij_to_xy,  # noqa: E402
+                                  make_tmaze_env)
 
 CELL = 256
 
@@ -27,21 +27,23 @@ def frames(size):
             ob, *_ = env.step(np.zeros(8))
         return env.render()
 
-    env.reset(seed=1, options=dict(game="tmaze", cue="red", food_arm="left"))
-    out.append(("T: red cue (start)", env.render()))
-    env.reset(seed=1, options=dict(game="tmaze", cue="amber", food_arm="right"))
-    out.append(("T: amber cue (start)", env.render()))
-    out.append(("T: stem middle", tp(ij_to_xy(STEM_MID_IJ))))
-    out.append(("T: junction", tp(ij_to_xy(JUNCTION_IJ))))
-    out.append(("T: food (right arm)", tp(ij_to_xy(ARM_END_IJ["right"]) - [2.0, 0])))
-    tp(ij_to_xy(ARM_END_IJ["right"]) - [0.3, 0], settle=1)            # starts eating
-    for _ in range(14):
+    C, A, B = (ij_to_xy(PLACE_IJ[p]) for p in "CAB")
+    env.reset(seed=1, options=dict(game="tmaze", cue="red", context="A", food_shown=True))
+    out.append(("T: at H (red trial)", env.render()))                # default start = H; the cue must NOT show
+    out.append(("T: red cue at C", tp(C - [0, 2.0])))
+    out.append(("T: food at A", tp(A + [2.0, 0])))
+    tp(A + [0.3, 0], settle=1)
+    for _ in range(ENTER_STEPS + 14):                                 # enter A (10 steps), then eat
         env.step(np.zeros(8))
-    out.append(("T: mid-eating", env.render()))
+    out.append(("T: eating at A", env.render()))
+    env.reset(seed=2, options=dict(game="tmaze", cue="amber", context="A", food_shown=True))
+    out.append(("T: amber cue at C", tp(C - [0, 2.0])))
+    tp(B - [0.3, 0], settle=ENTER_STEPS + 4)                          # B is empty: enter -> grey ring
+    out.append(("T: no food ring at B", env.render()))
 
     bc = ("red", "green", "blue")
     env.reset(seed=2, options=dict(game="colour", ball_colours=bc, outcome="rule"))
-    out.append(("C: junction, 3 balls", tp(ij_to_xy(JUNCTION_IJ))))
+    out.append(("C: at H, 3 balls", tp(ij_to_xy(JUNCTION_IJ))))
     for arm, colour in zip(("left", "centre", "right"), bc):
         xy = ball_xy(arm) - 2.5 * np.array(ARM_DIR[arm])
         out.append((f"C: {colour} ball ({arm})", tp(xy)))
