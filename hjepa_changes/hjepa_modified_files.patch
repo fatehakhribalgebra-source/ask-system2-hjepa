@@ -63,7 +63,7 @@ index 2200e8a..91dacc2 100644
  import hydra
  from omegaconf import DictConfig
 diff --git a/h_jepa/hjepa_utils.py b/h_jepa/hjepa_utils.py
-index a9996a6..b9d36cb 100644
+index a9996a6..390553e 100644
 --- a/h_jepa/hjepa_utils.py
 +++ b/h_jepa/hjepa_utils.py
 @@ -21,6 +21,12 @@ def _loss_term_weight(component_cfg, name):
@@ -79,7 +79,15 @@ index a9996a6..b9d36cb 100644
  def _component_key(component, level):
      if component == "embed":
          return f"embed_{level}"
-@@ -134,9 +140,14 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+@@ -59,6 +65,7 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+     output = self.model.encode_hierarchical(batch)
+ 
+     total_loss = None
++    diag = {}
+     for level in range(1, int(cfg.num_levels) + 1):
+         level_suffix = f"_level{level}"
+         level_cfg = cfg[f"level{level}"]
+@@ -134,9 +141,22 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
                  output[_component_loss_key("pred", component, level_suffix)] = pred_loss
                  component_loss = _loss_term_weight(component_cfg, "pred") * pred_loss
  
@@ -87,6 +95,14 @@ index a9996a6..b9d36cb 100644
 +            sv_dim = _split_sv_dim(level_cfg) if component == "embed" else 0
 +            sv_emb = component_emb[..., :sv_dim] if sv_dim else component_emb
 +            sig_emb = component_emb[..., sv_dim:] if sv_dim else component_emb
++            if sv_dim:                                   # run-sheet gauges: PR(z_sv), PR(z_sig), std of z_sv top-3 axes
++                with torch.no_grad(), torch.autocast(device_type=sv_emb.device.type, enabled=False):
++                    for part, x in (("sv", sv_emb), ("sig", sig_emb)):
++                        x = x.detach().float().reshape(-1, x.size(-1))
++                        ev = torch.linalg.eigvalsh(torch.cov(x.T)).clamp_min(0).flip(0)
++                        diag[f"{stage}/geom/pr_{part}{level_suffix}"] = ev.sum() ** 2 / (ev.pow(2).sum() + 1e-12)
++                        if part == "sv":
++                            diag[f"{stage}/geom/sv_top3_min_std{level_suffix}"] = ev[:3].sqrt().min()
 +
              if _loss_term_enabled(component_cfg, "sigreg"):
                  sigreg = getattr(self, _sigreg_module_name(component, level))
@@ -95,7 +111,7 @@ index a9996a6..b9d36cb 100644
                  output[_component_loss_key("sigreg", component, level_suffix)] = sigreg_loss
                  weighted_sigreg_loss = _loss_term_weight(component_cfg, "sigreg") * sigreg_loss
                  component_loss = (
-@@ -145,6 +156,33 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+@@ -145,6 +165,33 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
                      else component_loss + weighted_sigreg_loss
                  )
  
@@ -129,7 +145,16 @@ index a9996a6..b9d36cb 100644
              if component_loss is None:
                  continue
              output[f"{component}_loss{level_suffix}"] = component_loss
-@@ -270,23 +308,39 @@ def create_world_model(cfg):
+@@ -175,6 +222,8 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+ 
+     losses_dict = {f"{stage}/{k}": v.detach() for k, v in output.items() if "loss" in k}
+     self.log_dict(losses_dict, on_step=True, sync_dist=True)
++    if diag:
++        self.log_dict(diag, on_step=True, sync_dist=True)
+ 
+     return output
+ 
+@@ -270,23 +319,39 @@ def create_world_model(cfg):
          embed_dims[level] = embed_dim
  
          predictor_cfg = dict(level_cfg.predictor)
@@ -181,7 +206,7 @@ index a9996a6..b9d36cb 100644
  
          action_encoder = None
          queue_size = 0
-@@ -323,6 +377,10 @@ def create_world_model(cfg):
+@@ -323,6 +388,10 @@ def create_world_model(cfg):
              target_length=target_length,
          )
  
@@ -386,3 +411,21 @@ index 8f6f264..f7411eb 100644
  
      chunks = [json.loads(p.read_text()) for p in chunk_paths.values()]
      successes = np.concatenate([np.asarray(c["episode_successes"], dtype=bool) for c in chunks])
+diff --git a/stable_worldmodel/data/dataset.py b/stable_worldmodel/data/dataset.py
+index 0c28d93..6176cb7 100644
+--- a/stable_worldmodel/data/dataset.py
++++ b/stable_worldmodel/data/dataset.py
+@@ -167,6 +167,13 @@ class HDF5Dataset:
+             chunk.append(steps)
+         return chunk
+ 
++    def __getstate__(self) -> dict:
++        # Windows starts DataLoader workers by spawning (pickling the dataset): an h5py handle opened in the main
++        # process must not travel (WinError 6 "The handle is invalid"); each worker opens its own in _open().
++        state = self.__dict__.copy()
++        state['h5_file'] = None
++        return state
++
+     def _open(self) -> None:
+         if self.h5_file is None:
+             self.h5_file = h5py.File(
