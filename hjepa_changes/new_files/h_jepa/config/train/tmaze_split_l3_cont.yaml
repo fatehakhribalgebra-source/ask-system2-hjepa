@@ -1,4 +1,4 @@
-# Run A2 (11 Dec, user): continue from run A's level 1 on more data, no Cov above.
+# Run A2 (11 Dec, user): run A's level 1, frozen, under fresh levels 2-3 trained on more data, no Cov above.
 #   Same model and split as tmaze_split_l3 (z_sv 32 | z_sig 352 at every level). Level 1 warm-started from run A's final
 #   model (its z_sv map: rho 0.87, J 2.34); levels 2-3 start fresh (run A's upper z_sv had collapsed). The
 #   independence term (Cov) is OFF on levels 2-3; every other loss term as in run A.
@@ -17,6 +17,7 @@ init_from:
   ckpt: ${oc.env:HJEPA_HOME}/ckpts/ant/tmaze_split_l3/seed0/tmaze_split_l3_object.ckpt
   old_action_dim: 8
   levels: [1]
+freeze_levels: [1]         # user, 11 Dec: level 1 frozen (keeps its map; only levels 2-3 learn)
 trainer:
   max_steps: 10000
 level2:

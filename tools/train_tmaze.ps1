@@ -18,7 +18,7 @@ $vpy = "$repo\.venv-hjepa\Scripts\python.exe"
 New-Item -ItemType Directory -Force "$repo\logs" | Out-Null
 $name = if ($Smoke) { "${Config}_smoke" } else { $Config }
 $args_ = @("main_hjepa.py", "--config-name", $Config)
-if ($Smoke) { $args_ += @("+trainer.max_steps=300", "trainer.limit_val_batches=2", "output_model_name=${Config}_smoke") }
+if ($Smoke) { $args_ += @("++trainer.max_steps=300", "trainer.limit_val_batches=2", "output_model_name=${Config}_smoke") }
 $args_ += $Extra
 Push-Location "$repo\H-JEPA\h_jepa"
 & $vpy "$repo\tools\ram_guard.py" --cap-gb $CapGB --min-free-gb $MinFreeGB --log "$repo\logs\train_$name.log" -- $vpy @args_ 2>&1 | Tee-Object -FilePath "$repo\logs\train_$name.out" -Append
