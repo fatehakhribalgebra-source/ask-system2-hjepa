@@ -1,0 +1,8 @@
+[ram_guard 16:19:35] started pid 24520: cap 18.0 GB tree RSS, min free 5.0 GB; RAM total 31.1 GB
+[ram_guard 16:19:35] tree RSS 0.01 GB (peak 0.01), free RAM 20.0 GB (min 20.0), GPU 0.25 GB (peak 0.25), 2 processes
+[ram_guard 16:19:42] PEAK_TREE_RSS_GB=0.76 MIN_FREE_RAM_GB=19.2 PEAK_GPU_GB=0.25 exit 1
+[ram_guard 16:22:31] started pid 19000: cap 18.0 GB tree RSS, min free 5.0 GB; RAM total 31.1 GB
+[ram_guard 16:22:31] tree RSS 0.01 GB (peak 0.01), free RAM 21.1 GB (min 21.1), GPU 0.24 GB (peak 0.24), 2 processes
+[ram_guard 16:23:31] tree RSS 6.25 GB (peak 6.29), free RAM 15.1 GB (min 15.1), GPU 2.96 GB (peak 2.96), 6 processes
+[ram_guard 16:24:31] tree RSS 6.27 GB (peak 6.31), free RAM 15.1 GB (min 15.1), GPU 3.19 GB (peak 3.19), 6 processes
+[ram_guard 16:24:46] PEAK_TREE_RSS_GB=6.61 MIN_FREE_RAM_GB=14.6 PEAK_GPU_GB=3.19 exit 0

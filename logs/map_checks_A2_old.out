@@ -1,0 +1,19 @@
+[ram_guard 17:25:05] started pid 25036: cap 10.0 GB tree RSS, min free 5.0 GB; RAM total 31.1 GB
+[ram_guard 17:25:05] tree RSS 0.01 GB (peak 0.01), free RAM 21.6 GB (min 21.6), GPU 0.25 GB (peak 0.25), 2 processes
+[ram_guard 17:26:06] tree RSS 0.97 GB (peak 0.97), free RAM 20.8 GB (min 20.6), GPU 0.25 GB (peak 0.25), 2 processes
+tmaze_cue_food_64: 200 episodes encoded
+tmaze_cue_food_64_val: 60 episodes encoded
+lvl latent  xy_r2    rho      J     PR |   eat  ring place   cue   (J: 1 = smooth; content: balanced accuracy, 0.5 = chance, place 0.25)
+  1   z_sv  0.993  0.873   2.34    4.3 |  1.00  0.99  1.00  0.82
+  1  z_sig  0.999  0.568   6.88   21.5 |  1.00  1.00  1.00  0.80
+  1      z  0.999  0.631   6.76   21.1 |  1.00  1.00  1.00  0.80
+  2   z_sv  0.905  0.583   6.63    6.0 |  1.00  0.99  1.00  0.75
+  2  z_sig  0.995  0.456   7.61   11.9 |  1.00  1.00  1.00  0.83
+  2      z  0.995  0.462   7.60   11.9 |  1.00  1.00  1.00  0.84
+  3   z_sv  0.910  0.766   9.56    3.8 |  1.00   nan  1.00  0.73
+  3  z_sig  0.995  0.638  10.61    9.3 |  1.00   nan  1.00  0.81
+  3      z  0.995  0.646  10.59    9.3 |  1.00   nan  1.00  0.84
+wrote results\train_tmaze\maps_A2_olddata.png results\train_tmaze\walks_A2_olddata.png
+real xy path J (level 1): 1.61
+wrote results\train_tmaze\map_checks_A2_olddata.json
+[ram_guard 17:26:31] PEAK_TREE_RSS_GB=1.08 MIN_FREE_RAM_GB=20.6 PEAK_GPU_GB=0.25 exit 0
