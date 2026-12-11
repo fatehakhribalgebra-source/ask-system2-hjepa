@@ -1,0 +1,37 @@
+[ram_guard 10:30:53] started pid 15492: cap 18.0 GB tree RSS, min free 5.0 GB; RAM total 31.1 GB
+[ram_guard 10:30:53] tree RSS 0.01 GB (peak 0.01), free RAM 22.1 GB (min 22.1), GPU 0.21 GB (peak 0.21), 2 processes
+[ram_guard 10:31:25] PEAK_TREE_RSS_GB=5.32 MIN_FREE_RAM_GB=17.1 PEAK_GPU_GB=0.21 exit 1
+[ram_guard 10:33:37] started pid 18576: cap 18.0 GB tree RSS, min free 5.0 GB; RAM total 31.1 GB
+[ram_guard 10:33:37] tree RSS 0.01 GB (peak 0.01), free RAM 22.0 GB (min 22.0), GPU 0.22 GB (peak 0.22), 2 processes
+[ram_guard 10:34:37] tree RSS 7.22 GB (peak 7.26), free RAM 15.0 GB (min 15.0), GPU 15.53 GB (peak 15.53), 6 processes
+[ram_guard 10:35:38] tree RSS 7.11 GB (peak 7.26), free RAM 15.4 GB (min 15.0), GPU 15.53 GB (peak 15.53), 6 processes
+[ram_guard 10:36:38] tree RSS 7.13 GB (peak 7.26), free RAM 15.4 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:37:38] tree RSS 7.12 GB (peak 7.26), free RAM 15.4 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:38:39] tree RSS 7.14 GB (peak 7.26), free RAM 15.4 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:39:39] tree RSS 7.14 GB (peak 7.26), free RAM 15.4 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:40:40] tree RSS 7.11 GB (peak 7.26), free RAM 15.4 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:41:40] tree RSS 7.11 GB (peak 7.26), free RAM 15.4 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:42:40] tree RSS 7.13 GB (peak 7.26), free RAM 15.4 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:43:40] tree RSS 7.10 GB (peak 7.26), free RAM 15.5 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:44:40] tree RSS 6.96 GB (peak 7.26), free RAM 15.3 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:45:41] tree RSS 6.96 GB (peak 7.26), free RAM 15.6 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:46:41] tree RSS 6.98 GB (peak 7.26), free RAM 15.6 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:47:42] tree RSS 6.99 GB (peak 7.26), free RAM 15.6 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:48:42] tree RSS 6.88 GB (peak 7.26), free RAM 15.8 GB (min 15.0), GPU 15.53 GB (peak 15.54), 6 processes
+[ram_guard 10:49:42] tree RSS 6.91 GB (peak 7.26), free RAM 15.7 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:50:43] tree RSS 6.89 GB (peak 7.26), free RAM 15.7 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:51:43] tree RSS 6.90 GB (peak 7.26), free RAM 15.7 GB (min 15.0), GPU 15.54 GB (peak 15.54), 6 processes
+[ram_guard 10:52:43] tree RSS 6.86 GB (peak 7.26), free RAM 15.7 GB (min 15.0), GPU 15.57 GB (peak 15.57), 6 processes
+[ram_guard 10:53:44] tree RSS 6.86 GB (peak 7.26), free RAM 15.8 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 10:54:44] tree RSS 6.91 GB (peak 7.26), free RAM 15.8 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 10:55:45] tree RSS 6.88 GB (peak 7.26), free RAM 15.8 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 10:56:45] tree RSS 6.91 GB (peak 7.26), free RAM 15.7 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 10:57:45] tree RSS 6.89 GB (peak 7.26), free RAM 15.8 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 10:58:46] tree RSS 6.89 GB (peak 7.26), free RAM 15.8 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 10:59:46] tree RSS 6.88 GB (peak 7.26), free RAM 15.8 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 11:00:47] tree RSS 6.86 GB (peak 7.26), free RAM 15.8 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 11:01:47] tree RSS 6.91 GB (peak 7.26), free RAM 15.7 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
+[ram_guard 11:02:48] tree RSS 6.86 GB (peak 7.31), free RAM 15.8 GB (min 15.0), GPU 15.57 GB (peak 15.58), 6 processes
+[ram_guard 11:03:48] tree RSS 6.89 GB (peak 7.31), free RAM 15.8 GB (min 15.0), GPU 15.57 GB (peak 15.58), 6 processes
+[ram_guard 11:04:48] tree RSS 6.86 GB (peak 7.31), free RAM 15.8 GB (min 15.0), GPU 15.57 GB (peak 15.58), 6 processes
+[ram_guard 11:05:49] tree RSS 6.90 GB (peak 7.31), free RAM 15.8 GB (min 15.0), GPU 15.58 GB (peak 15.58), 6 processes
