@@ -63,6 +63,19 @@ index 2a79483..e506c7d 100644
  from utils import aggregate_dct
  
  STATE_RANGES = np.array([
+diff --git a/models/dino.py b/models/dino.py
+index b09a8bf..ec9e935 100644
+--- a/models/dino.py
++++ b/models/dino.py
+@@ -118,7 +118,7 @@ class DinoV2Encoder(nn.Module):
+     ):
+         super().__init__()
+         self.name = name
+-        self.base_model = torch.hub.load("facebookresearch/dinov2", name)
++        self.base_model = torch.hub.load("facebookresearch/dinov2:main", name)  # ref given: no GitHub API check (blocked behind proxies)
+         self.feature_key = feature_key
+         self.emb_dim = self.base_model.num_features
+         self.projector_name = projector
 diff --git a/plan.py b/plan.py
 index 321141c..64c0e47 100644
 --- a/plan.py
