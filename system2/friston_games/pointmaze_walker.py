@@ -25,18 +25,25 @@ PLACES = ('H', 'C', 'A', 'B')
 PLACE_CELL = {0: (3, 3), 1: (6, 3), 2: (1, 1), 3: (1, 6)}
 
 
+SCREEN_RGB = {**BALL_RGB, 'white': (255, 255, 255)}            # white = 'correct' feedback (user, 12 Dec 15:49)
+
+
 class PMScreen:
-    def __init__(self, walker):
-        self.w = walker
+    def __init__(self, walker, symbols=BALL_SYMBOLS):
+        self.w, self.symbols = walker, tuple(symbols)
         self.ex = None
 
     def frame(self, symbol, normal_px):
         if symbol == 'none':
             return np.asarray(normal_px, np.uint8)
-        return np.broadcast_to(np.array(BALL_RGB[symbol], np.uint8), (224, 224, 3)).copy()
+        return np.broadcast_to(np.array(SCREEN_RGB[symbol], np.uint8), (224, 224, 3)).copy()
 
-    def record(self, infos):
-        self.ex = {s: np.stack([self.w.latent(self.frame(s, i['pixels']), i) for i in infos]) for s in BALL_SYMBOLS}
+    def record(self, infos, extra_none=()):
+        """extra_none: more plain-maze views (ball anywhere on the floor): with 'none' recorded only at the places, a plain
+        view far from them was read as a colour (9 of 224 reads in the first game)"""
+        self.ex = {s: np.stack([self.w.latent(self.frame(s, i['pixels']), i) for i in infos]) for s in self.symbols}
+        if len(extra_none):
+            self.ex['none'] = np.concatenate([self.ex['none'], np.stack([self.w.latent(i['pixels'], i) for i in extra_none])])
 
     def read(self, px, info):
         z = self.w.latent(px, info)
@@ -54,7 +61,7 @@ class PointMazeWalker:
 
     def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
                  wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
-                 n_min=3, q_min=0.9, fb_window=30, frame_every=1):
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0):
         from experiments.pointmaze_ts.eval_s2 import SlowPlanner
         from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
         from experiments.pointmaze_ts.mazes import ORIGINAL
@@ -76,8 +83,12 @@ class PointMazeWalker:
         self.T = dict(z=[], px=[], qpos=[], qvel=[], xy=[], ep=[])
         self.legs, self.graph, self.trial = [], None, 0
         self.ex_lat = {k: [self.latent(i['pixels'], i) for i in v] for k, v in self.ex.items()}
-        self.screen = PMScreen(self)
-        self.screen.record([i for v in self.ex.values() for i in v])
+        self.fb_symbol = fb_symbol                                    # screen colour that means a correct touch
+        self.screen = PMScreen(self, BALL_SYMBOLS + ((fb_symbol,) if fb_symbol not in BALL_SYMBOLS else ()))
+        from experiments.pointmaze_ts.many_mazes import sample_start
+        r2 = np.random.default_rng(seed + 1)
+        floor = [self._info(sample_start(self.walls, r2)[:2], r2.uniform(-1, 1, 2)) for _ in range(n_none)]
+        self.screen.record([i for v in self.ex.values() for i in v], floor)
         self.screen_reads = []
 
     # ------------------------------------------------------------------ world
@@ -133,17 +144,18 @@ class PointMazeWalker:
         """green within fb_window env steps (read every model step = 5 env steps, no push) = correct"""
         for _ in range(max(1, self.fb_window // 5)):
             self.x = self.S.rollout(self.x, np.zeros((5, 2)))[-1]
-            if self._show('green' if f_true == 1 else 'none') == 'green':
+            if self._show(self.fb_symbol if f_true == 1 else 'none') == self.fb_symbol:
                 return 1
         return 2
 
     def check_screens(self, n=100, seed=7):
         rng = np.random.default_rng(seed)
-        conf = {s: {t: 0 for t in BALL_SYMBOLS} for s in BALL_SYMBOLS}
+        syms = self.screen.symbols
+        conf = {s: {t: 0 for t in syms} for s in syms}
         poses = [self._info(self.xy[k] + rng.uniform(-0.3, 0.3, 2), rng.uniform(-1, 1, 2)) for k in range(4) for _ in range(5)]
         ok = 0
         for i in range(n):
-            s = BALL_SYMBOLS[i % 4]
+            s = syms[i % len(syms)]
             info = poses[int(rng.integers(len(poses)))]
             got, _ = self.screen.read(self.screen.frame(s, info['pixels']), info)
             conf[s][got] += 1; ok += got == s
