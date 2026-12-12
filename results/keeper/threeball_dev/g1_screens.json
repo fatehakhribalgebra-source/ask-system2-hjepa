@@ -1,0 +1,30 @@
+{
+ "acc": 1.0,
+ "n": 100,
+ "confusion": {
+  "none": {
+   "none": 25,
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "red": {
+   "none": 0,
+   "red": 25,
+   "green": 0,
+   "blue": 0
+  },
+  "green": {
+   "none": 0,
+   "red": 0,
+   "green": 25,
+   "blue": 0
+  },
+  "blue": {
+   "none": 0,
+   "red": 0,
+   "green": 0,
+   "blue": 25
+  }
+ }
+}
