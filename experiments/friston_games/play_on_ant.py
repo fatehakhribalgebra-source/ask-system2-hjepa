@@ -86,6 +86,7 @@ def main():
     ap.add_argument('--cap', type=int, default=60, help='pointmaze: model steps per leg (1 model step = 5 env steps)')
     ap.add_argument('--s1', choices=['l2l1', 'l1'], default='l2l1', help='pointmaze System 1: slow level + JEPA, or JEPA alone')
     ap.add_argument('--fb-colour', default='green', choices=['green', 'white'], help='pointmaze: screen colour of a correct touch')
+    ap.add_argument('--latent-arrival', action='store_true', help='pointmaze: a leg ends when the latent enters a kernel around z_j')
     ap.add_argument('--edge-actions', action='store_true', help='pointmaze: 4-place graph, actions u_ij = z_j - z_i')
     ap.add_argument('--n-none', type=int, default=0, help='pointmaze: extra plain-maze screen exemplars at random floor poses')
     ap.add_argument('--K0', type=int, default=64, help='place graph: number of places before merging')
@@ -102,7 +103,7 @@ def main():
         keeper = True
         w = PointMazeWalker(seed=a.seed, cap=a.cap, tol=a.tol if a.tol != 1.5 else 0.5, log=log,
                             checkpoints=not a.no_checkpoints, s1=a.s1, opt_steps=a.opt_steps, screens=a.screens,
-                            takeover=a.takeover, refit_every=a.refit_every, rho_min=a.rho_min, p_min=a.p_min, K0=a.K0, fb_symbol=a.fb_colour, n_none=a.n_none, edge_actions=a.edge_actions)
+                            takeover=a.takeover, refit_every=a.refit_every, rho_min=a.rho_min, p_min=a.p_min, K0=a.K0, fb_symbol=a.fb_colour, n_none=a.n_none, edge_actions=a.edge_actions, latent_arrival=a.latent_arrival)
         if a.check_screens:
             g1 = w.check_screens(a.check_screens)
             (out / 'g1_screens.json').write_text(json.dumps(g1, indent=1))
@@ -120,6 +121,8 @@ def main():
     else:
         w = AntWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints, ckpt=a.ckpt)
     w.save_map(out / 'map.npz')
+    if getattr(w, 'kernel', None):
+        (out / 'kernel.json').write_text(json.dumps(w.kernel, indent=1)); print(json.dumps({'kernel': w.kernel}), flush=True)
     recs = []
     try:
         w.place_at(0)

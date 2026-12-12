@@ -61,7 +61,7 @@ class PointMazeWalker:
 
     def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
                  wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
-                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False):
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95):
         from experiments.pointmaze_ts.eval_s2 import SlowPlanner
         from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
         from experiments.pointmaze_ts.mazes import ORIGINAL
@@ -97,6 +97,32 @@ class PointMazeWalker:
         self.z_place = {k: np.mean(v, 0).astype(np.float32) for k, v in self.ex_lat.items()}
         self.U = {(i, j): self.z_place[j] - self.z_place[i] for i in PLACE_CELL for j in PLACE_CELL if i != j}
         self.edge_stats = {f'{PLACES[i]}{PLACES[j]}': [0, 0] for (i, j) in self.U}   # [reached, failed]
+        # latent arrival (fateh, Dec 12): the agent decides it has arrived when its current latent is inside a kernel
+        # around z_place[j]; the simulator's position is never used to end a leg. Radius r_j = kernel_q quantile of the
+        # distance to z_place[j] over n_kernel recorded latents anywhere in the place's arrival box (|dx|,|dy| < tol) at
+        # random speeds. The world still decides by true position which screen to show.
+        self.latent_arrival, self.true_place, self.kernel = latent_arrival, 'same', None
+        if latent_arrival:
+            rk = np.random.default_rng(seed + 2)
+            def lat_at(xy, v):
+                i = self._info(xy, v); return self.latent(i['pixels'], i)
+            inside, outside = {}, {}
+            for k in PLACE_CELL:
+                inside[k] = np.array([np.linalg.norm(lat_at(self.xy[k] + rk.uniform(-tol, tol, 2), rk.uniform(-1, 1, 2))
+                                                     - self.z_place[k]) for _ in range(n_kernel)])
+                ring = []
+                while len(ring) < n_kernel:          # just outside the box (tol..2 tol away), on the floor
+                    xy = self.xy[k] + rk.uniform(-2 * tol, 2 * tol, 2)
+                    if np.abs(xy - self.xy[k]).max() < tol or self.walls[int(np.floor(xy[0] - MID + 0.5)), int(np.floor(xy[1] - MID + 0.5))]:
+                        continue
+                    ring.append(np.linalg.norm(lat_at(xy, rk.uniform(-1, 1, 2)) - self.z_place[k]))
+                outside[k] = np.array(ring)
+            self.r_place = {k: float(np.quantile(inside[k], kernel_q)) for k in PLACE_CELL}
+            self.kernel = {PLACES[k]: dict(radius=round(self.r_place[k], 2), inside_median=round(float(np.median(inside[k])), 2),
+                                           outside_ring_min=round(float(outside[k].min()), 2),
+                                           outside_ring_inside_kernel=int((outside[k] < self.r_place[k]).sum()), n=n_kernel,
+                                           other_places={PLACES[j]: round(float(np.linalg.norm(self.z_place[j] - self.z_place[k])), 1)
+                                                         for j in PLACE_CELL if j != k}) for k in PLACE_CELL}
 
     # ------------------------------------------------------------------ world
     def _info(self, xy, v=(0.0, 0.0)):
@@ -195,12 +221,18 @@ class PointMazeWalker:
             tok = self._tokens(px, self._state())
             z = self.J.vis(tok).cpu().numpy()[0]
             ticks.append(self._tick(ep, px)[0])
+            if self.latent_arrival:
+                d = float(np.linalg.norm(z - self.z_place[dst]))
+                in_box = bool(np.abs(self.cur_xy() - self.xy[dst]).max() < self.tol)
+                self._arr.append((d, in_box))                    # log only: the world's view of the same moment
+                if d < self.r_place[dst]:
+                    return True, steps, None                     # the agent concludes it has arrived, from its latent
             with torch.enable_grad():
                 a, memo = self._act(tok, z, target, memo, use_slow)
             self.x = self.S.rollout(self.x, a)[-1]
             steps += 1
             path.append(self.cur_xy().tolist())
-            if np.abs(self.cur_xy() - self.xy[dst]).max() < self.tol:
+            if not self.latent_arrival and np.abs(self.cur_xy() - self.xy[dst]).max() < self.tol:
                 return True, steps, None
             if on_tick is not None:
                 r = on_tick(self.T['z'][ticks[-1]])
@@ -244,6 +276,7 @@ class PointMazeWalker:
             edge = dict(edge=f'{PLACES[src]}{PLACES[dst]}', u_norm=round(float(np.linalg.norm(u)), 3))
         ep = len(self.legs)
         ticks = []
+        self._arr = []
         route, why = self.takeover_route(dst, ex_k) if self.takeover else (None, 'off')
         leg = dict(trial=self.trial, to=PLACES[dst], planner='l3' if self.s1 == 'l2l1' else 'l1', why=why, route=route,
                    fail_hop=None)
@@ -286,6 +319,14 @@ class PointMazeWalker:
             ok, n, _ = self._run(tgt_place, dst, path, ticks, ep, self.cap - steps, use_slow=self.slow is not None)
             steps += n; reached = ok
         leg.update(steps=steps, reached=reached, ticks=ticks)
+        if self.latent_arrival:
+            box = [b for _, b in self._arr]
+            t_true = next((i for i, b in enumerate(box) if b), None)            # first tick the world says "there"
+            in_now = bool(np.abs(self.cur_xy() - self.xy[dst]).max() < self.tol)
+            kind = ('on_time' if reached and t_true == len(box) - 1 else 'late' if reached and in_now else
+                    'false' if reached else 'missed_passed' if t_true is not None else 'missed')
+            leg.update(arrival=kind, agent_tick=len(box) - 1 if reached else None, true_tick=t_true,
+                       d_end=round(self._arr[-1][0], 2) if self._arr else None, r=round(self.r_place[dst], 2))
         if edge is not None:
             self.edge_stats[edge['edge']][0 if reached else 1] += 1
             a, b = self.edge_stats[edge['edge']]
@@ -319,9 +360,19 @@ class PointMazeWalker:
                 break
         self.steps_total += steps
         self.walks.append(dict(path=np.array(path, np.float32)))
-        arrived = dst if reached else self.nearest_place()[0]
+        if self.latent_arrival:
+            if reached:
+                arrived = dst                              # what the agent believes
+            else:                                          # cap hit: its best guess is the nearest place in latent terms
+                z = self.latent(self.picture(), self._state())
+                arrived = min(PLACE_CELL, key=lambda k: np.linalg.norm(z - self.z_place[k]) / self.r_place[k])
+            k, dk = self.nearest_place()
+            self.true_place = k if dk < self.tol else None   # the world's view, used only to decide the screen and touch
+        else:
+            arrived = dst if reached else self.nearest_place()[0]
         self.log.append(dict(src=PLACES[src], dst=PLACES[dst], reached=reached, arrived=PLACES[arrived], steps=steps,
-                             legs=legs, seconds=round(time.time() - t0, 1), xy=[round(float(v), 2) for v in self.cur_xy()]))
+                             legs=legs, seconds=round(time.time() - t0, 1), xy=[round(float(v), 2) for v in self.cur_xy()],
+                             **({'true_place': None if self.true_place is None else PLACES[self.true_place]} if self.latent_arrival else {})))
         self.place = arrived
         return arrived
 

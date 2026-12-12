@@ -122,10 +122,12 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
         u, G, p = agent.act()
         w2, c2 = decode(u, touch)
         place = walker.walk(WHERE_TO_PLACE[where], WHERE_TO_PLACE[w2])
-        w_real = PLACE_TO_WHERE[place]
-        vis = 0 if w_real == 0 else 1 + cols[w_real - 1]
+        w_real = PLACE_TO_WHERE[place]                             # where the agent is (or, with latent arrival, believes it is)
+        tp = getattr(walker, 'true_place', 'same')
+        w_world = w_real if tp == 'same' else (0 if tp is None else PLACE_TO_WHERE[tp])   # the world goes by true position
+        vis = 0 if w_world == 0 else 1 + cols[w_world - 1]
         if touch:
-            c2 = touched(w_real, c2, cols)                         # what the touch really chose, where the ant is
+            c2 = touched(w_world, c2, cols)                        # what the touch really chose, where the ball is
         f = feedback_of(true_rule, cols, c2)
         vis_true, f_true = vis, f
         if screens:                                                # System 2 reads both from what it sees
@@ -137,7 +139,8 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
         qcol = agent.qs.reshape(3, 3, 3, 4, 4).sum((3, 4))
         qhist.append(qcol.reshape(-1))
         marg = [qcol.sum((1, 2)), qcol.sum((0, 2)), qcol.sum((0, 1))]   # P(colour) of left, centre, right ball
-        steps.append(dict(look=BALLS[w2 - 1] if w2 else 'start', arrived=int(place), choice=int(c2), fb=int(f),
+        steps.append(dict(look=BALLS[w2 - 1] if w2 else 'start', arrived=int(place),
+                          **({} if tp == 'same' else dict(true_where=int(w_world))), choice=int(c2), fb=int(f),
                           vis=int(vis), u=int(u), G=[round(float(g), 3) for g in G],
                           **(dict(vis_true=int(vis_true), fb_true=int(f_true)) if screens else {}),
                           q_cols=[[round(float(x), 3) for x in mg] for mg in marg]))
