@@ -31,10 +31,27 @@ def font(n):
 F1, F2 = font(17), font(14)
 
 
-def card(img, lines, tag=None):
+PLACE_XY = {'H': (3, 3), 'C': (6, 3), 'A': (1, 1), 'B': (1, 6)}           # cells; centre = cell - 0.2
+
+
+def to_px(x, y):
+    """maze coordinates -> pixel (col, row) in the 448 view (fitted on rendered ball positions, error < 0.4 px at 224)"""
+    return 2 * (21.245 * x + 51.89), H_BAR + 2 * (21.275 * y + 51.88)
+
+
+def card(img, lines, tag=None, cols=None):
+    """cols: ball colours (A, C, B) -> mark the four places on the maze view"""
     im = Image.new('RGB', (W, W + H_BAR), (18, 18, 22))
     im.paste(Image.fromarray(img).resize((W, W), Image.NEAREST), (0, H_BAR))
     d = ImageDraw.Draw(im)
+    if cols is not None:
+        ball = {'H': None, 'A': COLS[cols[0]], 'C': COLS[cols[1]], 'B': COLS[cols[2]]}
+        for k, (cx, cy) in PLACE_XY.items():
+            x, y = to_px(cx - 0.2, cy - 0.2); r = 21
+            if ball[k]:
+                d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=BALL_RGB[ball[k]], outline=(255, 255, 255), width=2)
+            d.ellipse((x - r, y - r, x + r, y + r), outline=(255, 255, 255), width=2)
+            d.text((x - r - 2, y - r - 16), k, fill=(255, 255, 255), font=F1)
     for k, (txt, big) in enumerate(lines):
         d.text((10, 6 + 22 * k), txt, fill=(235, 235, 235), font=F1 if big else F2)
     if tag:
@@ -77,7 +94,7 @@ def main():
                 for k in lg['ticks']:
                     put(card(S.image(xy[k]), [(f'Trial {t}: walking back to H', True),
                                               (f'leg to {lg["to"]}   {DRIVER.get(lg["planner"], lg["planner"])}', False),
-                                              (f'balls: A {COLS[cols[0]]}, C {COLS[cols[1]]}, B {COLS[cols[2]]} (hidden from the agent)', False)])); n_frames += 1
+                                              (f'balls: A {COLS[cols[0]]}, C {COLS[cols[1]]}, B {COLS[cols[2]]} (hidden from the agent)', False)], cols=cols)); n_frames += 1
             wi += 1
         place, c, i = 0, 0, 0
         for s_k, st in enumerate(tr['steps']):
@@ -90,25 +107,25 @@ def main():
                     for k in lg['ticks']:
                         put(card(S.image(xy[k]), [(head, True), (f'go to {PLACES[where]}: leg to {lg["to"]}   {drv}', False),
                                                   (f'leg {"reached" if lg["reached"] else "not reached"} in {lg["steps"]} steps;  game so far {tot_c + c} right, {tot_i + i} wrong', False)],
-                                 tag='DIJKSTRA' if 'dijkstra' in lg['planner'] else None)); n_frames += 1
+                                 tag='DIJKSTRA' if 'dijkstra' in lg['planner'] else None, cols=cols)); n_frames += 1
                 wi += 1
             place = st['arrived']
             vis = BALL_SYMBOLS[st.get('vis_true', st['vis'])]
             base = S.image(centre[place])
             scr = base if vis == 'none' else np.broadcast_to(np.array(BALL_RGB[vis], np.uint8), base.shape).copy()
             put(card(scr, [(head, True), (f'at {PLACES[place]}: screen shows {vis}; System 2 read {BALL_SYMBOLS[st["vis"]]}', False),
-                           ('choice: touch the ball' if touch else 'choice: look only', False)]), a.hold); n_frames += a.hold
+                           ('choice: touch the ball' if touch else 'choice: look only', False)], cols=cols if vis == 'none' else None), a.hold); n_frames += a.hold
             if st['choice']:
                 ok = st.get('fb_true', st['fb']) == 1
                 c += ok; i += not ok
                 g = np.broadcast_to(np.array(BALL_RGB['green'], np.uint8), base.shape).copy() if ok else base
                 put(card(g, [(f'Trial {t}   move {s_k + 1}   right {c}, wrong {i}', True),
                              (f'touched the {COLS[st["choice"] - 1]} ball: {"CORRECT (green screen)" if ok else "wrong (no green)"}', False),
-                             (f'System 2 log odds at the end of this trial: {tr.get("log_odds")}', False)]), a.hold); n_frames += a.hold
+                             (f'System 2 log odds at the end of this trial: {tr.get("log_odds")}', False)], cols=None if ok else cols), a.hold); n_frames += a.hold
         tot_c += c; tot_i += i
         put(card(S.image(centre[place]), [(f'Trial {t} done: {c} right, {i} wrong', True),
                                           (f'legs reached {tr["legs"]["reached"]}/{tr["legs"]["n"]}, Dijkstra legs {tr["legs"]["dijkstra"]}', False),
-                                          ('committed to a rule' if tr.get('commit') is not None else f'plausible rules {tr.get("n_plausible")}', False)]),
+                                          ('committed to a rule' if tr.get('commit') is not None else f'plausible rules {tr.get("n_plausible")}', False)], cols=cols),
             a.hold * 2); n_frames += a.hold * 2
     ff.stdin.close(); ff.wait()
     print(json.dumps(dict(frames=n_frames, seconds=round(n_frames / (a.fps * a.speed), 1), out=a.out)))
