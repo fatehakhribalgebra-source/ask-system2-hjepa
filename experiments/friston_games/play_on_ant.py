@@ -85,6 +85,7 @@ def main():
                     help='pointmaze: top-down PointMaze-medium, many-maze JEPA (pointmaze_walker.py)')
     ap.add_argument('--cap', type=int, default=60, help='pointmaze: model steps per leg (1 model step = 5 env steps)')
     ap.add_argument('--s1', choices=['l2l1', 'l1'], default='l2l1', help='pointmaze System 1: slow level + JEPA, or JEPA alone')
+    ap.add_argument('--K0', type=int, default=64, help='place graph: number of places before merging')
     ap.add_argument('--opt-steps', type=int, default=30, help='pointmaze: Adam steps per model step (MPC by gradient descent)')
     a = ap.parse_args()
     keeper = a.screens or a.takeover
@@ -98,7 +99,7 @@ def main():
         keeper = True
         w = PointMazeWalker(seed=a.seed, cap=a.cap, tol=a.tol if a.tol != 1.5 else 0.5, log=log,
                             checkpoints=not a.no_checkpoints, s1=a.s1, opt_steps=a.opt_steps, screens=a.screens,
-                            takeover=a.takeover, refit_every=a.refit_every, rho_min=a.rho_min, p_min=a.p_min)
+                            takeover=a.takeover, refit_every=a.refit_every, rho_min=a.rho_min, p_min=a.p_min, K0=a.K0)
         if a.check_screens:
             g1 = w.check_screens(a.check_screens)
             (out / 'g1_screens.json').write_text(json.dumps(g1, indent=1))
