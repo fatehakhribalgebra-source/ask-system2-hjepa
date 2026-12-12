@@ -31,6 +31,9 @@ class _replay:
     def __init__(self, agent, steps):
         self.us = [s['u'] for s in steps]
         self.arr = [s['arrived'] for s in steps]
+        self.screens = 'vis_true' in steps[0] if steps else False      # replay what System 2 read off the screens
+        self.vis = [s['vis'] for s in steps]
+        self.fbs = [s['fb'] for s in steps if s['choice']]
         act = agent.act
 
         def fixed_act():
@@ -44,6 +47,12 @@ class _replay:
         if not self.arr:
             self.agent.act = self.orig
         return place
+
+    def sense_arrival(self, place, vis_true):
+        return self.vis.pop(0)
+
+    def sense_feedback(self, f_true):
+        return self.fbs.pop(0)
 
 
 def main():
@@ -62,12 +71,35 @@ def main():
                          '(same actions, arrivals, feedback) and play continues with the next trial')
     ap.add_argument('--after-commit', type=int, default=-1,
                     help='threeball: stop this many trials after System 2 commits to a rule (-1 = never stop early)')
+    ap.add_argument('--touch', action='store_true', help='threeball: a choice is a touch of the ball where the ant is '
+                    '(Keeper G5 default); implied by --screens')
+    ap.add_argument('--screens', action='store_true', help='threeball: outcomes from colour screens read in the latent')
+    ap.add_argument('--takeover', action='store_true', help='threeball: the place graph takes legs over (skips level 3)')
+    ap.add_argument('--head', default=str(ROOT / 'checkpoints' / 'tmaze_colour' / 'fast_l3_D384_lam30.pt'))
+    ap.add_argument('--ckpt', default=None, help='H-JEPA checkpoint (default data/ckpts/ant/ant_hjepa_l3/seed<seed>)')
+    ap.add_argument('--refit-every', type=int, default=5)
+    ap.add_argument('--rho-min', type=float, default=0.7)
+    ap.add_argument('--p-min', type=float, default=0.9)
+    ap.add_argument('--check-screens', type=int, default=0, help='G1: read this many screens first, then play')
     a = ap.parse_args()
+    keeper = a.screens or a.takeover
+    a.touch = a.touch or a.screens
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     world_rng = np.random.default_rng(1000 + a.game_seed)
     agent_rng = np.random.default_rng(5000 + a.game_seed)
     log = []
-    w = AntWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints)
+    if keeper:
+        import torch
+        from system2.friston_games.keeper import KeeperWalker, load_head
+        w = KeeperWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints,
+                         ckpt=a.ckpt, head=load_head(a.head, torch), screens=a.screens, takeover=a.takeover,
+                         refit_every=a.refit_every, rho_min=a.rho_min, p_min=a.p_min)
+        if a.check_screens:
+            g1 = w.check_screens(a.check_screens)
+            (out / 'g1_screens.json').write_text(json.dumps(g1, indent=1))
+            print(json.dumps({'G1': g1['acc'], 'n': g1['n']}), flush=True)
+    else:
+        w = AntWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints, ckpt=a.ckpt)
     w.save_map(out / 'map.npz')
     recs = []
     try:
@@ -75,7 +107,7 @@ def main():
         if a.game == 'tmaze':
             agent = tmaze.build(rng=agent_rng, **TMAZE[a.cond or 'known'])
         else:
-            agent = three_ball.build(rng=agent_rng, **THREEBALL[a.cond or 'full'])
+            agent = three_ball.build(rng=agent_rng, touch=a.touch, **THREEBALL[a.cond or 'full'])
         start = 0
         if a.resume_from:
             assert a.game == 'threeball'
@@ -91,6 +123,14 @@ def main():
                 print(json.dumps({'replayed': r['trial'], 'log_odds': r2.get('log_odds'), 'n_plausible': r2.get('n_plausible')}), flush=True)
             start = len(old)
             w.place = 0
+            if keeper:
+                rdir = pathlib.Path(a.resume_from).parent
+                w.load_state(rdir)
+                old_walks = rdir / 'walks.json'
+                if old_walks.exists():
+                    log.extend(json.loads(old_walks.read_text()))
+                if a.takeover and start >= a.refit_every:
+                    w.refit()
         for t in range(start, a.trials):
             if w.place != 0:
                 w.walk(w.place, 0)
@@ -104,14 +144,26 @@ def main():
                 r = tmaze.play_trial(agent, w, ctx, world_rng)
             else:
                 cols = tuple(int(x) for x in world_rng.integers(3, size=3))
+                if keeper:
+                    w.trial = t + 1
                 r = three_ball.play_trial(agent, w, cols)
             r['trial'] = t + 1
+            if keeper:
+                legs = [l for l in w.legs if l['trial'] == t + 1]
+                r['legs'] = dict(n=len(legs), dijkstra=sum(l['planner'] != 'l3' for l in legs),
+                                 reached=sum(l['reached'] for l in legs),
+                                 graph_reached=sum(bool(l.get('graph_reached')) for l in legs))
+                if a.takeover and (t + 1) % a.refit_every == 0:
+                    g = w.refit()
+                    r['refit'] = None if g is None else dict(K=int(g.K), ticks=len(w.T['z']))
             r['walks'] = list(range(n0, len(log)))
             recs.append(r)
             print(json.dumps({k: v for k, v in r.items() if k not in ('steps',)}), flush=True)
             (out / 'trials.json').write_text(json.dumps(dict(game=a.game, cond=a.cond, trials=recs), indent=1))
             (out / 'walks.json').write_text(json.dumps(log, indent=1))
             w.save_walks(out / 'walks.npz')
+            if keeper:
+                w.save_state(out)
             if a.game == 'threeball' and a.after_commit >= 0 and agent.committed is not None:
                 commit_at = next(x['trial'] for x in recs if x.get('commit') is not None)
                 if t + 1 >= commit_at + a.after_commit:

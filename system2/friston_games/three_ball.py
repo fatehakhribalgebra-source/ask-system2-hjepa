@@ -47,7 +47,18 @@ def feedback_of(rule, cols, choice):
     return 1 if choice - 1 == cols[f[cols[c]]] else 2
 
 
-def build(gamma=16.0, depth_pre=1, depth_post=2, **flags):
+def decode(u, touch=False):
+    """action index -> (where', touch flag or choice'). touch=False: (where', choice') pairs, U=16 (v1, the choice is a
+    symbol). touch=True (Keeper G5 default, 12 Dec): (where', touch) pairs, U=8; touching at a ball chooses its colour."""
+    return divmod(u, 2 if touch else 4)
+
+
+def touched(w, t, cols):
+    """choice made by a touch t at where w: 1 + colour of the ball there, 0 at the start or without a touch."""
+    return 1 + cols[w - 1] if (t and w > 0) else 0
+
+
+def build(gamma=16.0, depth_pre=1, depth_post=2, touch=False, **flags):
     sp = JointSpace((3, 3, 3, 4, 4))
     S = sp.S
     vis = np.zeros((4, S))
@@ -62,18 +73,19 @@ def build(gamma=16.0, depth_pre=1, depth_post=2, **flags):
     a0 = am.mean(0)
     fb = Modality('feedback', a=a0)
     m_vis = Modality('visual', A=vis)
-    U = 16                                                         # (where', choice') pairs
+    U = 8 if touch else 16                                         # (where', touch) or (where', choice') pairs
     Bm = np.zeros((U, S, S))
     for u in range(U):
-        w2, c2 = divmod(u, 4)
+        w2, c2 = decode(u, touch)
         for s, (l, c, r, w, ch) in enumerate(sp.levels):
-            Bm[u, sp.index((l, c, r, w2, c2)), s] = 1.0
+            ch2 = touched(w2, c2, (l, c, r)) if touch else c2
+            Bm[u, sp.index((l, c, r, w2, ch2)), s] = 1.0
     D = np.zeros(S)
     for l, c, r in itertools.product(range(3), repeat=3):
         D[sp.index((l, c, r, 0, 0))] = 1 / 27
     ms = ModelSpace(am, fb)
     agent = Agent(sp, [m_vis, fb], Bm, D, gamma=gamma, depth=depth_pre, model_space=ms, model_modality=1, **flags)
-    agent.rules, agent.committed, agent.depth_post = R, None, depth_post
+    agent.rules, agent.committed, agent.depth_post, agent.touch = R, None, depth_post, touch
     return agent
 
 
@@ -91,7 +103,11 @@ def commit(agent, m):
 
 def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, threshold=16.0, count='final'):
     """count='final': counts use the end-of-trial belief about the colours (smoother; colours are static).
-    count='filtered': counts use the belief at each time point (what was known when the feedback came)."""
+    count='filtered': counts use the belief at each time point (what was known when the feedback came).
+    If the walker has screens (walker.screens), the visual outcome is the arrival screen System 2 reads, and the
+    feedback is whether a green screen follows a touch (walker.sense_arrival / walker.sense_feedback)."""
+    touch = getattr(agent, 'touch', False)
+    screens = getattr(walker, 'screens', False)
     sp = agent.space
     D = np.zeros(sp.S)
     for l, c, r in itertools.product(range(3), repeat=3):
@@ -104,11 +120,17 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
     qhist = [agent.qs.reshape(3, 3, 3, 4, 4).sum((3, 4)).reshape(-1)]
     for t in range(1, n_time):
         u, G, p = agent.act()
-        w2, c2 = divmod(u, 4)
+        w2, c2 = decode(u, touch)
         place = walker.walk(WHERE_TO_PLACE[where], WHERE_TO_PLACE[w2])
         w_real = PLACE_TO_WHERE[place]
         vis = 0 if w_real == 0 else 1 + cols[w_real - 1]
+        if touch:
+            c2 = touched(w_real, c2, cols)                         # what the touch really chose, where the ant is
         f = feedback_of(true_rule, cols, c2)
+        vis_true, f_true = vis, f
+        if screens:                                                # System 2 reads both from what it sees
+            vis = walker.sense_arrival(place, vis_true)
+            f = walker.sense_feedback(f_true) if c2 else 0
         agent.observe((vis, f), agent.predict(u), known={3: w_real, 4: c2})
         where, choice = w_real, c2
         hist.append((where, choice, f))
@@ -117,6 +139,7 @@ def play_trial(agent, walker, cols, true_rule=TRUE_RULE, n_time=6, learn=True, t
         marg = [qcol.sum((1, 2)), qcol.sum((0, 2)), qcol.sum((0, 1))]   # P(colour) of left, centre, right ball
         steps.append(dict(look=BALLS[w2 - 1] if w2 else 'start', arrived=int(place), choice=int(c2), fb=int(f),
                           vis=int(vis), u=int(u), G=[round(float(g), 3) for g in G],
+                          **(dict(vis_true=int(vis_true), fb_true=int(f_true)) if screens else {}),
                           q_cols=[[round(float(x), 3) for x in mg] for mg in marg]))
     rec = dict(cols=list(map(int, cols)), correct=sum(h[2] == 1 for h in hist), incorrect=sum(h[2] == 2 for h in hist),
                steps=steps)

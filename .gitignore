@@ -16,3 +16,4 @@ third_party/
 
 logs/save_before_reset*.log
 logs/final_runs_before_reset*.log
+results/keeper_cloud/smoke*/
