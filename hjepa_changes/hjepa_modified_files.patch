@@ -236,9 +236,18 @@ index c3b039f..affaf65 100644
  
  class JEPA(nn.Module):
 diff --git a/h_jepa/planning_eval.py b/h_jepa/planning_eval.py
-index 8f6f264..f7411eb 100644
+index 8f6f264..ca51f11 100644
 --- a/h_jepa/planning_eval.py
 +++ b/h_jepa/planning_eval.py
+@@ -185,7 +185,7 @@ def load_model(cfg: DictConfig, model=None):
+         else:
+             model = swm.policy.AutoCostModel(cfg.policy)
+ 
+-        model = model.to("cuda")
++        model = model.to("cuda" if torch.cuda.is_available() else "cpu")
+     elif not _is_hierarchical_solver(cfg):
+         selected_model = next((m for m in model.modules() if hasattr(m, "get_cost")), None)
+         if selected_model is None:
 @@ -387,6 +387,10 @@ def _run_chunked_eval(
          tmp.write_text(json.dumps(_serialize_metrics(metrics)))
          os.replace(tmp, path)  # atomic: a preemption never leaves a partial chunk file

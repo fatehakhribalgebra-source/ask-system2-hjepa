@@ -57,6 +57,9 @@ class AntWalker:
         cfg.policy = str(ckpt or ROOT / 'data' / 'ckpts' / 'ant' / name / f'seed{seed}' / f'{name}_object.ckpt')
         cfg.cache_dir = os.environ['HJEPA_HOME']
         cfg.eval.eval_budget = budget
+        if not torch.cuda.is_available():                           # CPU machine (cloud): plan on the CPU
+            for lv in cfg.solver.solvers:
+                cfg.solver.solvers[lv].device = 'cpu'
         cfg.world.max_episode_steps = 10 ** 7                      # one long life: no truncation between walks
         world_cfg = OmegaConf.create(OmegaConf.to_container(cfg.world, resolve=True))
         transform = {'pixels': pe.img_transform(cfg), 'goal': pe.img_transform(cfg)}
