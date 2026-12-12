@@ -63,7 +63,7 @@ def card(img, lines, tag=None, cols=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('res'); ap.add_argument('out'); ap.add_argument('--speed', type=float, default=1.0)
-    ap.add_argument('--fps', type=int, default=8); ap.add_argument('--hold', type=int, default=8)
+    ap.add_argument('--fb-colour', default='green'); ap.add_argument('--fps', type=int, default=8); ap.add_argument('--hold', type=int, default=8)
     a = ap.parse_args()
     from experiments.pointmaze_ts.many_mazes import Sim, grid_of
     from experiments.pointmaze_ts.mazes import ORIGINAL
@@ -118,9 +118,9 @@ def main():
             if st['choice']:
                 ok = st.get('fb_true', st['fb']) == 1
                 c += ok; i += not ok
-                g = np.broadcast_to(np.array(BALL_RGB['green'], np.uint8), base.shape).copy() if ok else base
+                g = np.broadcast_to(np.array({**BALL_RGB, 'white': (255, 255, 255)}[a.fb_colour], np.uint8), base.shape).copy() if ok else base
                 put(card(g, [(f'Trial {t}   move {s_k + 1}   right {c}, wrong {i}', True),
-                             (f'touched the {COLS[st["choice"] - 1]} ball: {"CORRECT (green screen)" if ok else "wrong (no green)"}', False),
+                             (f'touched the {COLS[st["choice"] - 1]} ball: {f"CORRECT ({a.fb_colour} screen)" if ok else f"wrong (no {a.fb_colour})"}', False),
                              (f'System 2 log odds at the end of this trial: {tr.get("log_odds")}', False)], cols=None if ok else cols), a.hold); n_frames += a.hold
         tot_c += c; tot_i += i
         put(card(S.image(centre[place]), [(f'Trial {t} done: {c} right, {i} wrong', True),

@@ -116,15 +116,25 @@ def main():
     mu = Z.mean(0); U, S, Vt = np.linalg.svd(Z - mu, full_matrices=False)
     var = S ** 2 / (S ** 2).sum(); P = (Z - mu) @ Vt[:2].T
     print(f'PCA var PC1 {var[0]:.3f} PC2 {var[1]:.3f} sum {var[:2].sum():.3f}')
-    lab = g.labels if g is not None else None
+    four = g is None                    # 4-place game: System 2's graph is only H, A, C, B with edge actions u = z_j - z_i
+    if four:   # stand-in fine labels for the edge test only (k-means-free: nearest of 64 random ticks)
+        cen = Z[np.random.default_rng(0).choice(len(Z), 64, replace=False)]
+        lab = np.argmin(((Z[:, None, :] - cen[None]) ** 2).sum(-1), 1)
+    else:
+        lab = g.labels
     K = int(lab.max()) + 1
-    node = np.stack([P[lab == k].mean(0) for k in range(K)]); node_xy = np.stack([XY[lab == k].mean(0) for k in range(K)])
+    node = np.stack([P[lab == k].mean(0) if (lab == k).any() else np.full(2, np.nan) for k in range(K)])
+    node_xy = np.stack([XY[lab == k].mean(0) if (lab == k).any() else np.full(2, np.nan) for k in range(K)])
     nt = np.bincount(lab, minlength=K)
     C = np.zeros((K, K))
     nxt = EP[1:] == EP[:-1]
     for i, j in zip(lab[:-1][nxt], lab[1:][nxt]):
         if i != j: C[min(i, j), max(i, j)] += 1
-    place = {p: ((m[f'{p}_z'].mean(0) - mu) @ Vt[:2].T) for p in 'HACB'}
+    zp = {p: (m[f'{p}_zplace'] if f'{p}_zplace' in m else m[f'{p}_z'].mean(0)) for p in 'HACB'}
+    place = {p: ((zp[p] - mu) @ Vt[:2].T) for p in 'HACB'}
+    estat = json.load(open(f'{a.res}/edges.json')) if os.path.exists(f'{a.res}/edges.json') else None
+    if four:
+        node = np.stack(list(place.values()))
     D, ct = decisions(T, W, L)
     print('decisions', len(D), 'commit after trial', ct)
 
@@ -132,7 +142,25 @@ def main():
     print(json.dumps(er, indent=1)); json.dump(er, open(f'{a.out}/edge_difference_test{a.tag}.json', 'w'), indent=1)
 
     ii, jj = np.nonzero(C); cw = C[ii, jj]
+    def draw_edges4(ax, faded=False, title=None, chosen=None):
+        ax.scatter(P[:, 0], P[:, 1], s=3, c='#cccccc', alpha=.5, zorder=0, label='every latent the agent saw')
+        for i in 'HACB':
+            for j in 'HACB':
+                if i == j: continue
+                a0, a1 = place[i], place[j]; d = a1 - a0; nrm = np.array([-d[1], d[0]]) / (np.linalg.norm(d) + 1e-9)
+                off = nrm * 0.02 * np.linalg.norm(d)            # i->j and j->i drawn side by side
+                bold = chosen == (i, j)
+                ax.annotate('', xy=a1 + off, xytext=a0 + off, arrowprops=dict(arrowstyle='-|>', lw=3 if bold else 1,
+                            color='k' if bold else '#888888', alpha=1 if bold else (.35 if faded else .7),
+                            shrinkA=12, shrinkB=12), zorder=3)
+                if not faded and estat is not None:
+                    r, f = estat['reached_failed'][i + j]
+                    mid = a0 + 0.4 * d + off * 4
+                    ax.text(*mid, f'u {i}{j}  |u|={estat["u_norm"][i + j]:.0f}  {r}/{r + f}', fontsize=7, color='#555555',
+                            ha='center', zorder=4)
+        if title: ax.set_title(title, fontsize=10)
     def draw_graph(ax, pts, faded=False, title=None):
+        if four: return draw_edges4(ax, faded, title)
         lc = LineCollection(np.stack([pts[ii], pts[jj]], 1), linewidths=0.4 + 2.6 * np.sqrt(cw / cw.max()),
                             colors='#999999', alpha=0.25 if faded else 0.55, zorder=1)
         ax.add_collection(lc)
@@ -148,9 +176,13 @@ def main():
 
     # overview
     fig, axs = plt.subplots(1, 2, figsize=(13, 6))
-    draw_graph(axs[0], node, title=f'Latent place graph: {K} places, {len(ii)} walked links (real 384-d latents, PCA)')
-    mark_places(axs[0], place); lim(axs[0], np.r_[node, np.stack(list(place.values()))]); axs[0].set_xlabel(xlab); axs[0].set_ylabel(ylab)
-    draw_graph(axs[1], node_xy, title='Same graph at each place\'s mean maze position (for reference only)')
+    draw_graph(axs[0], node, title='System 2\'s graph: 4 places, 12 edge actions u = z_j - z_i (real latents, PCA). Label: reached/tried; ball-to-ball edges run through H'
+               if four else f'Latent place graph: {K} places, {len(ii)} walked links (real 384-d latents, PCA)')
+    mark_places(axs[0], place); lim(axs[0], P if four else np.r_[node, np.stack(list(place.values()))]); axs[0].set_xlabel(xlab); axs[0].set_ylabel(ylab)
+    if four:
+        axs[1].scatter(XY[:, 0], XY[:, 1], s=3, c='#cccccc'); axs[1].set_title('Where the ball was at each latent (for reference only)', fontsize=10)
+    else:
+        draw_graph(axs[1], node_xy, title='Same graph at each place\'s mean maze position (for reference only)')
     mark_places(axs[1], {p: np.array(v) for p, v in PLACE_XY.items()}); axs[1].set_aspect('equal'); axs[1].invert_yaxis()
     axs[1].set_xlabel('maze x'); axs[1].set_ylabel('maze y')
     fig.tight_layout(); fig.savefig(f'{a.out}/latent_graph_overview{a.tag}.png', dpi=130); plt.close(fig)
@@ -159,12 +191,18 @@ def main():
         draw_graph(axL, node, faded=True); mark_places(axL, place)
         cur = place['H'] if o['tick'] is None else P[o['tick']]   # each trial starts with the agent placed at H
         Gd = o['G'].reshape(4, 2); best = o['u']
+        base = place[o['src']] if four else cur
         for w in range(4):
             p = WHERE_PLACE[w]; q = place[p]; chosen = best // 2 == w
-            axL.annotate('', xy=q, xytext=cur, arrowprops=dict(arrowstyle='-|>', lw=3 if chosen else 1.2,
+            if four and p == o['src']:
+                axL.text(*(base + np.array([0, 1.5])), f'stay G {Gd[w, 0]:.2f} / touch {Gd[w, 1]:.2f}', fontsize=8,
+                         color=PLACE_COL[p], weight='bold' if chosen else 'normal', ha='center', zorder=7,
+                         bbox=dict(boxstyle='round,pad=0.2', fc='white', ec=PLACE_COL[p] if chosen else 'none', alpha=.85))
+                continue
+            axL.annotate('', xy=q, xytext=base, arrowprops=dict(arrowstyle='-|>', lw=3 if chosen else 1.2,
                          color=PLACE_COL[p], alpha=1 if chosen else .45), zorder=4)
-            mid = (cur + q) / 2
-            axL.text(*mid, f'G {Gd[w, 0]:.2f}\ntouch {Gd[w, 1]:.2f}', fontsize=8, color=PLACE_COL[p],
+            mid = (base + q) / 2
+            axL.text(*mid, (f'u {o["src"]}{p}\n' if four else '') + f'G {Gd[w, 0]:.2f}\ntouch {Gd[w, 1]:.2f}', fontsize=8, color=PLACE_COL[p],
                      weight='bold' if chosen else 'normal', ha='center', zorder=7,
                      bbox=dict(boxstyle='round,pad=0.2', fc='white', ec=PLACE_COL[p] if chosen else 'none', alpha=.85))
         tk = o['ticks'] if upto is None else o['ticks'][:upto]
@@ -173,7 +211,7 @@ def main():
             axL.plot(path[:, 0], path[:, 1], '-', color='k', lw=1.8, zorder=8)
             axL.scatter(*path[-1], s=60, c='k', marker='o', zorder=9)
         axL.scatter(*cur, s=220, c='gold', marker='*', edgecolors='k', zorder=10)
-        lim(axL, np.r_[node, np.stack(list(place.values()))]); axL.set_xlabel(xlab); axL.set_ylabel(ylab)
+        lim(axL, np.r_[node, np.stack(list(place.values()))] if not four else P); axL.set_xlabel(xlab); axL.set_ylabel(ylab)
         state = 'after commit to the rule' if o['committed'] else f'before commit (top rule p={o["p_top"]:.2f} at trial end)'
         axL.set_title(f'Trial {o["trial"]}, step {o["step"]}: at {o["src"]}, {state}', fontsize=10)
         names = [f'{WHERE_PLACE[u // 2]}{" +touch" if u % 2 else ""}' for u in range(8)]
@@ -189,8 +227,10 @@ def main():
     gs = fig.add_gridspec(len(pick), 2, width_ratios=[3, 1])
     for r, o in enumerate(pick):
         decision_panel(fig.add_subplot(gs[r, 0]), fig.add_subplot(gs[r, 1]), o)
-    fig.suptitle('System 2 deciding on the real latent graph. Gold star = latent the agent was at; arrows = options to each '
-                 'ball place with their G; black = the latent path actually walked.', fontsize=11)
+    fig.suptitle(('System 2 deciding with edge actions u = z_j - z_i on the 4 real place latents. Gold star = latent the agent '
+                  'was at; coloured arrows = the edge actions out of its place with their G; black = latent path walked.') if four else
+                 ('System 2 deciding on the real latent graph. Gold star = latent the agent was at; arrows = options to each '
+                  'ball place with their G; black = the latent path actually walked.'), fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, .98)); fig.savefig(f'{a.out}/s2_decisions_before_after{a.tag}.png', dpi=110); plt.close(fig)
 
     if a.no_video: return
