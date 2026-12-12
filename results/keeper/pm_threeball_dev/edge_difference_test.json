@@ -1,0 +1,18 @@
+{
+ "edge_traversals": 1365,
+ "edges_n3": 155,
+ "cos_within_edge": 0.8381139039993286,
+ "cos_across_edges": 0.006101988721638918,
+ "R2_move_from_dz": 0.9253496422516644,
+ "R2_dz_from_move": 0.5732526015212027,
+ "R2_dz_from_move_and_place": 0.758294413496752,
+ "cos_same_move_far_apart": 0.41943252086639404,
+ "n_same": 1378,
+ "cos_opposite_move_far_apart": -0.4915963411331177,
+ "n_opp": 1513,
+ "pca_var": [
+  0.7287572251559445,
+  0.17745713203497576,
+  0.08837998533491434
+ ]
+}

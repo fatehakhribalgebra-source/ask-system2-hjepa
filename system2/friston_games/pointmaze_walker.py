@@ -61,7 +61,7 @@ class PointMazeWalker:
 
     def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
                  wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
-                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0):
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False):
         from experiments.pointmaze_ts.eval_s2 import SlowPlanner
         from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
         from experiments.pointmaze_ts.mazes import ORIGINAL
@@ -90,6 +90,13 @@ class PointMazeWalker:
         floor = [self._info(sample_start(self.walls, r2)[:2], r2.uniform(-1, 1, 2)) for _ in range(n_none)]
         self.screen.record([i for v in self.ex.values() for i in v], floor)
         self.screen_reads = []
+        # 4-place edge actions (fateh, Dec 12): System 2's graph is only H, A, C, B. Place latent z_i = mean of the
+        # recorded latents at place i; at place i the actions are the edge vectors u_ij = z_j - z_i to the other three
+        # places (12 in all) and level 1 steers to z_i + u_ij. B(j | i, u_ij) is counted per edge (reliability), logged only.
+        self.edge_actions = edge_actions
+        self.z_place = {k: np.mean(v, 0).astype(np.float32) for k, v in self.ex_lat.items()}
+        self.U = {(i, j): self.z_place[j] - self.z_place[i] for i in PLACE_CELL for j in PLACE_CELL if i != j}
+        self.edge_stats = {f'{PLACES[i]}{PLACES[j]}': [0, 0] for (i, j) in self.U}   # [reached, failed]
 
     # ------------------------------------------------------------------ world
     def _info(self, xy, v=(0.0, 0.0)):
@@ -227,14 +234,21 @@ class PointMazeWalker:
     def _ex_code(self, dst, ex_k):
         return -(sum(len(self.ex[k]) for k in sorted(self.ex) if k < dst) + ex_k + 1)
 
-    def _leg(self, dst, path):
+    def _leg(self, dst, path, src=None):
         ex_k = int(self.rng.integers(len(self.ex[dst])))
         tgt_place = self.ex_lat[dst][ex_k]
+        edge = None
+        if self.edge_actions and src is not None and src != dst:
+            u = self.U[(src, dst)]                      # the edge action
+            tgt_place = self.z_place[src] + u           # steering target z_i + u_ij (= z_j)
+            edge = dict(edge=f'{PLACES[src]}{PLACES[dst]}', u_norm=round(float(np.linalg.norm(u)), 3))
         ep = len(self.legs)
         ticks = []
         route, why = self.takeover_route(dst, ex_k) if self.takeover else (None, 'off')
         leg = dict(trial=self.trial, to=PLACES[dst], planner='l3' if self.s1 == 'l2l1' else 'l1', why=why, route=route,
                    fail_hop=None)
+        if edge is not None:
+            leg.update(edge)
         steps, reached = 0, False
         if route is not None:
             g = self.graph
@@ -272,6 +286,10 @@ class PointMazeWalker:
             ok, n, _ = self._run(tgt_place, dst, path, ticks, ep, self.cap - steps, use_slow=self.slow is not None)
             steps += n; reached = ok
         leg.update(steps=steps, reached=reached, ticks=ticks)
+        if edge is not None:
+            self.edge_stats[edge['edge']][0 if reached else 1] += 1
+            a, b = self.edge_stats[edge['edge']]
+            leg['B_edge'] = round((a + 1) / (a + b + 2), 3)          # Beta(1,1) mean reliability, logged not used
         self.legs.append(leg)
         self._credit(leg)
         self._last_legs.append({k: leg[k] for k in ('planner', 'why', 'route', 'graph_steps', 'graph_reached') if k in leg})
@@ -288,10 +306,14 @@ class PointMazeWalker:
         t0 = time.time()
         self._last_legs = []
         path, legs, reached, steps = [self.cur_xy().tolist()], [], False, 0
+        hop_src = src
         for leg_dst in self.route(src, dst):
-            ok, n = self._leg(leg_dst, path)
+            # an edge between two ball places runs through H, as in the earlier games: u_ij = u_iH + u_Hj exactly
+            ok, n = self._leg(leg_dst, path, src=hop_src)
+            hop_src = leg_dst
             steps += n
-            legs.append(dict(to=PLACES[leg_dst], reached=ok, steps=n, **self._last_legs[-1]))
+            legs.append(dict(to=PLACES[leg_dst], reached=ok, steps=n, **self._last_legs[-1],
+                             **{k: self.legs[-1][k] for k in ('edge', 'u_norm', 'B_edge') if k in self.legs[-1]}))
             reached = ok
             if not ok:
                 break
@@ -309,6 +331,9 @@ class PointMazeWalker:
             d[f'{PLACES[k]}_frames'] = np.stack([i['pixels'] for i in self.ex[k]])
             d[f'{PLACES[k]}_xy'] = np.stack([i['xy'] for i in self.ex[k]]).astype(np.float32)
             d[f'{PLACES[k]}_z'] = np.stack(self.ex_lat[k])
+            d[f'{PLACES[k]}_zplace'] = self.z_place[k]
+        for (i, j), u in self.U.items():
+            d[f'u_{PLACES[i]}{PLACES[j]}'] = u
         np.savez_compressed(path, walls=self.walls, **d)
 
     def save_walks(self, path):

@@ -86,6 +86,7 @@ def main():
     ap.add_argument('--cap', type=int, default=60, help='pointmaze: model steps per leg (1 model step = 5 env steps)')
     ap.add_argument('--s1', choices=['l2l1', 'l1'], default='l2l1', help='pointmaze System 1: slow level + JEPA, or JEPA alone')
     ap.add_argument('--fb-colour', default='green', choices=['green', 'white'], help='pointmaze: screen colour of a correct touch')
+    ap.add_argument('--edge-actions', action='store_true', help='pointmaze: 4-place graph, actions u_ij = z_j - z_i')
     ap.add_argument('--n-none', type=int, default=0, help='pointmaze: extra plain-maze screen exemplars at random floor poses')
     ap.add_argument('--K0', type=int, default=64, help='place graph: number of places before merging')
     ap.add_argument('--opt-steps', type=int, default=30, help='pointmaze: Adam steps per model step (MPC by gradient descent)')
@@ -101,7 +102,7 @@ def main():
         keeper = True
         w = PointMazeWalker(seed=a.seed, cap=a.cap, tol=a.tol if a.tol != 1.5 else 0.5, log=log,
                             checkpoints=not a.no_checkpoints, s1=a.s1, opt_steps=a.opt_steps, screens=a.screens,
-                            takeover=a.takeover, refit_every=a.refit_every, rho_min=a.rho_min, p_min=a.p_min, K0=a.K0, fb_symbol=a.fb_colour, n_none=a.n_none)
+                            takeover=a.takeover, refit_every=a.refit_every, rho_min=a.rho_min, p_min=a.p_min, K0=a.K0, fb_symbol=a.fb_colour, n_none=a.n_none, edge_actions=a.edge_actions)
         if a.check_screens:
             g1 = w.check_screens(a.check_screens)
             (out / 'g1_screens.json').write_text(json.dumps(g1, indent=1))
@@ -183,6 +184,10 @@ def main():
             w.save_walks(out / 'walks.npz')
             if keeper:
                 w.save_state(out)
+                if getattr(w, 'edge_actions', False):
+                    (out / 'edges.json').write_text(json.dumps(dict(
+                        u_norm={f'{"HCAB"[i]}{"HCAB"[j]}': round(float(np.linalg.norm(u)), 3) for (i, j), u in w.U.items()},
+                        reached_failed=w.edge_stats), indent=1))
             if a.game == 'threeball' and a.after_commit >= 0 and agent.committed is not None:
                 commit_at = next(x['trial'] for x in recs if x.get('commit') is not None)
                 if t + 1 >= commit_at + a.after_commit:
