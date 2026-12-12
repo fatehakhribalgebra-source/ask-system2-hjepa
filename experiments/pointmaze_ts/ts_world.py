@@ -31,7 +31,7 @@ DATA = ROOT / "data" / "ts_data" / "point_maze_medium_states"
 
 
 class World:
-    def __init__(self, device="cuda", limits=True):
+    def __init__(self, device="cuda" if torch.cuda.is_available() else "cpu", limits=True):  # CPU fallback (cloud Keeper)
         if limits:
             apply_limits()
         cwd = os.getcwd()

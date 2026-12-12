@@ -61,6 +61,8 @@ class PointMazeWalker:
         from experiments.pointmaze_ts.play_world import MID, Jepa
         self.torch = torch
         self.J = Jepa(wm)
+        import os
+        torch.set_num_threads(int(os.environ.get('KEEPER_THREADS', torch.get_num_threads())))   # safe_runtime leaves 2 of 4 free
         self.slow = SlowPlanner(slow, self.J.W) if s1 == 'l2l1' else None
         self.S = Sim(); self.walls = grid_of(ORIGINAL); self.S.set_maze(self.walls)
         self.MID, self.cap, self.tol, self.checkpoints, self.s1, self.opt_steps = MID, cap, tol, checkpoints, s1, opt_steps
