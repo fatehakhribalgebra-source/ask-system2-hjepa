@@ -1,0 +1,119 @@
+{
+ "data": "data/pointmaze_ego/view224",
+ "shards": 4,
+ "episodes": 16,
+ "frames": 6400,
+ "visit_episodes": 11,
+ "drive_episodes": 5,
+ "places": {
+  "free_cells": 46,
+  "cells_never_visited": 1,
+  "frames_per_cell_min": 0,
+  "frames_per_cell_median": 83,
+  "frames_per_cell_max": 546,
+  "distinct_cells_per_episode_mean": 11.6
+ },
+ "headings": {
+  "cell_heading_pairs_with_5_frames": 0.652,
+  "heading_evenness": 0.99,
+  "heading_share_per_bin": [
+   0.099,
+   0.13,
+   0.148,
+   0.112,
+   0.152,
+   0.155,
+   0.121,
+   0.082
+  ]
+ },
+ "objects": {
+  "cue_a": {
+   "present_rate": 0.5,
+   "episodes_present": 8,
+   "seen_in_episodes": 0.875,
+   "seen_in_drive_episodes": 0.0,
+   "seen_in_visit_episodes": 1.0,
+   "frames_in_view_when_present": 0.2766,
+   "distinct_cells": 6
+  },
+  "cue_b": {
+   "present_rate": 0.375,
+   "episodes_present": 6,
+   "seen_in_episodes": 0.833,
+   "seen_in_drive_episodes": 0.0,
+   "seen_in_visit_episodes": 1.0,
+   "frames_in_view_when_present": 0.2629,
+   "distinct_cells": 6
+  },
+  "food": {
+   "present_rate": 0.188,
+   "episodes_present": 3,
+   "seen_in_episodes": 1.0,
+   "seen_in_drive_episodes": null,
+   "seen_in_visit_episodes": 1.0,
+   "frames_in_view_when_present": 0.2825,
+   "distinct_cells": 3
+  }
+ },
+ "presence_correlation": [
+  [
+   1.0,
+   0.0,
+   0.16
+  ],
+  [
+   0.0,
+   1.0,
+   -0.372
+  ],
+  [
+   0.16,
+   -0.372,
+   1.0
+  ]
+ ],
+ "object_vs_region_chi2": {
+  "chi2": 12.87,
+  "dof": 10,
+  "p": 0.231
+ },
+ "object_vs_cell_chi2": {
+  "chi2": 30.69,
+  "dof": 26,
+  "p": 0.24,
+  "note": "sparse table (few episodes per cell): read with care"
+ },
+ "any_object_in_view_frames": 0.29,
+ "eating": {
+  "share": 0.0205,
+  "share_visit": 0.0298,
+  "share_drive": 0.0,
+  "meals_total": 5,
+  "episodes_with_food": 3,
+  "meals_per_food_visit_episode": 1.67
+ },
+ "near_still_frames_not_eating": 0.137,
+ "sheet": [
+  "region 0",
+  "region 1",
+  "region 2",
+  "region 3",
+  "region 4",
+  "region 5",
+  "cue_a 0",
+  "cue_a 1",
+  "cue_a 2",
+  "cue_b 0",
+  "cue_b 1",
+  "cue_b 2",
+  "food 0",
+  "food 1",
+  "food 2",
+  "eating 0.1",
+  "eating 0.3",
+  "eating 0.5",
+  "eating 0.7",
+  "eating 0.9"
+ ]
+}

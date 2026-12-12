@@ -1,0 +1,67 @@
+# Copied from hjepa_changes/new_files/h_jepa/config/train/ant_hjepa_l3_svreg.yaml @ work-2026-12-11 fefd1ee (old repo fatehakhribalgebra-source/ask-system2-hjepa).
+# 9 Dec 2026, user decision: H-JEPA exactly as released for Visual AntMaze (3 levels, trained jointly from scratch,
+# ViT-tiny + proprio, macro-actions, AdamW, cosine, batch 128, 5 epochs, same planner and 50 tasks), with ONLY the loss
+# changed: SIGReg -> Slow SVReg (content-geometry paper, 2026), at every level:
+#   SVReg floor 1 on random directions (256), lambda = 10 (paper, Medium maze); slowness on 1/8 of the latent,
+#   beta = 1/lambda; gated residual predictor z + c * (f - z), c initialised at 0.1; no stop-gradient.
+# Scale: the paper's prediction loss is the squared L2 norm (sum over the D = 384 dims, Theorem 2.1); H-JEPA's is
+# F.mse_loss (mean over dims) = paper / 384. Dividing the whole paper loss by 384 changes nothing under Adam(W), so
+# the weights below are lambda / 384 and beta / 384.
+defaults:
+- ant_hjepa_l3
+- _self_
+output_model_name: ant_hjepa_l3_svreg
+num_workers: 2            # user rule: <= 2 loader workers
+final_probing_decoding_eval:
+  enabled: false          # not needed for the comparison; planning_eval (ant_l3, 50 tasks) stays on at train end
+level1:
+  predictor:
+    gated_residual: true
+    gate_init: 0.1
+  loss:
+    embed:
+      sigreg:
+        enabled: false
+      svreg:
+        enabled: true
+        weight: 0.026041666666666668   # 10 / 384
+        num_proj: 256
+        floor: 1.0
+      slow:
+        enabled: true
+        weight: 0.00026041666666666666 # (1 / 10) / 384
+        frac: 0.125
+level2:
+  predictor:
+    gated_residual: true
+    gate_init: 0.1
+  loss:
+    embed:
+      sigreg:
+        enabled: false
+      svreg:
+        enabled: true
+        weight: 0.026041666666666668
+        num_proj: 256
+        floor: 1.0
+      slow:
+        enabled: true
+        weight: 0.00026041666666666666
+        frac: 0.125
+level3:
+  predictor:
+    gated_residual: true
+    gate_init: 0.1
+  loss:
+    embed:
+      sigreg:
+        enabled: false
+      svreg:
+        enabled: true
+        weight: 0.026041666666666668
+        num_proj: 256
+        floor: 1.0
+      slow:
+        enabled: true
+        weight: 0.00026041666666666666
+        frac: 0.125

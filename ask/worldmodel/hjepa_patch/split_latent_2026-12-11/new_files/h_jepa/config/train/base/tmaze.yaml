@@ -1,0 +1,28 @@
+# Copied from hjepa_changes/new_files/h_jepa/config/train/base/tmaze.yaml @ work-2026-12-11 fefd1ee (old repo fatehakhribalgebra-source/ask-system2-hjepa).
+# @package _global_
+# Cue-food T-maze + colour game (protocol PROTOCOL_FINAL_cue_food_tmaze.md, 11 Dec), the OGBench ant in the three-arm
+# maze, 64 px. Same keys and proprio merge as base/ant.yaml (proprio = qpos[2:] ++ qvel = 27).
+# Datasets: $HJEPA_HOME/tmaze_cue_food_64.h5 (1500 episodes, seeds 0-1499, first run) and tmaze_cue_food_64_val.h5
+# (100 episodes, seeds 3000-3099), written by envs/tmaze/collect.py + merge.py; split by episode.
+# LIGHT settings (protocol 4.2b; the 10 Dec machine froze from host RAM):
+#   2 loader workers, persistent, no pinned memory; pixels never cached (keys_to_cache = small arrays only, base/ant);
+#   batch 64 + gradient accumulation 2; evaluation off during training; few val batches;
+#   full-state resume checkpoint every 1000 steps. torch.compile is not used by H-JEPA.
+data:
+  dataset:
+    name: tmaze_cue_food_64
+    val_name: tmaze_cue_food_64_val
+    val_total_transitions: null          # use the whole validation file
+num_workers: 2
+resume_every_n_steps: 1000
+loader:
+  batch_size: 64
+  pin_memory: false
+  persistent_workers: true
+trainer:
+  accumulate_grad_batches: 2
+  limit_val_batches: 20
+final_probing_decoding_eval:
+  enabled: false
+planning_eval:
+  enabled: false                          # the AntMaze task set does not apply; the T-maze tests run separately

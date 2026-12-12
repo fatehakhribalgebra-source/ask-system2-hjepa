@@ -1,0 +1,4 @@
+# Extra: training and evaluating the world model and System 1 (GPU machines).
+-r requirements.txt
+torch
+torchvision

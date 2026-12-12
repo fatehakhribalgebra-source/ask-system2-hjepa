@@ -1,0 +1,12 @@
+{
+ "which": "hjepa",
+ "ckpt": "data/ant_l1/runs/l1_svreg_30m/ckpt.pt",
+ "checks": {
+  "dim": 384,
+  "xy_r2": 0.994,
+  "xy_p50": 0.208,
+  "rho": 0.514,
+  "J": 6.865,
+  "PR": 46.6
+ }
+}

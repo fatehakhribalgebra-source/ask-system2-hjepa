@@ -1,0 +1,9 @@
+# Copied from hjepa_changes/new_files/h_jepa/config/train/tmaze_svreg_l3.yaml @ work-2026-12-11 fefd1ee (old repo fatehakhribalgebra-source/ask-system2-hjepa).
+# Run D (run sheet section 9): baseline, plain H-JEPA with Slow SVReg on the whole latent (no split), exactly
+# ant_hjepa_l3_svreg (9 Dec), on the T-maze data, seed 0.
+defaults:
+- ant_hjepa_l3_svreg
+- base/tmaze
+- _self_
+output_model_name: tmaze_svreg_l3
+seed: 0

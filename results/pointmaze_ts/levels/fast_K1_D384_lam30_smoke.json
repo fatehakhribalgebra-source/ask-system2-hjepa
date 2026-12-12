@@ -1,0 +1,81 @@
+{
+ "name": "fast_K1_D384_lam30_smoke",
+ "level": "fast",
+ "K": 1,
+ "steps": 1597,
+ "checks": {
+  "r2_xy": 0.997,
+  "r2_vel": 0.002,
+  "J": 4.542,
+  "rho": 0.885,
+  "PR": 2.1
+ },
+ "frozen_lab_latent": {
+  "r2_xy": 0.998,
+  "r2_vel": -0.001,
+  "J": 4.701,
+  "rho": 0.283,
+  "PR": 2.0
+ },
+ "history": [
+  {
+   "step": 200,
+   "loss": 11.7029,
+   "pred": 4.6089,
+   "svreg": 0.2365,
+   "slow": 0.0
+  },
+  {
+   "step": 400,
+   "loss": 12.5192,
+   "pred": 5.9618,
+   "svreg": 0.2186,
+   "slow": 0.0
+  },
+  {
+   "step": 600,
+   "loss": 9.0818,
+   "pred": 3.5265,
+   "svreg": 0.1852,
+   "slow": 0.0
+  },
+  {
+   "step": 800,
+   "loss": 6.5605,
+   "pred": 2.6683,
+   "svreg": 0.1297,
+   "slow": 0.0
+  },
+  {
+   "step": 1000,
+   "loss": 10.303,
+   "pred": 5.4987,
+   "svreg": 0.1601,
+   "slow": 0.0
+  },
+  {
+   "step": 1200,
+   "loss": 7.1177,
+   "pred": 3.4587,
+   "svreg": 0.122,
+   "slow": 0.0
+  },
+  {
+   "step": 1400,
+   "loss": 6.8843,
+   "pred": 3.9316,
+   "svreg": 0.0984,
+   "slow": 0.0
+  }
+ ],
+ "meter": {
+  "steps": 1597,
+  "elapsed_s": 106.9,
+  "peak_rss_gb": 1.53,
+  "step_s_median": 0.0517,
+  "step_s_mean": 0.056,
+  "gpu_peak_alloc_gb": 1.39,
+  "gpu_peak_reserved_gb": 1.59
+ },
+ "wall_s": 106.9
+}

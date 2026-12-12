@@ -1,0 +1,74 @@
+{
+ "lab pg_BAC K0=256": {
+  "K": 192,
+  "share_max": 0.018,
+  "spread_max": 0.35,
+  "reach": 1.0,
+  "rho_maze": 0.87,
+  "hop_p50_p90": [
+   1.09,
+   1.49
+  ],
+  "wall_hops": 0.0
+ },
+ "fast pg_BAC K0=256": {
+  "K": 192,
+  "share_max": 0.015,
+  "spread_max": 0.3,
+  "reach": 1.0,
+  "rho_maze": 0.88,
+  "hop_p50_p90": [
+   1.1,
+   1.56
+  ],
+  "wall_hops": 0.0
+ },
+ "slow pg_BAC K0=256": {
+  "K": 32,
+  "share_max": 0.168,
+  "spread_max": 1.07,
+  "reach": 1.0,
+  "rho_maze": 0.43,
+  "hop_p50_p90": [
+   1.63,
+   2.96
+  ],
+  "wall_hops": 0.092
+ },
+ "slow pg_BA K0=256": {
+  "K": 256,
+  "share_max": 0.011,
+  "spread_max": 0.31,
+  "reach": 1.0,
+  "rho_maze": 0.74,
+  "hop_p50_p90": [
+   1.9,
+   3.26
+  ],
+  "wall_hops": 0.064
+ },
+ "slow pg_BA K0=128": {
+  "K": 128,
+  "share_max": 0.021,
+  "spread_max": 0.3,
+  "reach": 1.0,
+  "rho_maze": 0.77,
+  "hop_p50_p90": [
+   2.07,
+   3.28
+  ],
+  "wall_hops": 0.06
+ },
+ "slow pg_BA K0=64": {
+  "K": 64,
+  "share_max": 0.035,
+  "spread_max": 0.39,
+  "reach": 1.0,
+  "rho_maze": 0.79,
+  "hop_p50_p90": [
+   2.23,
+   3.45
+  ],
+  "wall_hops": 0.094
+ }
+}

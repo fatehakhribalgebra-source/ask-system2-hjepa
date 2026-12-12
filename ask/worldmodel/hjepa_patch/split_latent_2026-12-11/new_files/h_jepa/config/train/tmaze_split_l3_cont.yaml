@@ -1,0 +1,33 @@
+# Copied from hjepa_changes/new_files/h_jepa/config/train/tmaze_split_l3_cont.yaml @ work-2026-12-11 fefd1ee (old repo fatehakhribalgebra-source/ask-system2-hjepa).
+# Run A2 (11 Dec, user): run A's level 1, frozen, under fresh levels 2-3 trained on more data, no Cov above.
+#   Same model and split as tmaze_split_l3 (z_sv 32 | z_sig 352 at every level). Level 1 warm-started from run A's final
+#   model (its z_sv map: rho 0.87, J 2.34); levels 2-3 start fresh (run A's upper z_sv had collapsed). The
+#   independence term (Cov) is OFF on levels 2-3; every other loss term as in run A.
+#   Data: tmaze_obj_64 = 6000 T-maze episodes with the cue, food spots and balls in random cells every episode
+#   (collect.py --random-objects --layout-mix 0); val tmaze_obj_64_val (300 episodes, seeds 10000-10299).
+#   Length: 10,000 optimizer steps (20,000 batches of 64, accumulation 2).
+defaults:
+- tmaze_split_l3
+- _self_
+output_model_name: tmaze_split_l3_cont
+data:
+  dataset:
+    name: tmaze_obj_64
+    val_name: tmaze_obj_64_val
+init_from:
+  ckpt: ${oc.env:HJEPA_HOME}/ckpts/ant/tmaze_split_l3/seed0/tmaze_split_l3_object.ckpt
+  old_action_dim: 8
+  levels: [1]
+freeze_levels: [1]         # user, 11 Dec: level 1 frozen (keeps its map; only levels 2-3 learn)
+trainer:
+  max_steps: 10000
+level2:
+  loss:
+    embed:
+      indep:
+        enabled: false
+level3:
+  loss:
+    embed:
+      indep:
+        enabled: false

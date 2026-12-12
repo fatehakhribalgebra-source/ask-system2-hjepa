@@ -1,0 +1,381 @@
+{
+ "args": {
+  "plays": 2,
+  "starts": 3,
+  "mazes": 40,
+  "jobs": 8,
+  "tag": ""
+ },
+ "wall_s": 46,
+ "results": {
+  "random pushes": {
+   "covered_50": [
+    0.234,
+    0.008
+   ],
+   "covered_100": [
+    0.36,
+    0.011
+   ],
+   "covered_150": [
+    0.464,
+    0.015
+   ],
+   "covered_200": [
+    0.538,
+    0.016
+   ],
+   "covered_300": [
+    0.642,
+    0.018
+   ],
+   "covered_600": [
+    0.807,
+    0.018
+   ],
+   "steps_to_90": {
+    "reached": 0.358,
+    "median": null
+   },
+   "map_right_100": 0.673,
+   "map_right_200": 0.673,
+   "map_right_300": 0.673,
+   "map_right_600": 0.673,
+   "bits_unknown_100": 27.71,
+   "bits_unknown_200": 25.19,
+   "bits_unknown_300": 23.71,
+   "bits_unknown_600": 21.38,
+   "stopped": 0.0,
+   "blocked_moves": 0.0,
+   "think_ms_per_move": 0.0
+  },
+  "random cells": {
+   "covered_50": [
+    0.162,
+    0.005
+   ],
+   "covered_100": [
+    0.245,
+    0.008
+   ],
+   "covered_150": [
+    0.298,
+    0.009
+   ],
+   "covered_200": [
+    0.347,
+    0.009
+   ],
+   "covered_300": [
+    0.424,
+    0.011
+   ],
+   "covered_600": [
+    0.597,
+    0.016
+   ],
+   "steps_to_90": {
+    "reached": 0.025,
+    "median": null
+   },
+   "map_right_100": 0.744,
+   "map_right_200": 0.787,
+   "map_right_300": 0.818,
+   "map_right_600": 0.881,
+   "bits_unknown_100": 25.74,
+   "bits_unknown_200": 21.75,
+   "bits_unknown_300": 18.76,
+   "bits_unknown_600": 12.52,
+   "stopped": 0.0,
+   "blocked_moves": 0.092,
+   "think_ms_per_move": 2.4
+  },
+  "nearest not visited": {
+   "covered_50": [
+    0.218,
+    0.004
+   ],
+   "covered_100": [
+    0.376,
+    0.006
+   ],
+   "covered_150": [
+    0.512,
+    0.008
+   ],
+   "covered_200": [
+    0.647,
+    0.008
+   ],
+   "covered_300": [
+    0.868,
+    0.008
+   ],
+   "covered_600": [
+    1.0,
+    0.0
+   ],
+   "steps_to_90": {
+    "reached": 1.0,
+    "median": 313.0
+   },
+   "map_right_100": 0.782,
+   "map_right_200": 0.875,
+   "map_right_300": 0.952,
+   "map_right_600": 1.0,
+   "bits_unknown_100": 21.72,
+   "bits_unknown_200": 12.0,
+   "bits_unknown_300": 4.53,
+   "bits_unknown_600": 0.23,
+   "stopped": 1.0,
+   "blocked_moves": 0.228,
+   "think_ms_per_move": 6.0
+  },
+  "nearest + dreams": {
+   "covered_50": [
+    0.269,
+    0.006
+   ],
+   "covered_100": [
+    0.463,
+    0.008
+   ],
+   "covered_150": [
+    0.61,
+    0.01
+   ],
+   "covered_200": [
+    0.753,
+    0.013
+   ],
+   "covered_300": [
+    0.931,
+    0.01
+   ],
+   "covered_600": [
+    0.999,
+    0.001
+   ],
+   "steps_to_90": {
+    "reached": 1.0,
+    "median": 261.0
+   },
+   "map_right_100": 0.833,
+   "map_right_200": 0.925,
+   "map_right_300": 0.968,
+   "map_right_600": 1.0,
+   "bits_unknown_100": 17.86,
+   "bits_unknown_200": 9.39,
+   "bits_unknown_300": 4.71,
+   "bits_unknown_600": 0.13,
+   "stopped": 0.958,
+   "blocked_moves": 0.171,
+   "think_ms_per_move": 4.0
+  },
+  "curious + dreams": {
+   "covered_50": [
+    0.288,
+    0.006
+   ],
+   "covered_100": [
+    0.477,
+    0.009
+   ],
+   "covered_150": [
+    0.624,
+    0.011
+   ],
+   "covered_200": [
+    0.76,
+    0.014
+   ],
+   "covered_300": [
+    0.925,
+    0.01
+   ],
+   "covered_600": [
+    0.995,
+    0.002
+   ],
+   "steps_to_90": {
+    "reached": 1.0,
+    "median": 263.0
+   },
+   "map_right_100": 0.834,
+   "map_right_200": 0.911,
+   "map_right_300": 0.962,
+   "map_right_600": 0.997,
+   "bits_unknown_100": 18.18,
+   "bits_unknown_200": 10.22,
+   "bits_unknown_300": 5.52,
+   "bits_unknown_600": 0.79,
+   "stopped": 0.958,
+   "blocked_moves": 0.117,
+   "think_ms_per_move": 3.9
+  },
+  "dreamt routes, no JEPA dreams": {
+   "covered_50": [
+    0.223,
+    0.005
+   ],
+   "covered_100": [
+    0.386,
+    0.008
+   ],
+   "covered_150": [
+    0.527,
+    0.008
+   ],
+   "covered_200": [
+    0.666,
+    0.01
+   ],
+   "covered_300": [
+    0.898,
+    0.007
+   ],
+   "covered_600": [
+    0.997,
+    0.003
+   ],
+   "steps_to_90": {
+    "reached": 0.992,
+    "median": 298.0
+   },
+   "map_right_100": 0.775,
+   "map_right_200": 0.878,
+   "map_right_300": 0.957,
+   "map_right_600": 0.998,
+   "bits_unknown_100": 21.96,
+   "bits_unknown_200": 11.86,
+   "bits_unknown_300": 3.99,
+   "bits_unknown_600": 0.33,
+   "stopped": 0.483,
+   "blocked_moves": 0.172,
+   "think_ms_per_move": 5.3
+  },
+  "dreamt routes + dreams, one number per cell": {
+   "covered_50": [
+    0.28,
+    0.006
+   ],
+   "covered_100": [
+    0.476,
+    0.009
+   ],
+   "covered_150": [
+    0.626,
+    0.012
+   ],
+   "covered_200": [
+    0.764,
+    0.014
+   ],
+   "covered_300": [
+    0.937,
+    0.01
+   ],
+   "covered_600": [
+    0.999,
+    0.001
+   ],
+   "steps_to_90": {
+    "reached": 1.0,
+    "median": 254.0
+   },
+   "map_right_100": 0.828,
+   "map_right_200": 0.915,
+   "map_right_300": 0.965,
+   "map_right_600": 0.993,
+   "bits_unknown_100": 18.17,
+   "bits_unknown_200": 10.03,
+   "bits_unknown_300": 4.51,
+   "bits_unknown_600": 0.6,
+   "stopped": 0.458,
+   "blocked_moves": 0.129,
+   "think_ms_per_move": 2.9
+  },
+  "dreamt routes + dreams": {
+   "covered_50": [
+    0.28,
+    0.007
+   ],
+   "covered_100": [
+    0.481,
+    0.009
+   ],
+   "covered_150": [
+    0.639,
+    0.011
+   ],
+   "covered_200": [
+    0.766,
+    0.013
+   ],
+   "covered_300": [
+    0.93,
+    0.014
+   ],
+   "covered_600": [
+    0.977,
+    0.014
+   ],
+   "steps_to_90": {
+    "reached": 0.942,
+    "median": 256.0
+   },
+   "map_right_100": 0.835,
+   "map_right_200": 0.921,
+   "map_right_300": 0.966,
+   "map_right_600": 0.988,
+   "bits_unknown_100": 17.88,
+   "bits_unknown_200": 9.32,
+   "bits_unknown_300": 4.53,
+   "bits_unknown_600": 1.35,
+   "stopped": 0.483,
+   "blocked_moves": 0.124,
+   "think_ms_per_move": 4.3
+  },
+  "knows the maze": {
+   "covered_50": [
+    0.306,
+    0.006
+   ],
+   "covered_100": [
+    0.512,
+    0.008
+   ],
+   "covered_150": [
+    0.695,
+    0.011
+   ],
+   "covered_200": [
+    0.841,
+    0.011
+   ],
+   "covered_300": [
+    0.989,
+    0.003
+   ],
+   "covered_600": [
+    1.0,
+    0.0
+   ],
+   "steps_to_90": {
+    "reached": 1.0,
+    "median": 226.0
+   },
+   "map_right_100": 0.673,
+   "map_right_200": 0.673,
+   "map_right_300": 0.673,
+   "map_right_600": 0.673,
+   "bits_unknown_100": 25.69,
+   "bits_unknown_200": 23.16,
+   "bits_unknown_300": 28.13,
+   "bits_unknown_600": 28.98,
+   "stopped": 1.0,
+   "blocked_moves": 0.0,
+   "think_ms_per_move": 5.2
+  }
+ }
+}

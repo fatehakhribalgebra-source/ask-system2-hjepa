@@ -1,0 +1,7 @@
+# Copied from hjepa_changes/new_files/h_jepa/config/train/tmaze_split_l3_seed1.yaml @ work-2026-12-11 fefd1ee (old repo fatehakhribalgebra-source/ask-system2-hjepa).
+# Run C (run sheet section 9): as run A (tmaze_split_l3), seed 1. Is the result stable?
+defaults:
+- tmaze_split_l3
+- _self_
+output_model_name: tmaze_split_l3
+seed: 1

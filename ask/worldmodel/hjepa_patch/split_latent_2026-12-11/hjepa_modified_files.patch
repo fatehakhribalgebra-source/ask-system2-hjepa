@@ -1,0 +1,433 @@
+Copied from hjepa_changes/hjepa_modified_files.patch @ work-2026-12-11 fefd1ee (old repo fatehakhribalgebra-source/ask-system2-hjepa).
+diff --git a/h_jepa/data.py b/h_jepa/data.py
+index de79609..bd3500a 100644
+--- a/h_jepa/data.py
++++ b/h_jepa/data.py
+@@ -21,6 +21,19 @@ class ColumnTransform:
+         return sample
+ 
+ 
++class ZNorm:
++    """Picklable z-score normaliser (closures cannot cross Windows' spawn-based DataLoader workers)."""
++
++    def __init__(self, mean, std, fill_nan: bool = True):
++        self.mean, self.std, self.fill_nan = mean, std, fill_nan
++
++    def __call__(self, x):
++        x = (x - self.mean) / self.std
++        if self.fill_nan:
++            x = torch.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0)
++        return x.float()
++
++
+ class Compose:
+     """Apply dict-sample transforms in sequence."""
+ 
+@@ -113,11 +126,7 @@ def get_column_normalizer(dataset, source: str, target: str):
+         mean = data.mean(0, keepdim=True).clone()
+         std = data.std(0, keepdim=True).clone()
+ 
+-    def norm_fn(x):
+-        x = (x - mean) / std
+-        return torch.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0).float()
+-
+-    normalizer = ColumnTransform(norm_fn, source=source, target=target)
++    normalizer = ColumnTransform(ZNorm(mean, std), source=source, target=target)
+ 
+     return normalizer
+ 
+@@ -142,13 +151,7 @@ def get_column_normalizer_from_artifact(
+     mean = torch.from_numpy(np.asarray(col_stats["mean"])).float()
+     std = torch.from_numpy(np.asarray(col_stats["std"])).float()
+ 
+-    def norm_fn(x):
+-        x = (x - mean) / std
+-        if fill_nan:
+-            x = torch.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0)
+-        return x.float()
+-
+-    return ColumnTransform(norm_fn, source=source, target=target)
++    return ColumnTransform(ZNorm(mean, std, fill_nan), source=source, target=target)
+ 
+ 
+ def normalizer_columns_from_dataset_cfg(dataset_cfg) -> list[str]:
+diff --git a/h_jepa/eval.py b/h_jepa/eval.py
+index 2200e8a..91dacc2 100644
+--- a/h_jepa/eval.py
++++ b/h_jepa/eval.py
+@@ -1,6 +1,6 @@
+ import os
+ 
+-os.environ['MUJOCO_GL'] = 'egl'
++os.environ['MUJOCO_GL'] = 'glfw' if os.name == 'nt' else 'egl'  # Windows has no EGL
+ 
+ import hydra
+ from omegaconf import DictConfig
+diff --git a/h_jepa/hjepa_utils.py b/h_jepa/hjepa_utils.py
+index a9996a6..390553e 100644
+--- a/h_jepa/hjepa_utils.py
++++ b/h_jepa/hjepa_utils.py
+@@ -21,6 +21,12 @@ def _loss_term_weight(component_cfg, name):
+     return float(component_cfg[name].get("weight", 1.0))
+ 
+ 
++def _split_sv_dim(level_cfg):
++    """Width of the 'where' slice z_sv in z = [z_sv | z_sig] (0 = no split). Config: level<n>.split.sv_dim."""
++    split = level_cfg.get("split", None)
++    return int(split.get("sv_dim", 0)) if split else 0
++
++
+ def _component_key(component, level):
+     if component == "embed":
+         return f"embed_{level}"
+@@ -59,6 +65,7 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+     output = self.model.encode_hierarchical(batch)
+ 
+     total_loss = None
++    diag = {}
+     for level in range(1, int(cfg.num_levels) + 1):
+         level_suffix = f"_level{level}"
+         level_cfg = cfg[f"level{level}"]
+@@ -134,9 +141,22 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+                 output[_component_loss_key("pred", component, level_suffix)] = pred_loss
+                 component_loss = _loss_term_weight(component_cfg, "pred") * pred_loss
+ 
++            # Split latent (protocol 4.1): z = [z_sv | z_sig]; geometry terms on z_sv, SIGReg on z_sig.
++            sv_dim = _split_sv_dim(level_cfg) if component == "embed" else 0
++            sv_emb = component_emb[..., :sv_dim] if sv_dim else component_emb
++            sig_emb = component_emb[..., sv_dim:] if sv_dim else component_emb
++            if sv_dim:                                   # run-sheet gauges: PR(z_sv), PR(z_sig), std of z_sv top-3 axes
++                with torch.no_grad(), torch.autocast(device_type=sv_emb.device.type, enabled=False):
++                    for part, x in (("sv", sv_emb), ("sig", sig_emb)):
++                        x = x.detach().float().reshape(-1, x.size(-1))
++                        ev = torch.linalg.eigvalsh(torch.cov(x.T)).clamp_min(0).flip(0)
++                        diag[f"{stage}/geom/pr_{part}{level_suffix}"] = ev.sum() ** 2 / (ev.pow(2).sum() + 1e-12)
++                        if part == "sv":
++                            diag[f"{stage}/geom/sv_top3_min_std{level_suffix}"] = ev[:3].sqrt().min()
++
+             if _loss_term_enabled(component_cfg, "sigreg"):
+                 sigreg = getattr(self, _sigreg_module_name(component, level))
+-                sigreg_loss = sigreg(component_emb.flatten(2).transpose(0, 1))
++                sigreg_loss = sigreg(sig_emb.flatten(2).transpose(0, 1))
+                 output[_component_loss_key("sigreg", component, level_suffix)] = sigreg_loss
+                 weighted_sigreg_loss = _loss_term_weight(component_cfg, "sigreg") * sigreg_loss
+                 component_loss = (
+@@ -145,6 +165,33 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+                     else component_loss + weighted_sigreg_loss
+                 )
+ 
++            if _loss_term_enabled(component_cfg, "svreg"):              # H-JEPA v2 (C1): Slow SVReg geometry
++                from loss import SVReg
++                svreg_loss = SVReg(int(component_cfg.svreg.get("num_proj", 256)),
++                                   float(component_cfg.svreg.get("floor", 1.0)),
++                                   int(component_cfg.svreg.get("top", 0)))(sv_emb)
++                output[_component_loss_key("svreg", component, level_suffix)] = svreg_loss
++                weighted = _loss_term_weight(component_cfg, "svreg") * svreg_loss
++                component_loss = weighted if component_loss is None else component_loss + weighted
++            if _loss_term_enabled(component_cfg, "slow") and component_emb.size(1) > 1:
++                from loss import slowness
++                # split: slowness on the whole z_sv slice (frac 1); otherwise the first frac of the latent
++                frac = 1.0 if sv_dim else float(component_cfg.slow.get("frac", 0.125))
++                slow_loss = slowness(sv_emb, frac)
++                output[_component_loss_key("slow", component, level_suffix)] = slow_loss
++                weighted = _loss_term_weight(component_cfg, "slow") * slow_loss
++                component_loss = weighted if component_loss is None else component_loss + weighted
++            if sv_dim and _loss_term_enabled(component_cfg, "indep"):   # where/what independence, ramped from 0
++                from loss import cross_cov_penalty
++                indep_loss = cross_cov_penalty(sv_emb, sig_emb)
++                ramp = int(component_cfg.indep.get("ramp_steps", 0))
++                step = int(getattr(self, "global_step", 0) or 0)
++                gamma = _loss_term_weight(component_cfg, "indep") * (min(1.0, step / ramp) if ramp > 0 else 1.0)
++                output[_component_loss_key("indep", component, level_suffix)] = indep_loss
++                output[f"indep_gamma{level_suffix}"] = torch.tensor(gamma, device=indep_loss.device)
++                weighted = gamma * indep_loss
++                component_loss = weighted if component_loss is None else component_loss + weighted
++
+             if component_loss is None:
+                 continue
+             output[f"{component}_loss{level_suffix}"] = component_loss
+@@ -175,6 +222,8 @@ def hjepa_forward(self, batch, stage, cfg, *, normalize_batch):
+ 
+     losses_dict = {f"{stage}/{k}": v.detach() for k, v in output.items() if "loss" in k}
+     self.log_dict(losses_dict, on_step=True, sync_dist=True)
++    if diag:
++        self.log_dict(diag, on_step=True, sync_dist=True)
+ 
+     return output
+ 
+@@ -270,23 +319,39 @@ def create_world_model(cfg):
+         embed_dims[level] = embed_dim
+ 
+         predictor_cfg = dict(level_cfg.predictor)
++        gated_residual = bool(predictor_cfg.pop("gated_residual", False))   # H-JEPA v2 (C2)
++        gate_init = float(predictor_cfg.pop("gate_init", 1.0))
+         if predictor_cfg.pop("type", None) == "causal_transformer":
+             predictor = CausalTransformerPredictor(input_dim=embed_dim, **predictor_cfg)
+         else:
+             predictor_projector_cfg = predictor_cfg.pop("projector")
+-            predictor = ProjectedPredictor(
+-                ARPredictor(
+-                    num_frames=level_cfg.wm.history_size,
+-                    input_dim=embed_dim,
+-                    output_dim=hidden_dim,
+-                    **predictor_cfg,
+-                ),
+-                build_projector(
+-                    predictor_projector_cfg,
+-                    input_dim=hidden_dim,
+-                    output_dim=embed_dim,
+-                ),
++            sv_dim = _split_sv_dim(level_cfg)
++            ar = ARPredictor(
++                num_frames=level_cfg.wm.history_size,
++                input_dim=embed_dim,
++                output_dim=hidden_dim,
++                **predictor_cfg,
+             )
++            if sv_dim:                                   # split latent: two heads (protocol 4.1, change 2)
++                predictor = ProjectedPredictor(
++                    ar,
++                    build_projector(predictor_projector_cfg, input_dim=hidden_dim, output_dim=sv_dim),
++                    sv_dim=sv_dim,
++                    sig_projector=build_projector(predictor_projector_cfg, input_dim=hidden_dim,
++                                                  output_dim=embed_dim - sv_dim),
++                    sv_gate_init=float(level_cfg.split.get("sv_gate_init", 0.1)),
++                )
++            else:
++                predictor = ProjectedPredictor(
++                    ar,
++                    build_projector(
++                        predictor_projector_cfg,
++                        input_dim=hidden_dim,
++                        output_dim=embed_dim,
++                    ),
++                    gate_dim=embed_dim if gated_residual else None,
++                    gate_init=gate_init,
++                )
+ 
+         action_encoder = None
+         queue_size = 0
+@@ -323,6 +388,10 @@ def create_world_model(cfg):
+             target_length=target_length,
+         )
+ 
++        if _split_sv_dim(level_cfg):                     # planning cost weights for the split latent (change 4)
++            jepa.cost_split = (_split_sv_dim(level_cfg), float(level_cfg.split.get("cost_sv_weight", 1.0)),
++                               float(level_cfg.split.get("cost_sig_weight", 0.0)))
++
+         if float(level_cfg.get("idm_coeff", 0.0)) > 0:
+             jepa.idm_loss_fn = InverseDynamicsLoss(
+                 InverseDynamicsModel(
+diff --git a/h_jepa/loss.py b/h_jepa/loss.py
+index dd00289..afa5fc7 100644
+--- a/h_jepa/loss.py
++++ b/h_jepa/loss.py
+@@ -47,6 +47,52 @@ class SIGReg(torch.nn.Module):
+         return statistic.mean()
+ 
+ 
++class SVReg(torch.nn.Module):
++    """Sliced variance regularisation (Ren et al. 2026, Content-Geometry tradeoff): a one-sided floor on the standard
++    deviation of the latent along random unit directions, R = E_u[max(0, floor - std(z . u))^2]. Unlike SIGReg it
++    does not push the latent toward an isotropic Gaussian, so a smooth map of the state can form."""
++
++    def __init__(self, num_proj=256, floor=1.0, top=0):
++        super().__init__()
++        self.num_proj, self.floor, self.top = int(num_proj), float(floor), int(top)
++
++    def forward(self, z):
++        """z: (..., D); statistics over every leading position (batch and time).
++        top > 0 (split latent, protocol 4.1 / A2): floor on the std along the top-`top` principal directions,
++        ⅓ Σ relu(floor - sqrt(e_i))^2 over the top eigenvalues of Cov(z); needs batch*time > D; fp32 under bf16."""
++        z = z.reshape(-1, z.size(-1)).float()
++        if self.top > 0:
++            with torch.autocast(device_type=z.device.type, enabled=False):
++                zc = z - z.mean(0)
++                cov = zc.T @ zc / (z.size(0) - 1)
++                ev = torch.linalg.eigvalsh(cov + 1e-6 * torch.eye(cov.size(0), device=z.device))[-self.top:]
++                return F.relu(self.floor - ev.clamp(min=0).sqrt()).square().mean()
++        U = torch.randn(z.size(-1), self.num_proj, device=z.device)
++        U = U / U.norm(dim=0, keepdim=True)
++        return F.relu(self.floor - (z @ U).std(0)).square().mean()
++
++
++def cross_cov_penalty(z_sv, z_sig):
++    """Independence term (protocol 4.1, cheap form): ||Cov(z_sv, z_sig)||_F^2 over every leading position, fp32."""
++    a = z_sv.reshape(-1, z_sv.size(-1)).float()
++    b = z_sig.reshape(-1, z_sig.size(-1)).float()
++    with torch.autocast(device_type=a.device.type, enabled=False):
++        a = a - a.mean(0)
++        b = b - b.mean(0)
++        c = a.T @ b / (a.size(0) - 1)
++        return c.square().sum()
++
++
++def slowness(z, frac=0.125):
++    """Variance-normalised slowness on a fixed set of 'slow channels' (the first frac of dims), Slow SVReg eq. (2):
++    E_t ||b_{t+1} - b_t||^2 / (2 tr Var(b)). z: (B, T, D) with T >= 2."""
++    k = max(1, int(round(frac * z.size(-1))))
++    b = z[..., :k].float()
++    num = (b[:, 1:] - b[:, :-1]).square().sum(-1).mean()
++    den = 2 * b.reshape(-1, k).var(0).sum() + 1e-6
++    return num / den
++
++
+ class InverseDynamicsModel(nn.Module):
+     def __init__(self, state_dim, hidden_dim, action_dim):
+         super().__init__()
+diff --git a/h_jepa/main_hjepa.py b/h_jepa/main_hjepa.py
+index c826b5b..ec18551 100644
+--- a/h_jepa/main_hjepa.py
++++ b/h_jepa/main_hjepa.py
+@@ -1,6 +1,12 @@
+ import os
+ 
+-os.environ['MUJOCO_GL'] = 'egl'
++os.environ['MUJOCO_GL'] = 'glfw' if os.name == 'nt' else 'egl'  # Windows has no EGL
++if os.name == 'nt':  # Windows: stable_pretraining references POSIX-only signals
++    import signal as _signal
++    for _name in ('SIGUSR1', 'SIGUSR2', 'SIGCONT'):
++        if not hasattr(_signal, _name):
++            setattr(_signal, _name, _signal.SIGTERM)
++    os.environ.setdefault('HOME', os.environ.get('USERPROFILE', ''))
+ 
+ from functools import partial
+ from pathlib import Path
+@@ -119,12 +125,20 @@ def _configure_runtime_performance():
+     torch.backends.cudnn.benchmark = True
+ 
+ 
++_RESIZE_TO = None  # set from cfg.resize_pixels_on_device: stored frames are upscaled on GPU to img_size
++
++
+ def _normalize_uint8_images_on_device(batch):
+     for key, value in list(batch.items()):
+         if not key.startswith("pixels"):
+             continue
+         if not torch.is_tensor(value) or value.dtype != torch.uint8:
+             continue
++        if _RESIZE_TO is not None and value.ndim >= 4 and value.shape[-1] != _RESIZE_TO:
++            lead = value.shape[:-3]
++            v = value.reshape(-1, *value.shape[-3:]).float()
++            v = torch.nn.functional.interpolate(v, size=(_RESIZE_TO, _RESIZE_TO), mode="nearest")
++            value = v.round().clamp(0, 255).to(torch.uint8).reshape(*lead, 3, _RESIZE_TO, _RESIZE_TO)
+         if value.ndim < 4 or value.size(-3) != 3:
+             raise ValueError(
+                 f"Expected uint8 pixel tensor '{key}' to have channel-first RGB "
+@@ -199,6 +213,24 @@ def run(cfg):
+ 
+     normalizer_artifact = build_normalizer_artifact(cfg, train_dataset)
+     world_model, losses = create_world_model(cfg)
++    if cfg.get("resize_pixels_on_device", False):
++        global _RESIZE_TO
++        _RESIZE_TO = int(cfg.img_size)
++    if cfg.get("init_from", None):
++        from transfer_init import init_from_pretrained
++        init_from_pretrained(
++            world_model, cfg.init_from.ckpt,
++            old_action_dim=int(cfg.init_from.old_action_dim),
++            new_action_dim=int(cfg.level1.wm.action_dim),
++            frameskip=int(cfg.data.dataset.level1.frameskip),
++            levels=cfg.init_from.get("levels", None),
++        )
++    for lv in cfg.get("freeze_levels", None) or []:        # H-JEPA v2: fine-tune upper levels only
++        world_model.jepas[int(lv) - 1].requires_grad_(False)
++        for m in world_model.jepas[int(lv) - 1].modules():    # keep BatchNorm running stats as released
++            if isinstance(m, torch.nn.modules.batchnorm._BatchNorm):
++                m.momentum = 0.0
++        logging.info(f"freeze_levels: level {lv} frozen")
+     world_model.normalizer_artifact = normalizer_artifact
+     models = {
+         "model": world_model,
+diff --git a/h_jepa/models/jepa.py b/h_jepa/models/jepa.py
+index c3b039f..30569cf 100644
+--- a/h_jepa/models/jepa.py
++++ b/h_jepa/models/jepa.py
+@@ -105,15 +105,35 @@ class FusionEncoder(nn.Module):
+ class ProjectedPredictor(nn.Module):
+     """Predictor followed by its projection head."""
+ 
+-    def __init__(self, predictor, projector=None):
++    def __init__(self, predictor, projector=None, gate_dim=None, gate_init=1.0,
++                 sv_dim=0, sig_projector=None, sv_gate_init=0.1):
+         super().__init__()
+         self.predictor = predictor
+         self.projector = projector or nn.Identity()
++        # H-JEPA v2 (C2), gated residual predictor (Slow SVReg): z_next = z + c * (f(z, u) - z), one gate per dim.
++        # gate_init 1.0 reproduces a warm-started model exactly; training moves c toward "copy what does not change".
++        self.gate = nn.Parameter(torch.full((gate_dim,), float(gate_init))) if gate_dim else None
++        # Split latent (protocol 4.1), two heads: `projector` is the 'where' head (output sv_dim) and
++        # `sig_projector` the 'what' head (output D - sv_dim).
++        #   z_sv'  = z_sv + c * f_sv(z, a)   gated residual increment, one gate per dim, c initialised at sv_gate_init
++        #   z_sig' = f_sig(z, a)             plain head
++        self.sv_dim = int(sv_dim)
++        self.sig_projector = sig_projector
++        self.sv_gate = nn.Parameter(torch.full((self.sv_dim,), float(sv_gate_init))) if self.sv_dim else None
+ 
+     def forward(self, emb, act_emb):
+         preds = self.predictor(emb, act_emb)
++        if getattr(self, "sv_dim", 0):
++            h = rearrange(preds, "b t d -> (b t) d")
++            f_sv = rearrange(self.projector(h), "(b t) ... -> b t ...", b=emb.size(0))
++            f_sig = rearrange(self.sig_projector(h), "(b t) ... -> b t ...", b=emb.size(0))
++            return torch.cat([emb[..., : self.sv_dim] + self.sv_gate * f_sv, f_sig], dim=-1)
+         preds = self.projector(rearrange(preds, "b t d -> (b t) d"))
+-        return rearrange(preds, "(b t) ... -> b t ...", b=emb.size(0))
++        preds = rearrange(preds, "(b t) ... -> b t ...", b=emb.size(0))
++        gate = getattr(self, "gate", None)                  # release checkpoints have no gate
++        if gate is not None and preds.shape == emb.shape:
++            preds = emb + gate * (preds - emb)
++        return preds
+ 
+ 
+ class JEPA(nn.Module):
+@@ -427,6 +447,16 @@ class JEPA(nn.Module):
+         goal_emb = info_dict["goal_embed_0"].expand_as(pred_emb).detach()
+         cost = F.mse_loss(pred_emb, goal_emb, reduction="none")
+ 
++        # Split latent (protocol 4.1, change 4): a * ||z_sv - z_sv*||^2 + b * ||z_sig - z_sig*||^2. Every level has
++        # the same split, so this level's setting also holds when the comparison is in the level above's space.
++        sv_dim, a, b = getattr(self, "cost_split", (0, 1.0, 1.0))
++        a = float(info_dict.get("cost_sv_weight", a))
++        b = float(info_dict.get("cost_sig_weight", b))
++        if sv_dim and (a != 1.0 or b != 1.0):
++            dim_w = cost.new_full((cost.shape[-1],), b)
++            dim_w[:sv_dim] = a
++            cost = cost * dim_w
++
+         intermediate_weight = float(info_dict.get("intermediate_cost_weight", 1.0))
+         if intermediate_weight != 1.0 and cost.shape[2] > 1:
+             weights = cost.new_ones(cost.shape[2])
+diff --git a/h_jepa/planning_eval.py b/h_jepa/planning_eval.py
+index 8f6f264..f7411eb 100644
+--- a/h_jepa/planning_eval.py
++++ b/h_jepa/planning_eval.py
+@@ -387,6 +387,10 @@ def _run_chunked_eval(
+         tmp.write_text(json.dumps(_serialize_metrics(metrics)))
+         os.replace(tmp, path)  # atomic: a preemption never leaves a partial chunk file
+         print(f"tasks {start}-{end}: success_rate {metrics['success_rate']:.1f}")
++        if os.environ.get("HJEPA_ONE_CHUNK_PER_PROCESS") and len([p for p in chunk_paths.values() if not p.exists()]):
++            # Windows/glfw: after a World is closed, Worlds created later in the same process render black
++            # frames, so run each chunk in a fresh process (see experiments/run_ant_eval_isolated.py).
++            return None
+ 
+     chunks = [json.loads(p.read_text()) for p in chunk_paths.values()]
+     successes = np.concatenate([np.asarray(c["episode_successes"], dtype=bool) for c in chunks])
+diff --git a/stable_worldmodel/data/dataset.py b/stable_worldmodel/data/dataset.py
+index 0c28d93..6176cb7 100644
+--- a/stable_worldmodel/data/dataset.py
++++ b/stable_worldmodel/data/dataset.py
+@@ -167,6 +167,13 @@ class HDF5Dataset:
+             chunk.append(steps)
+         return chunk
+ 
++    def __getstate__(self) -> dict:
++        # Windows starts DataLoader workers by spawning (pickling the dataset): an h5py handle opened in the main
++        # process must not travel (WinError 6 "The handle is invalid"); each worker opens its own in _open().
++        state = self.__dict__.copy()
++        state['h5_file'] = None
++        return state
++
+     def _open(self) -> None:
+         if self.h5_file is None:
+             self.h5_file = h5py.File(

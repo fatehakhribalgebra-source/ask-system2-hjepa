@@ -1,0 +1,17 @@
+{
+ "goal": "A",
+ "seed": 2,
+ "outcome": "ate",
+ "env_steps": 318,
+ "seconds": 50.0,
+ "start_dist": 32.113,
+ "end_dist": 2.506,
+ "final_xy": [
+  0.9092262860445481,
+  11.642694070349267
+ ],
+ "goal_xy": [
+  0.0,
+  12.0
+ ]
+}

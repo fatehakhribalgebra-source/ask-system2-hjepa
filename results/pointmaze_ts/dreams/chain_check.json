@@ -1,0 +1,32 @@
+{
+ "hops": 339,
+ "simulator": {
+  "after_hop": 0.101,
+  "push_free": 1.038,
+  "push_wall": 0.415
+ },
+ "real": {
+  "place_after_hop": 0.281,
+  "place_wrong": 0.003,
+  "push_free": 1.003,
+  "push_wall": 0.404,
+  "told_apart": 0.864,
+  "always_free": 0.755
+ },
+ "fresh": {
+  "place_after_hop": 0.263,
+  "place_wrong": 0.003,
+  "push_free": 1.003,
+  "push_wall": 0.382,
+  "told_apart": 0.877,
+  "always_free": 0.755
+ },
+ "dream": {
+  "place_after_hop": 0.368,
+  "place_wrong": 0.106,
+  "push_free": 0.879,
+  "push_wall": 0.577,
+  "told_apart": 0.786,
+  "always_free": 0.755
+ }
+}

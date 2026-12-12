@@ -1,0 +1,223 @@
+{
+ "args": {
+  "tag": "l1_top64_px70_30m",
+  "init": "checkpoints/ts_many/long_f05.pt",
+  "steps": 100000,
+  "max_minutes": 30.0,
+  "eval_every": 2000,
+  "eps": 16,
+  "wins": 4,
+  "lr": 0.0002,
+  "enc_lr": 0.0001,
+  "new_lr": 0.001,
+  "reg": 1.0,
+  "floor": 0.5,
+  "floor_within": 0.25,
+  "img_size": 70,
+  "top": 64,
+  "slow": 0.1,
+  "sg": false,
+  "workers": 2,
+  "cosine": false
+ },
+ "step_ms": 104.8,
+ "meter": {
+  "steps": 17200,
+  "elapsed_s": 1821.4,
+  "peak_rss_gb": 3.69,
+  "step_s_median": 0.1037,
+  "step_s_mean": 0.1056,
+  "gpu_peak_alloc_gb": 1.13,
+  "gpu_peak_reserved_gb": 1.63
+ },
+ "history": [
+  {
+   "step": 0,
+   "train_min": 0.0,
+   "eval": {
+    "xy_p50": 3.351,
+    "xy_r2": 0.651,
+    "pred_lat_rel": 1.3409,
+    "pred_xy_p50": 6.965,
+    "still_xy_p50": 0.491,
+    "std_all": 1.334,
+    "std_within_ep": 1.089,
+    "PR": 2.8
+   }
+  },
+  {
+   "step": 2000,
+   "train_min": 3.53,
+   "pred": 0.0639,
+   "curv": 1.3365,
+   "reg": 0.0247,
+   "slow": 0.03,
+   "std_all": 0.7607,
+   "std_in": 0.5626,
+   "eval": {
+    "xy_p50": 2.625,
+    "xy_r2": 0.777,
+    "pred_lat_rel": 0.1513,
+    "pred_xy_p50": 3.442,
+    "still_xy_p50": 0.491,
+    "std_all": 0.562,
+    "std_within_ep": 0.298,
+    "PR": 1.5
+   }
+  },
+  {
+   "step": 4000,
+   "train_min": 7.01,
+   "pred": 0.0578,
+   "curv": 1.2297,
+   "reg": 0.0212,
+   "slow": 0.0227,
+   "std_all": 0.9111,
+   "std_in": 0.6255,
+   "eval": {
+    "xy_p50": 2.386,
+    "xy_r2": 0.8,
+    "pred_lat_rel": 0.0872,
+    "pred_xy_p50": 2.766,
+    "still_xy_p50": 0.491,
+    "std_all": 0.726,
+    "std_within_ep": 0.38,
+    "PR": 1.5
+   }
+  },
+  {
+   "step": 6000,
+   "train_min": 10.5,
+   "pred": 0.0543,
+   "curv": 1.1822,
+   "reg": 0.0194,
+   "slow": 0.0194,
+   "std_all": 0.987,
+   "std_in": 0.6651,
+   "eval": {
+    "xy_p50": 2.204,
+    "xy_r2": 0.824,
+    "pred_lat_rel": 0.0776,
+    "pred_xy_p50": 2.603,
+    "still_xy_p50": 0.491,
+    "std_all": 0.718,
+    "std_within_ep": 0.385,
+    "PR": 1.6
+   }
+  },
+  {
+   "step": 8000,
+   "train_min": 13.98,
+   "pred": 0.052,
+   "curv": 1.1468,
+   "reg": 0.0181,
+   "slow": 0.0175,
+   "std_all": 1.0409,
+   "std_in": 0.6904,
+   "eval": {
+    "xy_p50": 2.111,
+    "xy_r2": 0.837,
+    "pred_lat_rel": 0.0669,
+    "pred_xy_p50": 2.604,
+    "still_xy_p50": 0.491,
+    "std_all": 0.751,
+    "std_within_ep": 0.401,
+    "PR": 1.7
+   }
+  },
+  {
+   "step": 10000,
+   "train_min": 17.46,
+   "pred": 0.0502,
+   "curv": 1.1135,
+   "reg": 0.0176,
+   "slow": 0.0167,
+   "std_all": 1.0742,
+   "std_in": 0.7078,
+   "eval": {
+    "xy_p50": 1.959,
+    "xy_r2": 0.855,
+    "pred_lat_rel": 0.0715,
+    "pred_xy_p50": 2.095,
+    "still_xy_p50": 0.491,
+    "std_all": 0.75,
+    "std_within_ep": 0.417,
+    "PR": 1.9
+   }
+  },
+  {
+   "step": 12000,
+   "train_min": 20.94,
+   "pred": 0.0488,
+   "curv": 1.0883,
+   "reg": 0.017,
+   "slow": 0.0155,
+   "std_all": 1.1066,
+   "std_in": 0.7319,
+   "eval": {
+    "xy_p50": 1.779,
+    "xy_r2": 0.867,
+    "pred_lat_rel": 0.0672,
+    "pred_xy_p50": 1.942,
+    "still_xy_p50": 0.491,
+    "std_all": 0.773,
+    "std_within_ep": 0.432,
+    "PR": 2.0
+   }
+  },
+  {
+   "step": 14000,
+   "train_min": 24.44,
+   "pred": 0.0477,
+   "curv": 1.0749,
+   "reg": 0.0166,
+   "slow": 0.0149,
+   "std_all": 1.1322,
+   "std_in": 0.7387,
+   "eval": {
+    "xy_p50": 1.709,
+    "xy_r2": 0.87,
+    "pred_lat_rel": 0.0707,
+    "pred_xy_p50": 1.586,
+    "still_xy_p50": 0.491,
+    "std_all": 0.764,
+    "std_within_ep": 0.436,
+    "PR": 2.3
+   }
+  },
+  {
+   "step": 16000,
+   "train_min": 27.95,
+   "pred": 0.0467,
+   "curv": 1.0586,
+   "reg": 0.0159,
+   "slow": 0.0139,
+   "std_all": 1.1568,
+   "std_in": 0.7532,
+   "eval": {
+    "xy_p50": 1.657,
+    "xy_r2": 0.872,
+    "pred_lat_rel": 0.0669,
+    "pred_xy_p50": 1.649,
+    "still_xy_p50": 0.491,
+    "std_all": 0.755,
+    "std_within_ep": 0.43,
+    "PR": 2.4
+   }
+  },
+  {
+   "step": 17200,
+   "train_min": 30.05,
+   "eval": {
+    "xy_p50": 1.603,
+    "xy_r2": 0.875,
+    "pred_lat_rel": 0.0676,
+    "pred_xy_p50": 1.761,
+    "still_xy_p50": 0.491,
+    "std_all": 0.764,
+    "std_within_ep": 0.442,
+    "PR": 2.6
+   }
+  }
+ ]
+}

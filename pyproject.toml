@@ -1,0 +1,12 @@
+[project]
+name = "ask"
+version = "0.1.0"
+description = "ASK: System 2 planning over a frozen hierarchical JEPA world model (clean repo, 12 Dec 2026)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["ask*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

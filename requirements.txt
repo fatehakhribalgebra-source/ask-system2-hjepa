@@ -1,0 +1,12 @@
+# Core: enough for pytest, the G5 gate and the R0 agents table (CPU only).
+numpy>=1.26
+scipy
+mujoco>=3.1
+gymnasium>=1.0
+dm-control
+ogbench
+h5py
+hdf5plugin
+tqdm
+psutil
+pytest

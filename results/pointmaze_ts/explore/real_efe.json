@@ -1,0 +1,85 @@
+{
+ "args": {
+  "who": [
+   "efe",
+   "curious"
+  ],
+  "plays": 2,
+  "mazes": 40,
+  "opt_steps": 30,
+  "level2": "hops_picture",
+  "same": 0.45,
+  "hop_cost": 0.25,
+  "seed": 0,
+  "tag": "_efe"
+ },
+ "wall_s": 676,
+ "results": {
+  "efe": {
+   "covered_50": [
+    0.198,
+    0.009
+   ],
+   "covered_100": [
+    0.295,
+    0.013
+   ],
+   "covered_150": [
+    0.385,
+    0.016
+   ],
+   "covered_200": [
+    0.44,
+    0.021
+   ],
+   "covered_300": [
+    0.525,
+    0.026
+   ],
+   "covered_600": [
+    0.627,
+    0.033
+   ],
+   "places": 19.8,
+   "places_per_cell": 1.42,
+   "connections_between_neighbours": 0.611,
+   "connections": 1275,
+   "same_cell": 0.25,
+   "moves_that_worked": 0.782,
+   "stopped": 0.53
+  },
+  "curious": {
+   "covered_50": [
+    0.229,
+    0.011
+   ],
+   "covered_100": [
+    0.351,
+    0.014
+   ],
+   "covered_150": [
+    0.438,
+    0.017
+   ],
+   "covered_200": [
+    0.525,
+    0.02
+   ],
+   "covered_300": [
+    0.617,
+    0.02
+   ],
+   "covered_600": [
+    0.801,
+    0.026
+   ],
+   "places": 25.6,
+   "places_per_cell": 1.45,
+   "connections_between_neighbours": 0.639,
+   "connections": 1747,
+   "same_cell": 0.24,
+   "moves_that_worked": 0.841,
+   "stopped": 0.0
+  }
+ }
+}

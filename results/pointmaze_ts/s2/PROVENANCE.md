@@ -1,0 +1,62 @@
+# Where these files come from
+
+Copied byte for byte from the old repo `fatehakhribalgebra-source/ask-system2-hjepa`.
+
+| file | old path | branch | commit |
+|---|---|---|---|
+| `analyze_pg.json` | `results/pointmaze_ts/s2/analyze_pg.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_ALL_Wlong_f05_Mclosed_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_ALL_Wlong_f05_Mclosed_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_ALL_Wlong_f05_Mnew_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_ALL_Wlong_f05_Mnew_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_ALL_Wlong_f05_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_ALL_Wlong_f05_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Mclosed_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Mclosed_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Mnew_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Mnew_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Mnew_s42_n50_b60_again.json` | `results/pointmaze_ts/s2/mpc_Mnew_s42_n50_b60_again.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Rfast_Mclosed_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Rfast_Mclosed_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Rfast_Mnew_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Rfast_Mnew_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Rfast_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Rfast_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Rfast_s43_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Rfast_s43_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Wlong_f05_Mclosed_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Wlong_f05_Mclosed_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Wlong_f05_Mnew_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Wlong_f05_Mnew_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Wlong_f05_Sslow_K4_w0.5_Mclosed_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Wlong_f05_Sslow_K4_w0.5_Mclosed_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Wlong_f05_Sslow_K4_w0.5_Mnew_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Wlong_f05_Sslow_K4_w0.5_Mnew_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Wlong_f05_Sslow_K4_w0.5_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Wlong_f05_Sslow_K4_w0.5_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_Wlong_f05_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_Wlong_f05_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_s42_n50_b60.json` | `results/pointmaze_ts/s2/mpc_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_s42_n50_b60_rec.json` | `results/pointmaze_ts/s2/mpc_s42_n50_b60_rec.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `mpc_s43_n50_b60.json` | `results/pointmaze_ts/s2/mpc_s43_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BACDRF_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BACDRF_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BACDRF_A3_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BACDRF_A3_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BACDR_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BACDR_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BACDR_A3_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BACDR_A3_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BACD_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BACD_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BACD_A3_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BACD_A3_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BACD_Mclosed_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BACD_Mclosed_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BACD_Mnew_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BACD_Mnew_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_A3_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_A3_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_Lfast_K1_D384_lam30_Rfast_A3_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_Lfast_K1_D384_lam30_Rfast_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_Lfast_K1_D384_lam30_Rfast_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_Mclosed_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_Mclosed_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_Mnew_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_Mnew_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_Rfast_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_Rfast_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_s42_n50_b60.json` | `results/pointmaze_ts/s2/pg_BAC_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_s42_n50_b60_rec.json` | `results/pointmaze_ts/s2/pg_BAC_s42_n50_b60_rec.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BAC_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BAC_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BA_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BA_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BA_A3_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BA_A3_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BA_Lslow_K4_D384_lam30_Rfast_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BA_Lslow_K4_D384_lam30_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_BA_Lslow_K4_D384_lam30_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BA_s42_n10_b10_smoke.json` | `results/pointmaze_ts/s2/pg_BA_s42_n10_b10_smoke.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_BA_s42_n50_b60.json` | `results/pointmaze_ts/s2/pg_BA_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_B_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_B_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_B_A3_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_B_A3_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_B_s42_n50_b60.json` | `results/pointmaze_ts/s2/pg_B_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_v1like_A3_s42_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_v1like_A3_s42_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_v1like_A3_s43_n50_b60_ind.json` | `results/pointmaze_ts/s2/pg_v1like_A3_s43_n50_b60_ind.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `pg_v1like_s42_n50_b60.json` | `results/pointmaze_ts/s2/pg_v1like_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `summary_dev.md` | `results/pointmaze_ts/s2/summary_dev.md` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `v1_s42_n4_b3_smoke.json` | `results/pointmaze_ts/s2/v1_s42_n4_b3_smoke.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `v1_s42_n50_b60.json` | `results/pointmaze_ts/s2/v1_s42_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |
+| `v1_s43_n50_b60.json` | `results/pointmaze_ts/s2/v1_s43_n50_b60.json` | `tmaze-colour-screen-2026-12-11` | `005cdc7` |

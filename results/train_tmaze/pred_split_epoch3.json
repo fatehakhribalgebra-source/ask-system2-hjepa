@@ -1,0 +1,57 @@
+{
+ "ckpt": "C:\\Users\\TP130289\\hjepa_home\\ckpts\\ant\\tmaze_split_l3\\seed0\\tmaze_split_l3_epoch_3_object.ckpt",
+ "clips": 256,
+ "results": {
+  "L1_z_sv": {
+   "mse": 0.00356,
+   "rel": 0.0071,
+   "copy_rel": 0.0945,
+   "target_var": 0.50031
+  },
+  "L1_z_sig": {
+   "mse": 0.03474,
+   "rel": 0.0361,
+   "copy_rel": 0.7944,
+   "target_var": 0.96309
+  },
+  "L1_cross": {
+   "cov_fro2": 288.865,
+   "corr_rms": 0.2189,
+   "corr_max": 0.808
+  },
+  "L2_z_sv": {
+   "mse": 0.01416,
+   "rel": 0.2843,
+   "copy_rel": 1.342,
+   "target_var": 0.04978
+  },
+  "L2_z_sig": {
+   "mse": 0.05134,
+   "rel": 0.0579,
+   "copy_rel": 0.6547,
+   "target_var": 0.88613
+  },
+  "L2_cross": {
+   "cov_fro2": 3.775,
+   "corr_rms": 0.0882,
+   "corr_max": 0.358
+  },
+  "L3_z_sv": {
+   "mse": 0.01392,
+   "rel": 0.3419,
+   "copy_rel": 2.1254,
+   "target_var": 0.04072
+  },
+  "L3_z_sig": {
+   "mse": 0.0718,
+   "rel": 0.0824,
+   "copy_rel": 1.2942,
+   "target_var": 0.87132
+  },
+  "L3_cross": {
+   "cov_fro2": 3.217,
+   "corr_rms": 0.0908,
+   "corr_max": 0.331
+  }
+ }
+}

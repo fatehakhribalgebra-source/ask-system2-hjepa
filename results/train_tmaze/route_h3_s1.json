@@ -1,0 +1,19 @@
+{
+ "route": [
+  "C",
+  "H",
+  "A"
+ ],
+ "seed": 1,
+ "outcome": "none",
+ "legs_done": [],
+ "last_goal": "C",
+ "env_steps": 300,
+ "seconds": 105.5,
+ "start_dist": 463.661,
+ "end_dist": 435.673,
+ "final_xy": [
+  7.329871407340437,
+  16.569395841742274
+ ]
+}
