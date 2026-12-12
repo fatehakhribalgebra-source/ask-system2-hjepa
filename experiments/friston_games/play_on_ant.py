@@ -81,6 +81,11 @@ def main():
     ap.add_argument('--rho-min', type=float, default=0.7)
     ap.add_argument('--p-min', type=float, default=0.9)
     ap.add_argument('--check-screens', type=int, default=0, help='G1: read this many screens first, then play')
+    ap.add_argument('--world', choices=['ant', 'pointmaze'], default='ant',
+                    help='pointmaze: top-down PointMaze-medium, many-maze JEPA (pointmaze_walker.py)')
+    ap.add_argument('--cap', type=int, default=60, help='pointmaze: model steps per leg (1 model step = 5 env steps)')
+    ap.add_argument('--s1', choices=['l2l1', 'l1'], default='l2l1', help='pointmaze System 1: slow level + JEPA, or JEPA alone')
+    ap.add_argument('--opt-steps', type=int, default=30, help='pointmaze: Adam steps per model step (MPC by gradient descent)')
     a = ap.parse_args()
     keeper = a.screens or a.takeover
     a.touch = a.touch or a.screens
@@ -88,7 +93,17 @@ def main():
     world_rng = np.random.default_rng(1000 + a.game_seed)
     agent_rng = np.random.default_rng(5000 + a.game_seed)
     log = []
-    if keeper:
+    if a.world == 'pointmaze':
+        from system2.friston_games.pointmaze_walker import PointMazeWalker
+        keeper = True
+        w = PointMazeWalker(seed=a.seed, cap=a.cap, tol=a.tol if a.tol != 1.5 else 0.5, log=log,
+                            checkpoints=not a.no_checkpoints, s1=a.s1, opt_steps=a.opt_steps, screens=a.screens,
+                            takeover=a.takeover, refit_every=a.refit_every, rho_min=a.rho_min, p_min=a.p_min)
+        if a.check_screens:
+            g1 = w.check_screens(a.check_screens)
+            (out / 'g1_screens.json').write_text(json.dumps(g1, indent=1))
+            print(json.dumps({'G1': g1['acc'], 'n': g1['n']}), flush=True)
+    elif keeper:
         import torch
         from system2.friston_games.keeper import KeeperWalker, load_head
         w = KeeperWalker(seed=a.seed, budget=a.budget, tol=a.tol, log=log, checkpoints=not a.no_checkpoints,
@@ -150,7 +165,8 @@ def main():
             r['trial'] = t + 1
             if keeper:
                 legs = [l for l in w.legs if l['trial'] == t + 1]
-                r['legs'] = dict(n=len(legs), dijkstra=sum(l['planner'] != 'l3' for l in legs),
+                r['seconds'] = round(sum(x.get('seconds', 0) for x in log[n0:]), 1)
+                r['legs'] = dict(n=len(legs), dijkstra=sum('dijkstra' in l['planner'] for l in legs),
                                  reached=sum(l['reached'] for l in legs),
                                  graph_reached=sum(bool(l.get('graph_reached')) for l in legs))
                 if a.takeover and (t + 1) % a.refit_every == 0:

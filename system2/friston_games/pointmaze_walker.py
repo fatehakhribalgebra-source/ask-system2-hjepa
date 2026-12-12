@@ -1,0 +1,304 @@
+"""Keeper on top-down PointMaze (12 Dec): the three-ball game played by the many-maze JEPA (checkpoints/ts_many/long_f05.pt,
+DINOv2 ViT-S/14 frozen + our projector and predictor, trained on 2,000 mazes), with colour screens and the System 2
+place graph, the same game code as the ant (three_ball.py, keeper.py).
+
+Maze: PointMaze-medium 'original' (in the many-maze training set). Places (cells, rows = x): H (3,3) the junction,
+C (6,3), A (1,1), B (1,6); H is 4-5 moves from each, the three balls are reached through H (checkpoints, as on the ant).
+System 1 (s1='l2l1', default): level 2 = the slow level slow_K4_w0.5 (gradient descent over 3 big steps towards the goal
+in its latent, every model step), level 1 = the many-maze JEPA steering by MPC-GD (horizon 5, 30 Adam steps, scored on
+all imagined steps) to level 2's subgoal. s1='l1': level 1 aims straight at the goal (the 4 Dec 94 % configuration).
+A model step = 5 env steps; a leg ends when the ball is within `tol` (max norm) of the place's centre, or after `cap`
+model steps. Takeover (as keeper.py): level 2 is skipped and level 1 aims at the next place's real exemplar latent.
+Screens: the whole 224 x 224 view turns the ball's colour on arrival; green after a correct touch; System 2 reads them
+as the nearest recorded screen latent (DINOv2 + projector).
+"""
+from __future__ import annotations
+
+import time
+
+import numpy as np
+import torch
+
+from .keeper import BALL_RGB, BALL_SYMBOLS, KeeperWalker
+
+PLACES = ('H', 'C', 'A', 'B')
+PLACE_CELL = {0: (3, 3), 1: (6, 3), 2: (1, 1), 3: (1, 6)}
+
+
+class PMScreen:
+    def __init__(self, walker):
+        self.w = walker
+        self.ex = None
+
+    def frame(self, symbol, normal_px):
+        if symbol == 'none':
+            return np.asarray(normal_px, np.uint8)
+        return np.broadcast_to(np.array(BALL_RGB[symbol], np.uint8), (224, 224, 3)).copy()
+
+    def record(self, infos):
+        self.ex = {s: np.stack([self.w.latent(self.frame(s, i['pixels']), i) for i in infos]) for s in BALL_SYMBOLS}
+
+    def read(self, px, info):
+        z = self.w.latent(px, info)
+        d = {s: float(np.min(np.linalg.norm(e - z[None], axis=-1))) for s, e in self.ex.items()}
+        return min(d, key=d.get), d
+
+
+class PointMazeWalker:
+    name = 'pointmaze'
+    # place-graph and takeover code is shared with the ant (keeper.py)
+    refit, _visits_of, _credit, _goal_z, p_rho = (KeeperWalker.refit, KeeperWalker._visits_of, KeeperWalker._credit,
+                                                 KeeperWalker._goal_z, KeeperWalker.p_rho)
+    ex_lat_flat = KeeperWalker.ex_lat_flat
+    save_state, load_state = KeeperWalker.save_state, KeeperWalker.load_state
+
+    def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
+                 wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1):
+        from experiments.pointmaze_ts.eval_s2 import SlowPlanner
+        from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
+        from experiments.pointmaze_ts.mazes import ORIGINAL
+        from experiments.pointmaze_ts.play_world import MID, Jepa
+        self.torch = torch
+        self.J = Jepa(wm)
+        self.slow = SlowPlanner(slow, self.J.W) if s1 == 'l2l1' else None
+        self.S = Sim(); self.walls = grid_of(ORIGINAL); self.S.set_maze(self.walls)
+        self.MID, self.cap, self.tol, self.checkpoints, self.s1, self.opt_steps = MID, cap, tol, checkpoints, s1, opt_steps
+        self.xy = {k: np.array(c, float) + MID for k, c in PLACE_CELL.items()}
+        self.rng = np.random.default_rng(seed)
+        self.ex = {k: [self._info(self.xy[k] + self.rng.uniform(-0.15, 0.15, 2)) for _ in range(n_exemplars)] for k in PLACE_CELL}
+        self.log, self.walks, self.steps_total, self.place = (log if log is not None else []), [], 0, None
+        self.screens, self.takeover = screens, takeover
+        self.K0, self.refit_every, self.fb_window, self.frame_every = K0, refit_every, fb_window, frame_every
+        self.rho_min, self.p_min, self.n_min, self.q_min = rho_min, p_min, n_min, q_min
+        self.T = dict(z=[], px=[], qpos=[], qvel=[], xy=[], ep=[])
+        self.legs, self.graph, self.trial = [], None, 0
+        self.ex_lat = {k: [self.latent(i['pixels'], i) for i in v] for k, v in self.ex.items()}
+        self.screen = PMScreen(self)
+        self.screen.record([i for v in self.ex.values() for i in v])
+        self.screen_reads = []
+
+    # ------------------------------------------------------------------ world
+    def _info(self, xy, v=(0.0, 0.0)):
+        x = np.r_[xy, v].astype(float)
+        return dict(pixels=self.S.image(x[:2]), qpos=x[:2].copy(), qvel=x[2:].copy(), xy=x[:2].copy())
+
+    def _state(self):
+        return dict(qpos=self.x[:2].copy(), qvel=self.x[2:].copy())
+
+    def picture(self):
+        return self.S.image(self.x[:2])
+
+    def cur_xy(self):
+        return self.x[:2].copy()
+
+    def nearest_place(self, xy=None):
+        xy = self.cur_xy() if xy is None else xy
+        d = {k: float(np.abs(xy - p).max()) for k, p in self.xy.items()}
+        k = min(d, key=d.get)
+        return k, d[k]
+
+    def place_at(self, k):
+        self.x = np.r_[self.xy[k], 0.0, 0.0]
+        self.place = k
+
+    # ------------------------------------------------------------------ latents
+    def _tokens(self, px, info):
+        return self.J.see(np.asarray(px)[None], np.r_[info['qpos'], info['qvel']][None])
+
+    def latent(self, px, info):
+        return self.J.vis(self._tokens(px, info)).cpu().numpy()[0].astype(np.float32)
+
+    def _tick(self, ep, px=None):
+        px = self.picture() if px is None else px
+        st = self._state()
+        z = self.latent(px, st)
+        for k, v in (('z', z), ('px', np.asarray(px)[::4, ::4]), ('qpos', st['qpos']), ('qvel', st['qvel']), ('xy', self.cur_xy()), ('ep', ep)):
+            self.T[k].append(v)
+        return len(self.T['z']) - 1, z
+
+    # ------------------------------------------------------------------ screens
+    def _show(self, symbol):
+        px = self.screen.frame(symbol, self.picture())
+        got, _ = self.screen.read(px, self._state())
+        self.screen_reads.append((symbol, got))
+        return got
+
+    def sense_arrival(self, place, vis_true):
+        return BALL_SYMBOLS.index(self._show(BALL_SYMBOLS[vis_true]))
+
+    def sense_feedback(self, f_true):
+        """green within fb_window env steps (read every model step = 5 env steps, no push) = correct"""
+        for _ in range(max(1, self.fb_window // 5)):
+            self.x = self.S.rollout(self.x, np.zeros((5, 2)))[-1]
+            if self._show('green' if f_true == 1 else 'none') == 'green':
+                return 1
+        return 2
+
+    def check_screens(self, n=100, seed=7):
+        rng = np.random.default_rng(seed)
+        conf = {s: {t: 0 for t in BALL_SYMBOLS} for s in BALL_SYMBOLS}
+        poses = [self._info(self.xy[k] + rng.uniform(-0.3, 0.3, 2), rng.uniform(-1, 1, 2)) for k in range(4) for _ in range(5)]
+        ok = 0
+        for i in range(n):
+            s = BALL_SYMBOLS[i % 4]
+            info = poses[int(rng.integers(len(poses)))]
+            got, _ = self.screen.read(self.screen.frame(s, info['pixels']), info)
+            conf[s][got] += 1; ok += got == s
+        return dict(acc=ok / n, n=n, confusion=conf)
+
+    # ------------------------------------------------------------------ planning
+    def _act(self, tok, z, target, memo, use_slow):
+        """one model step: raw actions (5, 2) and the warm start"""
+        J = self.J
+        if use_slow:
+            self.slow.plan(z[None], target[None], self.x[None])
+            sub, m, K = self.slow.sub, self.slow.m, self.slow.K
+            zero = J.norm(torch.zeros(5, 2, device=J.dv)); u = zero.expand(1, 5, -1).clone()
+            if memo is not None:
+                u[:, :memo.shape[1]] = memo
+            u.requires_grad_(True); o = torch.optim.Adam([u], 0.1)
+            for _ in range(self.opt_steps):
+                v, _h = J.roll(tok, u); loss = (m.encode(v[:, K - 1]) - sub).pow(2).mean(); o.zero_grad(); loss.backward(); o.step()
+            u = u.detach()
+            return (u[:, 0].unflatten(-1, (5, 2)) * J.as_ + J.am).cpu().numpy()[0], u[:, 1:]
+        a, mm = J.steer(tok, torch.as_tensor(target[None], device=J.dv), memo, steps=self.opt_steps, mode='all')
+        return a[0], mm
+
+    def _run(self, target, dst, path, ticks, ep, budget, use_slow, on_tick=None):
+        """steer towards a latent target for up to budget model steps. Returns (reached, steps, stop) where stop is
+        what on_tick returned when it ended the run (a new target, or a failure)."""
+        memo, steps = None, 0
+        while steps < budget:
+            px = self.picture()
+            tok = self._tokens(px, self._state())
+            z = self.J.vis(tok).cpu().numpy()[0]
+            ticks.append(self._tick(ep, px)[0])
+            with torch.enable_grad():
+                a, memo = self._act(tok, z, target, memo, use_slow)
+            self.x = self.S.rollout(self.x, a)[-1]
+            steps += 1
+            path.append(self.cur_xy().tolist())
+            if np.abs(self.cur_xy() - self.xy[dst]).max() < self.tol:
+                return True, steps, None
+            if on_tick is not None:
+                r = on_tick(self.T['z'][ticks[-1]])
+                if r is not None:
+                    if r[0] == 'target':
+                        target, memo = r[1], None
+                    else:
+                        return False, steps, r
+        return False, steps, None
+
+    def takeover_route(self, dst, ex_k):
+        g = self.graph
+        if g is None:
+            return None, 'no_graph'
+        q = g.posterior(self.latent(self.picture(), self._state()))
+        if q.max() < self.q_min:
+            return None, f'q={q.max():.2f}'
+        s = int(q.argmax())
+        goals = g.goal_places(self.ex_lat[dst][ex_k])
+        if s in goals:
+            return None, 'at_goal_place'
+        r = g._route(s, goals)
+        if r is None:
+            return None, 'no_path'
+        for i, j in zip(r[:-1], r[1:]):
+            n = g.succ[i, j] + g.fail[i, j]
+            if n < self.n_min or self.p_rho(i, j) < self.p_min:
+                return None, f'edge {i}->{j} n={int(n)} P={self.p_rho(i, j):.2f}'
+        return r, 'ok'
+
+    def _ex_code(self, dst, ex_k):
+        return -(sum(len(self.ex[k]) for k in sorted(self.ex) if k < dst) + ex_k + 1)
+
+    def _leg(self, dst, path):
+        ex_k = int(self.rng.integers(len(self.ex[dst])))
+        tgt_place = self.ex_lat[dst][ex_k]
+        ep = len(self.legs)
+        ticks = []
+        route, why = self.takeover_route(dst, ex_k) if self.takeover else (None, 'off')
+        leg = dict(trial=self.trial, to=PLACES[dst], planner='l3' if self.s1 == 'l2l1' else 'l1', why=why, route=route,
+                   fail_hop=None)
+        steps, reached = 0, False
+        if route is not None:
+            g = self.graph
+            st = dict(k=0, cur=route[0], dwell=0, off=0)
+
+            def hop_target(k):
+                return tgt_place if k + 1 >= len(route) - 1 else self.T['z'][int(g.ex_idx[route[k + 1]])]
+
+            def on_tick(z):
+                q = g.posterior(z); s = int(q.argmax())
+                st['dwell'] = st['dwell'] + 1 if s == st['cur'] else 1; st['cur'] = s
+                out = None
+                ahead = route[st['k'] + 1:]
+                if s in ahead:
+                    old = hop_target(st['k'])
+                    st['k'] = min(st['k'] + ahead.index(s) + 1, len(route) - 1)
+                    new = hop_target(st['k'])
+                    if new is not old:
+                        out = ('target', new)
+                st['off'] = st['off'] + 1 if q[route].sum() < 0.5 else 0
+                src = route[st['k']]
+                if st['off'] >= 2 or (s == src and st['dwell'] > g.tau_d[s] + 2 * g.sig_d[s] + 1):
+                    k = st['k']
+                    tgt = int(g.ex_idx[route[k + 1]]) if k + 1 < len(route) - 1 else self._ex_code(dst, ex_k)
+                    return ('fail', (len(self.T['z']) - 1, tgt))
+                return out
+            leg['planner'] = 'dijkstra'
+            reached, n, stop = self._run(hop_target(0), dst, path, ticks, ep, self.cap, use_slow=False, on_tick=on_tick)
+            steps += n
+            leg['graph_steps'], leg['graph_reached'] = n, reached
+            if not reached:
+                leg['fail_hop'] = stop[1] if stop is not None else (ticks[-1], self._ex_code(dst, ex_k))
+                leg['planner'] = 'dijkstra+' + ('l3' if self.s1 == 'l2l1' else 'l1')
+        if not reached and self.cap - steps > 0:
+            ok, n, _ = self._run(tgt_place, dst, path, ticks, ep, self.cap - steps, use_slow=self.slow is not None)
+            steps += n; reached = ok
+        leg.update(steps=steps, reached=reached, ticks=ticks)
+        self.legs.append(leg)
+        self._credit(leg)
+        self._last_legs.append({k: leg[k] for k in ('planner', 'why', 'route', 'graph_steps', 'graph_reached') if k in leg})
+        return reached, steps
+
+    def route(self, src, dst):
+        if self.checkpoints and src != 0 and dst != 0:
+            return [0, dst]
+        return [dst]
+
+    def walk(self, src, dst):
+        if src == dst:
+            return dst
+        t0 = time.time()
+        self._last_legs = []
+        path, legs, reached, steps = [self.cur_xy().tolist()], [], False, 0
+        for leg_dst in self.route(src, dst):
+            ok, n = self._leg(leg_dst, path)
+            steps += n
+            legs.append(dict(to=PLACES[leg_dst], reached=ok, steps=n, **self._last_legs[-1]))
+            reached = ok
+            if not ok:
+                break
+        self.steps_total += steps
+        self.walks.append(dict(path=np.array(path, np.float32)))
+        arrived = dst if reached else self.nearest_place()[0]
+        self.log.append(dict(src=PLACES[src], dst=PLACES[dst], reached=reached, arrived=PLACES[arrived], steps=steps,
+                             legs=legs, seconds=round(time.time() - t0, 1), xy=[round(float(v), 2) for v in self.cur_xy()]))
+        self.place = arrived
+        return arrived
+
+    def save_map(self, path):
+        d = {}
+        for k in PLACE_CELL:
+            d[f'{PLACES[k]}_frames'] = np.stack([i['pixels'] for i in self.ex[k]])
+            d[f'{PLACES[k]}_xy'] = np.stack([i['xy'] for i in self.ex[k]]).astype(np.float32)
+            d[f'{PLACES[k]}_z'] = np.stack(self.ex_lat[k])
+        np.savez_compressed(path, walls=self.walls, **d)
+
+    def save_walks(self, path):
+        np.savez_compressed(path, **{f'walk{i:03d}_path': w['path'] for i, w in enumerate(self.walks)})
+
+    def close(self):
+        pass
