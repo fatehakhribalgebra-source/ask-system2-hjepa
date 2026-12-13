@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 
 from experiments.friston_games.run_agents import TMAZE, THREEBALL, tmaze_ctx  # noqa: E402
 from system2.friston_games import three_ball, tmaze  # noqa: E402
+from system2.friston_games.three_ball import WHERE_TO_PLACE  # noqa: E402
 from system2.friston_games.ant_walker import AntWalker  # noqa: E402
 
 
@@ -34,6 +35,7 @@ class _replay:
         self.screens = 'vis_true' in steps[0] if steps else False      # replay what System 2 read off the screens
         self.vis = [s['vis'] for s in steps]
         self.fbs = [s['fb'] for s in steps if s['choice']]
+        self.tw = [s.get('true_where') for s in steps]             # latent arrival: where the world had the agent
         act = agent.act
 
         def fixed_act():
@@ -44,6 +46,8 @@ class _replay:
 
     def walk(self, src, dst):
         place = self.arr.pop(0)
+        tw = self.tw.pop(0)                                         # replay a false/missed arrival as it happened
+        self.true_place = 'same' if tw is None else WHERE_TO_PLACE[tw]
         if not self.arr:
             self.agent.act = self.orig
         return place
