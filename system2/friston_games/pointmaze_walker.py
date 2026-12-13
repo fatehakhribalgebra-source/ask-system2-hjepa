@@ -20,6 +20,7 @@ import numpy as np
 import torch
 
 from .keeper import BALL_RGB, BALL_SYMBOLS, KeeperWalker
+from .three_ball import PLACE_TO_WHERE
 
 PLACES = ('H', 'C', 'A', 'B')
 PLACE_CELL = {0: (3, 3), 1: (6, 3), 2: (1, 1), 3: (1, 6)}
@@ -61,7 +62,7 @@ class PointMazeWalker:
 
     def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
                  wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
-                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None):
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None, colour_confirm=False):
         from experiments.pointmaze_ts.eval_s2 import SlowPlanner
         from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
         from experiments.pointmaze_ts.mazes import ORIGINAL
@@ -104,6 +105,7 @@ class PointMazeWalker:
         # distance to z_place[j] over n_kernel recorded latents anywhere in the place's arrival box (|dx|,|dy| < tol) at
         # random speeds. The world still decides by true position which screen to show.
         self.latent_arrival, self.true_place, self.kernel = latent_arrival, 'same', None
+        self.colour_confirm, self.cols_now, self._arrival_read = colour_confirm, None, None
         if latent_arrival:
             rk = np.random.default_rng(seed + 2)
             def lat_at(xy, v):
@@ -173,6 +175,9 @@ class PointMazeWalker:
         return got
 
     def sense_arrival(self, place, vis_true):
+        if getattr(self, '_arrival_read', None) is not None:       # the colour that ended the leg is the arrival read
+            got, self._arrival_read = self._arrival_read, None
+            return BALL_SYMBOLS.index(got)
         return BALL_SYMBOLS.index(self._show(BALL_SYMBOLS[vis_true]))
 
     def sense_feedback(self, f_true):
@@ -228,7 +233,17 @@ class PointMazeWalker:
                 in_box = bool(np.abs(self.cur_xy() - self.xy[dst]).max() < self.tol)
                 self._arr.append((d, in_box))                    # log only: the world's view of the same moment
                 if d < self.r_place[dst]:
-                    return True, steps, None                     # the agent concludes it has arrived, from its latent
+                    if not (self.colour_confirm and dst != 0):
+                        return True, steps, None                 # the agent concludes it has arrived, from its latent
+                    # ball place (fateh, Dec 13): inside the kernel it looks; the world shows the place's screen only if the
+                    # ball really is there. Arrival = it reads a colour; a plain view means not there yet, keep steering.
+                    k, dk = self.nearest_place()
+                    sym = BALL_SYMBOLS[self.cols_now[PLACE_TO_WHERE[k] - 1] + 1] if (dk < self.tol and k != 0) else 'none'
+                    got = self._show(sym)
+                    if got != 'none':
+                        self._arrival_read = got
+                        return True, steps, None
+                    self._looks_plain += 1
             with torch.enable_grad():
                 a, memo = self._act(tok, z, target, memo, use_slow)
             self.x = self.S.rollout(self.x, a)[-1]
@@ -278,7 +293,7 @@ class PointMazeWalker:
             edge = dict(edge=f'{PLACES[src]}{PLACES[dst]}', u_norm=round(float(np.linalg.norm(u)), 3))
         ep = len(self.legs)
         ticks = []
-        self._arr = []
+        self._arr, self._looks_plain, self._arrival_read = [], 0, None
         route, why = self.takeover_route(dst, ex_k) if self.takeover else (None, 'off')
         leg = dict(trial=self.trial, to=PLACES[dst], planner='l3' if self.s1 == 'l2l1' else 'l1', why=why, route=route,
                    fail_hop=None)
@@ -327,7 +342,7 @@ class PointMazeWalker:
             in_now = bool(np.abs(self.cur_xy() - self.xy[dst]).max() < self.tol)
             kind = ('on_time' if reached and t_true == len(box) - 1 else 'late' if reached and in_now else
                     'false' if reached else 'missed_passed' if t_true is not None else 'missed')
-            leg.update(arrival=kind, agent_tick=len(box) - 1 if reached else None, true_tick=t_true,
+            leg.update(arrival=kind, looks_plain=self._looks_plain, agent_tick=len(box) - 1 if reached else None, true_tick=t_true,
                        d_end=round(self._arr[-1][0], 2) if self._arr else None, r=round(self.r_place[dst], 2))
         if edge is not None:
             self.edge_stats[edge['edge']][0 if reached else 1] += 1
@@ -402,8 +417,8 @@ class FourPlaceWalker(PointMazeWalker):
     pictures), edge actions u_ij = z_j - z_i, arrival = its latent inside the kernel around z_j, screens read from latents.
     Level 1 alone steers each edge to z_i + u_ij. The arm places A and B sit arm_shift off their room corner."""
 
-    def __init__(self, arm_shift=0.3, **kw):
-        kw.update(takeover=False, edge_actions=True, latent_arrival=True, s1='l1',
+    def __init__(self, arm_shift=0.3, kernel_q=0.95, colour_confirm=False, **kw):
+        kw.update(takeover=False, edge_actions=True, latent_arrival=True, s1='l1', kernel_q=kernel_q, colour_confirm=colour_confirm,
                   place_shift={2: (arm_shift, arm_shift), 3: (arm_shift, -arm_shift)})   # A room +x+y, B room +x-y
         super().__init__(**kw)
         self.arm_shift = arm_shift

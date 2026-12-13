@@ -1,0 +1,50 @@
+{
+ "H": {
+  "radius": 5.53,
+  "inside_median": 3.86,
+  "outside_ring_min": 7.01,
+  "outside_ring_inside_kernel": 0,
+  "n": 30,
+  "other_places": {
+   "C": 46.0,
+   "A": 35.6,
+   "B": 49.3
+  }
+ },
+ "C": {
+  "radius": 3.42,
+  "inside_median": 2.5,
+  "outside_ring_min": 3.83,
+  "outside_ring_inside_kernel": 0,
+  "n": 30,
+  "other_places": {
+   "H": 46.0,
+   "A": 66.0,
+   "B": 81.3
+  }
+ },
+ "A": {
+  "radius": 6.13,
+  "inside_median": 4.11,
+  "outside_ring_min": 2.91,
+  "outside_ring_inside_kernel": 7,
+  "n": 30,
+  "other_places": {
+   "H": 35.6,
+   "C": 66.0,
+   "B": 53.9
+  }
+ },
+ "B": {
+  "radius": 7.48,
+  "inside_median": 4.87,
+  "outside_ring_min": 4.39,
+  "outside_ring_inside_kernel": 14,
+  "n": 30,
+  "other_places": {
+   "H": 49.3,
+   "C": 81.3,
+   "A": 53.9
+  }
+ }
+}

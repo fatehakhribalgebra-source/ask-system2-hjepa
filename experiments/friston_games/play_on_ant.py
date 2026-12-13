@@ -81,6 +81,8 @@ def main():
     ap.add_argument('--rho-min', type=float, default=0.7)
     ap.add_argument('--p-min', type=float, default=0.9)
     ap.add_argument('--check-screens', type=int, default=0, help='G1: read this many screens first, then play')
+    ap.add_argument('--kernel-q', type=float, default=0.95, help='pointmaze4: kernel radius quantile')
+    ap.add_argument('--colour-confirm', action='store_true', help='pointmaze4: at a ball place arrival needs a colour read')
     ap.add_argument('--arm-shift', type=float, default=0.3, help='pointmaze4: A and B off their room corner')
     ap.add_argument('--world', choices=['ant', 'pointmaze', 'pointmaze4'], default='ant',
                     help='pointmaze: top-down PointMaze-medium, many-maze JEPA (pointmaze_walker.py)')
@@ -102,7 +104,7 @@ def main():
     if a.world == 'pointmaze4':        # 4 places, edge actions, latent arrival, level 1; no place graph or Dijkstra
         from system2.friston_games.pointmaze_walker import FourPlaceWalker
         keeper, a.takeover = True, False
-        w = FourPlaceWalker(arm_shift=a.arm_shift, seed=a.seed, cap=a.cap, tol=0.5, log=log, checkpoints=not a.no_checkpoints,
+        w = FourPlaceWalker(arm_shift=a.arm_shift, kernel_q=a.kernel_q, colour_confirm=a.colour_confirm, seed=a.seed, cap=a.cap, tol=0.5, log=log, checkpoints=not a.no_checkpoints,
                             opt_steps=a.opt_steps, screens=a.screens, fb_symbol=a.fb_colour, n_none=a.n_none)
         if a.check_screens:
             g1 = w.check_screens(a.check_screens)
@@ -178,6 +180,7 @@ def main():
                 cols = tuple(int(x) for x in world_rng.integers(3, size=3))
                 if keeper:
                     w.trial = t + 1
+                    w.cols_now = cols                          # the world's balls, used only by the world to pick a screen
                 r = three_ball.play_trial(agent, w, cols)
             r['trial'] = t + 1
             if keeper:
