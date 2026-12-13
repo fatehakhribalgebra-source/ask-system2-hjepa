@@ -134,8 +134,9 @@ def main():
                 fb = np.full_like(img, 255) if ok else img
                 res = f'touched {CNAME[st["choice"] - 1]}: ' + ('correct (white)' if ok else 'wrong')
                 put(card(fb, img, title, sub, centres, cols, PL[place], (), old, f'at {PL[place]}', q, res, rules), a.hold)
-        rules = (tr['n_plausible'], tr['log_odds'])
-        done = f'trial {t} done: {c} right, {i} wrong' + ('  · committed' if tr['log_odds'] >= 16 else '')
+        committed = tr.get('log_odds') is None or tr['log_odds'] >= 16
+        rules = (tr.get('n_plausible', 1), tr['log_odds'] if tr.get('log_odds') is not None else rules[1])
+        done = f'trial {t} done: {c} right, {i} wrong' + ('  · committed' if committed else '')
         put(card(img, img, title, sub, centres, cols, None, (), old, '', q, None, rules, done=done), 2 * a.hold)
     ff.stdin.close(); ff.wait()
     print(json.dumps(dict(frames=n[0], seconds=round(n[0] / (a.fps * a.speed), 1), out=a.out)))
