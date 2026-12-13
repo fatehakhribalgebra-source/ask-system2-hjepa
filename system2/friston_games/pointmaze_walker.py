@@ -61,7 +61,7 @@ class PointMazeWalker:
 
     def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
                  wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
-                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95):
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None):
         from experiments.pointmaze_ts.eval_s2 import SlowPlanner
         from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
         from experiments.pointmaze_ts.mazes import ORIGINAL
@@ -74,6 +74,8 @@ class PointMazeWalker:
         self.S = Sim(); self.walls = grid_of(ORIGINAL); self.S.set_maze(self.walls)
         self.MID, self.cap, self.tol, self.checkpoints, self.s1, self.opt_steps = MID, cap, tol, checkpoints, s1, opt_steps
         self.xy = {k: np.array(c, float) + MID for k, c in PLACE_CELL.items()}
+        for k, d in (place_shift or {}).items():                    # move a place inside its cell (maze units)
+            self.xy[k] = self.xy[k] + np.asarray(d, float)
         self.rng = np.random.default_rng(seed)
         self.ex = {k: [self._info(self.xy[k] + self.rng.uniform(-0.15, 0.15, 2)) for _ in range(n_exemplars)] for k in PLACE_CELL}
         self.log, self.walks, self.steps_total, self.place = (log if log is not None else []), [], 0, None
@@ -392,3 +394,30 @@ class PointMazeWalker:
 
     def close(self):
         pass
+
+
+class FourPlaceWalker(PointMazeWalker):
+    """System 2's only graph is its 4 places H, A, C, B (fateh, Dec 13). Nothing else is in this architecture: no 64-place
+    graph, no Dijkstra, no takeover. Everything System 2 gets comes through the encoder: place latents z_i (recorded
+    pictures), edge actions u_ij = z_j - z_i, arrival = its latent inside the kernel around z_j, screens read from latents.
+    Level 1 alone steers each edge to z_i + u_ij. The arm places A and B sit arm_shift off their room corner."""
+
+    def __init__(self, arm_shift=0.3, **kw):
+        kw.update(takeover=False, edge_actions=True, latent_arrival=True, s1='l1',
+                  place_shift={2: (arm_shift, arm_shift), 3: (arm_shift, -arm_shift)})   # A room +x+y, B room +x-y
+        super().__init__(**kw)
+        self.arm_shift = arm_shift
+
+    def refit(self, *a, **k):
+        raise RuntimeError('the 4-place architecture has no place graph')
+
+    def takeover_route(self, dst, ex_k):
+        raise RuntimeError('the 4-place architecture has no Dijkstra')
+
+    def _credit(self, leg):
+        pass
+
+    def save_map(self, path):
+        super().save_map(path)
+        d = dict(np.load(path)); d.update({f'{PLACES[k]}_centre': self.xy[k] for k in PLACE_CELL})
+        np.savez_compressed(path, **d)

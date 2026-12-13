@@ -181,6 +181,7 @@ def main():
     mark_places(axs[0], place); lim(axs[0], P if four else np.r_[node, np.stack(list(place.values()))]); axs[0].set_xlabel(xlab); axs[0].set_ylabel(ylab)
     if four:
         axs[1].scatter(XY[:, 0], XY[:, 1], s=3, c='#cccccc'); axs[1].set_title('Where the ball was at each latent (for reference only)', fontsize=10)
+        if 'H_centre' in m: mark_places(axs[1], {p: m[f'{p}_centre'] for p in 'HACB'}); axs[1].invert_yaxis()
     else:
         draw_graph(axs[1], node_xy, title='Same graph at each place\'s mean maze position (for reference only)')
     mark_places(axs[1], {p: np.array(v) for p, v in PLACE_XY.items()}); axs[1].set_aspect('equal'); axs[1].invert_yaxis()

@@ -81,7 +81,8 @@ def main():
     ap.add_argument('--rho-min', type=float, default=0.7)
     ap.add_argument('--p-min', type=float, default=0.9)
     ap.add_argument('--check-screens', type=int, default=0, help='G1: read this many screens first, then play')
-    ap.add_argument('--world', choices=['ant', 'pointmaze'], default='ant',
+    ap.add_argument('--arm-shift', type=float, default=0.3, help='pointmaze4: A and B off their room corner')
+    ap.add_argument('--world', choices=['ant', 'pointmaze', 'pointmaze4'], default='ant',
                     help='pointmaze: top-down PointMaze-medium, many-maze JEPA (pointmaze_walker.py)')
     ap.add_argument('--cap', type=int, default=60, help='pointmaze: model steps per leg (1 model step = 5 env steps)')
     ap.add_argument('--s1', choices=['l2l1', 'l1'], default='l2l1', help='pointmaze System 1: slow level + JEPA, or JEPA alone')
@@ -98,7 +99,16 @@ def main():
     world_rng = np.random.default_rng(1000 + a.game_seed)
     agent_rng = np.random.default_rng(5000 + a.game_seed)
     log = []
-    if a.world == 'pointmaze':
+    if a.world == 'pointmaze4':        # 4 places, edge actions, latent arrival, level 1; no place graph or Dijkstra
+        from system2.friston_games.pointmaze_walker import FourPlaceWalker
+        keeper, a.takeover = True, False
+        w = FourPlaceWalker(arm_shift=a.arm_shift, seed=a.seed, cap=a.cap, tol=0.5, log=log, checkpoints=not a.no_checkpoints,
+                            opt_steps=a.opt_steps, screens=a.screens, fb_symbol=a.fb_colour, n_none=a.n_none)
+        if a.check_screens:
+            g1 = w.check_screens(a.check_screens)
+            (out / 'g1_screens.json').write_text(json.dumps(g1, indent=1))
+            print(json.dumps({'G1': g1['acc'], 'n': g1['n']}), flush=True)
+    elif a.world == 'pointmaze':
         from system2.friston_games.pointmaze_walker import PointMazeWalker
         keeper = True
         w = PointMazeWalker(seed=a.seed, cap=a.cap, tol=a.tol if a.tol != 1.5 else 0.5, log=log,
@@ -173,9 +183,13 @@ def main():
             if keeper:
                 legs = [l for l in w.legs if l['trial'] == t + 1]
                 r['seconds'] = round(sum(x.get('seconds', 0) for x in log[n0:]), 1)
-                r['legs'] = dict(n=len(legs), dijkstra=sum('dijkstra' in l['planner'] for l in legs),
-                                 reached=sum(l['reached'] for l in legs),
-                                 graph_reached=sum(bool(l.get('graph_reached')) for l in legs))
+                if a.world == 'pointmaze4':
+                    r['legs'] = dict(n=len(legs), reached=sum(l['reached'] for l in legs),
+                                     arrival={k: sum(l.get('arrival') == k for l in legs) for k in ('on_time', 'late', 'false', 'missed', 'missed_passed')})
+                else:
+                    r['legs'] = dict(n=len(legs), dijkstra=sum('dijkstra' in l['planner'] for l in legs),
+                                     reached=sum(l['reached'] for l in legs),
+                                     graph_reached=sum(bool(l.get('graph_reached')) for l in legs))
                 if a.takeover and (t + 1) % a.refit_every == 0:
                     g = w.refit()
                     r['refit'] = None if g is None else dict(K=int(g.K), ticks=len(w.T['z']))
