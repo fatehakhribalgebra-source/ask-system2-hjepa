@@ -83,6 +83,7 @@ def main():
     ap.add_argument('--check-screens', type=int, default=0, help='G1: read this many screens first, then play')
     ap.add_argument('--kernel-q', type=float, default=0.95, help='pointmaze4: kernel radius quantile')
     ap.add_argument('--colour-confirm', action='store_true', help='pointmaze4: at a ball place arrival needs a colour read')
+    ap.add_argument('--level', default=None, help='pointmaze4: trained level over the lab world model, e.g. fast_K1_D384_lam30')
     ap.add_argument('--arm-shift', type=float, default=0.3, help='pointmaze4: A and B off their room corner')
     ap.add_argument('--world', choices=['ant', 'pointmaze', 'pointmaze4'], default='ant',
                     help='pointmaze: top-down PointMaze-medium, many-maze JEPA (pointmaze_walker.py)')
@@ -105,7 +106,8 @@ def main():
         from system2.friston_games.pointmaze_walker import FourPlaceWalker
         keeper, a.takeover = True, False
         w = FourPlaceWalker(arm_shift=a.arm_shift, kernel_q=a.kernel_q, colour_confirm=a.colour_confirm, seed=a.seed, cap=a.cap, tol=0.5, log=log, checkpoints=not a.no_checkpoints,
-                            opt_steps=a.opt_steps, screens=a.screens, fb_symbol=a.fb_colour, n_none=a.n_none)
+                            opt_steps=a.opt_steps, screens=a.screens, fb_symbol=a.fb_colour, n_none=a.n_none,
+                            **(dict(wm=None, level=a.level) if a.level else {}))
         if a.check_screens:
             g1 = w.check_screens(a.check_screens)
             (out / 'g1_screens.json').write_text(json.dumps(g1, indent=1))

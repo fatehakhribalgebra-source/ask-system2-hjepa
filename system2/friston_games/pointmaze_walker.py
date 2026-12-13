@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import time
 
+import pathlib
 import numpy as np
 import torch
 
@@ -62,13 +63,22 @@ class PointMazeWalker:
 
     def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
                  wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
-                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None, colour_confirm=False):
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None, colour_confirm=False, level=None):
         from experiments.pointmaze_ts.eval_s2 import SlowPlanner
         from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
         from experiments.pointmaze_ts.mazes import ORIGINAL
         from experiments.pointmaze_ts.play_world import MID, Jepa
         self.torch = torch
         self.J = Jepa(wm)
+        self.level = level
+        if level:                         # a trained level (train_levels.py) over this world model's latent: every latent
+            from experiments.pointmaze_ts.train_levels import Level         # System 2 and level 1 use is head(latent)
+            st = torch.load(pathlib.Path(__file__).resolve().parents[2] / 'checkpoints' / 'ts_levels' / f'{level}.pt', map_location='cpu', weights_only=False)
+            head = Level(10, D=st['args']['D'], hist=2).head
+            head.load_state_dict({k[5:]: v.float() for k, v in st['model'].items() if k.startswith('head.')})
+            head.to(self.J.dv).eval().requires_grad_(False)
+            raw = self.J.vis
+            self.J.vis = lambda z: head(raw(z))
         import os
         torch.set_num_threads(int(os.environ.get('KEEPER_THREADS', torch.get_num_threads())))   # safe_runtime leaves 2 of 4 free
         self.slow = SlowPlanner(slow, self.J.W) if s1 == 'l2l1' else None
