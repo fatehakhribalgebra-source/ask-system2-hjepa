@@ -18,6 +18,21 @@ for tr in T:
 Zs = np.concatenate([np.repeat(S[k][None], seen[k], 0) for k in S.files])
 X = np.concatenate([d['z'], Zk, Zp, Zs]).astype(np.float64); mu = X.mean(0)
 _, s, Vt = np.linalg.svd(X - mu, full_matrices=False); V3 = Vt[:3]; var = s**2 / (s**2).sum()
+labels = [f'PC{i + 1} {var[i]:.0%}' for i in range(3)]
+if '--split' in sys.argv:
+    # fateh, Dec 13: places get the first two axes (PCA of walk frames + places only), colours get the third (first PC of
+    # the 4 screen latents), with its part inside the place plane removed so the third axis shows only what is new
+    Xm = np.concatenate([d['z'], Zk, Zp]).astype(np.float64); mu = Xm.mean(0)
+    _, s, Vt = np.linalg.svd(Xm - mu, full_matrices=False); var = s**2 / (s**2).sum()
+    Zs4 = np.stack([S[k] for k in S.files]).astype(np.float64)
+    _, ss, Vs = np.linalg.svd(Zs4 - Zs4.mean(0), full_matrices=False)
+    a = Vs[0] - Vt[:2].T @ (Vt[:2] @ Vs[0]); overlap = float(1 - np.linalg.norm(a)**2); a /= np.linalg.norm(a)
+    if ((Zs4 - mu) @ a).mean() < 0: a = -a
+    V3 = np.stack([Vt[0], Vt[1], a])
+    svar = ss**2 / (ss**2).sum()
+    var = np.array([var[0], var[1], svar[0]])
+    labels = [f'place PC1 {var[0]:.0%}', f'place PC2 {var[1]:.0%}', f'colour axis {svar[0]:.0%}']
+    print('split: screen PC1 share inside place plane', round(overlap, 3), 'cos with place PC1', round(float(Vs[0] @ Vt[0]), 3))
 pr = lambda z: ((np.asarray(z, np.float64) - mu) @ V3.T).round(3).tolist()
 scr = {k: pr(S[k]) for k in S.files}
 cap = {k: round(float(np.linalg.norm(V3 @ (S[k] - mu))**2 / np.linalg.norm(S[k] - mu)**2), 3) for k in S.files}
@@ -50,7 +65,7 @@ for e in tl:
     if e.get('r') is not None: r, w = e['r'], e['w']
     e['r'], e['w'] = r, w
 xy = d['xy']; lo, hi = xy.min(0), xy.max(0)
-J = dict(var=var[:3].round(4).tolist(), pts=pr(d['z']), nxy=((xy - lo) / (hi - lo)).round(3).tolist(),
+J = dict(var=np.asarray(var[:3]).round(4).tolist(), labels=labels, pts=pr(d['z']), nxy=((xy - lo) / (hi - lo)).round(3).tolist(),
          places={p: pr(Zp[i]) for i, p in enumerate(P)}, edges=[[a, b] for a in P for b in P if a < b],
          screens=scr, screen_seen=dict(seen), screen_cap=cap, screen_dist=dist, commit=ct, tl=tl, n_trials=len(T))
 json.dump(J, open(f'{out}/latent3d_play.json', 'w'), separators=(',', ':'))
