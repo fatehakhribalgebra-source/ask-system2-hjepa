@@ -1,6 +1,55 @@
 # Split (SV map half + SIG event half), first-person PointMaze Large, 14 Dec 2026
 
-**Result: negative. All three SVReg weights (10, 30, 100) failed the 10k-step gate, so no run went to 50k steps.**
+## Summary of the day (single seed each)
+
+| model | gate | map in z_sv | cue (ball / block) | halves separate? |
+|---|---|---|---|---|
+| A. DINOv2 summary + proprio, MLP head | failed at 10, 30, 100 | no, a ring of headings | in both halves | no |
+| B. lab's head on DINOv2 patch tokens, image only | **passed at 10**, trained to 50k | **yes** | lost from both | no |
+| C. paper's encoder from scratch + KL | failed at 10, 30, 100 | partly | mostly in z_sig at 10 and 30 | partly |
+
+## B and C: numbers
+
+B = `train_split_lab.py`: the lab's GlobalProjector (its code, random weights), same loss as A, no KL.
+C = `train_split_paper.py`: the Medium recipe of arXiv 2611.35007 (ResNet from scratch, D 128, batch 32, encoder lr 1e-3),
+split 64 / 64, plus 0.1 * Gaussian KL( p(sv, sig) || p(sv) p(sig) ). Neither gets proprio. None uses a top-k floor.
+
+| | B lab head, sv10 | C paper + KL, sv10 | C, sv30 | C, sv100 |
+|---|---|---|---|---|
+| step of the final checks | 50,000 | 10,000 | 10,000 | 10,000 |
+| gate at 10k: xy R2 (needed 0.85) | 0.863 | 0.751 | 0.797 | 0.842 |
+| gate at 10k: path rho (needed 0.5) | 0.696 | 0.614 | 0.345 | 0.393 |
+| xy R2 from z_sv | 0.869 | 0.759 | 0.803 | 0.848 |
+| xy R2 from z_sig (leak) | 0.879 | 0.756 | 0.806 | 0.847 |
+| path rho from z_sv | 0.689 | 0.616 | 0.350 | 0.401 |
+| path rho from z_sig | 0.257 | 0.514 | 0.415 | 0.339 |
+| participation ratio z_sv | 3.3 | 2.4 | 4.0 | 5.8 |
+| participation ratio z_sig | 5.7 | 2.5 | 2.1 | 2.1 |
+| food AUC from z_sig, linear | 0.984 | 0.993 | 0.993 | 0.990 |
+| food AUC from z_sv, linear (leak) | 0.982 | 0.976 | 0.915 | 0.931 |
+| cue from z_sig, linear balanced accuracy (chance 0.5) | 0.554 | 0.935 | 0.966 | 0.725 |
+| cue from z_sv, linear balanced accuracy (leak) | 0.597 | 0.729 | 0.774 | 0.680 |
+| cue purity, k-means on z_sig | 0.544 | 0.533 | 0.544 | 0.556 |
+| cue purity, chance | 0.533 | 0.533 | 0.533 | 0.533 |
+| Gaussian MI(z_sv, z_sig), nats | 123.7 | 83.6 | 81.9 | 81.9 |
+| same, with the smoothing used in training | 43.2 | 32.8 | 32.0 | 39.8 |
+| MI floor, episodes swapped | 2.53 | 0.41 | 0.47 | 0.57 |
+
+- **B is the first real map**: PC1 and PC2 of z_sv are explained 95% and 92% by the maze cell and 1% each by heading. But the cue is
+  close to unreadable from both halves, and z_sig holds position as well as z_sv does.
+- A -> B changed two things at once (head + finer image tokens, and no proprio), so the cause of the gain is not isolated.
+- **In C the cue leans to z_sig** at weights 10 and 30, not at 100. There is no run of C without the KL, so this cannot be
+  credited to the KL.
+- **The KL term did not do its job.** At the end of training it read 9.1 / 8.9 / 8.4 nats, while the halves still share the
+  amounts in the table. Two faults of this implementation: a 1e-3 smoothing hides near-copies, and (likely) the running
+  average over batches blurs the dependence while the latent moves. C is therefore not a fair test of the KL idea.
+- C stopped at the 10k gate; the paper trains 20k steps. The paper has no Large maze and no objects, and does not give the
+  encoder's widths or stem (the repo's were used).
+- MI values of B (2 x 192 dims) and C (2 x 64 dims) are not directly comparable. k-means finds the cue in none of them.
+
+# A. The first run: DINOv2 summary + proprio with the MLP head
+
+**Negative: all three SVReg weights (10, 30, 100) failed the 10k-step gate, so no run of A went to 50k steps.**
 No KL term and no top-k floor were used. Single seed (0) per weight.
 
 ## Gate at 10k steps (z_sv, val; `split_sv*.json`)
@@ -65,12 +114,18 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 
 ## Files
 
-- Code: `experiments/pointmaze_ego/train_split.py`, `eval_split.py`, `diagnose_split.py`, `write_split_report.py`
+- Code, in `experiments/pointmaze_ego/`: A `train_split.py`, `eval_split.py`, `diagnose_split.py`; B `encode_patches.py`,
+  `train_split_lab.py`; C `train_split_paper.py`; B and C checks `eval_split_lab.py`; this file `write_split_report.py`
 - Numbers, PCA maps and logs: `results/pointmaze_ego/split/`
-- Checkpoints, fp16, step 10,000 (`checkpoints/pointmaze_split/`; sv100 is in git, the others are on the lab PC only):
+- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10 and paperkl_sv10 are in git, the others are on
+  the lab PC only). lab_sv10 is at step 50,000, all others at 10,000:
 
 | file | MB | SHA-256 |
 |---|---|---|
 | split_sv10_fp16.pt | 31.4 | `0e52ec7f719e1644c1daf1758d8de2ca5ca77889ec4e868afe10d5d926c6dd20` |
 | split_sv30_fp16.pt | 31.4 | `c8cf2ac839e6b95c5c446e8059385f448ca534ea2b9b9e8a99ed1a6b705f2b3d` |
 | split_sv100_fp16.pt | 31.4 | `f1ec5ac5d8d76d786edebd45ff76c0fd81fd5e635d217f4f234ff38fe29e8131` |
+| lab_sv10_fp16.pt | 30.5 | `35aff8b6a9976025f3958bde32bebb89f9afd2d0420f4573d96a67bdb000a989` |
+| paperkl_sv10_fp16.pt | 33.1 | `ebf4b6918962c1ee504822d32c5f84e72a41ca6041f188833c784ae9593f6854` |
+| paperkl_sv30_fp16.pt | 33.1 | `69315e10015dc007948af0988185f9a451a24561e16a49ce6cd6cb7f6c95df3e` |
+| paperkl_sv100_fp16.pt | 33.1 | `446fbc68a1bc56667e9eb15619f4168f008b23192de9a1ee9ed7e590ee422869` |

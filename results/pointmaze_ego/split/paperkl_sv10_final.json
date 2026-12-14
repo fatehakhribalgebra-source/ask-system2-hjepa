@@ -1,0 +1,64 @@
+{
+ "ckpt": "checkpoints/pointmaze_split/paperkl_sv10.pt",
+ "kind": "paper",
+ "step": 10000,
+ "lam_sv": 10.0,
+ "val_states": 8000,
+ "fit_states": 200000,
+ "map": {
+  "xy_r2_sv": 0.759018063545227,
+  "path_rho_sv": 0.6157568355023872
+ },
+ "dims": {
+  "size_per_half": 64,
+  "PR_sv": 2.411937369547377,
+  "PR_sig": 2.543004358889745
+ },
+ "food": {
+  "n_val_eating": 319,
+  "n_val_driving": 7681,
+  "auc_sig_linear": 0.992677449016198,
+  "auc_sig_nearest": 0.9911951446369109,
+  "auc_sv_linear": 0.9764349518557169
+ },
+ "cue": {
+  "n_looks_val": 90,
+  "n_A": 42,
+  "n_B": 48,
+  "n_looks_train": 2341,
+  "chance_purity": 0.5333333333333333,
+  "purity_sig": 0.5333333333333333,
+  "linear_balanced_acc_sig": 0.9345238095238095
+ },
+ "mi": {
+  "gaussian_nats": 83.62274957785581,
+  "nats_with_training_ridge": 32.79289516780602,
+  "shuffled_rows_mean": 0.2548024725721348,
+  "swapped_episodes_mean": 0.41112888950977433,
+  "n_shuffles": 20,
+  "states": 8000
+ },
+ "leaks": {
+  "xy_r2_sig": 0.7558680772781372,
+  "path_rho_sig": 0.5136034311405643,
+  "cue_linear_balanced_acc_sv": 0.7291666666666667,
+  "cue_purity_sv": 0.5444444444444444
+ },
+ "top_pcs_sv": [
+  {
+   "var_share": 0.498561754003749,
+   "by_heading16": 0.029392313711584708,
+   "by_cell": 0.8433158318509183
+  },
+  {
+   "var_share": 0.39443404650059544,
+   "by_heading16": 0.015458832865370566,
+   "by_cell": 0.8349346443840904
+  },
+  {
+   "var_share": 0.10225994051990561,
+   "by_heading16": 0.049394870398315256,
+   "by_cell": 0.6979140328667901
+  }
+ ]
+}

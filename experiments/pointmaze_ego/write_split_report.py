@@ -16,14 +16,78 @@ for l in L:
     st = torch.load(C / f"split_sv{l}.pt", map_location="cpu", weights_only=False)
     p = C / f"split_sv{l}_fp16.pt"
     torch.save(dict(model={k: v.half() for k, v in st["model"].items()}, args=st["args"], lam_sv=st["lam_sv"], step=st["step"]), p)
-    ck.append((l, p.stat().st_size / 1e6, hashlib.sha256(p.read_bytes()).hexdigest()))
+    ck.append((f"split_sv{l}", p.stat().st_size / 1e6, hashlib.sha256(p.read_bytes()).hexdigest()))
 row = lambda name, f: f"| {name} | " + " | ".join(f(l) for l in L) + " |"
 n = lambda *k, d=3: (lambda l: f"{__import__('functools').reduce(lambda a, b: a[b], k, F[l]):.{d}f}")
 pc = lambda h: (lambda l: " / ".join(f"{100 * p['var_share']:.0f}% ({100 * p['by_heading16']:.0f}%)" for p in D[f"split_sv{l}"][h]["top_pcs"][:2]))
 raw = D["raw_input"]
+N = ("lab_sv10", "paperkl_sv10", "paperkl_sv30", "paperkl_sv100")
+X = {k: J(f"results/pointmaze_ego/split/{k}_final.json") for k in N}
+Y = {k: J(f"results/pointmaze_ego/split/{k}.json") for k in N}
+for k in N:
+    st = torch.load(C / f"{k}.pt", map_location="cpu", weights_only=False)
+    p = C / f"{k}_fp16.pt"
+    torch.save(dict(model={q: v.half() if v.is_floating_point() else v for q, v in st["model"].items()}, args=st["args"],
+                    lam_sv=st["lam_sv"], step=st["step"]), p)
+    ck.append((k, p.stat().st_size / 1e6, hashlib.sha256(p.read_bytes()).hexdigest()))
+def r4(name, *k, d=3):
+    import functools
+    return f"| {name} | " + " | ".join(f"{functools.reduce(lambda a, b: a[b], k, X[q]):.{d}f}" for q in N) + " |"
+g4 = lambda name, key: f"| {name} | " + " | ".join(f"{Y[q]['gate'][key]:.3f}" for q in N) + " |"
+kl_end = {k: Y[k]["train_log"][-1]["kl"] for k in N[1:]}
+NEW = f"""## Summary of the day (single seed each)
+
+| model | gate | map in z_sv | cue (ball / block) | halves separate? |
+|---|---|---|---|---|
+| A. DINOv2 summary + proprio, MLP head | failed at 10, 30, 100 | no, a ring of headings | in both halves | no |
+| B. lab's head on DINOv2 patch tokens, image only | **passed at 10**, trained to 50k | **yes** | lost from both | no |
+| C. paper's encoder from scratch + KL | failed at 10, 30, 100 | partly | mostly in z_sig at 10 and 30 | partly |
+
+## B and C: numbers
+
+B = `train_split_lab.py`: the lab's GlobalProjector (its code, random weights), same loss as A, no KL.
+C = `train_split_paper.py`: the Medium recipe of arXiv 2611.35007 (ResNet from scratch, D 128, batch 32, encoder lr 1e-3),
+split 64 / 64, plus 0.1 * Gaussian KL( p(sv, sig) || p(sv) p(sig) ). Neither gets proprio. None uses a top-k floor.
+
+| | B lab head, sv10 | C paper + KL, sv10 | C, sv30 | C, sv100 |
+|---|---|---|---|---|
+| step of the final checks | {" | ".join(f"{X[q]['step']:,}" for q in N)} |
+{g4("gate at 10k: xy R2 (needed 0.85)", "xy_r2_sv")}
+{g4("gate at 10k: path rho (needed 0.5)", "path_rho_sv")}
+{r4("xy R2 from z_sv", "map", "xy_r2_sv")}
+{r4("xy R2 from z_sig (leak)", "leaks", "xy_r2_sig")}
+{r4("path rho from z_sv", "map", "path_rho_sv")}
+{r4("path rho from z_sig", "leaks", "path_rho_sig")}
+{r4("participation ratio z_sv", "dims", "PR_sv", d=1)}
+{r4("participation ratio z_sig", "dims", "PR_sig", d=1)}
+{r4("food AUC from z_sig, linear", "food", "auc_sig_linear")}
+{r4("food AUC from z_sv, linear (leak)", "food", "auc_sv_linear")}
+{r4("cue from z_sig, linear balanced accuracy (chance 0.5)", "cue", "linear_balanced_acc_sig")}
+{r4("cue from z_sv, linear balanced accuracy (leak)", "leaks", "cue_linear_balanced_acc_sv")}
+{r4("cue purity, k-means on z_sig", "cue", "purity_sig")}
+{r4("cue purity, chance", "cue", "chance_purity")}
+{r4("Gaussian MI(z_sv, z_sig), nats", "mi", "gaussian_nats", d=1)}
+{r4("same, with the smoothing used in training", "mi", "nats_with_training_ridge", d=1)}
+{r4("MI floor, episodes swapped", "mi", "swapped_episodes_mean", d=2)}
+
+- **B is the first real map**: PC1 and PC2 of z_sv are explained {100 * X['lab_sv10']['top_pcs_sv'][0]['by_cell']:.0f}% and {100 * X['lab_sv10']['top_pcs_sv'][1]['by_cell']:.0f}% by the maze cell and {100 * X['lab_sv10']['top_pcs_sv'][0]['by_heading16']:.0f}% each by heading. But the cue is
+  close to unreadable from both halves, and z_sig holds position as well as z_sv does.
+- A -> B changed two things at once (head + finer image tokens, and no proprio), so the cause of the gain is not isolated.
+- **In C the cue leans to z_sig** at weights 10 and 30, not at 100. There is no run of C without the KL, so this cannot be
+  credited to the KL.
+- **The KL term did not do its job.** At the end of training it read {kl_end['paperkl_sv10']:.1f} / {kl_end['paperkl_sv30']:.1f} / {kl_end['paperkl_sv100']:.1f} nats, while the halves still share the
+  amounts in the table. Two faults of this implementation: a 1e-3 smoothing hides near-copies, and (likely) the running
+  average over batches blurs the dependence while the latent moves. C is therefore not a fair test of the KL idea.
+- C stopped at the 10k gate; the paper trains 20k steps. The paper has no Large maze and no objects, and does not give the
+  encoder's widths or stem (the repo's were used).
+- MI values of B (2 x 192 dims) and C (2 x 64 dims) are not directly comparable. k-means finds the cue in none of them.
+
+# A. The first run: DINOv2 summary + proprio with the MLP head
+
+"""
 md = f"""# Split (SV map half + SIG event half), first-person PointMaze Large, 14 Dec 2026
 
-**Result: negative. All three SVReg weights (10, 30, 100) failed the 10k-step gate, so no run went to 50k steps.**
+{NEW}**Negative: all three SVReg weights (10, 30, 100) failed the 10k-step gate, so no run of A went to 50k steps.**
 No KL term and no top-k floor were used. Single seed (0) per weight.
 
 ## Gate at 10k steps (z_sv, val; `split_sv*.json`)
@@ -88,12 +152,14 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 
 ## Files
 
-- Code: `experiments/pointmaze_ego/train_split.py`, `eval_split.py`, `diagnose_split.py`, `write_split_report.py`
+- Code, in `experiments/pointmaze_ego/`: A `train_split.py`, `eval_split.py`, `diagnose_split.py`; B `encode_patches.py`,
+  `train_split_lab.py`; C `train_split_paper.py`; B and C checks `eval_split_lab.py`; this file `write_split_report.py`
 - Numbers, PCA maps and logs: `results/pointmaze_ego/split/`
-- Checkpoints, fp16, step 10,000 (`checkpoints/pointmaze_split/`; sv100 is in git, the others are on the lab PC only):
+- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10 and paperkl_sv10 are in git, the others are on
+  the lab PC only). lab_sv10 is at step 50,000, all others at 10,000:
 
 | file | MB | SHA-256 |
 |---|---|---|
-""" + "".join(f"| split_sv{l}_fp16.pt | {mb:.1f} | `{h}` |\n" for l, mb, h in ck)
+""" + "".join(f"| {l}_fp16.pt | {mb:.1f} | `{h}` |\n" for l, mb, h in ck)
 (R / "results/paper/split.md").write_text(md, encoding="utf-8")
 print(md)

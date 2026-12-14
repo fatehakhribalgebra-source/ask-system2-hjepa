@@ -1,0 +1,32 @@
+C:\hjepa\third_party\dinov2\dinov2\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+C:\hjepa\third_party\dinov2\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+C:\hjepa\third_party\dinov2\dinov2\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+100 episodes, 1844 frames/s
+200 episodes, 1654 frames/s
+300 episodes, 1606 frames/s
+400 episodes, 1593 frames/s
+500 episodes, 1589 frames/s
+600 episodes, 1594 frames/s
+700 episodes, 1591 frames/s
+800 episodes, 1573 frames/s
+900 episodes, 1292 frames/s
+1000 episodes, 1022 frames/s
+1100 episodes, 917 frames/s
+1200 episodes, 951 frames/s
+1300 episodes, 797 frames/s
+1400 episodes, 786 frames/s
+1500 episodes, 719 frames/s
+1600 episodes, 730 frames/s
+1700 episodes, 672 frames/s
+1800 episodes, 691 frames/s
+1900 episodes, 644 frames/s
+2000 episodes, 625 frames/s
+2100 episodes, 626 frames/s
+2200 episodes, 581 frames/s
+2300 episodes, 557 frames/s
+2400 episodes, 545 frames/s
+2500 episodes, 537 frames/s
+done 2500 episodes in 373 s
