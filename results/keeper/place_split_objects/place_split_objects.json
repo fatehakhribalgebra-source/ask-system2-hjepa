@@ -1,0 +1,128 @@
+{
+ "legs": [
+  {
+   "edge": "HA",
+   "believed": "A",
+   "true": "A",
+   "ticks": 5,
+   "sec": 11.7
+  },
+  {
+   "edge": "AC",
+   "believed": "C",
+   "true": "C",
+   "ticks": 11,
+   "sec": 28.7
+  },
+  {
+   "edge": "CB",
+   "believed": "B",
+   "true": "B",
+   "ticks": 6,
+   "sec": 16.2
+  },
+  {
+   "edge": "BH",
+   "believed": "H",
+   "true": "H",
+   "ticks": 6,
+   "sec": 14.9
+  },
+  {
+   "edge": "HC",
+   "believed": "C",
+   "true": "C",
+   "ticks": 5,
+   "sec": 11.6
+  },
+  {
+   "edge": "CA",
+   "believed": "A",
+   "true": "A",
+   "ticks": 9,
+   "sec": 22.1
+  },
+  {
+   "edge": "AB",
+   "believed": "B",
+   "true": "B",
+   "ticks": 9,
+   "sec": 23.2
+  },
+  {
+   "edge": "BC",
+   "believed": "C",
+   "true": "C",
+   "ticks": 15,
+   "sec": 41.7
+  },
+  {
+   "edge": "CH",
+   "believed": "H",
+   "true": "H",
+   "ticks": 11,
+   "sec": 33.4
+  },
+  {
+   "edge": "HB",
+   "believed": "B",
+   "true": "B",
+   "ticks": 5,
+   "sec": 12.9
+  },
+  {
+   "edge": "BA",
+   "believed": "A",
+   "true": "A",
+   "ticks": 7,
+   "sec": 23.0
+  },
+  {
+   "edge": "AH",
+   "believed": "H",
+   "true": "H",
+   "ticks": 5,
+   "sec": 14.7
+  }
+ ],
+ "reached": "12/12",
+ "true_at_target": "12/12",
+ "walk_min": 4.2,
+ "frames": 94,
+ "object_views": 48,
+ "sv_var": [
+  0.538,
+  0.416
+ ],
+ "dino_var": [
+  0.307,
+  0.135,
+  0.105
+ ],
+ "position_r2": {
+  "geometry": 0.941,
+  "content": 0.083
+ },
+ "object_views_position_err": {
+  "median": 0.406,
+  "max": 0.875,
+  "unit": "maze cells (max norm)"
+ },
+ "object_geometry_shift": {
+  "median": 2.34,
+  "max": 5.67,
+  "walk_spread": 15.22
+ },
+ "object_read_5class": {
+  "content": 1.0,
+  "geometry": 0.271
+ },
+ "object_read_4": {
+  "content": 1.0,
+  "geometry": 0.062
+ },
+ "place_of_object_views": {
+  "geometry": 1.0,
+  "content": 0.25
+ }
+}
