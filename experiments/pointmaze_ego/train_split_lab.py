@@ -7,7 +7,10 @@ Same loss, predictor, gate and restarts as train_split.py. What changes is the h
 The class is the lab's own code, with its dino_global.yaml settings; weights start RANDOM (not the lab's). Image only: no
 proprio goes into the head or the predictor, so neither heading nor the eating flag is given to the model.
   z = [ z_sv 192 | z_sig 192 ],   L = pred + lam_sv * SVReg_sliced(z_sv) + 0.1 * R_slow(last 4 of z_sv) + 0.09 * SIGReg(z_sig)
-No stop-gradient, no KL, no top-k floor.
+No stop-gradient, no top-k floor. Optional split term (--lam-kl, off by default):
+  + lam_kl * KL( p(z_sv, z_sig) || p(z_sv) p(z_sig) ), Gaussian, = 1/2 (logdet C_sv + logdet C_sig - logdet C)
+measured on one batch of --kl-states independent states (one per window + extra random states; neighbours in time would
+fake dependence), correlation matrix + 1e-5 I, no running average. kl_floor = the same batch with z_sig shuffled.
 
 The tokens (30 GB) stay on disk. A pool of --pool episodes sits on the GPU and one episode is replaced every --swap steps,
 so every training episode is used and RAM stays small.
@@ -35,7 +38,7 @@ from system2.slow_svreg import GatedResidualPredictor, participation_ratio, ridg
 
 T, TOK = 80, (196, 384)
 EP_BYTES = T * TOK[0] * TOK[1] * 2
-POOL_DTYPE = torch.float16
+POOL_DTYPE, SUFFIX = torch.float16, "sv"
 
 
 class Opts:
@@ -54,6 +57,14 @@ class Opts:
 
     def state_dict(self):
         return [o.state_dict() for o in self.opts]
+
+
+def batch_kl(z, ridge=1e-5):
+    z = z.double()
+    z = (z - z.mean(0)) / z.std(0).clamp(min=1e-9)
+    C = z.T @ z / (len(z) - 1) + ridge * torch.eye(z.shape[1], device=z.device, dtype=z.dtype)
+    ld = lambda M: 2 * torch.linalg.cholesky(M).diagonal().log().sum()
+    return (0.5 * (ld(C[:D_SV, :D_SV]) + ld(C[D_SV:, D_SV:]) - ld(C))).float()
 
 
 def make(a):
@@ -137,7 +148,8 @@ def evaluate(model, tr, va, maze, fit_eps):
     i, j = rng.integers(0, len(v), 400000), rng.integers(0, len(v), 400000)
     same = np.abs((yaw[i] - yaw[j] + np.pi) % (2 * np.pi) - np.pi) < np.radians(20)
     i, j = i[same], j[same]
-    out = {}
+    from experiments.pointmaze_ego.eval_split import gauss_mi
+    out = dict(mi_val=gauss_mi(v[:, :D_SV], v[:, D_SV:]), mi_val_floor=gauss_mi(v[:, :D_SV], v[rng.permutation(len(v))][:, D_SV:]))
     for nm, s in (("sv", slice(0, D_SV)), ("sig", slice(D_SV, D))):
         out[f"xy_r2_{nm}"] = float(np.mean(ridge_r2(f[:, s], xf, v[:, s], xv)))
         out[f"path_rho_{nm}"] = path_rho(v[:, s], cells, maze)
@@ -152,7 +164,7 @@ def evaluate(model, tr, va, maze, fit_eps):
 
 
 def run(a, lam_sv, tr, va, maze, pool):
-    tag = f"{a.tag}_sv{lam_sv:g}"
+    tag = f"{a.tag}_{SUFFIX}{lam_sv:g}"
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
     model, opt = make(a)
@@ -184,8 +196,22 @@ def run(a, lam_sv, tr, va, maze, pool):
         k = torch.randint(len(pool["eps"]), (a.batch, 1), device="cuda")
         t = torch.randint(T - H + 1, (a.batch, 1), device="cuda") + off
         total, parts = loss_fn(model, pool["tok"][k, t].float(), None, pool["act"][k, t[:, :-1]], lam_sv, a.beta, a.lam_sig)
+        w_kl = a.lam_kl * min(1.0, max(0.0, (step - a.kl_from) / (a.kl_full - a.kl_from)))     # the map forms first
+        if w_kl > 0:
+            m = a.kl_states - a.batch
+            k2, t2 = torch.randint(len(pool["eps"]), (m,), device="cuda"), torch.randint(T, (m,), device="cuda")
+            with torch.autocast("cuda", torch.bfloat16):
+                zk = model.encode(torch.cat([pool["tok"][k[:, 0], t[:, 0]], pool["tok"][k2, t2]]).float())
+            kl = batch_kl(zk.float())
+            total = total + w_kl * kl
+            parts["kl"] = kl
+            if step % 200 == 0:
+                with torch.no_grad():
+                    parts["kl_floor"] = batch_kl(torch.cat([zk[:, :D_SV], zk[torch.randperm(len(zk), device="cuda"), D_SV:]], 1).float())
         opt.zero_grad(set_to_none=True)
         total.backward()
+        if w_kl > 0:
+            parts["grad"] = nn.utils.clip_grad_norm_(model.parameters(), a.clip)
         opt.step()
         if step % 200 == 0 or step == 1:
             rec = dict(step=step, total=total.item(), **{q: v.item() for q, v in parts.items()})
@@ -204,6 +230,7 @@ def run(a, lam_sv, tr, va, maze, pool):
                 ok = ev["xy_r2_sv"] >= 0.85 and ev["path_rho_sv"] >= 0.5
                 log["gate"] = dict(step=step, xy_r2_sv=ev["xy_r2_sv"], path_rho_sv=ev["path_rho_sv"], need_r2=0.85, need_rho=0.5, passed=bool(ok))
                 print(f"GATE {'PASS' if ok else 'FAIL'} {log['gate']}", flush=True)
+                save(step)
                 if not ok:
                     status = "gate_failed"
                     break
@@ -237,6 +264,11 @@ def main(more_args=None):
     ap.add_argument("--gate-step", type=int, default=10000)
     ap.add_argument("--ckpt-minutes", type=float, default=30)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--lam-kl", type=float, default=0.0)
+    ap.add_argument("--kl-from", type=int, default=2000, help="the KL weight rises from 0 here")
+    ap.add_argument("--kl-full", type=int, default=6000, help="to its full value here")
+    ap.add_argument("--kl-states", type=int, default=1536)
+    ap.add_argument("--clip", type=float, default=10.0, help="gradient norm limit, only with the KL")
     if more_args:
         more_args(ap)
     a = ap.parse_args()

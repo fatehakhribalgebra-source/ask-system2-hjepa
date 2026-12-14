@@ -39,7 +39,9 @@ import numpy as np
 # D4RL / temporal-straightening Large maze, identical to system2/ts_compat/maze_model_mj3.py LARGE_MAZE.
 LARGE_MAZE = ("############\\#OOOO#OOOOO#\\#O##O#O#O#O#\\#OOOOOO#OOO#\\#O####O###O#\\#OO#O#OOOOO#"
               "\\##O#O#O#O###\\#OO#OOO#OGO#\\############")
-MAZES = {"large": LARGE_MAZE}
+# D4RL Medium, identical to MEDIUM_MAZE of the same file (the content-geometry paper's larger maze)
+MEDIUM_MAZE = "########\\#OO##OO#\\#OO#OOO#\\##OOO###\\#OO#OOO#\\#O#OO#O#\\#OOO#OG#\\########"
+MAZES = {"large": LARGE_MAZE, "medium": MEDIUM_MAZE}
 
 MAX_V, MAX_W = 1.5, 3.0           # m/s, rad/s (about 15 env steps per 1 m cell)
 SUBSTEPS, DT = 5, 0.01            # env step = 0.05 s, as PointMaze (frame_skip 5, timestep 0.01)
@@ -67,9 +69,10 @@ def _f(v):
 
 
 class EgoMaze:
-    def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0):
+    def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0, walls="region"):
         self.wall = parse(MAZES[maze])
         self.size, self.p_present, self.top_size = size, p_present, top_size
+        self.walls = walls                                 # region: one hue per region; stripes: every block its own pattern
         self.free = [tuple(c) for c in np.argwhere(~self.wall)]           # (row, col) cells
         self._region = {}
         lay_rng = np.random.default_rng(layout_seed)
@@ -135,6 +138,28 @@ class EgoMaze:
         return out
 
     # ------------------------------------------------------------------------------------------------ model
+    def _striped(self, rng):
+        """wall blocks in two well-separated random hues, 1-3 stripes, vertical or horizontal (thin boxes 1 mm proud of
+        the block, no collision), so every block looks different from every other."""
+        out, H2 = [], WALL_H / 2
+        for r, c in np.argwhere(self.wall):
+            h = rng.random()
+            rgb = [colorsys.hsv_to_rgb(x % 1, rng.uniform(0.7, 1), rng.uniform(0.55, 1)) for x in (h, h + rng.uniform(0.25, 0.75))]
+            x, y = r + 1.0, c + 1.0
+            out.append(f'<geom name="wall_{r}_{c}" type="box" pos="{x} {y} {H2}" size="0.5 0.5 {H2}" rgba="{_f(rgb[0])} 1" '
+                       f'group="1" contype="1" conaffinity="1"/>')
+            n, vertical = int(rng.integers(1, 4)), rng.random() < 0.5
+            geom = lambda p, s: out.append(f'<geom type="box" pos="{_f(p)}" size="{_f(s)}" rgba="{_f(rgb[1])} 1" group="2" '
+                                           f'contype="0" conaffinity="0"/>')
+            for k in range(n):
+                t, half = (k + 1) / (n + 1), rng.uniform(0.2, 0.35) / (n + 1)
+                if vertical:
+                    geom((x, y - 0.5 + t, H2), (0.501, half, H2 + 0.001))
+                    geom((x - 0.5 + t, y, H2), (half, 0.501, H2 + 0.001))
+                else:
+                    geom((x, y, t * WALL_H), (0.501, 0.501, half * WALL_H))
+        return out
+
     def _xml(self, rng):
         walls = []
         for r, c in np.argwhere(self.wall):
@@ -143,6 +168,9 @@ class EgoMaze:
             walls.append(f'<geom name="wall_{r}_{c}" type="box" pos="{r + 1.0} {c + 1.0} {WALL_H / 2}" '
                          f'size="0.5 0.5 {WALL_H / 2}" rgba="{_f(rgb)} 1" material="m_wall" group="1" '
                          f'contype="1" conaffinity="1"/>')
+        floor = (".55 .55 .52", ".42 .42 .40")
+        if self.walls == "stripes":                         # as the content-geometry paper's Figure 1a: every wall block
+            walls, floor = self._striped(rng), (".16 .17 .18", ".07 .08 .09")     # has two colours and its own stripes
         conf = "".join(f'<body name="conf{i}" mocap="true" pos="0 0 -5"><geom type="box" size=".025 .025 .004" '
                        f'contype="0" conaffinity="0" group="2" rgba="1 1 1 1"/></body>' for i in range(N_CONFETTI))
         lamps = "".join(f'<body name="lamp{i}" mocap="true" pos="0 0 -5"><geom type="sphere" size=".05" '
@@ -159,7 +187,7 @@ class EgoMaze:
   <visual><headlight ambient=".35 .35 .35" diffuse=".75 .75 .75" specular=".05 .05 .05"/>
           <map znear=".01" zfar="60"/><quality shadowsize="0"/><global offwidth="640" offheight="640"/></visual>
   <asset>
-    <texture name="t_floor" type="2d" builtin="checker" rgb1=".55 .55 .52" rgb2=".42 .42 .40" width="64" height="64"/>
+    <texture name="t_floor" type="2d" builtin="checker" rgb1="{floor[0]}" rgb2="{floor[1]}" width="64" height="64"/>
     <texture name="t_wall" type="2d" builtin="gradient" rgb1="1 1 1" rgb2=".72 .72 .72" width="64" height="64"/>
     <texture name="t_sky" type="skybox" builtin="gradient" rgb1=".75 .82 .9" rgb2=".95 .95 .95" width="64" height="64"/>
     <material name="m_floor" texture="t_floor" texrepeat="24 24"/>

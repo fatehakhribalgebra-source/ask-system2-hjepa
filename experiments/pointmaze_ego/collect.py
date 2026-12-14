@@ -92,7 +92,7 @@ class Driver:
 def worker(k, a):
     import h5py
     from envs.pointmaze_ego.world import EAT_DIST, EgoMaze
-    env = EgoMaze(maze=a.maze, size=a.size, p_present=a.p_present if a.objects else 0.0, top_size=a.top_size)
+    env = EgoMaze(maze=a.maze, size=a.size, p_present=a.p_present if a.objects else 0.0, top_size=a.top_size, walls=a.walls)
     out = Path(a.out) / f"w{k:02d}.h5"
     S, N0, E0 = a.size, a.episodes * a.steps, a.episodes
     with h5py.File(out, "w") as h:
@@ -225,6 +225,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="smoke")
     ap.add_argument("--maze", default="large")
+    ap.add_argument("--walls", default="region", choices=("region", "stripes"), help="stripes: the paper's look")
     ap.add_argument("--objects", action="store_true", help="cue A, cue B and food at random places")
     ap.add_argument("--p-present", type=float, default=0.5, help="chance each object is present in an episode")
     ap.add_argument("--p-visit", type=float, default=0.5, help="chance an episode is scripted visits")

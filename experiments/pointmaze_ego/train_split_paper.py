@@ -128,7 +128,7 @@ def paper_loss(model, f, p, act, lam_sv, beta, lam_sig):
 def more_args(ap):
     ap.add_argument("--enc-lr", type=float, default=1e-3)
     ap.add_argument("--no-split", action="store_true")
-    ap.add_argument("--lam-kl", type=float, default=0.1, help="0 = no KL term")
+    ap.add_argument("--ema-kl", type=float, default=0.1, help="0 = no KL term")
     ap.add_argument("--kl-warm", type=int, default=200)
     ap.set_defaults(tag="paper", batch=32, steps=20000, pool=600, swap=2)
 
@@ -142,6 +142,6 @@ if __name__ == "__main__":
         q = argparse.ArgumentParser(add_help=False)
         more_args(q)
         k = q.parse_known_args()[0]
-        if k.lam_kl > 0:
-            lab.loss_fn = with_kl(ts.loss_fn, k.lam_kl, k.kl_warm)
+        if k.ema_kl > 0:
+            lab.loss_fn = with_kl(ts.loss_fn, k.ema_kl, k.kl_warm)
     lab.main(more_args)

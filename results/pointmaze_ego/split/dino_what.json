@@ -1,0 +1,17 @@
+{
+ "n_looks_train": 2341,
+ "n_looks_val": 90,
+ "chance_purity": 0.5333333333333333,
+ "cls_384": {
+  "cue_linear_balanced_acc": 1.0,
+  "cue_purity_kmeans_no_labels": 1.0,
+  "food_auc_linear": 0.9997207592246414,
+  "xy_r2": 0.6743317246437073
+ },
+ "cls_plus_2x2_grid_1920": {
+  "cue_linear_balanced_acc": 1.0,
+  "cue_purity_kmeans_no_labels": 1.0,
+  "food_auc_linear": 0.99980966781885,
+  "xy_r2": 0.8086743354797363
+ }
+}

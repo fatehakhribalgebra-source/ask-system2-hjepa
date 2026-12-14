@@ -1,0 +1,17 @@
+{
+ "ckpt": "checkpoints/pointmaze_split/paper_sig_lam10.pt",
+ "method": "sig",
+ "lam": 10.0,
+ "step": 20000,
+ "maze": "medium",
+ "train_states": 20000,
+ "val_states": 8000,
+ "xy_r2": 0.9713695645332336,
+ "geodesic_rho": 0.3692375657267236,
+ "geodesic_rho_same_heading": 0.5989702020256084,
+ "local_rho": 0.40245825844981137,
+ "map_score": 0.21941234842520774,
+ "heading_r2": 0.899703860282898,
+ "PR": 14.880795325047929,
+ "var_share_pc1_pc2": 0.17429939652378976
+}
