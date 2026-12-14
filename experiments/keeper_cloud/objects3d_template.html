@@ -17,7 +17,7 @@ header p{margin:0;max-width:74ch;color:var(--soft)}
 .big{font-size:22px;font-weight:600;line-height:1.15}
 #now{font-size:14px;color:var(--soft);min-height:2.6em}
 #tally{font-size:14px;font-variant-numeric:tabular-nums}
-#eye{width:140px;height:140px;background-size:cover;image-rendering:auto;align-items:flex-end;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:6px;flex:none;pointer-events:auto}
+#eye{width:240px;height:240px;background-size:cover;image-rendering:auto;align-items:flex-end;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:6px;flex:none;pointer-events:auto}
 .zoom{position:absolute;right:28px;bottom:14px;display:flex;flex-direction:column;gap:6px}
 .lg{display:flex;align-items:center;gap:6px;font-size:14px;margin-left:8px;flex-wrap:wrap}.lg i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-left:8px}
 .bar{max-width:1240px;margin:10px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -29,13 +29,13 @@ input[type=range]{flex:1 1 240px;accent-color:var(--acc);min-height:44px}
 .facts div{border-top:2px solid var(--line);padding-top:8px;font-size:15px;color:var(--soft)}
 .facts b{display:block;color:var(--ink);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 #eye span{background:rgba(20,21,23,.75);color:#fff;border-radius:6px;padding:1px 6px}
-@media(max-width:600px){.read{max-width:56vw;padding:8px 10px}.big{font-size:18px}#eye{width:96px;height:96px;font-size:11px}.hud{left:24px;right:24px}}
+@media(max-width:600px){.read{max-width:46vw;padding:8px 10px}.big{font-size:18px}#eye{width:150px;height:150px}.hud{left:24px;right:24px}}
 </style></head><body>
 <header><h1>What DINOv2 saw, standing on where the head put it</h1>
 <p id="note"></p>
 <p>Drag to turn, scroll or pinch to zoom, shift-drag or two fingers to move. Arrows are the go-to actions out of the place the agent is at: the edge u = z<sub>to</sub> − z<sub>from</sub> to each of the other 3 places, coloured by where they go, the chosen one thick and solid. Each food or shape view stands on the floor point the geometry head gave that very frame, at the height DINOv2 gave it; the height menu switches between DINOv2 PC1, PC2 and PC3.</p></header>
 <div class="stage"><canvas id="cv" aria-label="3D latent map"></canvas>
-<div class="hud"><div class="read"><div class="big" id="trial">Walk 1</div><div id="now"></div><div id="tally"></div></div><div id="eye" aria-label="What the agent sees"><span>maze view</span></div></div>
+<div class="hud"><div class="read"><div class="big" id="trial">Walk 1</div><div id="now"></div><div id="tally"></div></div><div id="eye" role="img" aria-label="Agent's maze view"></div></div>
 <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Reset view">⟲</button></div></div>
 <div class="bar"><select id="model" aria-label="Height axis"><option value="pc1" selected>Height: DINOv2 PC1</option><option value="pc2">Height: DINOv2 PC2</option><option value="pc3">Height: DINOv2 PC3</option></select><button class="go" id="play">Play</button><input type="range" id="scrub" min="0" value="0" aria-label="Time in the game"><select id="spd" aria-label="Speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="3" selected>3×</option><option value="8">8×</option></select><span class="lg"><span id="objlg"></span><i style="background:#7b4fd6"></i>go to H<i style="background:#e0a100"></i>go to A<i style="background:#0aa5a5"></i>go to C<i style="background:#d63384"></i>go to B</span></div>
 <div class="facts" id="facts"></div>
@@ -102,7 +102,7 @@ function draw(){if(!Wd)return;g.clearRect(0,0,Wd,Ht);const css=getComputedStyle(
  g.fillStyle='#ff4f00';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(q[0],q[1],8,0,7);g.fill();g.stroke();
  document.getElementById('trial').textContent=`Walk ${e.t} of ${J.n_trials}`;
  document.getElementById('now').textContent=e.txt;document.getElementById('tally').textContent=e.tally;
- const eye=document.getElementById('eye');eye.style.backgroundImage=`url(${e.j!=null?IMG.obj[e.j]:IMG.walk[e.k]})`;eye.innerHTML=`<span>${e.j!=null?J.obj[e.j].o:'maze view'}</span>`
+ const eye=document.getElementById('eye');eye.style.backgroundImage=`url(${e.j!=null?IMG.obj[e.j]:IMG.walk[e.k]})`;eye.setAttribute('aria-label',e.j!=null?`Agent's view with ${J.obj[e.j].o}`:'Agent\'s maze view')
  scrub.value=i}
 const scrub=document.getElementById("scrub");
 function loop(ts){if(playing){acc+=(ts-last)/1000*20*(+document.getElementById('spd').value);const n=Math.floor(acc);if(n){acc-=n;i=Math.min(tl.length-1,i+n);if(i===tl.length-1)stop()}}last=ts;draw();requestAnimationFrame(loop)}

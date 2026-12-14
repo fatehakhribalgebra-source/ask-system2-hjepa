@@ -15,7 +15,7 @@ def jpg(a):
 
 
 def main(res, out):
-    res = Path(res); d = np.load(res / 'place_split_objects.npz'); fr = np.load(res / 'frames112.npz')
+    res = Path(res); d = np.load(res / 'place_split_objects.npz'); fr = np.load(res / ('frames224.npz' if (res / 'frames224.npz').exists() else 'frames112.npz'))
     js = json.loads((res / 'place_split_objects.json').read_text())
     xy, sv, dn, ep = d['xy'], d['sv_w'], d['dn_w'], d['ep']
     sv_o, dn_o, lab, at, ok = d['sv_o'], d['dn_o'], d['lab'], d['at'], d['ok']
