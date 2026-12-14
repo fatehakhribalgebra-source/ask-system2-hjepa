@@ -1,0 +1,182 @@
+train 1000000 frames / 962500 windows, val 40000 (loaded in 2 s)
+RUN split_sv10: lam_sv 10
+step 1  total 17.9297  pred 4.9219  svreg 0.8119  slow 0.4463  sigreg 53.8263  gate_c 0.1000  3.8 it/s
+step 200  total 11.8840  pred 1.6085  svreg 0.5642  slow 0.0629  sigreg 51.4135  gate_c 0.0928  59.4 it/s
+step 400  total 11.1427  pred 2.5659  svreg 0.4547  slow 0.0580  sigreg 44.7100  gate_c 0.0913  60.4 it/s
+step 600  total 10.1905  pred 2.7419  svreg 0.3885  slow 0.0574  sigreg 39.5303  gate_c 0.0943  60.7 it/s
+step 800  total 9.5312  pred 2.8201  svreg 0.3545  slow 0.0514  sigreg 35.1176  gate_c 0.0965  61.1 it/s
+step 1000  total 8.0949  pred 2.5151  svreg 0.2686  slow 0.0469  sigreg 32.1000  gate_c 0.0978  63.7 it/s
+step 1200  total 8.1449  pred 2.4772  svreg 0.2807  slow 0.0533  sigreg 31.7256  gate_c 0.0984  65.9 it/s
+step 1400  total 7.9701  pred 2.5850  svreg 0.2766  slow 0.0522  sigreg 29.0457  gate_c 0.0984  67.6 it/s
+step 1600  total 7.9674  pred 2.2848  svreg 0.2979  slow 0.0513  sigreg 29.9792  gate_c 0.0979  68.2 it/s
+step 1800  total 7.3766  pred 2.2157  svreg 0.2603  slow 0.0441  sigreg 28.3689  gate_c 0.0972  67.4 it/s
+step 2000  total 7.3291  pred 2.6945  svreg 0.2333  slow 0.0479  sigreg 25.5255  gate_c 0.0964  67.0 it/s
+EVAL step 2000  minutes 0.498  xy_r2_sv 0.694  path_rho_sv 0.147  PR_sv 1.783  PR_sig 1.443  xy_r2_sig 0.698  path_rho_sig 0.127  pred_rel_sv 0.017  copy_rel_sv 0.164  std_sv_mean 0.525  std_sv_min 0.036  pred_rel_sig 0.017  copy_rel_sig 0.145  std_sig_mean 0.254  std_sig_min 0.003
+step 2200  total 7.1276  pred 2.3562  svreg 0.2478  slow 0.0447  sigreg 25.4349  gate_c 0.0969  63.3 it/s
+step 2400  total 7.6694  pred 2.8077  svreg 0.2579  slow 0.0440  sigreg 25.3107  gate_c 0.0968  64.4 it/s
+step 2600  total 7.5861  pred 3.1611  svreg 0.2227  slow 0.0464  sigreg 24.3716  gate_c 0.0956  65.3 it/s
+step 2800  total 6.5794  pred 2.6092  svreg 0.1949  slow 0.0393  sigreg 22.4157  gate_c 0.0947  66.2 it/s
+step 3000  total 6.6867  pred 2.7173  svreg 0.1864  slow 0.0334  sigreg 23.3562  gate_c 0.0944  66.6 it/s
+step 3200  total 6.5652  pred 2.2476  svreg 0.2243  slow 0.0390  sigreg 23.0120  gate_c 0.0935  66.3 it/s
+step 3400  total 6.3625  pred 2.0569  svreg 0.2254  slow 0.0385  sigreg 22.7519  gate_c 0.0937  66.1 it/s
+step 3600  total 5.6590  pred 2.1778  svreg 0.1585  slow 0.0302  sigreg 21.0366  gate_c 0.0932  66.0 it/s
+step 3800  total 5.5245  pred 2.0998  svreg 0.1603  slow 0.0387  sigreg 20.1977  gate_c 0.0924  66.3 it/s
+step 4000  total 6.1716  pred 2.3527  svreg 0.1909  slow 0.0369  sigreg 21.1765  gate_c 0.0922  66.8 it/s
+EVAL step 4000  minutes 0.998  xy_r2_sv 0.700  path_rho_sv 0.109  PR_sv 1.905  PR_sig 1.825  xy_r2_sig 0.703  path_rho_sig 0.113  pred_rel_sv 0.010  copy_rel_sv 0.174  std_sv_mean 0.592  std_sv_min 0.022  pred_rel_sig 0.011  copy_rel_sig 0.155  std_sig_mean 0.284  std_sig_min 0.002
+step 4200  total 5.8228  pred 2.0601  svreg 0.1896  slow 0.0377  sigreg 20.7008  gate_c 0.0925  65.7 it/s
+step 4400  total 5.7923  pred 2.2403  svreg 0.1734  slow 0.0383  sigreg 20.1538  gate_c 0.0921  66.0 it/s
+step 4600  total 5.7473  pred 2.3900  svreg 0.1528  slow 0.0343  sigreg 20.2886  gate_c 0.0917  65.8 it/s
+step 4800  total 5.5924  pred 1.9522  svreg 0.1829  slow 0.0418  sigreg 20.0771  gate_c 0.0915  65.5 it/s
+step 5000  total 5.7195  pred 2.4554  svreg 0.1497  slow 0.0452  sigreg 19.5843  gate_c 0.0913  65.3 it/s
+step 5200  total 5.4184  pred 2.0008  svreg 0.1620  slow 0.0421  sigreg 19.9227  gate_c 0.0908  65.4 it/s
+step 5400  total 5.4202  pred 2.3298  svreg 0.1451  slow 0.0391  sigreg 18.1747  gate_c 0.0910  65.8 it/s
+step 5600  total 5.5509  pred 2.3620  svreg 0.1536  slow 0.0389  sigreg 18.3203  gate_c 0.0909  66.2 it/s
+step 5800  total 5.5927  pred 2.2563  svreg 0.1532  slow 0.0446  sigreg 19.9971  gate_c 0.0901  66.5 it/s
+step 6000  total 4.9927  pred 1.9994  svreg 0.1357  slow 0.0438  sigreg 18.1323  gate_c 0.0905  66.6 it/s
+EVAL step 6000  minutes 1.502  xy_r2_sv 0.686  path_rho_sv 0.088  PR_sv 2.130  PR_sig 1.950  xy_r2_sig 0.687  path_rho_sig 0.094  pred_rel_sv 0.008  copy_rel_sv 0.183  std_sv_mean 0.645  std_sv_min 0.014  pred_rel_sig 0.009  copy_rel_sig 0.163  std_sig_mean 0.304  std_sig_min 0.002
+step 6200  total 5.8042  pred 2.4093  svreg 0.1642  slow 0.0425  sigreg 19.4272  gate_c 0.0892  65.4 it/s
+step 6400  total 5.0671  pred 1.7675  svreg 0.1553  slow 0.0429  sigreg 19.3555  gate_c 0.0899  65.4 it/s
+step 6600  total 5.5841  pred 2.1518  svreg 0.1669  slow 0.0408  sigreg 19.5501  gate_c 0.0891  65.6 it/s
+step 6800  total 5.2923  pred 2.0684  svreg 0.1492  slow 0.0483  sigreg 19.1901  gate_c 0.0892  66.0 it/s
+step 7000  total 5.1753  pred 1.9138  svreg 0.1513  slow 0.0387  sigreg 19.3900  gate_c 0.0890  66.3 it/s
+step 7200  total 4.6339  pred 1.8655  svreg 0.1174  slow 0.0394  sigreg 17.6716  gate_c 0.0886  66.6 it/s
+step 7400  total 5.1057  pred 2.0693  svreg 0.1320  slow 0.0511  sigreg 19.0197  gate_c 0.0890  66.5 it/s
+step 7600  total 5.4351  pred 2.2457  svreg 0.1515  slow 0.0361  sigreg 18.5696  gate_c 0.0883  66.3 it/s
+step 7800  total 4.8304  pred 1.8974  svreg 0.1300  slow 0.0448  sigreg 18.0906  gate_c 0.0881  66.2 it/s
+step 8000  total 4.7478  pred 2.0930  svreg 0.1098  slow 0.0398  sigreg 17.2501  gate_c 0.0882  66.2 it/s
+EVAL step 8000  minutes 2.013  xy_r2_sv 0.665  path_rho_sv 0.072  PR_sv 2.212  PR_sig 1.959  xy_r2_sig 0.666  path_rho_sig 0.077  pred_rel_sv 0.008  copy_rel_sv 0.197  std_sv_mean 0.667  std_sv_min 0.019  pred_rel_sig 0.008  copy_rel_sig 0.175  std_sig_mean 0.305  std_sig_min 0.003
+step 8200  total 5.2998  pred 2.6171  svreg 0.1121  slow 0.0377  sigreg 17.3136  gate_c 0.0876  65.7 it/s
+step 8400  total 5.0604  pred 2.0100  svreg 0.1436  slow 0.0399  sigreg 17.8963  gate_c 0.0877  66.0 it/s
+step 8600  total 5.0587  pred 2.0013  svreg 0.1416  slow 0.0500  sigreg 18.1854  gate_c 0.0869  66.2 it/s
+step 8800  total 4.5397  pred 1.7599  svreg 0.1128  slow 0.0372  sigreg 18.3098  gate_c 0.0866  66.2 it/s
+step 9000  total 5.0810  pred 2.0434  svreg 0.1376  slow 0.0524  sigreg 18.4035  gate_c 0.0865  66.1 it/s
+step 9200  total 4.4820  pred 1.8137  svreg 0.1103  slow 0.0409  sigreg 17.3428  gate_c 0.0863  66.1 it/s
+step 9400  total 4.4039  pred 1.5102  svreg 0.1298  slow 0.0388  sigreg 17.6921  gate_c 0.0857  66.0 it/s
+step 9600  total 4.9257  pred 1.9184  svreg 0.1359  slow 0.0442  sigreg 18.2675  gate_c 0.0857  66.3 it/s
+step 9800  total 4.4451  pred 1.7932  svreg 0.1072  slow 0.0324  sigreg 17.5141  gate_c 0.0851  66.5 it/s
+step 10000  total 4.4979  pred 1.5627  svreg 0.1310  slow 0.0489  sigreg 17.9989  gate_c 0.0850  66.7 it/s
+EVAL step 10000  minutes 2.498  xy_r2_sv 0.660  path_rho_sv 0.059  PR_sv 2.259  PR_sig 1.982  xy_r2_sig 0.661  path_rho_sig 0.064  pred_rel_sv 0.006  copy_rel_sv 0.208  std_sv_mean 0.675  std_sv_min 0.013  pred_rel_sig 0.006  copy_rel_sig 0.182  std_sig_mean 0.308  std_sig_min 0.002
+GATE FAIL {'step': 10000, 'xy_r2_sv': 0.6596260070800781, 'path_rho_sv': 0.05930930219975403, 'need_r2': 0.85, 'need_rho': 0.5, 'passed': False}
+END split_sv10: gate_failed at step 10000, 2.5 min, peak GPU 4.5 GB
+gate failed with SVReg weight 10
+RUN split_sv30: lam_sv 30
+step 1  total 34.1674  pred 4.9219  svreg 0.8119  slow 0.4463  sigreg 53.8263  gate_c 0.1000  60.6 it/s
+step 200  total 18.6749  pred 6.3494  svreg 0.2568  slow 0.0533  sigreg 51.2862  gate_c 0.0932  64.0 it/s
+step 400  total 17.3022  pred 6.9960  svreg 0.2080  slow 0.0482  sigreg 45.1311  gate_c 0.0936  61.6 it/s
+step 600  total 15.9490  pred 6.2951  svreg 0.2011  slow 0.0472  sigreg 40.1928  gate_c 0.0952  60.9 it/s
+step 800  total 13.3692  pred 6.3065  svreg 0.1389  slow 0.0467  sigreg 32.1135  gate_c 0.1006  61.4 it/s
+step 1000  total 10.2581  pred 4.4293  svreg 0.1069  slow 0.0464  sigreg 29.0749  gate_c 0.1055  64.0 it/s
+step 1200  total 11.1667  pred 5.6234  svreg 0.1072  slow 0.0600  sigreg 25.8078  gate_c 0.1079  66.2 it/s
+step 1400  total 9.9902  pred 4.6388  svreg 0.1057  slow 0.0532  sigreg 24.1823  gate_c 0.1109  67.9 it/s
+step 1600  total 8.9068  pred 4.1511  svreg 0.0883  slow 0.0466  sigreg 23.3517  gate_c 0.1122  68.2 it/s
+step 1800  total 8.0998  pred 3.7287  svreg 0.0799  slow 0.0481  sigreg 21.8958  gate_c 0.1139  67.7 it/s
+step 2000  total 10.5012  pred 5.8112  svreg 0.0934  slow 0.0510  sigreg 20.9263  gate_c 0.1119  67.4 it/s
+EVAL step 2000  minutes 0.494  xy_r2_sv 0.796  path_rho_sv 0.228  PR_sv 3.675  PR_sig 2.090  xy_r2_sig 0.794  path_rho_sig 0.188  pred_rel_sv 0.018  copy_rel_sv 0.130  std_sv_mean 0.836  std_sv_min 0.103  pred_rel_sig 0.017  copy_rel_sig 0.108  std_sig_mean 0.252  std_sig_min 0.007
+step 2200  total 8.0476  pred 3.8255  svreg 0.0783  slow 0.0478  sigreg 20.7721  gate_c 0.1131  64.5 it/s
+step 2400  total 8.6735  pred 4.3767  svreg 0.0825  slow 0.0492  sigreg 20.1986  gate_c 0.1129  65.6 it/s
+step 2600  total 8.8873  pred 4.7289  svreg 0.0787  slow 0.0561  sigreg 19.8959  gate_c 0.1134  66.5 it/s
+step 2800  total 7.6132  pred 4.5253  svreg 0.0496  slow 0.0499  sigreg 17.7334  gate_c 0.1143  67.3 it/s
+step 3000  total 7.3329  pred 3.5367  svreg 0.0718  slow 0.0417  sigreg 18.1841  gate_c 0.1135  67.6 it/s
+step 3200  total 7.5915  pred 3.3979  svreg 0.0833  slow 0.0466  sigreg 18.7671  gate_c 0.1133  67.1 it/s
+step 3400  total 6.7024  pred 3.2270  svreg 0.0625  slow 0.0457  sigreg 17.7372  gate_c 0.1135  66.8 it/s
+step 3600  total 6.3812  pred 3.5330  svreg 0.0488  slow 0.0327  sigreg 15.3401  gate_c 0.1128  66.5 it/s
+step 3800  total 6.2577  pred 3.3456  svreg 0.0504  slow 0.0447  sigreg 15.5050  gate_c 0.1135  66.7 it/s
+step 4000  total 6.2621  pred 3.6592  svreg 0.0400  slow 0.0458  sigreg 15.5258  gate_c 0.1142  67.2 it/s
+EVAL step 4000  minutes 0.991  xy_r2_sv 0.799  path_rho_sv 0.126  PR_sv 3.813  PR_sig 2.843  xy_r2_sig 0.809  path_rho_sig 0.133  pred_rel_sv 0.011  copy_rel_sv 0.132  std_sv_mean 0.960  std_sv_min 0.117  pred_rel_sig 0.011  copy_rel_sig 0.112  std_sig_mean 0.305  std_sig_min 0.005
+step 4200  total 6.4542  pred 3.4919  svreg 0.0537  slow 0.0451  sigreg 14.9600  gate_c 0.1142  66.2 it/s
+step 4400  total 6.2108  pred 3.1087  svreg 0.0572  slow 0.0441  sigreg 15.3348  gate_c 0.1134  66.4 it/s
+step 4600  total 6.3915  pred 3.5741  svreg 0.0459  slow 0.0469  sigreg 15.9406  gate_c 0.1132  66.3 it/s
+step 4800  total 5.9855  pred 3.2948  svreg 0.0467  slow 0.0466  sigreg 14.2932  gate_c 0.1130  66.1 it/s
+step 5000  total 5.4516  pred 3.1536  svreg 0.0335  slow 0.0493  sigreg 14.3200  gate_c 0.1131  66.0 it/s
+step 5200  total 5.5269  pred 3.1632  svreg 0.0402  slow 0.0512  sigreg 12.8069  gate_c 0.1132  66.3 it/s
+step 5400  total 5.0642  pred 3.0240  svreg 0.0301  slow 0.0390  sigreg 12.5956  gate_c 0.1131  66.7 it/s
+step 5600  total 4.7175  pred 2.5459  svreg 0.0345  slow 0.0449  sigreg 12.5631  gate_c 0.1135  67.1 it/s
+step 5800  total 4.5160  pred 2.3812  svreg 0.0340  slow 0.0550  sigreg 12.3295  gate_c 0.1128  67.4 it/s
+step 6000  total 3.8858  pred 1.8744  svreg 0.0333  slow 0.0548  sigreg 11.1809  gate_c 0.1131  67.4 it/s
+EVAL step 6000  minutes 1.483  xy_r2_sv 0.798  path_rho_sv 0.004  PR_sv 3.009  PR_sig 2.722  xy_r2_sig 0.804  path_rho_sig 0.001  pred_rel_sv 0.004  copy_rel_sv 0.131  std_sv_mean 1.142  std_sv_min 0.174  pred_rel_sig 0.005  copy_rel_sig 0.123  std_sig_mean 0.389  std_sig_min 0.005
+step 6200  total 3.6995  pred 2.1176  svreg 0.0204  slow 0.0605  sigreg 10.6983  gate_c 0.1128  66.1 it/s
+step 6400  total 3.6084  pred 1.7062  svreg 0.0297  slow 0.0607  sigreg 11.1840  gate_c 0.1127  65.9 it/s
+step 6600  total 3.1777  pred 1.4251  svreg 0.0249  slow 0.0653  sigreg 11.0917  gate_c 0.1122  65.8 it/s
+step 6800  total 3.3468  pred 1.6099  svreg 0.0245  slow 0.0744  sigreg 11.0553  gate_c 0.1121  66.2 it/s
+step 7000  total 2.9101  pred 1.4433  svreg 0.0179  slow 0.0608  sigreg 10.2760  gate_c 0.1119  66.5 it/s
+step 7200  total 3.1364  pred 1.3956  svreg 0.0250  slow 0.0671  sigreg 10.9402  gate_c 0.1115  66.8 it/s
+step 7400  total 2.7684  pred 1.3704  svreg 0.0159  slow 0.0697  sigreg 10.1558  gate_c 0.1110  66.7 it/s
+step 7600  total 2.7371  pred 1.3293  svreg 0.0148  slow 0.0565  sigreg 10.6438  gate_c 0.1108  66.7 it/s
+step 7800  total 2.4588  pred 1.1281  svreg 0.0134  slow 0.0616  sigreg 10.2453  gate_c 0.1108  66.7 it/s
+step 8000  total 2.8993  pred 1.3187  svreg 0.0216  slow 0.0603  sigreg 10.2926  gate_c 0.1106  66.7 it/s
+EVAL step 8000  minutes 1.999  xy_r2_sv 0.793  path_rho_sv -0.011  PR_sv 2.573  PR_sig 3.756  xy_r2_sig 0.806  path_rho_sig 0.027  pred_rel_sv 0.002  copy_rel_sv 0.132  std_sv_mean 1.451  std_sv_min 0.052  pred_rel_sig 0.003  copy_rel_sig 0.133  std_sig_mean 0.398  std_sig_min 0.004
+step 8200  total 2.6640  pred 1.3871  svreg 0.0109  slow 0.0660  sigreg 10.4735  gate_c 0.1104  66.1 it/s
+step 8400  total 2.6693  pred 1.3178  svreg 0.0145  slow 0.0583  sigreg 10.1054  gate_c 0.1105  66.4 it/s
+step 8600  total 2.8131  pred 1.4083  svreg 0.0156  slow 0.0754  sigreg 10.3276  gate_c 0.1099  66.6 it/s
+step 8800  total 2.7943  pred 1.3680  svreg 0.0157  slow 0.0622  sigreg 10.5497  gate_c 0.1093  66.7 it/s
+step 9000  total 2.4638  pred 1.2074  svreg 0.0101  slow 0.0661  sigreg 10.5113  gate_c 0.1097  66.7 it/s
+step 9200  total 2.7839  pred 1.3297  svreg 0.0188  slow 0.0655  sigreg 9.8063  gate_c 0.1092  66.6 it/s
+step 9400  total 2.3278  pred 1.0749  svreg 0.0105  slow 0.0609  sigreg 10.3583  gate_c 0.1087  66.6 it/s
+step 9600  total 2.3731  pred 1.0285  svreg 0.0137  slow 0.0661  sigreg 10.3055  gate_c 0.1086  66.8 it/s
+step 9800  total 2.4089  pred 1.2023  svreg 0.0108  slow 0.0637  sigreg 9.7478  gate_c 0.1085  67.0 it/s
+step 10000  total 2.2891  pred 0.8964  svreg 0.0151  slow 0.0746  sigreg 10.3633  gate_c 0.1085  67.2 it/s
+EVAL step 10000  minutes 2.479  xy_r2_sv 0.796  path_rho_sv -0.007  PR_sv 2.387  PR_sig 3.893  xy_r2_sig 0.810  path_rho_sig 0.033  pred_rel_sv 0.001  copy_rel_sv 0.134  std_sv_mean 1.601  std_sv_min 0.160  pred_rel_sig 0.003  copy_rel_sig 0.138  std_sig_mean 0.399  std_sig_min 0.005
+GATE FAIL {'step': 10000, 'xy_r2_sv': 0.7955931425094604, 'path_rho_sv': -0.006971071741626465, 'need_r2': 0.85, 'need_rho': 0.5, 'passed': False}
+END split_sv30: gate_failed at step 10000, 2.5 min, peak GPU 4.7 GB
+gate failed with SVReg weight 30
+RUN split_sv100: lam_sv 100
+step 1  total 90.9992  pred 4.9219  svreg 0.8119  slow 0.4463  sigreg 53.8263  gate_c 0.1000  64.5 it/s
+step 200  total 30.0827  pred 16.7892  svreg 0.0869  slow 0.0585  sigreg 51.0370  gate_c 0.0935  66.0 it/s
+step 400  total 25.0288  pred 12.6514  svreg 0.0811  slow 0.0564  sigreg 47.3540  gate_c 0.0937  65.3 it/s
+step 600  total 21.6491  pred 12.2242  svreg 0.0610  slow 0.0624  sigreg 36.8226  gate_c 0.1049  65.2 it/s
+step 800  total 16.2499  pred 9.8056  svreg 0.0368  slow 0.0573  sigreg 30.6789  gate_c 0.1126  67.1 it/s
+step 1000  total 13.0035  pred 7.5083  svreg 0.0318  slow 0.0553  sigreg 25.6184  gate_c 0.1163  69.3 it/s
+step 1200  total 14.1305  pred 8.6697  svreg 0.0330  slow 0.0664  sigreg 23.9448  gate_c 0.1203  70.8 it/s
+step 1400  total 12.2232  pred 6.8057  svreg 0.0343  slow 0.0694  sigreg 22.0570  gate_c 0.1232  71.6 it/s
+step 1600  total 12.7578  pred 7.0230  svreg 0.0367  slow 0.0650  sigreg 22.8932  gate_c 0.1263  71.4 it/s
+step 1800  total 8.7207  pred 4.9289  svreg 0.0192  slow 0.0633  sigreg 20.6992  gate_c 0.1285  70.8 it/s
+step 2000  total 10.3003  pred 7.0317  svreg 0.0173  slow 0.0610  sigreg 17.0014  gate_c 0.1289  69.9 it/s
+EVAL step 2000  minutes 0.477  xy_r2_sv 0.799  path_rho_sv 0.064  PR_sv 5.280  PR_sig 3.245  xy_r2_sig 0.794  path_rho_sig 0.051  pred_rel_sv 0.016  copy_rel_sv 0.131  std_sv_mean 1.134  std_sv_min 0.347  pred_rel_sig 0.015  copy_rel_sig 0.115  std_sig_mean 0.327  std_sig_min 0.010
+step 2200  total 9.0097  pred 4.8333  svreg 0.0270  slow 0.0631  sigreg 16.3226  gate_c 0.1299  66.1 it/s
+step 2400  total 9.4213  pred 5.4000  svreg 0.0271  slow 0.0635  sigreg 14.4769  gate_c 0.1302  66.7 it/s
+step 2600  total 9.2870  pred 5.9422  svreg 0.0212  slow 0.0715  sigreg 13.5605  gate_c 0.1306  65.8 it/s
+step 2800  total 6.7308  pred 4.4743  svreg 0.0116  slow 0.0637  sigreg 12.1498  gate_c 0.1313  64.5 it/s
+step 3000  total 5.2496  pred 3.3553  svreg 0.0080  slow 0.0596  sigreg 12.0715  gate_c 0.1324  63.3 it/s
+step 3200  total 5.2857  pred 2.8772  svreg 0.0126  slow 0.0675  sigreg 12.6516  gate_c 0.1331  62.2 it/s
+step 3400  total 5.0363  pred 2.7473  svreg 0.0123  slow 0.0670  sigreg 11.7104  gate_c 0.1339  61.5 it/s
+step 3600  total 4.6924  pred 2.5659  svreg 0.0107  slow 0.0551  sigreg 11.6998  gate_c 0.1341  60.6 it/s
+step 3800  total 4.5988  pred 2.4835  svreg 0.0111  slow 0.0676  sigreg 11.0631  gate_c 0.1343  60.1 it/s
+step 4000  total 4.2841  pred 2.6476  svreg 0.0066  slow 0.0640  sigreg 10.7878  gate_c 0.1346  59.6 it/s
+EVAL step 4000  minutes 1.118  xy_r2_sv 0.812  path_rho_sv -0.032  PR_sv 3.112  PR_sig 3.654  xy_r2_sig 0.806  path_rho_sig -0.016  pred_rel_sv 0.003  copy_rel_sv 0.130  std_sv_mean 1.591  std_sv_min 0.390  pred_rel_sig 0.004  copy_rel_sig 0.126  std_sig_mean 0.439  std_sig_min 0.004
+step 4200  total 4.6170  pred 2.4660  svreg 0.0117  slow 0.0648  sigreg 10.8200  gate_c 0.1355  56.2 it/s
+step 4400  total 3.9439  pred 2.2136  svreg 0.0078  slow 0.0675  sigreg 10.4648  gate_c 0.1349  56.1 it/s
+step 4600  total 4.2221  pred 2.6138  svreg 0.0064  slow 0.0628  sigreg 10.7349  gate_c 0.1346  55.8 it/s
+step 4800  total 3.7668  pred 2.0050  svreg 0.0080  slow 0.0707  sigreg 10.5575  gate_c 0.1342  55.6 it/s
+step 5000  total 3.6512  pred 2.0562  svreg 0.0061  slow 0.0742  sigreg 10.8437  gate_c 0.1345  55.4 it/s
+step 5200  total 3.4329  pred 2.0311  svreg 0.0047  slow 0.0770  sigreg 10.2263  gate_c 0.1346  55.2 it/s
+step 5400  total 3.5106  pred 2.0289  svreg 0.0053  slow 0.0601  sigreg 10.5442  gate_c 0.1339  55.1 it/s
+step 5600  total 3.7428  pred 2.1182  svreg 0.0071  slow 0.0654  sigreg 10.1144  gate_c 0.1344  54.9 it/s
+step 5800  total 3.9133  pred 2.0475  svreg 0.0091  slow 0.0678  sigreg 10.5581  gate_c 0.1344  54.7 it/s
+step 6000  total 3.4604  pred 1.8407  svreg 0.0071  slow 0.0674  sigreg 10.0328  gate_c 0.1336  54.7 it/s
+EVAL step 6000  minutes 1.829  xy_r2_sv 0.813  path_rho_sv -0.020  PR_sv 2.638  PR_sig 4.085  xy_r2_sig 0.812  path_rho_sig 0.015  pred_rel_sv 0.001  copy_rel_sv 0.132  std_sv_mean 1.824  std_sv_min 0.366  pred_rel_sig 0.003  copy_rel_sig 0.132  std_sig_mean 0.434  std_sig_min 0.005
+step 6200  total 3.3970  pred 1.9842  svreg 0.0051  slow 0.0676  sigreg 9.9710  gate_c 0.1336  53.0 it/s
+step 6400  total 3.0910  pred 1.5307  svreg 0.0067  slow 0.0811  sigreg 9.8023  gate_c 0.1338  52.9 it/s
+step 6600  total 3.1364  pred 1.6536  svreg 0.0054  slow 0.0681  sigreg 10.3524  gate_c 0.1337  52.9 it/s
+step 6800  total 3.2203  pred 1.8383  svreg 0.0048  slow 0.0696  sigreg 9.9211  gate_c 0.1332  52.8 it/s
+step 7000  total 3.2646  pred 1.8208  svreg 0.0055  slow 0.0717  sigreg 9.8703  gate_c 0.1334  52.7 it/s
+step 7200  total 3.5283  pred 1.6730  svreg 0.0095  slow 0.0727  sigreg 9.9978  gate_c 0.1329  52.5 it/s
+step 7400  total 3.0767  pred 1.5155  svreg 0.0069  slow 0.0769  sigreg 9.5913  gate_c 0.1331  52.1 it/s
+step 7600  total 3.2255  pred 1.5783  svreg 0.0078  slow 0.0644  sigreg 9.5860  gate_c 0.1323  51.7 it/s
+step 7800  total 3.0342  pred 1.8000  svreg 0.0037  slow 0.0735  sigreg 9.5637  gate_c 0.1320  51.5 it/s
+step 8000  total 3.0795  pred 1.5028  svreg 0.0073  slow 0.0659  sigreg 9.2805  gate_c 0.1313  51.3 it/s
+EVAL step 8000  minutes 2.598  xy_r2_sv 0.819  path_rho_sv -0.016  PR_sv 2.583  PR_sig 4.374  xy_r2_sig 0.826  path_rho_sig 0.033  pred_rel_sv 0.001  copy_rel_sv 0.134  std_sv_mean 1.934  std_sv_min 0.284  pred_rel_sig 0.003  copy_rel_sig 0.136  std_sig_mean 0.431  std_sig_min 0.005
+step 8200  total 2.8594  pred 1.5530  svreg 0.0037  slow 0.0688  sigreg 10.3509  gate_c 0.1311  49.9 it/s
+step 8400  total 3.0807  pred 1.8483  svreg 0.0040  slow 0.0567  sigreg 9.1982  gate_c 0.1305  49.6 it/s
+step 8600  total 2.7225  pred 1.5137  svreg 0.0032  slow 0.0731  sigreg 9.8469  gate_c 0.1300  49.3 it/s
+step 8800  total 2.9247  pred 1.4577  svreg 0.0059  slow 0.0678  sigreg 9.6754  gate_c 0.1301  49.1 it/s
+step 9000  total 2.8765  pred 1.4882  svreg 0.0052  slow 0.0782  sigreg 9.5145  gate_c 0.1299  49.1 it/s
+step 9200  total 3.3869  pred 1.9578  svreg 0.0057  slow 0.0660  sigreg 9.4551  gate_c 0.1287  49.1 it/s
+step 9400  total 3.0861  pred 1.5389  svreg 0.0074  slow 0.0686  sigreg 8.9108  gate_c 0.1292  49.5 it/s
+step 9600  total 2.6204  pred 1.3928  svreg 0.0039  slow 0.0820  sigreg 9.2334  gate_c 0.1290  49.9 it/s
+step 9800  total 2.8907  pred 1.6234  svreg 0.0045  slow 0.0630  sigreg 9.0040  gate_c 0.1283  50.2 it/s
+step 10000  total 2.9861  pred 1.5437  svreg 0.0058  slow 0.0747  sigreg 9.5296  gate_c 0.1285  50.6 it/s
+EVAL step 10000  minutes 3.294  xy_r2_sv 0.823  path_rho_sv -0.015  PR_sv 2.558  PR_sig 4.721  xy_r2_sig 0.831  path_rho_sig 0.033  pred_rel_sv 0.001  copy_rel_sv 0.134  std_sv_mean 1.961  std_sv_min 0.233  pred_rel_sig 0.003  copy_rel_sig 0.141  std_sig_mean 0.427  std_sig_min 0.006
+GATE FAIL {'step': 10000, 'xy_r2_sv': 0.822528600692749, 'path_rho_sv': -0.015391741194609423, 'need_r2': 0.85, 'need_rho': 0.5, 'passed': False}
+END split_sv100: gate_failed at step 10000, 3.3 min, peak GPU 4.9 GB
+gate failed with SVReg weight 100
+ALL SVReg WEIGHTS FAILED THE GATE

@@ -24,7 +24,11 @@ STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
 
 def load_dino(dv):
-    m = torch.hub.load("facebookresearch/dinov2", "dinov2_vits14", verbose=False)
+    local = ROOT / "third_party" / "dinov2"                    # a git clone avoids torch.hub's GitHub API rate limit
+    if local.exists():
+        m = torch.hub.load(str(local), "dinov2_vits14", source="local", verbose=False)
+    else:
+        m = torch.hub.load("facebookresearch/dinov2", "dinov2_vits14", verbose=False)
     return m.to(dv).eval()
 
 

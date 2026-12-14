@@ -1,0 +1,221 @@
+{
+ "raw_input": {
+  "xy_r2": 0.8251000642776489,
+  "heading_r2": 1.0,
+  "path_rho": 0.15101738873430112,
+  "PR": 15.648705920373962,
+  "path_rho_same_heading": 0.2261479645557875,
+  "top_pcs": [
+   {
+    "var_share": 0.185,
+    "by_heading16": 0.023,
+    "by_cell": 0.158,
+    "by_episode": 0.139,
+    "by_eating": 0.009
+   },
+   {
+    "var_share": 0.108,
+    "by_heading16": 0.076,
+    "by_cell": 0.075,
+    "by_episode": 0.048,
+    "by_eating": 0.001
+   },
+   {
+    "var_share": 0.082,
+    "by_heading16": 0.011,
+    "by_cell": 0.122,
+    "by_episode": 0.091,
+    "by_eating": 0.043
+   }
+  ]
+ },
+ "split_sv10": {
+  "step": 10000,
+  "sv": {
+   "xy_r2": 0.659390389919281,
+   "heading_r2": 0.7772056460380554,
+   "path_rho": 0.06021829909410607,
+   "PR": 2.263310756465211,
+   "path_rho_same_heading": 0.22795527901744797,
+   "top_pcs": [
+    {
+     "var_share": 0.572,
+     "by_heading16": 0.149,
+     "by_cell": 0.211,
+     "by_episode": 0.14,
+     "by_eating": 0.035
+    },
+    {
+     "var_share": 0.323,
+     "by_heading16": 0.117,
+     "by_cell": 0.453,
+     "by_episode": 0.191,
+     "by_eating": 0.0
+    },
+    {
+     "var_share": 0.105,
+     "by_heading16": 0.076,
+     "by_cell": 0.13,
+     "by_episode": 0.086,
+     "by_eating": 0.092
+    }
+   ]
+  },
+  "sig": {
+   "xy_r2": 0.6601467132568359,
+   "heading_r2": 0.7780276536941528,
+   "path_rho": 0.06582687121042241,
+   "PR": 1.9854415457566397,
+   "path_rho_same_heading": 0.2409179904769735,
+   "top_pcs": [
+    {
+     "var_share": 0.573,
+     "by_heading16": 0.159,
+     "by_cell": 0.215,
+     "by_episode": 0.132,
+     "by_eating": 0.042
+    },
+    {
+     "var_share": 0.419,
+     "by_heading16": 0.115,
+     "by_cell": 0.492,
+     "by_episode": 0.195,
+     "by_eating": 0.002
+    },
+    {
+     "var_share": 0.004,
+     "by_heading16": 0.052,
+     "by_cell": 0.03,
+     "by_episode": 0.068,
+     "by_eating": 0.001
+    }
+   ]
+  }
+ },
+ "split_sv30": {
+  "step": 10000,
+  "sv": {
+   "xy_r2": 0.7954975366592407,
+   "heading_r2": 0.9991067051887512,
+   "path_rho": -0.016384327443322282,
+   "PR": 2.386003795401321,
+   "path_rho_same_heading": 0.24100846599247902,
+   "top_pcs": [
+    {
+     "var_share": 0.479,
+     "by_heading16": 0.979,
+     "by_cell": 0.034,
+     "by_episode": 0.111,
+     "by_eating": 0.0
+    },
+    {
+     "var_share": 0.432,
+     "by_heading16": 0.982,
+     "by_cell": 0.022,
+     "by_episode": 0.056,
+     "by_eating": 0.004
+    },
+    {
+     "var_share": 0.044,
+     "by_heading16": 0.158,
+     "by_cell": 0.359,
+     "by_episode": 0.133,
+     "by_eating": 0.046
+    }
+   ]
+  },
+  "sig": {
+   "xy_r2": 0.8081827163696289,
+   "heading_r2": 0.999214768409729,
+   "path_rho": 0.030729174161973773,
+   "PR": 3.891738550505695,
+   "path_rho_same_heading": 0.27874662352705265,
+   "top_pcs": [
+    {
+     "var_share": 0.331,
+     "by_heading16": 0.944,
+     "by_cell": 0.06,
+     "by_episode": 0.113,
+     "by_eating": 0.002
+    },
+    {
+     "var_share": 0.277,
+     "by_heading16": 0.96,
+     "by_cell": 0.033,
+     "by_episode": 0.058,
+     "by_eating": 0.009
+    },
+    {
+     "var_share": 0.218,
+     "by_heading16": 0.194,
+     "by_cell": 0.343,
+     "by_episode": 0.14,
+     "by_eating": 0.04
+    }
+   ]
+  }
+ },
+ "split_sv100": {
+  "step": 10000,
+  "sv": {
+   "xy_r2": 0.8248497247695923,
+   "heading_r2": 0.9993248581886292,
+   "path_rho": -0.027390037097193863,
+   "PR": 2.5594682046188635,
+   "path_rho_same_heading": 0.2200163067139486,
+   "top_pcs": [
+    {
+     "var_share": 0.462,
+     "by_heading16": 0.983,
+     "by_cell": 0.032,
+     "by_episode": 0.109,
+     "by_eating": 0.0
+    },
+    {
+     "var_share": 0.416,
+     "by_heading16": 0.982,
+     "by_cell": 0.021,
+     "by_episode": 0.059,
+     "by_eating": 0.003
+    },
+    {
+     "var_share": 0.042,
+     "by_heading16": 0.17,
+     "by_cell": 0.556,
+     "by_episode": 0.139,
+     "by_eating": 0.016
+    }
+   ]
+  },
+  "sig": {
+   "xy_r2": 0.8332992792129517,
+   "heading_r2": 0.9993648529052734,
+   "path_rho": 0.02623785180595836,
+   "PR": 4.725229876417121,
+   "path_rho_same_heading": 0.27131330618588323,
+   "top_pcs": [
+    {
+     "var_share": 0.307,
+     "by_heading16": 0.973,
+     "by_cell": 0.033,
+     "by_episode": 0.109,
+     "by_eating": 0.0
+    },
+    {
+     "var_share": 0.245,
+     "by_heading16": 0.977,
+     "by_cell": 0.025,
+     "by_episode": 0.056,
+     "by_eating": 0.006
+    },
+    {
+     "var_share": 0.162,
+     "by_heading16": 0.14,
+     "by_cell": 0.527,
+     "by_episode": 0.149,
+     "by_eating": 0.031
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "data": "data/pointmaze_ego/pilot",
+ "shards": 1,
+ "episodes": 20,
+ "frames": 8000,
+ "visit_episodes": 10,
+ "drive_episodes": 10,
+ "places": {
+  "free_cells": 46,
+  "cells_never_visited": 5,
+  "frames_per_cell_min": 0,
+  "frames_per_cell_median": 142,
+  "frames_per_cell_max": 635,
+  "distinct_cells_per_episode_mean": 13.8
+ },
+ "headings": {
+  "cell_heading_pairs_with_5_frames": 0.628,
+  "heading_evenness": 0.996,
+  "heading_share_per_bin": [
+   0.116,
+   0.135,
+   0.138,
+   0.108,
+   0.131,
+   0.15,
+   0.122,
+   0.1
+  ]
+ },
+ "objects": {
+  "cue_a": {
+   "present_rate": 0.55,
+   "episodes_present": 11,
+   "seen_in_episodes": 0.636,
+   "seen_in_drive_episodes": 0.333,
+   "seen_in_visit_episodes": 1.0,
+   "frames_in_view_when_present": 0.1064,
+   "distinct_cells": 9
+  },
+  "cue_b": {
+   "present_rate": 0.5,
+   "episodes_present": 10,
+   "seen_in_episodes": 0.5,
+   "seen_in_drive_episodes": 0.2,
+   "seen_in_visit_episodes": 0.8,
+   "frames_in_view_when_present": 0.0763,
+   "distinct_cells": 9
+  },
+  "food": {
+   "present_rate": 0.6,
+   "episodes_present": 12,
+   "seen_in_episodes": 0.917,
+   "seen_in_drive_episodes": 1.0,
+   "seen_in_visit_episodes": 0.875,
+   "frames_in_view_when_present": 0.2333,
+   "distinct_cells": 10
+  }
+ },
+ "presence_correlation": [
+  [
+   1.0,
+   -0.101,
+   -0.123
+  ],
+  [
+   -0.101,
+   1.0,
+   0.0
+  ],
+  [
+   -0.123,
+   0.0,
+   1.0
+  ]
+ ],
+ "object_vs_region_chi2": {
+  "chi2": 31.23,
+  "dof": 10,
+  "p": 0.001
+ },
+ "object_vs_cell_chi2": {
+  "chi2": 57.23,
+  "dof": 48,
+  "p": 0.17,
+  "note": "sparse table (few episodes per cell): read with care"
+ },
+ "any_object_in_view_frames": 0.235,
+ "eating": {
+  "share": 0.0395,
+  "share_visit": 0.0712,
+  "share_drive": 0.0077,
+  "meals_total": 13,
+  "episodes_with_food": 12,
+  "meals_per_food_visit_episode": 1.38
+ },
+ "near_still_frames_not_eating": 0.083,
+ "tour": {
+  "cells_visited": 46,
+  "cells_total": 46,
+  "steps": 1037,
+  "stuck_steps": 0,
+  "seconds": 51.9
+ },
+ "sheet": [
+  "region 0",
+  "region 1",
+  "region 2",
+  "region 3",
+  "region 4",
+  "region 5",
+  "cue_a 0",
+  "cue_a 1",
+  "cue_a 2",
+  "cue_b 0",
+  "cue_b 1",
+  "cue_b 2",
+  "food 0",
+  "food 1",
+  "food 2",
+  "eating 0.1",
+  "eating 0.3",
+  "eating 0.5",
+  "eating 0.7",
+  "eating 0.9"
+ ]
+}

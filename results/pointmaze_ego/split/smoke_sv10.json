@@ -1,0 +1,68 @@
+{
+ "args": {
+  "tag": "smoke",
+  "train": "data/pointmaze_ego/large_obj_train",
+  "val": "data/pointmaze_ego/large_obj_val",
+  "batch": 256,
+  "steps": 300,
+  "lr": 0.0005,
+  "lams": "10",
+  "beta": 0.1,
+  "lam_sig": 0.09,
+  "c0": 0.1,
+  "eval_every": 300,
+  "gate_step": 0,
+  "gate_r2": 0.85,
+  "gate_rho": 0.5,
+  "gate_report_only": false,
+  "ckpt_minutes": 30,
+  "max_minutes": 0,
+  "seed": 0
+ },
+ "lam_sv": 10.0,
+ "n_train": 1000000,
+ "n_val": 40000,
+ "train_log": [
+  {
+   "step": 1,
+   "total": 17.92969512939453,
+   "pred": 4.921865940093994,
+   "svreg": 0.8118836879730225,
+   "slow": 0.44625070691108704,
+   "sigreg": 53.8262939453125,
+   "gate_c": 0.10000000894069672
+  },
+  {
+   "step": 200,
+   "total": 11.883964538574219,
+   "pred": 1.6085033416748047,
+   "svreg": 0.5641953945159912,
+   "slow": 0.06293782591819763,
+   "sigreg": 51.413475036621094,
+   "gate_c": 0.09281915426254272
+  }
+ ],
+ "evals": [
+  {
+   "step": 300,
+   "minutes": 0.08244043191274007,
+   "xy_r2_sv": 0.6519060134887695,
+   "path_rho_sv": 0.19363378783592244,
+   "PR_sv": 1.706942184286818,
+   "PR_sig": 1.3884098529378697,
+   "xy_r2_sig": 0.6382077932357788,
+   "path_rho_sig": 0.16099546895290653,
+   "pred_rel_sv": 0.08832132071256638,
+   "copy_rel_sv": 0.11403677612543106,
+   "std_sv_mean": 0.298127681016922,
+   "std_sv_min": 0.04527327045798302,
+   "pred_rel_sig": 0.14462275803089142,
+   "copy_rel_sig": 0.156283438205719,
+   "std_sig_mean": 0.03396304324269295,
+   "std_sig_min": 0.007391073741018772
+  }
+ ],
+ "gate": null,
+ "status": "done",
+ "minutes": 0.110826043287913
+}

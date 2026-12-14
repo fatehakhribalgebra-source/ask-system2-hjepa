@@ -1,0 +1,6 @@
+train 1000000 frames / 962500 windows, val 40000 (loaded in 2 s)
+RUN smoke_sv10: lam_sv 10
+step 1  total 17.9297  pred 4.9219  svreg 0.8119  slow 0.4463  sigreg 53.8263  gate_c 0.1000  3.6 it/s
+step 200  total 11.8840  pred 1.6085  svreg 0.5642  slow 0.0629  sigreg 51.4135  gate_c 0.0928  59.8 it/s
+EVAL step 300  minutes 0.082  xy_r2_sv 0.652  path_rho_sv 0.194  PR_sv 1.707  PR_sig 1.388  xy_r2_sig 0.638  path_rho_sig 0.161  pred_rel_sv 0.088  copy_rel_sv 0.114  std_sv_mean 0.298  std_sv_min 0.045  pred_rel_sig 0.145  copy_rel_sig 0.156  std_sig_mean 0.034  std_sig_min 0.007
+END smoke_sv10: done at step 300, 0.1 min, peak GPU 4.5 GB

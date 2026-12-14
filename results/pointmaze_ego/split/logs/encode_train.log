@@ -1,0 +1,47 @@
+C:\hjepa\third_party\dinov2\dinov2\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+C:\hjepa\third_party\dinov2\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+C:\hjepa\third_party\dinov2\dinov2\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+w00.h5 256/250000  total 256/1000000  984 frames/s
+w00.h5 25856/250000  total 25856/1000000  1772 frames/s
+w00.h5 51456/250000  total 51456/1000000  1747 frames/s
+w00.h5 77056/250000  total 77056/1000000  1888 frames/s
+w00.h5 102656/250000  total 102656/1000000  1971 frames/s
+w00.h5 128256/250000  total 128256/1000000  2022 frames/s
+w00.h5 153856/250000  total 153856/1000000  2054 frames/s
+w00.h5 179456/250000  total 179456/1000000  2075 frames/s
+w00.h5 205056/250000  total 205056/1000000  2093 frames/s
+w00.h5 230656/250000  total 230656/1000000  2106 frames/s
+w01.h5 256/250000  total 250256/1000000  1993 frames/s
+w01.h5 25856/250000  total 275856/1000000  2013 frames/s
+w01.h5 51456/250000  total 301456/1000000  2028 frames/s
+w01.h5 77056/250000  total 327056/1000000  2042 frames/s
+w01.h5 102656/250000  total 352656/1000000  2054 frames/s
+w01.h5 128256/250000  total 378256/1000000  2064 frames/s
+w01.h5 153856/250000  total 403856/1000000  2073 frames/s
+w01.h5 179456/250000  total 429456/1000000  2081 frames/s
+w01.h5 205056/250000  total 455056/1000000  2088 frames/s
+w01.h5 230656/250000  total 480656/1000000  2094 frames/s
+w02.h5 256/250000  total 500256/1000000  2099 frames/s
+w02.h5 25856/250000  total 525856/1000000  2104 frames/s
+w02.h5 51456/250000  total 551456/1000000  2109 frames/s
+w02.h5 77056/250000  total 577056/1000000  2112 frames/s
+w02.h5 102656/250000  total 602656/1000000  2117 frames/s
+w02.h5 128256/250000  total 628256/1000000  2120 frames/s
+w02.h5 153856/250000  total 653856/1000000  2122 frames/s
+w02.h5 179456/250000  total 679456/1000000  2114 frames/s
+w02.h5 205056/250000  total 705056/1000000  2112 frames/s
+w02.h5 230656/250000  total 730656/1000000  2114 frames/s
+w03.h5 256/250000  total 750256/1000000  2116 frames/s
+w03.h5 25856/250000  total 775856/1000000  2120 frames/s
+w03.h5 51456/250000  total 801456/1000000  2062 frames/s
+w03.h5 77056/250000  total 827056/1000000  2062 frames/s
+w03.h5 102656/250000  total 852656/1000000  2068 frames/s
+w03.h5 128256/250000  total 878256/1000000  2070 frames/s
+w03.h5 153856/250000  total 903856/1000000  2070 frames/s
+w03.h5 179456/250000  total 929456/1000000  2067 frames/s
+w03.h5 205056/250000  total 955056/1000000  2070 frames/s
+w03.h5 230656/250000  total 980656/1000000  2072 frames/s
+done 1000000 frames in 503 s -> C:\hjepa\data\pointmaze_ego\large_obj_train\dino_s14_g2.npy

@@ -1,0 +1,61 @@
+{
+ "ckpt": "checkpoints/pointmaze_split/split_sv100.pt",
+ "step": 10000,
+ "lam_sv": 100.0,
+ "val_frames": 40000,
+ "fit_frames": 50000,
+ "map": {
+  "xy_r2_sv": 0.8297536373138428,
+  "xy_r2_sv_per_axis": [
+   0.8489292860031128,
+   0.810577929019928
+  ],
+  "path_rho_sv": -0.031760862397057096
+ },
+ "dims": {
+  "PR_sv": 2.5554721186722893,
+  "PR_sig": 4.714985227532014,
+  "std_sv_mean": 1.9533277750015259,
+  "std_sig_mean": 0.42438897490501404,
+  "var_share_first5_sv": [
+   0.46143256246301345,
+   0.4181529827031287,
+   0.04154111752601715,
+   0.028648882347632975,
+   0.02672426689188135
+  ]
+ },
+ "food": {
+  "n_val_eating": 1603,
+  "n_val_driving": 38397,
+  "auc_sig_linear": 0.9984004488289928,
+  "auc_sig_nearest": 0.998291188759467,
+  "auc_sv_linear": 0.9940015165785056
+ },
+ "cue": {
+  "n_looks_val": 90,
+  "n_A": 42,
+  "n_B": 48,
+  "n_looks_train": 2341,
+  "chance_purity": 0.5333333333333333,
+  "purity_sig": 0.5333333333333333,
+  "linear_balanced_acc_sig": 1.0,
+  "linear_auc_sig": 1.0
+ },
+ "mi": {
+  "gaussian_nats": 156.87723795376496,
+  "shuffled_rows_mean": 0.25128307952682005,
+  "shuffled_rows_max": 0.2543086112848414,
+  "swapped_episodes_mean": 1.7650298447151045,
+  "swapped_episodes_max": 1.8405331976432535,
+  "n_shuffles": 20,
+  "frames": 40000
+ },
+ "leaks": {
+  "xy_r2_sig": 0.836345911026001,
+  "path_rho_sig": 0.02284773678477954,
+  "cue_linear_balanced_acc_sv": 1.0,
+  "cue_linear_auc_sv": 1.0,
+  "cue_purity_sv": 0.5333333333333333
+ }
+}
