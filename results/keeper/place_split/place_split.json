@@ -1,0 +1,112 @@
+{
+ "legs": [
+  {
+   "edge": "HA",
+   "believed": "A",
+   "true": "A",
+   "ticks": 5,
+   "sec": 13.5
+  },
+  {
+   "edge": "AC",
+   "believed": "C",
+   "true": "C",
+   "ticks": 11,
+   "sec": 31.6
+  },
+  {
+   "edge": "CB",
+   "believed": "B",
+   "true": "B",
+   "ticks": 6,
+   "sec": 17.2
+  },
+  {
+   "edge": "BH",
+   "believed": "H",
+   "true": "H",
+   "ticks": 6,
+   "sec": 16.5
+  },
+  {
+   "edge": "HC",
+   "believed": "C",
+   "true": "C",
+   "ticks": 5,
+   "sec": 12.9
+  },
+  {
+   "edge": "CA",
+   "believed": "A",
+   "true": "A",
+   "ticks": 9,
+   "sec": 26.2
+  },
+  {
+   "edge": "AB",
+   "believed": "B",
+   "true": "B",
+   "ticks": 9,
+   "sec": 25.8
+  },
+  {
+   "edge": "BC",
+   "believed": "C",
+   "true": "C",
+   "ticks": 15,
+   "sec": 39.4
+  },
+  {
+   "edge": "CH",
+   "believed": "H",
+   "true": "H",
+   "ticks": 11,
+   "sec": 27.7
+  },
+  {
+   "edge": "HB",
+   "believed": "B",
+   "true": "B",
+   "ticks": 5,
+   "sec": 12.1
+  },
+  {
+   "edge": "BA",
+   "believed": "A",
+   "true": "A",
+   "ticks": 7,
+   "sec": 18.1
+  },
+  {
+   "edge": "AH",
+   "believed": "H",
+   "true": "H",
+   "ticks": 5,
+   "sec": 11.8
+  }
+ ],
+ "reached": "12/12",
+ "true_at_target": "12/12",
+ "walk_min": 4.2,
+ "frames": 94,
+ "sv_var": [
+  0.538,
+  0.416
+ ],
+ "dino_var": [
+  0.869,
+  0.06
+ ],
+ "position_r2": {
+  "geometry": 0.941,
+  "content": 0.074
+ },
+ "colour_read_5class": {
+  "content": 1.0,
+  "geometry": 0.885
+ },
+ "colour_read_4screens": {
+  "content": 1.0,
+  "geometry": 1.0
+ }
+}
