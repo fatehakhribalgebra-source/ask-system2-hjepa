@@ -267,6 +267,7 @@ def main():
     ap.add_argument("--games", type=int, default=8)
     ap.add_argument("--trials", type=int, default=16)
     ap.add_argument("--looks", type=int, default=12)
+    ap.add_argument("--block", default="violet", choices=("violet", "white"), help="colour of the block")
     ap.add_argument("--ref-views", type=int, default=30000)
     ap.add_argument("--cond", default="learn_soph")
     ap.add_argument("--out", default="results/pointmaze_ego/food_game")
@@ -275,6 +276,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     eyes, t0 = Eyes(), time.time()
     w = Walker(eyes, 0)
+    if a.block == "white":                                       # violet is also a wall colour
+        g = w.env.obj_geoms[1]
+        w.env.model.geom_rgba[g, :3] = 1.0
+        w.env._base[2][g, :3] = 1.0                              # the look that is restored after eating
     eyes.add_reference_views(w.env, a.ref_views)
     res = dict(args=vars(a), eating_bank=len(eyes.eat), walking_bank=len(eyes.walk), games=[])
     res["cue_grouping_purity"], truth = w.learn_cue_groups(a.looks)

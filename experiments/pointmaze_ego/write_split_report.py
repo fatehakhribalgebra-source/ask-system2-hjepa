@@ -54,6 +54,18 @@ for k in ["theirs_slow_lam1", "theirs_slow_lam10", "theirs_dino_lam1", "theirs_d
                     lam_sv=st["lam_sv"], step=st["step"]), p)
     ck.append((k, p.stat().st_size / 1e6, hashlib.sha256(p.read_bytes()).hexdigest()))
 FG = J("results/pointmaze_ego/food_game/results.json")
+def game(name):
+    r = J(f"results/pointmaze_ego/{name}/results.json")
+    s, x = r["summary"], [q for g in r["games"] for q in g]
+    n, m = r["args"]["trials"], [q for q in x if not q["ate"]]
+    c = [q for q in x if q["trial"] > n // 2 and q["cue_first"]]
+    l = [q for q in x if q["trial"] > n - 4]
+    return [f"{100 * s['food_first_half']:.0f}%", f"{100 * s['food_second_half']:.0f}%", f"{sum(q['ate'] for q in l)}/{len(l)}", f"{sum(q['ate'] for q in c)}/{len(c)}",
+            f"{100 * s['walks_reached_goal']:.0f}%", f"{s['where_error_median_m']:.2f} / {s['where_error_95pct_m']:.1f} m", str(sum(q["cue_first"] and q["sensed"] is None for q in m)),
+            str(sum(q["cue_first"] and q["sensed"] is not None for q in m)), str(sum(not q["cue_first"] for q in m))]
+COLOUR = "\n".join(f"| {nm} | {p} | {w} |" for nm, p, w in zip(
+    ("food, trials 1-8", "food, trials 9-16", "food, last 4 trials", "food after looking at the cue first, trials 9-16", "walks that reached their goal",
+     "place error, median / 95th percentile", "missed: stuck after the cue", "missed: wrong arm after the cue", "missed: guessed without looking"), game("food_game"), game("food_game_white")))
 FS, FA = FG["summary"], [x for g in FG["games"] for x in g]
 nt = FG["args"]["trials"]
 last = [x for x in FA if x["trial"] > nt - 4]
@@ -85,6 +97,16 @@ the food. What = raw DINOv2 (nothing trained). Where = Slow SVReg head on DINOv2
 - Of the {len(miss)} trials without food, {sum(not x["cue_first"] for x in miss)} picked an arm without looking at the cue first, {sum(x["cue_first"] and x["sensed"] is None for x in miss)} looked but never reached an arm (stuck at C), and
   {sum(x["cue_first"] and x["sensed"] is not None for x in miss)} looked and went to the empty arm. It can get badly lost: the 95th percentile of the place error is {FS["where_error_95pct_m"]:.1f} m.
 - The tracker, the food window and the head were fixed on short trial games before this run; this run was done once.
+
+### Same 8 games with a WHITE block instead of violet (`food_game_white/`)
+
+| | violet block | white block |
+|---|---|---|
+{COLOUR}
+
+Violet is also a wall colour; with a white block (a colour not on the walls; the palest wall colour is a light blue) the agent
+no longer gets lost at the cue. Only the colour of the block changed; same seeds, same model, nothing retrained. The numbers in
+the first table are for the violet block. The remaining wrong arms are early trials, before the cue is learned.
 
 ## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)
 

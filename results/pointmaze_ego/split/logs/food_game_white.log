@@ -1,0 +1,52 @@
+C:\hjepa\third_party\dinov2\dinov2\layers\swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+C:\hjepa\third_party\dinov2\dinov2\layers\attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+C:\hjepa\third_party\dinov2\dinov2\layers\block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+using 3d prop position use_3d_pos=False
+cue: 2 groups from 12 unlabeled looks (4 ball, 8 block), purity 1.00  19 s
+    [(0, False, 0.22), (0, False, 0.19), (0, False, 0.18), (6, True, 0.21), (6, True, 0.21), (0, False, 0.25), (0, False, 0.18), (6, True, 0.21), (6, True, 0.21), (6, True, 0.21), (0, False, 0.24), (5, True, 0.22)]
+food sense alone: {'visits': 12, 'ate': 6, 'correct': 12} 25 s
+game 1: food 13/16  *HCA .HA *HCB *HB *HB .HB .HB *HCA *HCB *HCB *HCA *HCA *HCA *HCA *HCA *HCB  37 s
+game 2: food 11/16  *HCB *HB *HB .HB *HB .HB *HB *HB .HB .HB .HB *HCA *HCA *HCB *HCA *HCA  49 s
+game 3: food 12/16  *HCB .HB *HCB .HB *HCB *HCB *HB .HB *HCB .HB *HCA *HCB *HCA *HCA *HCB *HCA  61 s
+game 4: food 11/16  *HCA *HA .HA *HA *HA *HA .HA .HA .HA .HA *HCA *HCB *HCA *HCA *HCB *HCB  71 s
+game 5: food 10/16  .HCA .HB *HCA *HA *HA *HA .HA *HA *HA .HA .HA .HA *HCA *HCA *HCB *HCB  80 s
+game 6: food 13/16  .HCB *HA .HA .HA *HCB *HCA *HCA *HCB *HCB *HCB *HCA *HCB *HCA *HCA *HCB *HCA  93 s
+game 7: food 13/16  .HCA .HB *HCA .HA *HCB *HCA *HCA *HCA *HCB *HCB *HCA *HCA *HCA *HCA *HCA *HCA  107 s
+game 8: food 11/16  *HA *HA .HA .HA .HCA *HB .HB .HHB *HCA *HCB *HCA *HCB *HCB *HCA *HCB *HCA  120 s
+SUMMARY {
+ "food_by_trial": [
+  0.625,
+  0.5,
+  0.625,
+  0.375,
+  0.875,
+  0.75,
+  0.5,
+  0.625,
+  0.75,
+  0.5,
+  0.75,
+  0.875,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "food_first_half": 0.609375,
+ "food_second_half": 0.859375,
+ "food_all": 0.734375,
+ "cue_first_second_half": 0.84375,
+ "food_after_cue_second_half": 1.0,
+ "food_sense_agrees": 1.0,
+ "arm_visits": 128,
+ "cue_reads": 77,
+ "cue_consistent": 1.0,
+ "walks": 230,
+ "walks_reached_goal": 0.991304347826087,
+ "place_belief_right": 0.991304347826087,
+ "where_error_median_m": 0.06878452075108195,
+ "where_error_95pct_m": 1.1917457074996276
+}
