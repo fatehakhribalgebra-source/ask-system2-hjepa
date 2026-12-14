@@ -23,7 +23,8 @@ the food. What = raw DINOv2 (nothing trained). Where = Slow SVReg head on DINOv2
 - The place readout uses recorded poses of reference views (the 40k training frames + 30,000 views in random directions).
 - The first where head (`theirs_dino_lam1`) was not usable: trained on smooth driving only, it got lost when facing walls. It was
   retrained with 20k extra frames of turning drives (`theirs_dino_mix_lam1`, no objects). An object in view still disturbs the place sense.
-- Remaining failures are mostly getting lost: some trials are stuck at C, and the 95th percentile of the place error is 7.1 m.
+- Of the 41 trials without food, 30 picked an arm without looking at the cue first, 5 looked but never reached an arm (stuck at C), and
+  6 looked and went to the empty arm. It can get badly lost: the 95th percentile of the place error is 7.1 m.
 - The tracker, the food window and the head were fixed on short trial games before this run; this run was done once.
 
 ## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)

@@ -58,6 +58,7 @@ FS, FA = FG["summary"], [x for g in FG["games"] for x in g]
 nt = FG["args"]["trials"]
 last = [x for x in FA if x["trial"] > nt - 4]
 cue2 = [x for x in FA if x["trial"] > nt // 2 and x["cue_first"]]
+miss = [x for x in FA if not x["ate"]]
 LATE = f"""## Evening: the cue and food game (first-person Medium, {FG["args"]["games"]} games x {nt} trials)
 
 Friston T-maze: a ball at C means food in arm A, a block means arm B; System 2 (`tmaze.py`, learn_soph) must learn that from
@@ -81,7 +82,8 @@ the food. What = raw DINOv2 (nothing trained). Where = Slow SVReg head on DINOv2
 - The place readout uses recorded poses of reference views (the 40k training frames + {FG["args"]["ref_views"]:,} views in random directions).
 - The first where head (`theirs_dino_lam1`) was not usable: trained on smooth driving only, it got lost when facing walls. It was
   retrained with 20k extra frames of turning drives (`theirs_dino_mix_lam1`, no objects). An object in view still disturbs the place sense.
-- Remaining failures are mostly getting lost: some trials are stuck at C, and the 95th percentile of the place error is {FS["where_error_95pct_m"]:.1f} m.
+- Of the {len(miss)} trials without food, {sum(not x["cue_first"] for x in miss)} picked an arm without looking at the cue first, {sum(x["cue_first"] and x["sensed"] is None for x in miss)} looked but never reached an arm (stuck at C), and
+  {sum(x["cue_first"] and x["sensed"] is not None for x in miss)} looked and went to the empty arm. It can get badly lost: the 95th percentile of the place error is {FS["where_error_95pct_m"]:.1f} m.
 - The tracker, the food window and the head were fixed on short trial games before this run; this run was done once.
 
 ## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)
