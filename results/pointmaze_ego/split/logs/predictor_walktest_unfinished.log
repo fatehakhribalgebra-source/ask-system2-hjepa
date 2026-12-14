@@ -1,0 +1,13 @@
+WALK {'src': 'H', 'to': 'A', 'frames': 26, 'believed': 2, 'true': 2} 2 s
+WALK {'src': 'H', 'to': 'C', 'frames': 27, 'believed': 1, 'true': 1} 4 s
+WALK {'src': 'H', 'to': 'C', 'frames': 36, 'believed': 1, 'true': 1} 8 s
+WALK {'src': 'H', 'to': 'C', 'frames': 44, 'believed': 1, 'true': 1} 12 s
+WALK {'src': 'H', 'to': 'B', 'frames': 90, 'believed': 3, 'true': 3} 19 s
+WALK {'src': 'H', 'to': 'B', 'frames': 24, 'believed': 3, 'true': 3} 21 s
+WALK {'src': 'H', 'to': 'A', 'frames': 199, 'believed': None, 'true': None} 37 s
+WALK {'src': 'H', 'to': 'B', 'frames': 28, 'believed': 3, 'true': 3} 40 s
+WALK {'src': 'H', 'to': 'A', 'frames': 37, 'believed': 2, 'true': 2} 43 s
+WALK {'src': 'H', 'to': 'B', 'frames': 56, 'believed': 3, 'true': 3} 48 s
+WALK {'src': 'H', 'to': 'B', 'frames': 24, 'believed': 3, 'true': 3} 50 s
+WALK {'src': 'H', 'to': 'C', 'frames': 65, 'believed': 1, 'true': 1} 55 s
+WALK reached 11 of 12 | place error median 0.17 m

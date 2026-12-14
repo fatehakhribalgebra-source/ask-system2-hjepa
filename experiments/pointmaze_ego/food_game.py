@@ -94,7 +94,9 @@ class Eyes:
     def where(self, im, p, h=None, sp=0.25, sh=0.4):
         """Bayes filter step: how much each reference view looks like this one x how far it is from the predicted pose (p, h).
         -> position, heading, and how much better the best view anywhere in the maze fits (> 0 = maybe lost)."""
-        d = torch.cdist(self.latent(im[None]), self.bank)[0].cpu().numpy()
+        z = self.latent(im[None])
+        self.last_z = z[0]
+        d = torch.cdist(z, self.bank)[0].cpu().numpy()
         cost = (d / self.scale) ** 2 / 2 + ((self.bxy - p) ** 2).sum(1) / (2 * sp ** 2)
         if h is not None:
             cost = cost + wrap(self.byaw - h) ** 2 / (2 * sh ** 2)
@@ -177,6 +179,13 @@ class Walker:
         self.turn_to(self.env.centre(CELLS[1]))
         return self.eyes.what([self.step(np.zeros(2)) for _ in range(5)]).mean(0).cpu().numpy()
 
+    def move(self, tgt):
+        """scripted steering; food_game_plan.py replaces this with the trained predictor"""
+        def act():
+            a, _ = steer(self, tgt)
+            return np.array([0.45 * a[0], 0.45 * a[1]])
+        self.step(act)
+
     def walk(self, src, dst):
         e, tgt = self.env, self.env.centre(CELLS[dst])
         self.note, stop = f"System 2: go to {PLACES[dst]}", 0.6 if dst == 1 else 0.2
@@ -185,10 +194,7 @@ class Walker:
             if np.linalg.norm(self.p - tgt) < stop:
                 break
 
-            def act():
-                a, _ = steer(self, tgt)
-                return np.array([0.45 * a[0], 0.45 * a[1]])
-            self.step(act)
+            self.move(tgt)
         got = self.place(self.p)
         true = self.place(e.xy())
         self.walks.append(dict(src=PLACES[src], to=PLACES[dst], frames=n, believed=got, true=true))
