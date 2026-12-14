@@ -111,8 +111,8 @@ class Eyes:
 
 
 class Walker:
-    def __init__(self, eyes, seed, record=False):
-        self.eyes, self.env, self.rng = eyes, EgoMaze(maze="medium", walls="paper"), np.random.default_rng(seed)
+    def __init__(self, eyes, seed, record=False, cue_b="block"):
+        self.eyes, self.env, self.rng = eyes, EgoMaze(maze="medium", walls="paper", cue_b=cue_b), np.random.default_rng(seed)
         self.centres, self.film, self.record, self.err, self.walks = None, [], record, [], []
         e = self.env
         self.spots = {2: e.centre(CELLS[2]) + [0, 0.3], 3: e.centre(CELLS[3]) + [0, 0.3]}
@@ -267,7 +267,7 @@ def main():
     ap.add_argument("--games", type=int, default=8)
     ap.add_argument("--trials", type=int, default=16)
     ap.add_argument("--looks", type=int, default=12)
-    ap.add_argument("--block", default="violet", choices=("violet", "white"), help="colour of the block")
+    ap.add_argument("--block", default="violet", choices=("violet", "white", "pyramid"), help="cue B: violet block, white block or white pyramid")
     ap.add_argument("--ref-views", type=int, default=30000)
     ap.add_argument("--cond", default="learn_soph")
     ap.add_argument("--out", default="results/pointmaze_ego/food_game")
@@ -275,7 +275,7 @@ def main():
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     eyes, t0 = Eyes(), time.time()
-    w = Walker(eyes, 0)
+    w = Walker(eyes, 0, cue_b="pyramid" if a.block == "pyramid" else "block")
     if a.block == "white":                                       # violet is also a wall colour
         g = w.env.obj_geoms[1]
         w.env.model.geom_rgba[g, :3] = 1.0

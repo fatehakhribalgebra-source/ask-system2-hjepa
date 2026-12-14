@@ -69,11 +69,12 @@ def _f(v):
 
 
 class EgoMaze:
-    def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0, walls="region"):
+    def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0, walls="region", cue_b="block"):
         self.wall = parse(MAZES[maze])
         self.size, self.p_present, self.top_size = size, p_present, top_size
         # 'paper': camera and walls measured from the paper's Figure 1a and the authors' Large tour video (14 Dec 2026)
         self.wall_h, self.eye = (0.75, 0.2) if walls == "paper" else (WALL_H, EYE)
+        self.cue_b = cue_b                                 # block (violet) or pyramid (white)
         self.walls = walls                                 # region: one hue per region; stripes: every block its own pattern
         self.free = [tuple(c) for c in np.argwhere(~self.wall)]           # (row, col) cells
         self._region = {}
@@ -218,6 +219,8 @@ class EgoMaze:
                         for i in range(4))
         # cheese wedge: a triangular prism, 0.30 long, 0.22 wide, 0.16 high at the back
         wedge = "-.15 -.11 0  .15 -.11 0  -.15 -.11 .16  -.15 .11 0  .15 .11 0  -.15 .11 .16"
+        cue_b = ('<geom type="mesh" mesh="pyramid" rgba="1 1 1 1"' if self.cue_b == "pyramid" else
+                 '<geom type="box" size=".13 .13 .13" pos="0 0 .13" rgba=".55 .2 .85 1"') + ' contype="1" conaffinity="1" friction="0 0 0" group="2"/>'
         return f"""
 <mujoco model="pointmaze_ego">
   <compiler angle="radian"/>
@@ -232,6 +235,7 @@ class EgoMaze:
     <material name="m_wall" texture="t_wall" texrepeat="1 1"/>
     <material name="m_glow" emission="1"/>
     <mesh name="wedge" vertex="{wedge}"/>
+    <mesh name="pyramid" vertex="-.15 -.15 0  .15 -.15 0  -.15 .15 0  .15 .15 0  0 0 .32"/>
   </asset>
   <worldbody>
     <light name="sun" pos="6 6 8" dir="0 0 -1" diffuse=".35 .35 .35" castshadow="false"/>
@@ -249,7 +253,7 @@ class EgoMaze:
     <body name="cue_a" mocap="true" pos="0 0 -5">
       <geom type="sphere" size=".15" pos="0 0 .15" rgba=".95 .6 .1 1" contype="1" conaffinity="1" friction="0 0 0" group="2"/></body>
     <body name="cue_b" mocap="true" pos="0 0 -5">
-      <geom type="box" size=".13 .13 .13" pos="0 0 .13" rgba=".55 .2 .85 1" contype="1" conaffinity="1" friction="0 0 0" group="2"/></body>
+      {cue_b}</body>
     <body name="food" mocap="true" pos="0 0 -5">
       <geom type="mesh" mesh="wedge" rgba="1 .85 .2 1" contype="1" conaffinity="1" friction="0 0 0" group="2"/></body>
     {conf}{lamps}

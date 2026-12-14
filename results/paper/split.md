@@ -27,22 +27,22 @@ the food. What = raw DINOv2 (nothing trained). Where = Slow SVReg head on DINOv2
   6 looked and went to the empty arm. It can get badly lost: the 95th percentile of the place error is 7.1 m.
 - The tracker, the food window and the head were fixed on short trial games before this run; this run was done once.
 
-### Same 8 games with a WHITE block instead of violet (`food_game_white/`)
+### Same 8 games with a WHITE block or a WHITE PYRAMID (`food_game_white/`, `food_game_pyramid/`)
 
-| | violet block | white block |
-|---|---|---|
-| food, trials 1-8 | 58% | 61% |
-| food, trials 9-16 | 78% | 86% |
-| food, last 4 trials | 30/32 | 32/32 |
-| food after looking at the cue first, trials 9-16 | 49/53 | 54/54 |
-| walks that reached their goal | 87% | 99% |
-| place error, median / 95th percentile | 0.18 / 7.1 m | 0.07 / 1.2 m |
-| missed: stuck after the cue | 5 | 0 |
-| missed: wrong arm after the cue | 6 | 5 |
-| missed: guessed without looking | 30 | 29 |
+| | violet block | white block | white pyramid |
+|---|---|---|---|
+| food, trials 1-8 | 58% | 61% | 61% |
+| food, trials 9-16 | 78% | 86% | 86% |
+| food, last 4 trials | 30/32 | 32/32 | 32/32 |
+| food after looking at the cue first, trials 9-16 | 49/53 | 54/54 | 54/54 |
+| walks that reached their goal | 87% | 99% | 100% |
+| place error, median / 95th percentile | 0.18 / 7.1 m | 0.07 / 1.2 m | 0.06 / 1.2 m |
+| missed: stuck after the cue | 5 | 0 | 0 |
+| missed: wrong arm after the cue | 6 | 5 | 5 |
+| missed: guessed without looking | 30 | 29 | 29 |
 
 Violet is also a wall colour; with a white block (a colour not on the walls; the palest wall colour is a light blue) the agent
-no longer gets lost at the cue. Only the colour of the block changed; same seeds, same model, nothing retrained. The numbers in
+no longer gets lost at the cue. Only cue B changed; same seeds, same model, nothing retrained. The numbers in
 the first table are for the violet block. The remaining wrong arms are early trials, before the cue is learned.
 
 ## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)
