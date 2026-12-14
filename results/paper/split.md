@@ -1,5 +1,31 @@
 # Split (SV map half + SIG event half), first-person PointMaze Large, 14 Dec 2026
 
+## Evening: the cue and food game (first-person Medium, 8 games x 16 trials)
+
+Friston T-maze: a ball at C means food in arm A, a block means arm B; System 2 (`tmaze.py`, learn_soph) must learn that from
+the food. What = raw DINOv2 (nothing trained). Where = Slow SVReg head on DINOv2; the agent steers by it. `game1.mp4`.
+
+| | result |
+|---|---|
+| food, trials 1-8 | 58% |
+| food, trials 9-16 | 78% |
+| food, last 4 trials | 30/32 |
+| food when it looked at the cue first, trials 9-16 | 49/53 |
+| cue reads that kept one group per object (2-means on 12 unlabeled looks) | 76/76 |
+| food sense agrees with the simulator | 123/123 |
+| walks that reached their goal | 87% of 257 |
+| place error while playing, median | 0.18 m |
+
+- Picking an arm blindly gives 50%. The game has no comparison agent here (no cue, scrambled cue), and all games share one set of
+  cue groups and one world.
+- What is scripted or given: the maze graph and shortest paths, the start place, turning to face the cue, and the last step to the feeding spot
+  (simulator positions, done the same way with and without food). System 1 is not a learned planner.
+- The place readout uses recorded poses of reference views (the 40k training frames + 30,000 views in random directions).
+- The first where head (`theirs_dino_lam1`) was not usable: trained on smooth driving only, it got lost when facing walls. It was
+  retrained with 20k extra frames of turning drives (`theirs_dino_mix_lam1`, no objects). An object in view still disturbs the place sense.
+- Remaining failures are mostly getting lost: some trials are stuck at C, and the 95th percentile of the place error is 7.1 m.
+- The tracker, the food window and the head were fixed on short trial games before this run; this run was done once.
+
 ## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)
 
 | run (Slow SVReg alone, from scratch, weight 10 unless noted) | xy R2 | path rho | local rho | map score | heading R2 | eff. dim |
@@ -162,7 +188,7 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 - Code, in `experiments/pointmaze_ego/`: A `train_split.py`, `eval_split.py`, `diagnose_split.py`; B `encode_patches.py`,
   `train_split_lab.py`; C `train_split_paper.py`; B and C checks `eval_split_lab.py`; this file `write_split_report.py`
 - Numbers, PCA maps and logs: `results/pointmaze_ego/split/`
-- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1, theirs_dino_lam1 and where_lam1 are in git,
+- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1, theirs_dino_lam1, theirs_dino_mix_lam1 and where_lam1 are in git,
   the others are on the lab PC only). Steps: lab_sv10 50,000; split_* and paperkl_* 10,000; theirs_* 20,000; where_lam1 25,000:
 
 | file | MB | SHA-256 |
@@ -177,4 +203,5 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 | theirs_slow_lam1_fp16.pt | 28.6 | `1a42b3f9bf4604a64a3b992f09cb435f48eb9c04af5fde5ac5d9a6e7dcac9cb2` |
 | theirs_slow_lam10_fp16.pt | 28.6 | `3acc7a8e4d8993665f20c93b58a0ddf2de8e0bb02f741d7a7e78056ee684d19e` |
 | theirs_dino_lam1_fp16.pt | 22.0 | `6bf817016d749cc488dcb49642de7fab657755bf305b7fe26a7a0e50023bbfb7` |
+| theirs_dino_mix_lam1_fp16.pt | 22.0 | `9cc067d59c879512d10bf24f76027af204cd0a4f4f71cacdefe819922eca885b` |
 | where_lam1_fp16.pt | 22.0 | `743506496ffdbacd9a241aac9453037c077ffa9fcdbffecd04a320ce5920ece9` |

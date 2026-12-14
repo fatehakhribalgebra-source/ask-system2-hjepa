@@ -47,13 +47,44 @@ W = {k: J(f"results/pointmaze_ego/split/{k}_final.json") for k in WH}
 DW = J("results/pointmaze_ego/split/dino_what.json")["cls_384"]
 wrow = lambda nm, q, d: f"| {nm} | " + " | ".join(f"{W[k][q]:.3f}" for k in WH) + f" | {d} |"
 DM = J("results/pointmaze_ego/split/dino_what_matched.json")
-for k in ["theirs_slow_lam1", "theirs_slow_lam10", "theirs_dino_lam1"] + WH:
+for k in ["theirs_slow_lam1", "theirs_slow_lam10", "theirs_dino_lam1", "theirs_dino_mix_lam1"] + WH:
     st = torch.load(C / f"{k}.pt", map_location="cpu", weights_only=False)
     p = C / f"{k}_fp16.pt"
     torch.save(dict(model={q: v.half() if v.is_floating_point() else v for q, v in st["model"].items()}, args=st["args"],
                     lam_sv=st["lam_sv"], step=st["step"]), p)
     ck.append((k, p.stat().st_size / 1e6, hashlib.sha256(p.read_bytes()).hexdigest()))
-LATE = f"""## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)
+FG = J("results/pointmaze_ego/food_game/results.json")
+FS, FA = FG["summary"], [x for g in FG["games"] for x in g]
+nt = FG["args"]["trials"]
+last = [x for x in FA if x["trial"] > nt - 4]
+cue2 = [x for x in FA if x["trial"] > nt // 2 and x["cue_first"]]
+LATE = f"""## Evening: the cue and food game (first-person Medium, {FG["args"]["games"]} games x {nt} trials)
+
+Friston T-maze: a ball at C means food in arm A, a block means arm B; System 2 (`tmaze.py`, learn_soph) must learn that from
+the food. What = raw DINOv2 (nothing trained). Where = Slow SVReg head on DINOv2; the agent steers by it. `game1.mp4`.
+
+| | result |
+|---|---|
+| food, trials 1-{nt // 2} | {100 * FS["food_first_half"]:.0f}% |
+| food, trials {nt // 2 + 1}-{nt} | {100 * FS["food_second_half"]:.0f}% |
+| food, last 4 trials | {sum(x["ate"] for x in last)}/{len(last)} |
+| food when it looked at the cue first, trials {nt // 2 + 1}-{nt} | {sum(x["ate"] for x in cue2)}/{len(cue2)} |
+| cue reads that kept one group per object (2-means on {FG["args"]["looks"]} unlabeled looks) | {round(FS["cue_consistent"] * FS["cue_reads"])}/{FS["cue_reads"]} |
+| food sense agrees with the simulator | {round(FS["food_sense_agrees"] * FS["arm_visits"])}/{FS["arm_visits"]} |
+| walks that reached their goal | {100 * FS["walks_reached_goal"]:.0f}% of {FS["walks"]} |
+| place error while playing, median | {FS["where_error_median_m"]:.2f} m |
+
+- Picking an arm blindly gives 50%. The game has no comparison agent here (no cue, scrambled cue), and all games share one set of
+  cue groups and one world.
+- What is scripted or given: the maze graph and shortest paths, the start place, turning to face the cue, and the last step to the feeding spot
+  (simulator positions, done the same way with and without food). System 1 is not a learned planner.
+- The place readout uses recorded poses of reference views (the 40k training frames + {FG["args"]["ref_views"]:,} views in random directions).
+- The first where head (`theirs_dino_lam1`) was not usable: trained on smooth driving only, it got lost when facing walls. It was
+  retrained with 20k extra frames of turning drives (`theirs_dino_mix_lam1`, no objects). An object in view still disturbs the place sense.
+- Remaining failures are mostly getting lost: some trials are stuck at C, and the 95th percentile of the place error is {FS["where_error_95pct_m"]:.1f} m.
+- The tracker, the food window and the head were fixed on short trial games before this run; this run was done once.
+
+## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)
 
 | run (Slow SVReg alone, from scratch, weight 10 unless noted) | xy R2 | path rho | local rho | map score | heading R2 | eff. dim |
 |---|---|---|---|---|---|---|
@@ -213,7 +244,7 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 - Code, in `experiments/pointmaze_ego/`: A `train_split.py`, `eval_split.py`, `diagnose_split.py`; B `encode_patches.py`,
   `train_split_lab.py`; C `train_split_paper.py`; B and C checks `eval_split_lab.py`; this file `write_split_report.py`
 - Numbers, PCA maps and logs: `results/pointmaze_ego/split/`
-- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1, theirs_dino_lam1 and where_lam1 are in git,
+- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1, theirs_dino_lam1, theirs_dino_mix_lam1 and where_lam1 are in git,
   the others are on the lab PC only). Steps: lab_sv10 50,000; split_* and paperkl_* 10,000; theirs_* 20,000; where_lam1 25,000:
 
 | file | MB | SHA-256 |

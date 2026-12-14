@@ -105,7 +105,7 @@ class Split:
             with h5py.File(s, "r") as h:
                 self.maze = json.loads(h.attrs["config"])["maze"]
                 for k in arrs:
-                    v = h[k][:int(h.attrs["n_frames"])]
+                    v = h[k][:int(h.attrs["n_frames"]) // (T * SKIP) * T * SKIP]
                     arrs[k].append(v.reshape(-1, T * SKIP, *v.shape[1:]))
         a = {k: np.concatenate(v) for k, v in arrs.items()}
         self.n = len(a["xy"])
