@@ -1,0 +1,119 @@
+{
+ "data": "data/pointmaze_ego/theirs_large_train",
+ "shards": 4,
+ "episodes": 500,
+ "frames": 200000,
+ "visit_episodes": 235,
+ "drive_episodes": 265,
+ "places": {
+  "free_cells": 46,
+  "cells_never_visited": 0,
+  "frames_per_cell_min": 650,
+  "frames_per_cell_median": 3145,
+  "frames_per_cell_max": 13122,
+  "distinct_cells_per_episode_mean": 10.7
+ },
+ "headings": {
+  "cell_heading_pairs_with_5_frames": 0.997,
+  "heading_evenness": 0.997,
+  "heading_share_per_bin": [
+   0.12,
+   0.132,
+   0.133,
+   0.109,
+   0.131,
+   0.154,
+   0.12,
+   0.102
+  ]
+ },
+ "objects": {
+  "cue_a": {
+   "present_rate": 0.496,
+   "episodes_present": 248,
+   "seen_in_episodes": 0.456,
+   "seen_in_drive_episodes": 0.275,
+   "seen_in_visit_episodes": 0.597,
+   "frames_in_view_when_present": 0.0796,
+   "distinct_cells": 46
+  },
+  "cue_b": {
+   "present_rate": 0.5,
+   "episodes_present": 250,
+   "seen_in_episodes": 0.444,
+   "seen_in_drive_episodes": 0.339,
+   "seen_in_visit_episodes": 0.538,
+   "frames_in_view_when_present": 0.0792,
+   "distinct_cells": 45
+  },
+  "food": {
+   "present_rate": 0.476,
+   "episodes_present": 238,
+   "seen_in_episodes": 0.576,
+   "seen_in_drive_episodes": 0.438,
+   "seen_in_visit_episodes": 0.684,
+   "frames_in_view_when_present": 0.1328,
+   "distinct_cells": 45
+  }
+ },
+ "presence_correlation": [
+  [
+   1.0,
+   -0.008,
+   -0.056
+  ],
+  [
+   -0.008,
+   1.0,
+   -0.032
+  ],
+  [
+   -0.056,
+   -0.032,
+   1.0
+  ]
+ ],
+ "object_vs_region_chi2": {
+  "chi2": 3.81,
+  "dof": 10,
+  "p": 0.955
+ },
+ "object_vs_cell_chi2": {
+  "chi2": 96.12,
+  "dof": 90,
+  "p": 0.31,
+  "note": "sparse table (few episodes per cell): read with care"
+ },
+ "any_object_in_view_frames": 0.137,
+ "eating": {
+  "share": 0.0115,
+  "share_visit": 0.0219,
+  "share_drive": 0.0023,
+  "meals_total": 82,
+  "episodes_with_food": 238,
+  "meals_per_food_visit_episode": 0.56
+ },
+ "near_still_frames_not_eating": 0.065,
+ "sheet": [
+  "region 0",
+  "region 1",
+  "region 2",
+  "region 3",
+  "region 4",
+  "region 5",
+  "cue_a 0",
+  "cue_a 1",
+  "cue_a 2",
+  "cue_b 0",
+  "cue_b 1",
+  "cue_b 2",
+  "food 0",
+  "food 1",
+  "food 2",
+  "eating 0.1",
+  "eating 0.3",
+  "eating 0.5",
+  "eating 0.7",
+  "eating 0.9"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "ckpt": "checkpoints/pointmaze_split/theirs_dino_lam1.pt",
+ "method": "slow",
+ "lam": 1.0,
+ "step": 20000,
+ "maze": "medium",
+ "train_states": 20000,
+ "val_states": 8000,
+ "xy_r2": 0.9732860326766968,
+ "geodesic_rho": 0.7728396720424703,
+ "geodesic_rho_same_heading": 0.7905515443128612,
+ "local_rho": 0.4965272616504101,
+ "map_score": 0.724747770812228,
+ "heading_r2": 0.8750301599502563,
+ "PR": 4.490771668833719,
+ "var_share_pc1_pc2": 0.5766811835261998
+}

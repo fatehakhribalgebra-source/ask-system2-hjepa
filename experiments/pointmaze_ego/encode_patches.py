@@ -29,14 +29,13 @@ def main():
     ap.add_argument("--data", required=True)
     a = ap.parse_args()
     d = ROOT / a.data
-    meta = json.load(open(d / "dino_s14_g2.json"))          # same shard order as the other features
     dino, n, t0 = load_dino("cuda"), 0, time.time()
     tmp = d / "patch14_s5.tmp"
     with open(tmp, "wb") as f:
-        for s in meta["shards"]:
-            with h5py.File(d / s, "r") as h:
-                for o, ln in zip(h["ep_offset"][:], h["ep_len"][:]):
-                    assert ln == SKIP * T
+        for s in sorted(d.glob("w*.h5")):                  # same shard order as the other features
+            with h5py.File(s, "r") as h:
+                ln = SKIP * T                                   # pieces of 80 states (a long drive becomes many pieces)
+                for o in range(0, int(h.attrs["n_frames"]) // ln * ln, ln):
                     x = torch.from_numpy(np.stack([h["pixels"][i] for i in range(o, o + ln, SKIP)])).cuda().permute(0, 3, 1, 2).float() / 255
                     x = TF.resize((x - 0.5) / 0.5, [196, 196], antialias=True)
                     with torch.autocast("cuda", torch.bfloat16):

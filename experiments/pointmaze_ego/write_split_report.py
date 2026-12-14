@@ -37,7 +37,8 @@ g4 = lambda name, key: f"| {name} | " + " | ".join(f"{Y[q]['gate'][key]:.3f}" fo
 kl_end = {k: Y[k]["train_log"][-1]["kl"] for k in N[1:]}
 P = [("med_slow_lam10", "1. region colours, pre-activation ResNet, loss summed"), ("paper_slow_lam10", "2. random stripes, plain 5-block ResNet, loss summed"),
      ("labcode_slow_lam10", "3. as 2, with the lab's earlier code, loss averaged"), ("theirs_slow_lam10", "4. as 3, world + driving matched to the paper's picture and video"),
-     ("theirs_slow_lam1", "5. as 4, whole regulariser x 0.1"), ("paper_sig_lam10", "SIGReg-BN alone, world of 2, loss summed, weight 10")]
+     ("theirs_slow_lam1", "5. as 4, whole regulariser x 0.1"), ("theirs_dino_lam1", "6. as 5, but FROZEN DINOv2 + the lab projector as a where head (same frames)"),
+     ("paper_sig_lam10", "SIGReg-BN alone, world of 2, loss summed, weight 10")]
 Q = {k: J(f"results/pointmaze_ego/split/{k}_final.json") for k, _ in P}
 K = ("xy_r2", "geodesic_rho", "local_rho", "map_score", "heading_r2", "PR")
 paper_rows = "\n".join(f"| {nm} | " + " | ".join(f"{Q[k][q]:.2f}" for q in K) + " |" for k, nm in P)
@@ -45,7 +46,8 @@ WH = [k for k in ("where_lam1", "where_lam0.1") if (S / f"{k}_final.json").exist
 W = {k: J(f"results/pointmaze_ego/split/{k}_final.json") for k in WH}
 DW = J("results/pointmaze_ego/split/dino_what.json")["cls_384"]
 wrow = lambda nm, q, d: f"| {nm} | " + " | ".join(f"{W[k][q]:.3f}" for k in WH) + f" | {d} |"
-for k in ["theirs_slow_lam1", "theirs_slow_lam10"] + WH:
+DM = J("results/pointmaze_ego/split/dino_what_matched.json")
+for k in ["theirs_slow_lam1", "theirs_slow_lam10", "theirs_dino_lam1"] + WH:
     st = torch.load(C / f"{k}.pt", map_location="cpu", weights_only=False)
     p = C / f"{k}_fp16.pt"
     torch.save(dict(model={q: v.half() if v.is_floating_point() else v for q, v in st["model"].items()}, args=st["args"],
@@ -81,9 +83,14 @@ No SIGReg, no split, no KL. Where: the lab's projector on DINOv2 patch tokens, D
 {wrow("food AUC, linear", "food_auc_linear", f"{DW['food_auc_linear']:.4f}")}
 
 - **The what needs no training**: k-means without labels separates ball and block perfectly (purity {DW['cue_purity_kmeans_no_labels']:.2f}, {DW and J("results/pointmaze_ego/split/dino_what.json")["n_looks_val"]} val looks).
+- **In the matched world too**: 2-means on raw DINOv2 CLS separates ball and block with purity {DM["purity_2means_no_labels"]:.2f} (chance {DM["chance"]:.2f}; {DM["n_ball"]} ball and
+  {DM["n_block"]} block looks, Large, no training, no labels). Few looks, and only two objects that differ in shape and colour.
+- **Where head on the matched Medium = run 6 above**: trained on the same 20k frames as run 5, it also gives a thin branching map
+  (`theirs_dino_lam1_pca.png`), slightly below the ResNet from scratch, in about 5 minutes. It has not been trained or tested
+  with objects in the matched world, so "where ignores the objects" is only shown on the old Large data.
 - The where head mostly drops ball / block but still knows about eating. Raw DINOv2 also carries part of the position.
-- where_lam1 had slow weight 1, not 0.01 (the slow term was rescaled after it ran), so the two columns differ in two ways.
-- This Large data still has the OLD walls, camera and driving; the matched world has only been used on Medium.
+- where_lam1 had slow weight 1, not 0.01 (the slow term was rescaled after it ran).
+- The table above uses the OLD Large walls, camera and driving.
 
 """
 NEW = f"""## Morning summary (single seed each)
@@ -206,9 +213,8 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 - Code, in `experiments/pointmaze_ego/`: A `train_split.py`, `eval_split.py`, `diagnose_split.py`; B `encode_patches.py`,
   `train_split_lab.py`; C `train_split_paper.py`; B and C checks `eval_split_lab.py`; this file `write_split_report.py`
 - Numbers, PCA maps and logs: `results/pointmaze_ego/split/`
-- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1 and where_* are in git,
-  the others are on the lab PC only). Steps: lab_sv10 50,000; split_* and paperkl_* 10,000; theirs_* 20,000; where_lam1 25,000;
-  where_lam0.1 20,000:
+- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1, theirs_dino_lam1 and where_lam1 are in git,
+  the others are on the lab PC only). Steps: lab_sv10 50,000; split_* and paperkl_* 10,000; theirs_* 20,000; where_lam1 25,000:
 
 | file | MB | SHA-256 |
 |---|---|---|

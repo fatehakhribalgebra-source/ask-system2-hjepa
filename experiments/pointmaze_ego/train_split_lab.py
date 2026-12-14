@@ -98,11 +98,12 @@ class Split:
 
     def __init__(self, d, tokens=True):
         d = ROOT / d
-        meta = json.load(open(d / "dino_s14_g2.json"))
+        shards = sorted(d.glob("w*.h5"))
         self.file = d / "patch14_s5.bin"
         arrs = {k: [] for k in ("action", "proprio", "xy", "eating")}
-        for s in meta["shards"]:
-            with h5py.File(d / s, "r") as h:
+        for s in shards:
+            with h5py.File(s, "r") as h:
+                self.maze = json.loads(h.attrs["config"])["maze"]
                 for k in arrs:
                     v = h[k][:int(h.attrs["n_frames"])]
                     arrs[k].append(v.reshape(-1, T * SKIP, *v.shape[1:]))

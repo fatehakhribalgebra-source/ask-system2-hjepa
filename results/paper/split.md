@@ -9,6 +9,7 @@
 | 3. as 2, with the lab's earlier code, loss averaged | 0.97 | 0.74 | 0.43 | 0.85 | 0.89 | 7.24 |
 | 4. as 3, world + driving matched to the paper's picture and video | 0.99 | 0.87 | 0.50 | 0.79 | 0.98 | 6.62 |
 | 5. as 4, whole regulariser x 0.1 | 0.98 | 0.85 | 0.44 | 0.76 | 0.96 | 4.43 |
+| 6. as 5, but FROZEN DINOv2 + the lab projector as a where head (same frames) | 0.97 | 0.77 | 0.50 | 0.72 | 0.88 | 4.49 |
 | SIGReg-BN alone, world of 2, loss summed, weight 10 | 0.97 | 0.37 | 0.40 | 0.22 | 0.90 | 14.88 |
 | **paper, Figure 8** (Slow SVReg / SIGReg-BN) | - | - | - | - | - | **4.6** / 16.7 |
 
@@ -35,9 +36,14 @@ No SIGReg, no split, no KL. Where: the lab's projector on DINOv2 patch tokens, D
 | food AUC, linear | 0.998 | 0.9997 |
 
 - **The what needs no training**: k-means without labels separates ball and block perfectly (purity 1.00, 90 val looks).
+- **In the matched world too**: 2-means on raw DINOv2 CLS separates ball and block with purity 1.00 (chance 0.56; 19 ball and
+  15 block looks, Large, no training, no labels). Few looks, and only two objects that differ in shape and colour.
+- **Where head on the matched Medium = run 6 above**: trained on the same 20k frames as run 5, it also gives a thin branching map
+  (`theirs_dino_lam1_pca.png`), slightly below the ResNet from scratch, in about 5 minutes. It has not been trained or tested
+  with objects in the matched world, so "where ignores the objects" is only shown on the old Large data.
 - The where head mostly drops ball / block but still knows about eating. Raw DINOv2 also carries part of the position.
-- where_lam1 had slow weight 1, not 0.01 (the slow term was rescaled after it ran), so the two columns differ in two ways.
-- This Large data still has the OLD walls, camera and driving; the matched world has only been used on Medium.
+- where_lam1 had slow weight 1, not 0.01 (the slow term was rescaled after it ran).
+- The table above uses the OLD Large walls, camera and driving.
 
 ## Morning summary (single seed each)
 
@@ -156,9 +162,8 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 - Code, in `experiments/pointmaze_ego/`: A `train_split.py`, `eval_split.py`, `diagnose_split.py`; B `encode_patches.py`,
   `train_split_lab.py`; C `train_split_paper.py`; B and C checks `eval_split_lab.py`; this file `write_split_report.py`
 - Numbers, PCA maps and logs: `results/pointmaze_ego/split/`
-- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1 and where_* are in git,
-  the others are on the lab PC only). Steps: lab_sv10 50,000; split_* and paperkl_* 10,000; theirs_* 20,000; where_lam1 25,000;
-  where_lam0.1 20,000:
+- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1, theirs_dino_lam1 and where_lam1 are in git,
+  the others are on the lab PC only). Steps: lab_sv10 50,000; split_* and paperkl_* 10,000; theirs_* 20,000; where_lam1 25,000:
 
 | file | MB | SHA-256 |
 |---|---|---|
@@ -171,4 +176,5 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 | paperkl_sv100_fp16.pt | 33.1 | `446fbc68a1bc56667e9eb15619f4168f008b23192de9a1ee9ed7e590ee422869` |
 | theirs_slow_lam1_fp16.pt | 28.6 | `1a42b3f9bf4604a64a3b992f09cb435f48eb9c04af5fde5ac5d9a6e7dcac9cb2` |
 | theirs_slow_lam10_fp16.pt | 28.6 | `3acc7a8e4d8993665f20c93b58a0ddf2de8e0bb02f741d7a7e78056ee684d19e` |
+| theirs_dino_lam1_fp16.pt | 22.0 | `6bf817016d749cc488dcb49642de7fab657755bf305b7fe26a7a0e50023bbfb7` |
 | where_lam1_fp16.pt | 22.0 | `743506496ffdbacd9a241aac9453037c077ffa9fcdbffecd04a320ce5920ece9` |

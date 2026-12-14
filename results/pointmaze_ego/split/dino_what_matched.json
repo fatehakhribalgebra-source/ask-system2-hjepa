@@ -1,0 +1,9 @@
+{
+ "frames": 40000,
+ "n_looks": 34,
+ "n_ball": 19,
+ "n_block": 15,
+ "chance": 0.5588235294117647,
+ "purity_2means_no_labels": 1.0,
+ "nearest_look_same_object": 1.0
+}

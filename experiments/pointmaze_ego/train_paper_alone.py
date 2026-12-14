@@ -151,7 +151,6 @@ class DinoWhere(nn.Module):
 
 class Tokens(lab.Split):
     """cached DINOv2 patch tokens (encode_patches.py)."""
-    maze = "large"
 
 
 KINDS = dict(lab=LabModel, ours=Model, dino=DinoWhere)

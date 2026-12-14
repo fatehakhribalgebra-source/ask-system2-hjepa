@@ -179,7 +179,7 @@ def worker(k, a):
                                 act = np.zeros(2)
                             else:
                                 act, _ = steer(env, p, slow_radius=0.8 if tgt == 2 else 0.0)
-                                act = act + 0.05 * rng.normal(size=2)
+                                act = (0.5 if a.drive == "smooth" else 1.0) * act + 0.05 * rng.normal(size=2)
                         if stage == "look":
                             hold -= 1
                             act = np.array([0.0, np.clip(2.0 * face(env, p), -1, 1)]) + 0.03 * rng.normal(size=2)

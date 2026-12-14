@@ -9,7 +9,8 @@ import numpy as np
 from experiments.pointmaze_ego.eval_split import auc, cue_looks, extra, kmeans2, logit, purity
 from system2.slow_svreg import ridge_r2
 
-TR, VA = "data/pointmaze_ego/large_obj_train", "data/pointmaze_ego/large_obj_val"
+NAME = sys.argv[1] if len(sys.argv) > 1 else "large_obj"
+TR, VA = f"data/pointmaze_ego/{NAME}_train", f"data/pointmaze_ego/{NAME}_val"
 F = {d: np.load(ROOT / d / "dino_s14_g2.npy", mmap_mode="r") for d in (TR, VA)}
 g = {d: extra(d) for d in (TR, VA)}
 rng = np.random.default_rng(0)
@@ -33,5 +34,5 @@ for nm, s in (("cls_384", slice(0, 384)), ("cls_plus_2x2_grid_1920", slice(0, 19
                    cue_purity_kmeans_no_labels=purity(kmeans2((Mv[:, s] - mu) / sd), cv),
                    food_auc_linear=auc(logit(Xt[:, s], yt, Xv[:, s]), yv),
                    xy_r2=float(np.mean(ridge_r2(Rt[:, s], xt, Xv[:, s], g[VA]["xy"][iv]))))
-(ROOT / "results/pointmaze_ego/split/dino_what.json").write_text(json.dumps(out, indent=1))
+(ROOT / "results/pointmaze_ego/split" / ("dino_what.json" if NAME == "large_obj" else f"dino_what_{NAME}.json")).write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))
