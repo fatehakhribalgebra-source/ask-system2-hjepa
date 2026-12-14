@@ -1,0 +1,32 @@
+{
+ "latent": {
+  "g1": 1.0,
+  "g1_n": 150,
+  "plain_floor": "300/300",
+  "colour_screens": "100/100",
+  "min_margin_plain": 1.78,
+  "dim": 384,
+  "wrong_plain": [],
+  "sec": 45.9
+ },
+ "dino_cls": {
+  "g1": 1.0,
+  "g1_n": 150,
+  "plain_floor": "300/300",
+  "colour_screens": "100/100",
+  "min_margin_plain": 13.39,
+  "dim": 384,
+  "wrong_plain": [],
+  "sec": 42.1
+ },
+ "dino_grid": {
+  "g1": 1.0,
+  "g1_n": 150,
+  "plain_floor": "300/300",
+  "colour_screens": "100/100",
+  "min_margin_plain": 12.25,
+  "dim": 6528,
+  "wrong_plain": [],
+  "sec": 43.4
+ }
+}

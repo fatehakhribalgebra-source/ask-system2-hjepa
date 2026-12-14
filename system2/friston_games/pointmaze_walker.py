@@ -43,12 +43,13 @@ class PMScreen:
     def record(self, infos, extra_none=()):
         """extra_none: more plain-maze views (ball anywhere on the floor): with 'none' recorded only at the places, a plain
         view far from them was read as a colour (9 of 224 reads in the first game)"""
-        self.ex = {s: np.stack([self.w.latent(self.frame(s, i['pixels']), i) for i in infos]) for s in self.symbols}
+        f = self.w.read_feat
+        self.ex = {s: np.stack([f(self.frame(s, i['pixels']), i) for i in infos]) for s in self.symbols}
         if len(extra_none):
-            self.ex['none'] = np.concatenate([self.ex['none'], np.stack([self.w.latent(i['pixels'], i) for i in extra_none])])
+            self.ex['none'] = np.concatenate([self.ex['none'], np.stack([f(i['pixels'], i) for i in extra_none])])
 
     def read(self, px, info):
-        z = self.w.latent(px, info)
+        z = self.w.read_feat(px, info)
         d = {s: float(np.min(np.linalg.norm(e - z[None], axis=-1))) for s, e in self.ex.items()}
         return min(d, key=d.get), d
 
@@ -63,13 +64,14 @@ class PointMazeWalker:
 
     def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
                  wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
-                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None, colour_confirm=False, level=None):
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None, colour_confirm=False, level=None, read='latent'):
         from experiments.pointmaze_ts.eval_s2 import SlowPlanner
         from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
         from experiments.pointmaze_ts.mazes import ORIGINAL
         from experiments.pointmaze_ts.play_world import MID, Jepa
         self.torch = torch
         self.J = Jepa(wm)
+        self.read = read                  # how screens are read: 'latent' (what System 2 walks in) or raw frozen DINOv2
         self.level = level
         if level:                         # a trained level (train_levels.py) over this world model's latent: every latent
             from experiments.pointmaze_ts.train_levels import Level         # System 2 and level 1 use is head(latent)
@@ -165,6 +167,23 @@ class PointMazeWalker:
     # ------------------------------------------------------------------ latents
     def _tokens(self, px, info):
         return self.J.see(np.asarray(px)[None], np.r_[info['qpos'], info['qvel']][None])
+
+    @torch.no_grad()
+    def read_feat(self, px, info):
+        """feature a screen is read in. 'latent': the walking latent. 'dino_cls': the frozen DINOv2 CLS token (no projector,
+        no head, nothing trained). 'dino_grid': CLS + the patch tokens pooled to a 4x4 grid (fateh, Dec 14: read WHAT from
+        raw DINOv2, keep the SVReg level for WHERE)"""
+        if self.read == 'latent':
+            return self.latent(px, info)
+        wm = self.J.wm
+        v = (torch.as_tensor(np.ascontiguousarray(np.asarray(px, np.uint8)[None]), device=self.J.dv).permute(0, 3, 1, 2).float() / 255 - 0.5) / 0.5
+        o = wm.encoder.base_model.forward_features(wm.encoder_transform(v))
+        cls = o['x_norm_clstoken'][0]
+        if self.read == 'dino_cls':
+            return cls.cpu().numpy().astype(np.float32)
+        p = o['x_norm_patchtokens'][0]; n = int(round(p.shape[0] ** 0.5))
+        g = torch.nn.functional.adaptive_avg_pool2d(p.T.reshape(1, -1, n, n), 4).reshape(-1) / 4   # 16 cells, scaled to CLS size
+        return torch.cat([cls, g]).cpu().numpy().astype(np.float32)
 
     def latent(self, px, info):
         return self.J.vis(self._tokens(px, info)).cpu().numpy()[0].astype(np.float32)
