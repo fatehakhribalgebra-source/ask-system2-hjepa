@@ -1,0 +1,111 @@
+250 train episodes = 20000 states, pool 250 episodes (2.8 GB) loaded in 2 s
+using 3d prop position use_3d_pos=False
+RUN theirs_slow_lam1: lam_sv 1
+step 1  total 0.7557  pred 0.6222  svreg 0.1274  slow 0.6107  gate_c 0.1000  0.9 it/s
+step 200  total 0.2200  pred 0.1409  svreg 0.0785  slow 0.0643  gate_c 0.0921  24.9 it/s
+step 400  total 0.0763  pred 0.0286  svreg 0.0476  slow 0.0138  gate_c 0.1030  26.7 it/s
+step 600  total 0.1148  pred 0.0864  svreg 0.0282  slow 0.0258  gate_c 0.1171  27.4 it/s
+step 800  total 0.0458  pred 0.0221  svreg 0.0235  slow 0.0115  gate_c 0.1320  27.7 it/s
+step 1000  total 0.0543  pred 0.0347  svreg 0.0195  slow 0.0144  gate_c 0.1385  28.0 it/s
+step 1200  total 0.1022  pred 0.0786  svreg 0.0233  slow 0.0374  gate_c 0.1498  28.1 it/s
+step 1400  total 0.0270  pred 0.0176  svreg 0.0093  slow 0.0083  gate_c 0.1585  28.2 it/s
+step 1600  total 0.0255  pred 0.0106  svreg 0.0148  slow 0.0085  gate_c 0.1618  28.3 it/s
+step 1800  total 0.0235  pred 0.0180  svreg 0.0054  slow 0.0109  gate_c 0.1621  28.3 it/s
+step 2000  total 0.0173  pred 0.0102  svreg 0.0070  slow 0.0070  gate_c 0.1604  28.4 it/s
+step 2200  total 0.0187  pred 0.0120  svreg 0.0067  slow 0.0081  gate_c 0.1644  28.4 it/s
+step 2400  total 0.0299  pred 0.0236  svreg 0.0062  slow 0.0109  gate_c 0.1640  28.5 it/s
+step 2600  total 0.0147  pred 0.0079  svreg 0.0067  slow 0.0092  gate_c 0.1628  28.5 it/s
+step 2800  total 0.0110  pred 0.0060  svreg 0.0050  slow 0.0056  gate_c 0.1625  28.5 it/s
+step 3000  total 0.0181  pred 0.0072  svreg 0.0108  slow 0.0061  gate_c 0.1599  28.5 it/s
+step 3200  total 0.0799  pred 0.0408  svreg 0.0390  slow 0.0137  gate_c 0.1525  28.6 it/s
+step 3400  total 0.0190  pred 0.0122  svreg 0.0068  slow 0.0059  gate_c 0.1653  28.6 it/s
+step 3600  total 0.0139  pred 0.0089  svreg 0.0049  slow 0.0063  gate_c 0.1648  28.6 it/s
+step 3800  total 0.0105  pred 0.0058  svreg 0.0046  slow 0.0074  gate_c 0.1632  28.6 it/s
+step 4000  total 0.0171  pred 0.0087  svreg 0.0084  slow 0.0053  gate_c 0.1599  28.6 it/s
+EVAL step 4000  minutes 2.330  xy_r2 0.981  geodesic_rho 0.815  geodesic_rho_same_heading 0.860  local_rho 0.350  map_score 0.783  heading_r2 0.956  PR 4.378  var_share_pc1_pc2 0.603  pred_rel 0.002  copy_rel 0.014
+step 4200  total 0.0104  pred 0.0091  svreg 0.0013  slow 0.0054  gate_c 0.1568  27.7 it/s
+step 4400  total 0.0084  pred 0.0064  svreg 0.0019  slow 0.0040  gate_c 0.1546  27.7 it/s
+step 4600  total 0.0078  pred 0.0055  svreg 0.0022  slow 0.0060  gate_c 0.1524  27.8 it/s
+step 4800  total 0.0069  pred 0.0058  svreg 0.0009  slow 0.0102  gate_c 0.1486  27.8 it/s
+step 5000  total 0.0112  pred 0.0057  svreg 0.0054  slow 0.0031  gate_c 0.1461  27.9 it/s
+step 5200  total 0.0072  pred 0.0058  svreg 0.0013  slow 0.0062  gate_c 0.1414  27.9 it/s
+step 5400  total 0.0125  pred 0.0103  svreg 0.0022  slow 0.0066  gate_c 0.1398  27.9 it/s
+step 5600  total 0.0102  pred 0.0053  svreg 0.0048  slow 0.0053  gate_c 0.1368  28.0 it/s
+step 5800  total 0.1845  pred 0.1127  svreg 0.0713  slow 0.0447  gate_c 0.1216  28.0 it/s
+step 6000  total 0.0848  pred 0.0641  svreg 0.0204  slow 0.0307  gate_c 0.1469  28.0 it/s
+step 6200  total 0.0280  pred 0.0118  svreg 0.0161  slow 0.0074  gate_c 0.1701  28.0 it/s
+step 6400  total 0.0266  pred 0.0194  svreg 0.0071  slow 0.0124  gate_c 0.1733  28.1 it/s
+step 6600  total 0.0381  pred 0.0301  svreg 0.0079  slow 0.0142  gate_c 0.1726  28.1 it/s
+step 6800  total 0.0356  pred 0.0301  svreg 0.0054  slow 0.0105  gate_c 0.1679  28.1 it/s
+step 7000  total 0.0160  pred 0.0143  svreg 0.0016  slow 0.0075  gate_c 0.1630  28.1 it/s
+step 7200  total 0.0179  pred 0.0155  svreg 0.0024  slow 0.0080  gate_c 0.1588  28.1 it/s
+step 7400  total 0.0107  pred 0.0088  svreg 0.0017  slow 0.0070  gate_c 0.1549  28.2 it/s
+step 7600  total 0.0159  pred 0.0147  svreg 0.0011  slow 0.0082  gate_c 0.1510  28.2 it/s
+step 7800  total 0.0131  pred 0.0119  svreg 0.0011  slow 0.0061  gate_c 0.1508  28.2 it/s
+step 8000  total 0.0105  pred 0.0093  svreg 0.0011  slow 0.0080  gate_c 0.1484  28.2 it/s
+EVAL step 8000  minutes 4.728  xy_r2 0.979  geodesic_rho 0.748  geodesic_rho_same_heading 0.805  local_rho 0.303  map_score 0.716  heading_r2 0.945  PR 4.073  var_share_pc1_pc2 0.615  pred_rel 0.002  copy_rel 0.015
+step 8200  total 0.0097  pred 0.0051  svreg 0.0046  slow 0.0033  gate_c 0.1457  27.8 it/s
+step 8400  total 0.0090  pred 0.0083  svreg 0.0007  slow 0.0066  gate_c 0.1426  27.8 it/s
+step 8600  total 0.0101  pred 0.0069  svreg 0.0032  slow 0.0045  gate_c 0.1392  27.8 it/s
+step 8800  total 0.0077  pred 0.0063  svreg 0.0013  slow 0.0071  gate_c 0.1368  27.8 it/s
+step 9000  total 0.0056  pred 0.0037  svreg 0.0018  slow 0.0035  gate_c 0.1354  27.9 it/s
+step 9200  total 0.0068  pred 0.0064  svreg 0.0003  slow 0.0053  gate_c 0.1321  27.9 it/s
+step 9400  total 0.0250  pred 0.0192  svreg 0.0058  slow 0.0058  gate_c 0.1255  27.9 it/s
+step 9600  total 0.0095  pred 0.0073  svreg 0.0022  slow 0.0056  gate_c 0.1345  27.9 it/s
+step 9800  total 0.0130  pred 0.0115  svreg 0.0015  slow 0.0069  gate_c 0.1305  27.9 it/s
+step 10000  total 0.0057  pred 0.0038  svreg 0.0018  slow 0.0068  gate_c 0.1294  28.0 it/s
+step 10200  total 0.0042  pred 0.0036  svreg 0.0006  slow 0.0049  gate_c 0.1255  28.0 it/s
+step 10400  total 0.0047  pred 0.0033  svreg 0.0014  slow 0.0034  gate_c 0.1239  28.0 it/s
+step 10600  total 0.0054  pred 0.0036  svreg 0.0017  slow 0.0035  gate_c 0.1214  28.0 it/s
+step 10800  total 0.0097  pred 0.0036  svreg 0.0060  slow 0.0040  gate_c 0.1201  28.0 it/s
+step 11000  total 0.0067  pred 0.0056  svreg 0.0010  slow 0.0094  gate_c 0.1196  28.0 it/s
+step 11200  total 0.0113  pred 0.0082  svreg 0.0031  slow 0.0056  gate_c 0.1220  28.0 it/s
+step 11400  total 0.0070  pred 0.0038  svreg 0.0031  slow 0.0024  gate_c 0.1216  28.1 it/s
+step 11600  total 0.0062  pred 0.0052  svreg 0.0009  slow 0.0059  gate_c 0.1193  28.1 it/s
+step 11800  total 0.0050  pred 0.0036  svreg 0.0014  slow 0.0033  gate_c 0.1173  28.1 it/s
+step 12000  total 0.0052  pred 0.0025  svreg 0.0026  slow 0.0034  gate_c 0.1158  28.1 it/s
+EVAL step 12000  minutes 7.120  xy_r2 0.985  geodesic_rho 0.811  geodesic_rho_same_heading 0.836  local_rho 0.387  map_score 0.713  heading_r2 0.961  PR 4.329  var_share_pc1_pc2 0.610  pred_rel 0.002  copy_rel 0.013
+step 12200  total 0.0043  pred 0.0030  svreg 0.0012  slow 0.0038  gate_c 0.1134  27.8 it/s
+step 12400  total 0.0060  pred 0.0036  svreg 0.0024  slow 0.0061  gate_c 0.1126  27.8 it/s
+step 12600  total 0.0098  pred 0.0095  svreg 0.0003  slow 0.0047  gate_c 0.1103  27.8 it/s
+step 12800  total 0.0050  pred 0.0031  svreg 0.0018  slow 0.0066  gate_c 0.1096  27.8 it/s
+step 13000  total 0.0042  pred 0.0030  svreg 0.0012  slow 0.0032  gate_c 0.1080  27.9 it/s
+step 13200  total 0.0033  pred 0.0020  svreg 0.0012  slow 0.0040  gate_c 0.1071  27.9 it/s
+step 13400  total 0.0037  pred 0.0030  svreg 0.0007  slow 0.0033  gate_c 0.1075  27.9 it/s
+step 13600  total 0.0052  pred 0.0032  svreg 0.0019  slow 0.0049  gate_c 0.1047  27.9 it/s
+step 13800  total 0.0041  pred 0.0032  svreg 0.0009  slow 0.0064  gate_c 0.1029  27.9 it/s
+step 14000  total 0.0031  pred 0.0019  svreg 0.0012  slow 0.0036  gate_c 0.1033  27.9 it/s
+step 14200  total 0.0043  pred 0.0027  svreg 0.0016  slow 0.0039  gate_c 0.1004  27.9 it/s
+step 14400  total 0.0055  pred 0.0043  svreg 0.0012  slow 0.0049  gate_c 0.1016  28.0 it/s
+step 14600  total 0.0055  pred 0.0042  svreg 0.0012  slow 0.0030  gate_c 0.1007  28.0 it/s
+step 14800  total 0.0037  pred 0.0033  svreg 0.0004  slow 0.0045  gate_c 0.1005  28.0 it/s
+step 15000  total 0.0038  pred 0.0024  svreg 0.0013  slow 0.0029  gate_c 0.0991  28.0 it/s
+step 15200  total 0.0035  pred 0.0028  svreg 0.0006  slow 0.0033  gate_c 0.0987  28.0 it/s
+step 15400  total 0.0061  pred 0.0043  svreg 0.0018  slow 0.0030  gate_c 0.0980  28.0 it/s
+step 15600  total 0.0044  pred 0.0034  svreg 0.0010  slow 0.0069  gate_c 0.0957  28.0 it/s
+step 15800  total 0.0017  pred 0.0016  svreg 0.0001  slow 0.0050  gate_c 0.0954  28.0 it/s
+step 16000  total 0.0037  pred 0.0034  svreg 0.0002  slow 0.0042  gate_c 0.0949  28.0 it/s
+EVAL step 16000  minutes 9.513  xy_r2 0.984  geodesic_rho 0.854  geodesic_rho_same_heading 0.863  local_rho 0.468  map_score 0.790  heading_r2 0.960  PR 4.041  var_share_pc1_pc2 0.643  pred_rel 0.002  copy_rel 0.010
+step 16200  total 0.0031  pred 0.0021  svreg 0.0010  slow 0.0012  gate_c 0.0951  27.8 it/s
+step 16400  total 0.0022  pred 0.0018  svreg 0.0004  slow 0.0027  gate_c 0.0932  27.8 it/s
+step 16600  total 0.0395  pred 0.0295  svreg 0.0099  slow 0.0092  gate_c 0.0835  27.8 it/s
+checkpoint at step 16704
+step 16800  total 0.0054  pred 0.0031  svreg 0.0023  slow 0.0027  gate_c 0.0970  27.8 it/s
+step 17000  total 0.0033  pred 0.0025  svreg 0.0007  slow 0.0028  gate_c 0.0959  27.8 it/s
+step 17200  total 0.0036  pred 0.0023  svreg 0.0013  slow 0.0049  gate_c 0.0956  27.9 it/s
+step 17400  total 0.0025  pred 0.0024  svreg 0.0001  slow 0.0027  gate_c 0.0941  27.9 it/s
+step 17600  total 0.0029  pred 0.0028  svreg 0.0001  slow 0.0030  gate_c 0.0917  27.9 it/s
+step 17800  total 0.0032  pred 0.0022  svreg 0.0011  slow 0.0030  gate_c 0.0914  27.9 it/s
+step 18000  total 0.0025  pred 0.0014  svreg 0.0010  slow 0.0024  gate_c 0.0902  27.9 it/s
+step 18200  total 0.0016  pred 0.0013  svreg 0.0003  slow 0.0022  gate_c 0.0894  27.9 it/s
+step 18400  total 0.0042  pred 0.0028  svreg 0.0013  slow 0.0018  gate_c 0.0882  27.9 it/s
+step 18600  total 0.0029  pred 0.0021  svreg 0.0008  slow 0.0022  gate_c 0.0879  27.9 it/s
+step 18800  total 0.0030  pred 0.0022  svreg 0.0008  slow 0.0034  gate_c 0.0876  27.9 it/s
+step 19000  total 0.0025  pred 0.0020  svreg 0.0005  slow 0.0030  gate_c 0.0864  27.9 it/s
+step 19200  total 0.0022  pred 0.0014  svreg 0.0008  slow 0.0032  gate_c 0.0855  27.9 it/s
+step 19400  total 0.0035  pred 0.0028  svreg 0.0007  slow 0.0028  gate_c 0.0853  27.9 it/s
+step 19600  total 0.0187  pred 0.0152  svreg 0.0035  slow 0.0041  gate_c 0.0752  28.0 it/s
+step 19800  total 0.0047  pred 0.0032  svreg 0.0015  slow 0.0039  gate_c 0.0853  28.0 it/s
+step 20000  total 0.0036  pred 0.0030  svreg 0.0006  slow 0.0029  gate_c 0.0857  28.0 it/s
+EVAL step 20000  minutes 11.917  xy_r2 0.985  geodesic_rho 0.851  geodesic_rho_same_heading 0.864  local_rho 0.440  map_score 0.759  heading_r2 0.963  PR 4.430  var_share_pc1_pc2 0.602  pred_rel 0.002  copy_rel 0.011
+END theirs_slow_lam1: done at step 20000, 12.0 min, peak GPU 5.0 GB

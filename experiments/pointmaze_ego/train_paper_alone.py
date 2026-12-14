@@ -133,6 +133,30 @@ class Frames(tp.PixelSplit):
         self.maze = json.loads(self.h[0].attrs["config"])["maze"]
 
 
+class DinoWhere(nn.Module):
+    """WHERE = this head, WHAT = DINOv2 itself (dino_what.py). The lab's GlobalProjector (random weights, D = 128) on frozen
+    DINOv2 patch tokens, trained with Slow SVReg only (no SIGReg, no split, no KL) and the lab's gated predictor."""
+
+    def __init__(self, method, c0=0.1):
+        super().__init__()
+        assert method == "slow"
+        self.method = method
+        self.enc = lab.lab_projector()
+        self.pred = LabPredictor(True, c0)
+
+    def encode(self, tok, _=None):
+        lead = tok.shape[:-2]
+        return self.enc(tok.reshape(-1, 196, 384).transpose(1, 2).reshape(-1, 384, 14, 14)).reshape(*lead, D)
+
+
+class Tokens(lab.Split):
+    """cached DINOv2 patch tokens (encode_patches.py)."""
+    maze = "large"
+
+
+KINDS = dict(lab=LabModel, ours=Model, dino=DinoWhere)
+
+
 class Maze:
     def __init__(self, name):
         from envs.pointmaze_ego.world import MAZES, EgoMaze, parse
@@ -155,11 +179,13 @@ def loss_fn(model, f, p, act, lam, beta, lam_sig):
         zh = model.pred(z[:, :-1], act)
     z, zh = z.float(), zh.float()
     pred = (zh - z[:, 1:]).pow(2).sum(-1).mean()
-    if isinstance(model, LabModel):                              # their loss is nn.MSELoss: the mean over the 128 dims
+    if not isinstance(model, Model):                              # their loss is nn.MSELoss: the mean over the 128 dims
         pred = pred / D
     if model.method == "slow":
         reg, slow = svreg(z.reshape(-1, D), 256), slowness(z[..., -D // 8:])
-        return pred + lam * reg + slow / lam, dict(pred=pred, svreg=reg, slow=slow, gate_c=model.pred.c.abs().mean())
+        # the paper: lam = 10, slow weight 1/lam = 0.1. Other lam here rescale BOTH terms together (slow weight lam / 100),
+        # to test the unknown scale of the prediction loss. (where_lam1 ran before this change, with slow weight 1.)
+        return pred + lam * reg + lam / 100 * slow, dict(pred=pred, svreg=reg, slow=slow, gate_c=model.pred.c.abs().mean())
     reg = torch.stack([sigreg(z[:, t], 1024) for t in range(H)]).mean()
     return pred + lam * reg, dict(pred=pred, sigreg=reg)
 
@@ -211,9 +237,9 @@ def evaluate(model, tr, va, _maze, fit_eps):
 
 
 def make(a):
-    m = (LabModel if a.impl == "lab" else Model)(a.method, a.c0).cuda()
-    if a.impl == "lab":
-        act = torch.from_numpy(Frames(a.train).act).flatten(0, 1)
+    m = KINDS[a.impl](a.method, a.c0).cuda()
+    if a.impl != "ours":
+        act = torch.from_numpy((Tokens if a.impl == "dino" else Frames)(a.train).act).flatten(0, 1)
         m.pred.a_mean.copy_(act.mean(0))
         m.pred.a_std.copy_(act.std(0))
     enc = [q for k, q in m.named_parameters() if not k.startswith("pred.")]
@@ -222,7 +248,7 @@ def make(a):
 
 def more_args(ap):
     ap.add_argument("--method", required=True, choices=("slow", "sig"))
-    ap.add_argument("--impl", default="lab", choices=("lab", "ours"), help="lab: their encoder, predictor and loss scale")
+    ap.add_argument("--impl", default="lab", choices=("lab", "ours", "dino"), help="lab: their encoder, predictor and loss scale")
     ap.add_argument("--enc-lr", type=float, default=1e-3)
     ap.set_defaults(train="data/pointmaze_ego/paper_train", val="data/pointmaze_ego/paper_val", batch=32, steps=20000, pool=600,
                     swap=2, gate_step=0, eval_every=4000)
@@ -233,9 +259,10 @@ def final(ck):
     from experiments.pointmaze_ego.eval_split import auc, cue_looks, extra, logit
     st = torch.load(ROOT / ck, map_location="cuda", weights_only=False)
     a = st["args"]
-    m = (LabModel if a.get("impl") == "lab" else Model)(a["method"]).cuda()
+    m = KINDS[a.get("impl", "ours")](a["method"]).cuda()
     m.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in st["model"].items()})
-    tr, va, name = Frames(a["train"]), Frames(a["val"]), Path(ck).stem
+    cls = Tokens if a.get("impl") == "dino" else Frames
+    tr, va, name = cls(a["train"]), cls(a["val"]), Path(ck).stem
     fit = np.arange(tr.n) if tr.n <= 2500 else np.arange(2500)
     ztr, zv = (lab.encode_eps(m, s, e).cpu().numpy() for s, e in ((tr, fit), (va, range(va.n))))
     sub = np.sort(np.random.default_rng(123).choice(tr.n, min(250, tr.n), replace=False))
@@ -284,6 +311,10 @@ if __name__ == "__main__":
         for c in sys.argv[2:]:
             final(c)
     else:
-        lab.Split, lab.make, lab.TOK, lab.POOL_DTYPE, lab.SUFFIX = Frames, make, (224, 224, 3), torch.uint8, "lam"
+        lab.make, lab.SUFFIX = make, "lam"
+        if "dino" in sys.argv:
+            lab.Split = Tokens
+        else:
+            lab.Split, lab.TOK, lab.POOL_DTYPE = Frames, (224, 224, 3), torch.uint8
         lab.loss_fn, lab.evaluate, lab.Maze = loss_fn, evaluate, lambda: None
         lab.main(more_args)

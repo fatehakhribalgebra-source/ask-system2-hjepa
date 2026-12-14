@@ -1,0 +1,12 @@
+2500 train episodes = 200000 states, pool 500 episodes (5.6 GB) loaded in 2 s
+using 3d prop position use_3d_pos=False
+RUN where_lam0.1: lam_sv 0.1
+step 1  total 0.2681  pred 0.2316  svreg 0.3583  slow 0.6775  gate_c 0.1000  1.4 it/s
+step 200  total 0.0670  pred 0.0180  svreg 0.4894  slow 0.0622  gate_c 0.0917  28.6 it/s
+step 400  total 0.0540  pred 0.0197  svreg 0.3427  slow 0.0319  gate_c 0.0903  29.8 it/s
+step 600  total 0.0435  pred 0.0156  svreg 0.2788  slow 0.0196  gate_c 0.1073  28.0 it/s
+step 800  total 0.0342  pred 0.0157  svreg 0.1847  slow 0.0181  gate_c 0.1319  28.9 it/s
+step 1000  total 0.0337  pred 0.0166  svreg 0.1706  slow 0.0184  gate_c 0.1496  29.4 it/s
+step 1200  total 0.0241  pred 0.0096  svreg 0.1445  slow 0.0110  gate_c 0.1664  29.8 it/s
+step 1400  total 0.0205  pred 0.0106  svreg 0.0998  slow 0.0117  gate_c 0.1805  30.0 it/s
+step 1600  total 0.0477  pred 0.0201  svreg 0.2759  slow 0.0259  gate_c 0.1820  30.1 it/s

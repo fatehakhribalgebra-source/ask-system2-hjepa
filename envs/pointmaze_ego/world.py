@@ -72,6 +72,8 @@ class EgoMaze:
     def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0, walls="region"):
         self.wall = parse(MAZES[maze])
         self.size, self.p_present, self.top_size = size, p_present, top_size
+        # 'paper': camera and walls measured from the paper's Figure 1a and the authors' Large tour video (14 Dec 2026)
+        self.wall_h, self.eye = (0.75, 0.2) if walls == "paper" else (WALL_H, EYE)
         self.walls = walls                                 # region: one hue per region; stripes: every block its own pattern
         self.free = [tuple(c) for c in np.argwhere(~self.wall)]           # (row, col) cells
         self._region = {}
@@ -138,6 +140,39 @@ class EgoMaze:
         return out
 
     # ------------------------------------------------------------------------------------------------ model
+    def _paper_walls(self, rng):
+        """their look: two colours per block from a small bright palette; horizontal stripes, vertical stripes or a 2 x 2
+        checkerboard (thin boxes 1 mm proud of the block, no collision). No two blocks are the same."""
+        pal = np.array([(255, 148, 46), (48, 191, 255), (255, 38, 255), (39, 255, 39), (143, 61, 255), (255, 40, 80),
+                        (190, 200, 185), (242, 222, 38), (43, 247, 206), (205, 222, 255)]) / 255
+        out, H, seen = [], self.wall_h, set()
+        for r, c in np.argwhere(self.wall):
+            while True:
+                a, b = rng.permutation(len(pal))[:2]
+                kind, n = ("h", "v", "check")[rng.integers(3)], int(rng.integers(1, 4))
+                key = (a, b, kind, n if kind != "check" else 0)
+                if key not in seen:
+                    seen.add(key)
+                    break
+            x, y = r + 1.0, c + 1.0
+            out.append(f'<geom name="wall_{r}_{c}" type="box" pos="{x} {y} {H / 2}" size="0.5 0.5 {H / 2}" rgba="{_f(pal[a])} 1" '
+                       f'group="1" contype="1" conaffinity="1"/>')
+            geom = lambda p, s: out.append(f'<geom type="box" pos="{_f(p)}" size="{_f(s)}" rgba="{_f(pal[b])} 1" group="2" '
+                                           f'contype="0" conaffinity="0"/>')
+            if kind == "check":
+                for s in (-1, 1):
+                    geom((x, y + 0.25 * s, H / 2 + H / 4 * s), (0.501, 0.249, H / 4))
+                    geom((x + 0.25 * s, y, H / 2 + H / 4 * s), (0.249, 0.501, H / 4))
+                continue
+            for k in range(n):                                   # n stripes of the second colour, all bands equally wide
+                t, half = (2 * k + 1.5) / (2 * n + 1), 0.5 / (2 * n + 1)
+                if kind == "v":
+                    geom((x, y - 0.5 + t, H / 2), (0.501, half, H / 2 + 0.001))
+                    geom((x - 0.5 + t, y, H / 2), (half, 0.501, H / 2 + 0.001))
+                else:
+                    geom((x, y, t * H), (0.501, 0.501, half * H))
+        return out
+
     def _striped(self, rng):
         """wall blocks in two well-separated random hues, 1-3 stripes, vertical or horizontal (thin boxes 1 mm proud of
         the block, no collision), so every block looks different from every other."""
@@ -171,6 +206,9 @@ class EgoMaze:
         floor = (".55 .55 .52", ".42 .42 .40")
         if self.walls == "stripes":                         # as the content-geometry paper's Figure 1a: every wall block
             walls, floor = self._striped(rng), (".16 .17 .18", ".07 .08 .09")     # has two colours and its own stripes
+        sky = (".75 .82 .9", ".95 .95 .95")
+        if self.walls == "paper":
+            walls, floor, sky = self._paper_walls(rng), (".13 .14 .17", ".055 .065 .08"), (".35 .52 .69", ".27 .4 .54")
         conf = "".join(f'<body name="conf{i}" mocap="true" pos="0 0 -5"><geom type="box" size=".025 .025 .004" '
                        f'contype="0" conaffinity="0" group="2" rgba="1 1 1 1"/></body>' for i in range(N_CONFETTI))
         lamps = "".join(f'<body name="lamp{i}" mocap="true" pos="0 0 -5"><geom type="sphere" size=".05" '
@@ -189,7 +227,7 @@ class EgoMaze:
   <asset>
     <texture name="t_floor" type="2d" builtin="checker" rgb1="{floor[0]}" rgb2="{floor[1]}" width="64" height="64"/>
     <texture name="t_wall" type="2d" builtin="gradient" rgb1="1 1 1" rgb2=".72 .72 .72" width="64" height="64"/>
-    <texture name="t_sky" type="skybox" builtin="gradient" rgb1=".75 .82 .9" rgb2=".95 .95 .95" width="64" height="64"/>
+    <texture name="t_sky" type="skybox" builtin="gradient" rgb1="{sky[0]}" rgb2="{sky[1]}" width="64" height="64"/>
     <material name="m_floor" texture="t_floor" texrepeat="24 24"/>
     <material name="m_wall" texture="t_wall" texrepeat="1 1"/>
     <material name="m_glow" emission="1"/>
@@ -206,7 +244,7 @@ class EgoMaze:
       <joint name="ayaw" type="hinge" axis="0 0 1" armature=".05"/>
       <geom name="agent_geom" type="sphere" size="{R_AGENT}" rgba=".2 .2 .9 1" group="3" contype="1" conaffinity="1"
             friction="0 0 0"/>
-      <camera name="ego" pos="0 0 {EYE - R_AGENT}" xyaxes="0 -1 0 0 0 1" fovy="{FOVY}"/>
+      <camera name="ego" pos="0 0 {self.eye - R_AGENT}" xyaxes="0 -1 0 0 0 1" fovy="{FOVY}"/>
     </body>
     <body name="cue_a" mocap="true" pos="0 0 -5">
       <geom type="sphere" size=".15" pos="0 0 .15" rgba=".95 .6 .1 1" contype="1" conaffinity="1" friction="0 0 0" group="2"/></body>
@@ -397,7 +435,7 @@ class EgoMaze:
         """(3,) bool: object present, inside the horizontal field of view, within 8 m, and not hidden by a wall
         (ray from the eye to the object's centre). Ground truth for coverage checks, never shown to the agent."""
         out = np.zeros(3, bool)
-        eye = np.array([*self.xy(), EYE])
+        eye = np.array([*self.xy(), self.eye])
         yaw = self.yaw()
         half = np.radians(FOVY) / 2                          # square frames: horizontal fov = vertical fov
         geomgroup = np.array([0, 1, 0, 0, 0, 0], np.uint8)   # walls only

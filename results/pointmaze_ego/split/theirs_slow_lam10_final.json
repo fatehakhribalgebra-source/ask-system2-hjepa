@@ -1,0 +1,17 @@
+{
+ "ckpt": "checkpoints/pointmaze_split/theirs_slow_lam10.pt",
+ "method": "slow",
+ "lam": 10.0,
+ "step": 20000,
+ "maze": "medium",
+ "train_states": 20000,
+ "val_states": 8000,
+ "xy_r2": 0.9916445016860962,
+ "geodesic_rho": 0.8701679203642371,
+ "geodesic_rho_same_heading": 0.8793183518535302,
+ "local_rho": 0.5017666472185186,
+ "map_score": 0.7936397718482622,
+ "heading_r2": 0.9837518930435181,
+ "PR": 6.617208904677589,
+ "var_share_pc1_pc2": 0.47378351160965704
+}

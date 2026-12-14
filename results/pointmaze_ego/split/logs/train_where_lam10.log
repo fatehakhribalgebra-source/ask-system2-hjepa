@@ -1,0 +1,2 @@
+2500 train episodes = 200000 states, pool 500 episodes (5.6 GB) loaded in 3 s
+using 3d prop position use_3d_pos=False

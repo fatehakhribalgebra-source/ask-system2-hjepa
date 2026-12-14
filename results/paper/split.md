@@ -1,6 +1,45 @@
 # Split (SV map half + SIG event half), first-person PointMaze Large, 14 Dec 2026
 
-## Summary of the day (single seed each)
+## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)
+
+| run (Slow SVReg alone, from scratch, weight 10 unless noted) | xy R2 | path rho | local rho | map score | heading R2 | eff. dim |
+|---|---|---|---|---|---|---|
+| 1. region colours, pre-activation ResNet, loss summed | 0.88 | 0.62 | 0.28 | 0.71 | 0.71 | 2.60 |
+| 2. random stripes, plain 5-block ResNet, loss summed | 0.94 | 0.75 | 0.39 | 0.84 | 0.78 | 3.05 |
+| 3. as 2, with the lab's earlier code, loss averaged | 0.97 | 0.74 | 0.43 | 0.85 | 0.89 | 7.24 |
+| 4. as 3, world + driving matched to the paper's picture and video | 0.99 | 0.87 | 0.50 | 0.79 | 0.98 | 6.62 |
+| 5. as 4, whole regulariser x 0.1 | 0.98 | 0.85 | 0.44 | 0.76 | 0.96 | 4.43 |
+| SIGReg-BN alone, world of 2, loss summed, weight 10 | 0.97 | 0.37 | 0.40 | 0.22 | 0.90 | 14.88 |
+| **paper, Figure 8** (Slow SVReg / SIGReg-BN) | - | - | - | - | - | **4.6** / 16.7 |
+
+- **Run 5 gives the paper's thin, branching map** (`pca3_medium.png`, `theirs_slow_lam1_pca.png`) with eff. dim 4.4 (paper 4.6).
+- What was wrong before: our maze had plain region colours (places looked alike), a camera that was too high, walls that
+  were too short, and swerving driving; the encoder was the Cube / PushT one; the loss was summed over the 128 dims.
+- Not a proof of an exact copy. The paper publishes no code, no first-person path rho, no learning rate for first-person and no
+  loss scale. The x 0.1 weight was chosen after seeing the result of weight 10. Wall patterns are drawn at random in the
+  paper's style, driving speed was read off the authors' Large tour video, and planning success (their main score, 92.9%)
+  was NOT tested. Runs 2 -> 3 and 3 -> 4 change several things at once. Our drive stays near the corridor middle, which by
+  itself makes the map thinner. One seed each.
+
+## Afternoon 2: "where" = a Slow SVReg head on DINOv2, "what" = DINOv2 itself (Large with objects)
+
+No SIGReg, no split, no KL. Where: the lab's projector on DINOv2 patch tokens, D = 128. What: the frozen CLS token.
+
+| | where, weight 1 | what: raw DINOv2 CLS |
+|---|---|---|
+| xy R2 | 0.916 | 0.674 |
+| path rho | 0.617 | - |
+| map score | 0.822 | - |
+| effective dimension | 6.446 | - |
+| ball / block, linear balanced accuracy (chance 0.5) | 0.604 | 1.000 |
+| food AUC, linear | 0.998 | 0.9997 |
+
+- **The what needs no training**: k-means without labels separates ball and block perfectly (purity 1.00, 90 val looks).
+- The where head mostly drops ball / block but still knows about eating. Raw DINOv2 also carries part of the position.
+- where_lam1 had slow weight 1, not 0.01 (the slow term was rescaled after it ran), so the two columns differ in two ways.
+- This Large data still has the OLD walls, camera and driving; the matched world has only been used on Medium.
+
+## Morning summary (single seed each)
 
 | model | gate | map in z_sv | cue (ball / block) | halves separate? |
 |---|---|---|---|---|
@@ -117,8 +156,9 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 - Code, in `experiments/pointmaze_ego/`: A `train_split.py`, `eval_split.py`, `diagnose_split.py`; B `encode_patches.py`,
   `train_split_lab.py`; C `train_split_paper.py`; B and C checks `eval_split_lab.py`; this file `write_split_report.py`
 - Numbers, PCA maps and logs: `results/pointmaze_ego/split/`
-- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10 and paperkl_sv10 are in git, the others are on
-  the lab PC only). lab_sv10 is at step 50,000, all others at 10,000:
+- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1 and where_* are in git,
+  the others are on the lab PC only). Steps: lab_sv10 50,000; split_* and paperkl_* 10,000; theirs_* 20,000; where_lam1 25,000;
+  where_lam0.1 20,000:
 
 | file | MB | SHA-256 |
 |---|---|---|
@@ -129,3 +169,6 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 | paperkl_sv10_fp16.pt | 33.1 | `ebf4b6918962c1ee504822d32c5f84e72a41ca6041f188833c784ae9593f6854` |
 | paperkl_sv30_fp16.pt | 33.1 | `69315e10015dc007948af0988185f9a451a24561e16a49ce6cd6cb7f6c95df3e` |
 | paperkl_sv100_fp16.pt | 33.1 | `446fbc68a1bc56667e9eb15619f4168f008b23192de9a1ee9ed7e590ee422869` |
+| theirs_slow_lam1_fp16.pt | 28.6 | `1a42b3f9bf4604a64a3b992f09cb435f48eb9c04af5fde5ac5d9a6e7dcac9cb2` |
+| theirs_slow_lam10_fp16.pt | 28.6 | `3acc7a8e4d8993665f20c93b58a0ddf2de8e0bb02f741d7a7e78056ee684d19e` |
+| where_lam1_fp16.pt | 22.0 | `743506496ffdbacd9a241aac9453037c077ffa9fcdbffecd04a320ce5920ece9` |

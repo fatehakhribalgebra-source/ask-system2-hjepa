@@ -1,0 +1,21 @@
+{
+ "ckpt": "checkpoints/pointmaze_split/where_lam1.pt",
+ "method": "slow",
+ "lam": 1.0,
+ "step": 25000,
+ "maze": "large",
+ "train_states": 200000,
+ "val_states": 8000,
+ "xy_r2": 0.916201114654541,
+ "geodesic_rho": 0.616631330875166,
+ "geodesic_rho_same_heading": 0.689124739998761,
+ "local_rho": 0.25176026890884884,
+ "map_score": 0.822313566589208,
+ "heading_r2": 0.571406364440918,
+ "PR": 6.445991732899935,
+ "var_share_pc1_pc2": 0.4429986411303891,
+ "food_auc_linear": 0.9982279279694757,
+ "cue_linear_balanced_acc": 0.6041666666666666,
+ "n_looks_train": 2341,
+ "n_looks_val": 90
+}

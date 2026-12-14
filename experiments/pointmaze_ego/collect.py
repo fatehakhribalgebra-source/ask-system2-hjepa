@@ -68,13 +68,19 @@ def face(env, p):
 class Driver:
     """random driving: go-to-cell segments and OU wandering, with OU noise."""
 
-    def __init__(self, env, rng):
+    def __init__(self, env, rng, smooth=False):
         self.env, self.rng, self.left, self.mode = env, rng, 0, "goal"
         self.goal = env.centre(env.free[rng.integers(len(env.free))])
-        self.ou = np.zeros(2)
+        self.ou, self.smooth = np.zeros(2), smooth
 
     def act(self):
         env, rng = self.env, self.rng
+        if self.smooth:                                     # drive to a random cell, then to the next one
+            if np.linalg.norm(self.goal - env.xy()) < 0.25:
+                self.goal = env.centre(env.free[rng.integers(len(env.free))])
+            self.ou += 0.1 * (-self.ou) + 0.1 * rng.normal(size=2)
+            a, _ = steer(env, self.goal)
+            return np.array([0.45 * a[0] + 0.05 * self.ou[0], 0.45 * a[1] + 0.15 * self.ou[1]])
         if self.left <= 0:
             self.mode = "goal" if rng.random() < 0.7 else "wander"
             self.left = int(rng.integers(20, 81))
@@ -117,7 +123,7 @@ def worker(k, a):
             rng = np.random.default_rng(s_beh)
             obs = env.reset(seed=s_start, obj_seed=s_obj)
             visit = a.objects and rng.random() < a.p_visit and env.present.any()
-            drv = Driver(env, rng)
+            drv = Driver(env, rng, a.drive == "smooth")
             queue, stage, hold, stuck, hist, rounds = [], None, 0, 0, [], 0
             cells0 = np.full((3, 2), -1, np.int16)
             for i, c in env.obj_cells.items():
@@ -225,7 +231,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="smoke")
     ap.add_argument("--maze", default="large")
-    ap.add_argument("--walls", default="region", choices=("region", "stripes"), help="stripes: the paper's look")
+    ap.add_argument("--walls", default="region", choices=("region", "stripes", "paper"), help="stripes: the paper's look")
+    ap.add_argument("--drive", default="noisy", choices=("noisy", "smooth"), help="smooth: along the corridor middle, gentle turns, as in the paper's video")
     ap.add_argument("--objects", action="store_true", help="cue A, cue B and food at random places")
     ap.add_argument("--p-present", type=float, default=0.5, help="chance each object is present in an episode")
     ap.add_argument("--p-visit", type=float, default=0.5, help="chance an episode is scripted visits")

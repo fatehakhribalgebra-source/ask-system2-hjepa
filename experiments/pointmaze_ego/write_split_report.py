@@ -35,7 +35,58 @@ def r4(name, *k, d=3):
     return f"| {name} | " + " | ".join(f"{functools.reduce(lambda a, b: a[b], k, X[q]):.{d}f}" for q in N) + " |"
 g4 = lambda name, key: f"| {name} | " + " | ".join(f"{Y[q]['gate'][key]:.3f}" for q in N) + " |"
 kl_end = {k: Y[k]["train_log"][-1]["kl"] for k in N[1:]}
-NEW = f"""## Summary of the day (single seed each)
+P = [("med_slow_lam10", "1. region colours, pre-activation ResNet, loss summed"), ("paper_slow_lam10", "2. random stripes, plain 5-block ResNet, loss summed"),
+     ("labcode_slow_lam10", "3. as 2, with the lab's earlier code, loss averaged"), ("theirs_slow_lam10", "4. as 3, world + driving matched to the paper's picture and video"),
+     ("theirs_slow_lam1", "5. as 4, whole regulariser x 0.1"), ("paper_sig_lam10", "SIGReg-BN alone, world of 2, loss summed, weight 10")]
+Q = {k: J(f"results/pointmaze_ego/split/{k}_final.json") for k, _ in P}
+K = ("xy_r2", "geodesic_rho", "local_rho", "map_score", "heading_r2", "PR")
+paper_rows = "\n".join(f"| {nm} | " + " | ".join(f"{Q[k][q]:.2f}" for q in K) + " |" for k, nm in P)
+WH = [k for k in ("where_lam1", "where_lam0.1") if (S / f"{k}_final.json").exists()]
+W = {k: J(f"results/pointmaze_ego/split/{k}_final.json") for k in WH}
+DW = J("results/pointmaze_ego/split/dino_what.json")["cls_384"]
+wrow = lambda nm, q, d: f"| {nm} | " + " | ".join(f"{W[k][q]:.3f}" for k in WH) + f" | {d} |"
+for k in ["theirs_slow_lam1", "theirs_slow_lam10"] + WH:
+    st = torch.load(C / f"{k}.pt", map_location="cpu", weights_only=False)
+    p = C / f"{k}_fp16.pt"
+    torch.save(dict(model={q: v.half() if v.is_floating_point() else v for q, v in st["model"].items()}, args=st["args"],
+                    lam_sv=st["lam_sv"], step=st["step"]), p)
+    ck.append((k, p.stat().st_size / 1e6, hashlib.sha256(p.read_bytes()).hexdigest()))
+LATE = f"""## Afternoon 1: the paper's Slow SVReg, recreated (first-person Medium, 20k frames, 20k steps)
+
+| run (Slow SVReg alone, from scratch, weight 10 unless noted) | xy R2 | path rho | local rho | map score | heading R2 | eff. dim |
+|---|---|---|---|---|---|---|
+{paper_rows}
+| **paper, Figure 8** (Slow SVReg / SIGReg-BN) | - | - | - | - | - | **4.6** / 16.7 |
+
+- **Run 5 gives the paper's thin, branching map** (`pca3_medium.png`, `theirs_slow_lam1_pca.png`) with eff. dim {Q['theirs_slow_lam1']['PR']:.1f} (paper 4.6).
+- What was wrong before: our maze had plain region colours (places looked alike), a camera that was too high, walls that
+  were too short, and swerving driving; the encoder was the Cube / PushT one; the loss was summed over the 128 dims.
+- Not a proof of an exact copy. The paper publishes no code, no first-person path rho, no learning rate for first-person and no
+  loss scale. The x 0.1 weight was chosen after seeing the result of weight 10. Wall patterns are drawn at random in the
+  paper's style, driving speed was read off the authors' Large tour video, and planning success (their main score, 92.9%)
+  was NOT tested. Runs 2 -> 3 and 3 -> 4 change several things at once. Our drive stays near the corridor middle, which by
+  itself makes the map thinner. One seed each.
+
+## Afternoon 2: "where" = a Slow SVReg head on DINOv2, "what" = DINOv2 itself (Large with objects)
+
+No SIGReg, no split, no KL. Where: the lab's projector on DINOv2 patch tokens, D = 128. What: the frozen CLS token.
+
+| | {" | ".join("where, weight " + k.split("lam")[1] for k in WH)} | what: raw DINOv2 CLS |
+|---|{"---|" * (len(WH) + 1)}
+{wrow("xy R2", "xy_r2", f"{DW['xy_r2']:.3f}")}
+{wrow("path rho", "geodesic_rho", "-")}
+{wrow("map score", "map_score", "-")}
+{wrow("effective dimension", "PR", "-")}
+{wrow("ball / block, linear balanced accuracy (chance 0.5)", "cue_linear_balanced_acc", f"{DW['cue_linear_balanced_acc']:.3f}")}
+{wrow("food AUC, linear", "food_auc_linear", f"{DW['food_auc_linear']:.4f}")}
+
+- **The what needs no training**: k-means without labels separates ball and block perfectly (purity {DW['cue_purity_kmeans_no_labels']:.2f}, {DW and J("results/pointmaze_ego/split/dino_what.json")["n_looks_val"]} val looks).
+- The where head mostly drops ball / block but still knows about eating. Raw DINOv2 also carries part of the position.
+- where_lam1 had slow weight 1, not 0.01 (the slow term was rescaled after it ran), so the two columns differ in two ways.
+- This Large data still has the OLD walls, camera and driving; the matched world has only been used on Medium.
+
+"""
+NEW = f"""## Morning summary (single seed each)
 
 | model | gate | map in z_sv | cue (ball / block) | halves separate? |
 |---|---|---|---|---|
@@ -87,7 +138,7 @@ split 64 / 64, plus 0.1 * Gaussian KL( p(sv, sig) || p(sv) p(sig) ). Neither get
 """
 md = f"""# Split (SV map half + SIG event half), first-person PointMaze Large, 14 Dec 2026
 
-{NEW}**Negative: all three SVReg weights (10, 30, 100) failed the 10k-step gate, so no run of A went to 50k steps.**
+{LATE}{NEW}**Negative: all three SVReg weights (10, 30, 100) failed the 10k-step gate, so no run of A went to 50k steps.**
 No KL term and no top-k floor were used. Single seed (0) per weight.
 
 ## Gate at 10k steps (z_sv, val; `split_sv*.json`)
@@ -155,8 +206,9 @@ thing that satisfies the variance floor. Nothing in the loss tells the two halve
 - Code, in `experiments/pointmaze_ego/`: A `train_split.py`, `eval_split.py`, `diagnose_split.py`; B `encode_patches.py`,
   `train_split_lab.py`; C `train_split_paper.py`; B and C checks `eval_split_lab.py`; this file `write_split_report.py`
 - Numbers, PCA maps and logs: `results/pointmaze_ego/split/`
-- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10 and paperkl_sv10 are in git, the others are on
-  the lab PC only). lab_sv10 is at step 50,000, all others at 10,000:
+- Checkpoints, fp16 (`checkpoints/pointmaze_split/`; split_sv100, lab_sv10, paperkl_sv10, theirs_slow_lam1 and where_* are in git,
+  the others are on the lab PC only). Steps: lab_sv10 50,000; split_* and paperkl_* 10,000; theirs_* 20,000; where_lam1 25,000;
+  where_lam0.1 20,000:
 
 | file | MB | SHA-256 |
 |---|---|---|
