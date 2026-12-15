@@ -17,14 +17,16 @@ def jpg(a, q=80):
     b = io.BytesIO(); Image.fromarray(np.asarray(a, np.uint8)).save(b, 'JPEG', quality=q); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 
 
-def main(res, out):
+def main(res, out, mode='scene'):
     r = Path(res)
     trials = json.loads((r / 'trials.json').read_text())['trials']
     walks = json.loads((r / 'walks.json').read_text()); legs = json.loads((r / 'legs.json').read_text())
     T = np.load(r / 'keeper_ticks.npz'); xy, Zg = T['xy'], T['z']
     w = FourPlaceWalker(arm_shift=0.3, kernel_q=0.8, colour_confirm=True, seed=42, cap=60, tol=0.5, log=[], checkpoints=False,
                         opt_steps=30, screens=True, fb_symbol='white', n_none=0, wm=None, level='fast_K1_D384_lam30',
-                        read='dino_cls', screen_mode='scene')
+                        read='dino_cls', screen_mode=mode)
+    from system2.friston_games.scene_objects import SHAPE_OF
+    nm = (lambda c: f'{c} {SHAPE_OF[c]}') if mode == 'shapes' else (lambda c: f'{c} ball')
     st = lambda p: dict(qpos=np.asarray(p, float), qvel=np.zeros(2))
     li, wl = 0, []
     for x in walks:
@@ -51,13 +53,13 @@ def main(res, out):
             vis = BALL_SYMBOLS[s.get('vis_true', s['vis'])]
             if vis != 'none':
                 views.append((vis, place, w.screen.frame(vis, None, here), here, kt))
-                tl += [dict(k=kt, j=len(views) - 1, t=t, at=place, txt=f"at {place}: sees a {vis} ball (read {BALL_SYMBOLS[s['vis']]})",
+                tl += [dict(k=kt, j=len(views) - 1, t=t, at=place, txt=f"at {place}: sees a {nm(vis)} (read {BALL_SYMBOLS[s['vis']]})",
                             tally=f'{right} right · {wrong} wrong')] * BALL_REP
             if s['choice']:
                 ok = s.get('fb_true', s['fb']) == 1; right += ok; wrong += not ok
                 if ok:
                     views.append(('white', place, w.screen.frame('white', None, here), here, kt))
-                    tl += [dict(k=kt, j=len(views) - 1, t=t, at=place, txt=f'touched the {CN[s["choice"] - 1]} ball: correct, the white ball appears',
+                    tl += [dict(k=kt, j=len(views) - 1, t=t, at=place, txt=f'touched the {CN[s["choice"] - 1]} ball: correct, the {nm("white")} appears',
                                 tally=f'{right} right · {wrong} wrong')] * BALL_REP
                 else:
                     tl += [dict(k=kt, t=t, txt=f'touched the {CN[s["choice"] - 1]} ball: wrong, nothing appears', tally=f'{right} right · {wrong} wrong')] * BALL_REP
@@ -93,19 +95,19 @@ def main(res, out):
                       tl=tl, n_trials=len(trials),
                       facts=[['Floor', f'geometry {round(float(vg.sum())*100)}%', "of the walk on the head's first 2 axes"],
                              ['Height', f'DINOv2 PC{ax+1} {round(float(vd[ax])*100)}%', f'raw CLS, from the mean plain view; drawn ×{K}'],
-                             ['Ball heights', ' · '.join(f'{o} {v:+.1f}' for o, v in sorted(means.items(), key=lambda x: -x[1])),
+                             ['Outcome heights', ' · '.join(f'{o} {v:+.1f}' for o, v in sorted(means.items(), key=lambda x: -x[1])),
                               f'plain maze views {dw[:, ax].std():.1f} spread around 0'],
-                             ['Ball views', f'{len(views)}', f'geometry moves {np.median(gerr):.1f} from the plain view at the same spot (walk spread {np.linalg.norm(gw - gw.mean(0), axis=1).mean():.1f})']],
-                      note=(f'{len(trials)} trials. Each ball appears in the maze at the place the agent reached, about one cell wide, with the agent on top; '
+                             ['Outcome views', f'{len(views)}', f'geometry moves {np.median(gerr):.1f} from the plain view at the same spot (walk spread {np.linalg.norm(gw - gw.mean(0), axis=1).mean():.1f})']],
+                      note=(f'{len(trials)} trials. Each ' + ('outcome appears as its own shape (red triangle, green square, blue circle, white star = correct)' if mode == 'shapes' else 'ball appears') + ' in the maze at the place the agent reached, about one cell wide, with the agent on top; '
                             'System 2 reads its colour from frozen DINOv2 and walks by the fast level\'s geometry latent. '
                             'Every view stands on the floor where the geometry head puts that frame, at the height DINOv2 gives it.'))
     sm = lambda a: np.asarray(Image.fromarray(np.asarray(a, np.uint8)).resize((160, 160), Image.LANCZOS))
     IMG = dict(walk=[jpg(sm(p), 70) if i in ticks_used else '' for i, p in enumerate(walk_px)], obj=[jpg(v[2]) for v in views])
     tpl = (Path(__file__).parent / 'game3d_template.html').read_text()
     Path(out).parent.mkdir(parents=True, exist_ok=True)
-    Path(out).write_text(tpl.replace('<<DATA>>', json.dumps(D, separators=(',', ':'))).replace('<<IMG>>', json.dumps(IMG)))
+    Path(out).write_text(tpl.replace('<<DATA>>', json.dumps(D, separators=(',', ':'))).replace('<<IMG>>', json.dumps(IMG)).replace('<<SHAPES>>', json.dumps(SHAPE_OF if mode == 'shapes' else {})))
     print(out, len(tl), len(views), commit, {k: v['K'] for k, v in D.items()})
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

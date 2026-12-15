@@ -60,3 +60,31 @@ def draw_ball(img, rgb, c, cell, ss=4):
     d.ellipse([cx - R, cy - R, cx + R, cy + R], outline='#1a1a1a', width=max(1, int(ss * 0.8)))
     out = img.copy(); out[y0:y1, x0:x1] = np.asarray(patch.resize((x1 - x0, y1 - y0), Image.LANCZOS))
     return out
+
+
+SHAPE_OF = dict(red='triangle', green='square', blue='circle', white='star')   # fateh, Dec 15: 'put different shapes'
+
+
+def draw_shape(img, rgb, shape, c, cell, ss=4):
+    """a flat shape of colour rgb (about one cell wide, dark outline) centred at pixel c: triangle, square, circle or star"""
+    H, W = img.shape[:2]; r = cell * 0.55
+    x0, y0 = int(max(0, c[0] - r - 3)), int(max(0, c[1] - r - 3)); x1, y1 = int(min(W, c[0] + r + 4)), int(min(H, c[1] + r + 4))
+    patch = Image.fromarray(img[y0:y1, x0:x1]).resize(((x1 - x0) * ss, (y1 - y0) * ss), Image.NEAREST)
+    d = ImageDraw.Draw(patch); cx, cy, R = (c[0] - x0) * ss, (c[1] - y0) * ss, r * ss
+    f, k, lw = tuple(int(v) for v in rgb), '#1a1a1a', max(1, int(ss * 0.8))
+    if shape == 'triangle':
+        d.polygon([(cx, cy - R), (cx + R * .95, cy + R * .75), (cx - R * .95, cy + R * .75)], fill=f, outline=k, width=lw)
+    elif shape == 'square':
+        q = R * .78; d.rectangle([cx - q, cy - q, cx + q, cy + q], fill=f, outline=k, width=lw)
+    elif shape == 'circle':
+        q = R * .85; d.ellipse([cx - q, cy - q, cx + q, cy + q], fill=f, outline=k, width=lw)
+    elif shape == 'star':
+        a = np.pi / 2 + np.arange(10) * np.pi / 5; rr = np.where(np.arange(10) % 2 == 0, R, R * .42)
+        d.polygon(list(zip(cx + rr * np.cos(a), cy - rr * np.sin(a))), fill=f, outline=k, width=lw)
+    out = img.copy(); out[y0:y1, x0:x1] = np.asarray(patch.resize((x1 - x0, y1 - y0), Image.LANCZOS))
+    return out
+
+
+def draw_outcome(img, symbol, rgb, c, cell, mode='scene'):
+    """scene: a shaded ball; shapes: that colour drawn as its own shape (SHAPE_OF)"""
+    return draw_shape(img, rgb, SHAPE_OF[symbol], c, cell) if mode == 'shapes' else draw_ball(img, rgb, c, cell)

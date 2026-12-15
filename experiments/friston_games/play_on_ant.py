@@ -87,7 +87,7 @@ def main():
     ap.add_argument('--check-screens', type=int, default=0, help='G1: read this many screens first, then play')
     ap.add_argument('--kernel-q', type=float, default=0.95, help='pointmaze4: kernel radius quantile')
     ap.add_argument('--colour-confirm', action='store_true', help='pointmaze4: at a ball place arrival needs a colour read')
-    ap.add_argument('--screen-mode', default='flat', choices=['flat', 'scene'], help='pointmaze4: outcome as a full-view colour (flat) or a ball drawn in the maze at the place (scene)')
+    ap.add_argument('--screen-mode', default='flat', choices=['flat', 'scene', 'shapes'], help='pointmaze4: outcome as a full-view colour (flat), a ball drawn in the maze at the place (scene), or a coloured shape there (shapes)')
     ap.add_argument('--read', default='latent', choices=['latent', 'dino_cls', 'dino_grid'], help='pointmaze4: read screens in the walking latent or in raw frozen DINOv2 features')
     ap.add_argument('--level', default=None, help='pointmaze4: trained level over the lab world model, e.g. fast_K1_D384_lam30')
     ap.add_argument('--arm-shift', type=float, default=0.3, help='pointmaze4: A and B off their room corner')

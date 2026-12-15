@@ -42,7 +42,7 @@ class PMScreen:
             return np.asarray(normal_px, np.uint8)
         if self.mode == 'flat':
             return np.broadcast_to(np.array(SCREEN_RGB[symbol], np.uint8), (224, 224, 3)).copy()
-        from .scene_objects import fit_pixel_map, draw_ball
+        from .scene_objects import fit_pixel_map, draw_outcome
         S = self.w.S
         if self.A is None:
             self.A = fit_pixel_map(S.image, np.argwhere(~np.asarray(self.w.walls)) + self.w.MID)
@@ -50,7 +50,7 @@ class PMScreen:
         k = min(self.w.xy, key=lambda j: float(np.abs(xy - self.w.xy[j]).max()))
         on, off = S.image(xy, True), S.image(xy, False)
         ball = np.abs(on.astype(int) - off.astype(int)).sum(-1) > 30
-        im = draw_ball(off, SCREEN_RGB[symbol], np.r_[self.w.xy[k], 1] @ self.A, float(np.linalg.norm(self.A[0])))
+        im = draw_outcome(off, symbol, SCREEN_RGB[symbol], np.r_[self.w.xy[k], 1] @ self.A, float(np.linalg.norm(self.A[0])), self.mode)
         im[ball] = on[ball]
         return im
 
@@ -118,7 +118,7 @@ class PointMazeWalker:
         r2 = np.random.default_rng(seed + 1)
         floor = [self._info(sample_start(self.walls, r2)[:2], r2.uniform(-1, 1, 2)) for _ in range(n_none)]
         ex_infos = [i for v in self.ex.values() for i in v]
-        if screen_mode == 'scene':      # a ball in the scene moves with the agent's spot in the view: remember 25 views per
+        if screen_mode in ('scene', 'shapes'):      # a ball in the scene moves with the agent's spot in the view: remember 25 views per
             r3 = np.random.default_rng(seed + 11)       # place spread over the arrival box (5 at +-0.15 misread white as green)
             ex_infos = [self._info(self.xy[k] + r3.uniform(-tol, tol, 2)) for k in PLACE_CELL for _ in range(25)]
         self.screen.record(ex_infos, floor)
