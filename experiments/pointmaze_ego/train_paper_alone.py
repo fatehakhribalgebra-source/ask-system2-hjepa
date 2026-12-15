@@ -155,11 +155,39 @@ class DinoWhere(nn.Module):
         return self.enc(tok.reshape(-1, 196, 384).transpose(1, 2).reshape(-1, 384, 14, 14)).reshape(*lead, D)
 
 
+class TokenTransformer(nn.Module):
+    """14 x 14 DINOv2 patch tokens -> one latent: linear to 256, learned positions, a readout token, 4 pre-norm layers of 8 heads."""
+
+    def __init__(self, width=256, depth=4, heads=8):
+        super().__init__()
+        self.inp = nn.Sequential(nn.LayerNorm(384), nn.Linear(384, width))
+        self.pos = nn.Parameter(torch.randn(1, 197, width) * 0.02)
+        self.read = nn.Parameter(torch.randn(1, 1, width) * 0.02)
+        self.net = nn.TransformerEncoder(nn.TransformerEncoderLayer(width, heads, 4 * width, 0.0, "gelu", batch_first=True, norm_first=True),
+                                         depth, enable_nested_tensor=False)
+        self.out = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, D))
+
+    def forward(self, tok):
+        x = torch.cat([self.read.expand(len(tok), -1, -1), self.inp(tok)], 1) + self.pos
+        return self.out(self.net(x)[:, 0])
+
+
+class DinoTransformer(DinoWhere):
+    """15 Dec: as DinoWhere, with a small transformer in place of the lab's convolutional projector."""
+
+    def __init__(self, method, c0=0.1):
+        super().__init__(method, c0)
+        self.enc = TokenTransformer()
+
+    def encode(self, tok, _=None):
+        return self.enc(tok.reshape(-1, 196, 384)).reshape(*tok.shape[:-2], D)
+
+
 class Tokens(lab.Split):
     """cached DINOv2 patch tokens (encode_patches.py)."""
 
 
-KINDS = dict(lab=LabModel, ours=Model, dino=DinoWhere)
+KINDS = dict(lab=LabModel, ours=Model, dino=DinoWhere, dino_tf=DinoTransformer)
 
 
 class Maze:
@@ -245,7 +273,7 @@ def make(a):
     set_dim(a.dim)
     m = KINDS[a.impl](a.method, a.c0).cuda()
     if a.impl != "ours":
-        act = torch.from_numpy((Tokens if a.impl == "dino" else Frames)(a.train).act).flatten(0, 1)
+        act = torch.from_numpy((Tokens if a.impl.startswith("dino") else Frames)(a.train).act).flatten(0, 1)
         m.pred.a_mean.copy_(act.mean(0))
         m.pred.a_std.copy_(act.std(0))
     enc = [q for k, q in m.named_parameters() if not k.startswith("pred.")]
@@ -254,7 +282,7 @@ def make(a):
 
 def more_args(ap):
     ap.add_argument("--method", required=True, choices=("slow", "sig"))
-    ap.add_argument("--impl", default="lab", choices=("lab", "ours", "dino"), help="lab: their encoder, predictor and loss scale")
+    ap.add_argument("--impl", default="lab", choices=("lab", "ours", "dino", "dino_tf"), help="lab: their encoder, predictor and loss scale")
     ap.add_argument("--enc-lr", type=float, default=1e-3)
     ap.add_argument("--dim", type=int, default=128, help="latent size D")
     ap.set_defaults(train="data/pointmaze_ego/paper_train", val="data/pointmaze_ego/paper_val", batch=32, steps=20000, pool=600,
@@ -269,7 +297,7 @@ def final(ck):
     set_dim(a.get("dim", 128))
     m = KINDS[a.get("impl", "ours")](a["method"]).cuda()
     m.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in st["model"].items()})
-    cls = Tokens if a.get("impl") == "dino" else Frames
+    cls = Tokens if a.get("impl", "ours").startswith("dino") else Frames
     tr, va, name = cls(a["train"]), cls(a["val"]), Path(ck).stem
     fit = np.arange(tr.n) if tr.n <= 2500 else np.arange(2500)
     ztr, zv = (lab.encode_eps(m, s, e).cpu().numpy() for s, e in ((tr, fit), (va, range(va.n))))
@@ -320,7 +348,7 @@ if __name__ == "__main__":
             final(c)
     else:
         lab.make, lab.SUFFIX = make, "lam"
-        if "dino" in sys.argv:
+        if {"dino", "dino_tf"} & set(sys.argv):
             lab.Split = Tokens
         else:
             lab.Split, lab.TOK, lab.POOL_DTYPE = Frames, (224, 224, 3), torch.uint8

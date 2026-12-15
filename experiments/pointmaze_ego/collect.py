@@ -99,7 +99,7 @@ def worker(k, a):
     import h5py
     from envs.pointmaze_ego.world import EAT_DIST, EgoMaze
     env = EgoMaze(maze=a.maze, size=a.size, p_present=a.p_present if a.objects else 0.0, top_size=a.top_size, walls=a.walls,
-                  celebrate=not a.no_celebrate)
+                  celebrate=not (a.no_celebrate or a.flag), flag=a.flag)
     out = Path(a.out) / f"w{k:02d}.h5"
     S, N0, E0 = a.size, a.episodes * a.steps, a.episodes
     with h5py.File(out, "w") as h:
@@ -170,11 +170,13 @@ def worker(k, a):
                     elif stage is None and queue:
                         tgt, stage, hold = int(queue.pop(0)), "go", 0
                         look_d = rng.uniform(0.5, 0.6)
+                        if a.flag:                           # eat from different distances and angles, as the game's agent does
+                            stop_f, off = rng.uniform(0.25, 0.39), rng.uniform(-0.45, 0.45)
                     if stage in ("go", "look", "eat"):
                         p = env.obj_xy(tgt)
                         dist = np.linalg.norm(p - env.xy())
                         if stage == "go":
-                            stop = look_d if tgt < 2 else 0.27
+                            stop = look_d if tgt < 2 else stop_f if a.flag else 0.27
                             if dist <= stop:
                                 stage, hold = ("look", int(rng.integers(10, 21))) if tgt < 2 else ("eat", 0)
                                 act = np.zeros(2)
@@ -188,8 +190,8 @@ def worker(k, a):
                                 stage = None
                                 hist.clear()
                         elif stage == "eat":
-                            act = np.array([0.0, np.clip(1.5 * face(env, p), -0.5, 0.5)])
-                            if dist > EAT_DIST * 0.9 and env.eat_t < 0:
+                            act = np.array([0.0, np.clip(1.5 * (face(env, p) + (off if a.flag else 0)), -0.5, 0.5)])
+                            if dist > (0.39 if a.flag else EAT_DIST * 0.9) and env.eat_t < 0:
                                 act[0] = 0.25
                             hold += 1
                             if hold > 80 and env.eat_t < 0:   # never started (should not happen): move on
@@ -244,6 +246,7 @@ def main():
     ap.add_argument("--size", type=int, default=224)
     ap.add_argument("--top-size", type=int, default=0)
     ap.add_argument("--no-celebrate", action="store_true", help="eating only shrinks the food, no flashing scene")
+    ap.add_argument("--flag", action="store_true", help="cheese with holes; a small flag rises out of it while it is eaten (no flashing scene)")
     ap.add_argument("--debug", action="store_true")
     ap.add_argument("--out", default=None, help="default data/pointmaze_ego/<name>")
     a = ap.parse_args()

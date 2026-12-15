@@ -69,12 +69,13 @@ def _f(v):
 
 
 class EgoMaze:
-    def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0, walls="region", cue_b="block", celebrate=True):
+    def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0, walls="region", cue_b="block", celebrate=True, flag=False):
         self.wall = parse(MAZES[maze])
         self.size, self.p_present, self.top_size = size, p_present, top_size
         # 'paper': camera and walls measured from the paper's Figure 1a and the authors' Large tour video (14 Dec 2026)
         self.wall_h, self.eye = (0.75, 0.2) if walls == "paper" else (WALL_H, EYE)
         self.celebrate = celebrate                         # False: eating only shrinks the food, no flashing scene
+        self.flag = flag                                   # 15 Dec: cheese with holes; a small flag rises out of it while it is eaten
         self.cue_b = cue_b                                 # block (violet) or pyramid (white)
         self.walls = walls                                 # region: one hue per region; stripes: every block its own pattern
         self.free = [tuple(c) for c in np.argwhere(~self.wall)]           # (row, col) cells
@@ -222,6 +223,19 @@ class EgoMaze:
         wedge = "-.15 -.11 0  .15 -.11 0  -.15 -.11 .16  -.15 .11 0  .15 .11 0  -.15 .11 .16"
         cue_b = ('<geom type="mesh" mesh="pyramid" rgba="1 1 1 1"' if self.cue_b == "pyramid" else
                  '<geom type="box" size=".13 .13 .13" pos="0 0 .13" rgba=".55 .2 .85 1"') + ' contype="1" conaffinity="1" friction="0 0 0" group="2"/>'
+        holes, flag = "", ""
+        if self.flag:
+            disc = lambda p, r, e: (f'<geom type="cylinder" size="{r} .002" pos="{p}" euler="{e}" rgba=".55 .36 .05 1" contype="0" '
+                                    f'conaffinity="0" group="2"/>')
+            for s in (-1, 1):                               # on both triangular sides, the back, and the slope
+                holes += "".join(disc(f"{x} {s * .11} {z}", r, "1.5708 0 0") for x, z, r in ((-.11, .085, .022), (-.06, .04, .026), (.02, .03, .018), (-.12, .03, .014)))
+            holes += "".join(disc(f"-.15 {y} {z}", r, "0 1.5708 0") for y, z, r in ((-.05, .1, .028), (.05, .06, .032), (-.04, .035, .016)))
+            holes += "".join(disc(f"{x} {y} {.08 - x * .16 / .3:.4f}", r, "0 .4900 0") for x, y, r in ((-.08, -.04, .028), (-.02, .05, .032), (.06, -.03, .022)))
+            # a pole and a 4 x 3 black and white chequered cloth (no wall looks like it)
+            cloth = "".join(f'<geom type="box" size=".003 .025 .025" pos="0 {-.075 + .05 * i:.3f} {.2 + .05 * j:.3f}" rgba="{"1 1 1" if (i + j) % 2 else ".03 .03 .03"} 1" '
+                            f'contype="0" conaffinity="0" group="2"/>' for i in range(4) for j in range(3))
+            flag = (f'<body name="flag" mocap="true" pos="0 0 -5"><geom type="cylinder" size=".006 .17" pos="0 0 .17" rgba=".9 .9 .9 1" '
+                    f'contype="0" conaffinity="0" group="2"/>{cloth}</body>')
         return f"""
 <mujoco model="pointmaze_ego">
   <compiler angle="radian"/>
@@ -256,7 +270,8 @@ class EgoMaze:
     <body name="cue_b" mocap="true" pos="0 0 -5">
       {cue_b}</body>
     <body name="food" mocap="true" pos="0 0 -5">
-      <geom type="mesh" mesh="wedge" rgba="1 .85 .2 1" contype="1" conaffinity="1" friction="0 0 0" group="2"/></body>
+      <geom type="mesh" mesh="wedge" rgba="1 .85 .2 1" contype="1" conaffinity="1" friction="0 0 0" group="2"/>{holes}</body>
+    {flag}
     {conf}{lamps}
     <camera name="top" pos="5 6.5 16" xyaxes="0 -1 0 1 0 0" fovy="50"/>
   </worldbody>
@@ -278,6 +293,7 @@ class EgoMaze:
         self.lamp_mocap = [m.body_mocapid[nid(B, f"lamp{i}")] for i in range(N_LAMPS)]
         self.lamp_geoms = [int(np.flatnonzero(m.geom_bodyid == nid(B, f"lamp{i}"))[0]) for i in range(N_LAMPS)]
         self.party = [nid(mujoco.mjtObj.mjOBJ_LIGHT, f"party{i}") for i in range(4)]
+        self.flag_mocap = m.body_mocapid[nid(B, "flag")] if self.flag else None
         self.cam = nid(mujoco.mjtObj.mjOBJ_CAMERA, "ego")
         self.top_cam = nid(mujoco.mjtObj.mjOBJ_CAMERA, "top")
         self.wall_geoms = np.array([g for g in range(m.ngeom) if m.geom_group[g] == 1])
@@ -335,6 +351,8 @@ class EgoMaze:
             a = np.zeros(2)
             if self.celebrate:
                 self._celebrate(self.eat_t)
+            elif self.flag:
+                self._raise_flag(self.eat_t)
             k = self.eat_t / EAT_STEPS
             m.geom_size[self.obj_geoms[2]] = self._food_size * max(0.05, 1 - k)
             self.eat_t += 1
@@ -350,7 +368,10 @@ class EgoMaze:
             mujoco.mj_step(m, d)
         self.t += 1
         if self.eat_t < 0 and self.present[2]:
-            near = np.linalg.norm(self.obj_xy(2) - self.xy()) < EAT_DIST
+            v = self.obj_xy(2) - self.xy()
+            near = np.linalg.norm(v) < (0.4 if self.flag else EAT_DIST)      # flag: the solid cheese leaves only 5-9 cm of room at 0.3
+            if self.flag:                                   # it eats only what is in front of it, so it always sees the flag come up
+                near = near and abs((np.arctan2(v[1], v[0]) - self.yaw() + np.pi) % (2 * np.pi) - np.pi) < np.radians(30)
             self.near_t = self.near_t + 1 if near else 0
             if self.near_t >= DWELL:
                 self.eat_t, self.meals = 0, self.meals + 1
@@ -382,6 +403,14 @@ class EgoMaze:
         self._put(2, self.spot(c, self.obj_rng))
 
     # ------------------------------------------------------------------------------------------------ looks
+    def _raise_flag(self, t):
+        """the flag comes up out of the cheese in 6 env steps and stays up until the meal ends, its cloth turned to the agent"""
+        d, p = self.data, self.obj_xy(2)
+        v = p - self.xy()
+        a = np.arctan2(v[1], v[0])
+        d.mocap_pos[self.flag_mocap] = [p[0], p[1], -0.34 * max(0.0, 1 - (t + 1) / 6)]
+        d.mocap_quat[self.flag_mocap] = [np.cos(a / 2), 0, 0, np.sin(a / 2)]
+
     def _celebrate(self, t):
         m, d = self.model, self.data
         hue = (t * 0.11) % 1.0
@@ -421,6 +450,8 @@ class EgoMaze:
             m.light_diffuse[li] = 0
         for mc in self.conf_mocap + self.lamp_mocap:
             d.mocap_pos[mc] = [0, 0, -5]
+        if self.flag:
+            d.mocap_pos[self.flag_mocap] = [0, 0, -5]
 
     # ------------------------------------------------------------------------------------------------ observation
     def render(self, cam="ego"):
