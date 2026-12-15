@@ -31,20 +31,34 @@ SCREEN_RGB = {**BALL_RGB, 'white': (255, 255, 255)}            # white = 'correc
 
 
 class PMScreen:
-    def __init__(self, walker, symbols=BALL_SYMBOLS):
-        self.w, self.symbols = walker, tuple(symbols)
-        self.ex = None
+    def __init__(self, walker, symbols=BALL_SYMBOLS, mode='flat'):
+        self.w, self.symbols, self.mode = walker, tuple(symbols), mode
+        self.ex, self.A = None, None
 
-    def frame(self, symbol, normal_px):
+    def frame(self, symbol, normal_px, xy=None):
+        """flat: the whole view turns the colour. scene (fateh, Dec 15): a ball of that colour appears in the maze at the place
+        the agent is at (nearest place), about one cell wide, the agent drawn on top; white = the correct-touch ball."""
         if symbol == 'none':
             return np.asarray(normal_px, np.uint8)
-        return np.broadcast_to(np.array(SCREEN_RGB[symbol], np.uint8), (224, 224, 3)).copy()
+        if self.mode == 'flat':
+            return np.broadcast_to(np.array(SCREEN_RGB[symbol], np.uint8), (224, 224, 3)).copy()
+        from .scene_objects import fit_pixel_map, draw_ball
+        S = self.w.S
+        if self.A is None:
+            self.A = fit_pixel_map(S.image, np.argwhere(~np.asarray(self.w.walls)) + self.w.MID)
+        xy = self.w.cur_xy() if xy is None else np.asarray(xy, float)
+        k = min(self.w.xy, key=lambda j: float(np.abs(xy - self.w.xy[j]).max()))
+        on, off = S.image(xy, True), S.image(xy, False)
+        ball = np.abs(on.astype(int) - off.astype(int)).sum(-1) > 30
+        im = draw_ball(off, SCREEN_RGB[symbol], np.r_[self.w.xy[k], 1] @ self.A, float(np.linalg.norm(self.A[0])))
+        im[ball] = on[ball]
+        return im
 
     def record(self, infos, extra_none=()):
         """extra_none: more plain-maze views (ball anywhere on the floor): with 'none' recorded only at the places, a plain
         view far from them was read as a colour (9 of 224 reads in the first game)"""
         f = self.w.read_feat
-        self.ex = {s: np.stack([f(self.frame(s, i['pixels']), i) for i in infos]) for s in self.symbols}
+        self.ex = {s: np.stack([f(self.frame(s, i['pixels'], i.get('xy')), i) for i in infos]) for s in self.symbols}
         if len(extra_none):
             self.ex['none'] = np.concatenate([self.ex['none'], np.stack([f(i['pixels'], i) for i in extra_none])])
 
@@ -64,7 +78,7 @@ class PointMazeWalker:
 
     def __init__(self, seed=42, cap=60, tol=0.5, n_exemplars=5, log=None, checkpoints=True, s1='l2l1', slow='slow_K4_w0.5',
                  wm='long_f05', opt_steps=30, screens=True, takeover=True, K0=64, refit_every=5, rho_min=0.7, p_min=0.9,
-                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None, colour_confirm=False, level=None, read='latent'):
+                 n_min=3, q_min=0.9, fb_window=30, frame_every=1, fb_symbol='green', n_none=0, edge_actions=False, latent_arrival=False, n_kernel=30, kernel_q=0.95, place_shift=None, colour_confirm=False, level=None, read='latent', screen_mode='flat'):
         from experiments.pointmaze_ts.eval_s2 import SlowPlanner
         from experiments.pointmaze_ts.many_mazes import Sim, grid_of   # needs gym
         from experiments.pointmaze_ts.mazes import ORIGINAL
@@ -99,11 +113,15 @@ class PointMazeWalker:
         self.legs, self.graph, self.trial = [], None, 0
         self.ex_lat = {k: [self.latent(i['pixels'], i) for i in v] for k, v in self.ex.items()}
         self.fb_symbol = fb_symbol                                    # screen colour that means a correct touch
-        self.screen = PMScreen(self, BALL_SYMBOLS + ((fb_symbol,) if fb_symbol not in BALL_SYMBOLS else ()))
+        self.screen = PMScreen(self, BALL_SYMBOLS + ((fb_symbol,) if fb_symbol not in BALL_SYMBOLS else ()), mode=screen_mode)
         from experiments.pointmaze_ts.many_mazes import sample_start
         r2 = np.random.default_rng(seed + 1)
         floor = [self._info(sample_start(self.walls, r2)[:2], r2.uniform(-1, 1, 2)) for _ in range(n_none)]
-        self.screen.record([i for v in self.ex.values() for i in v], floor)
+        ex_infos = [i for v in self.ex.values() for i in v]
+        if screen_mode == 'scene':      # a ball in the scene moves with the agent's spot in the view: remember 25 views per
+            r3 = np.random.default_rng(seed + 11)       # place spread over the arrival box (5 at +-0.15 misread white as green)
+            ex_infos = [self._info(self.xy[k] + r3.uniform(-tol, tol, 2)) for k in PLACE_CELL for _ in range(25)]
+        self.screen.record(ex_infos, floor)
         self.screen_reads = []
         # 4-place edge actions (fateh, Dec 12): System 2's graph is only H, A, C, B. Place latent z_i = mean of the
         # recorded latents at place i; at place i the actions are the edge vectors u_ij = z_j - z_i to the other three
@@ -226,7 +244,7 @@ class PointMazeWalker:
         for i in range(n):
             s = syms[i % len(syms)]
             info = poses[int(rng.integers(len(poses)))]
-            got, _ = self.screen.read(self.screen.frame(s, info['pixels']), info)
+            got, _ = self.screen.read(self.screen.frame(s, info['pixels'], info.get('xy')), info)
             conf[s][got] += 1; ok += got == s
         return dict(acc=ok / n, n=n, confusion=conf)
 

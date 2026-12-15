@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three-ball game in the scene: what DINOv2 saw, where the head put it</title>
+<meta name="claude:search" content="A playable 3D map of the PointMaze three-ball game where the ball appears in the maze at the place the agent reaches. Every view sits on the floor where the geometry head puts it and is lifted by what frozen DINOv2 saw, so plain maze views lie flat and the red, green, blue and white balls stand above their places. Drag to turn, pinch or scroll to zoom, and play the game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#141517,#e9eaec);--soft:light-dark(#5b5d63,#9c9ea4);--line:light-dark(#cfd1d5,#2e3034);--acc:#ff4f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px}
+h1{font-weight:600;font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:74ch;color:var(--soft)}
+.stage{position:relative;max-width:1240px;margin:8px auto 0;padding:0 16px}
+#cv{display:block;width:100%;height:min(80vh,820px);min-height:440px;background:var(--card);border:1px solid var(--line);border-radius:14px;touch-action:none;cursor:grab}
+.hud{position:absolute;top:12px;left:28px;right:28px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.read{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:340px;pointer-events:auto}
+.big{font-size:22px;font-weight:600;line-height:1.15}
+#now{font-size:14px;color:var(--soft);min-height:2.6em}
+#tally{font-size:14px;font-variant-numeric:tabular-nums}
+#eye{width:240px;height:240px;background-size:cover;image-rendering:auto;align-items:flex-end;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:6px;flex:none;pointer-events:auto}
+.zoom{position:absolute;right:28px;bottom:14px;display:flex;flex-direction:column;gap:6px}
+.lg{display:flex;align-items:center;gap:6px;font-size:14px;margin-left:8px;flex-wrap:wrap}.lg i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-left:8px}
+.bar{max-width:1240px;margin:10px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:16px;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;min-width:100px;font-weight:600}
+input[type=range]{flex:1 1 240px;accent-color:var(--acc);min-height:44px}
+.facts{max-width:1240px;margin:16px auto 32px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.facts div{border-top:2px solid var(--line);padding-top:8px;font-size:15px;color:var(--soft)}
+.facts b{display:block;color:var(--ink);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+#eye span{background:rgba(20,21,23,.75);color:#fff;border-radius:6px;padding:1px 6px}
+@media(max-width:600px){.read{max-width:46vw;padding:8px 10px}.big{font-size:18px}#eye{width:150px;height:150px}.hud{left:24px;right:24px}}
+</style></head><body>
+<header><h1>The three-ball game with the ball in the scene</h1>
+<p id="note"></p>
+<p>Drag to turn, scroll or pinch to zoom, shift-drag or two fingers to move. Arrows are the go-to actions out of the place the agent is at: the edge u = z<sub>to</sub> − z<sub>from</sub> to each of the other 3 places, coloured by where they go, the chosen one thick and solid. Each ball view stands on the floor point the geometry head gave that very frame, at the height DINOv2 gave it; white is the ball that means a correct touch; the height menu switches between DINOv2 PC1, PC2 and PC3.</p></header>
+<div class="stage"><canvas id="cv" aria-label="3D latent map"></canvas>
+<div class="hud"><div class="read"><div class="big" id="trial">Trial 1</div><div id="now"></div><div id="tally"></div></div><div id="eye" role="img" aria-label="Agent's maze view"></div></div>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Reset view">⟲</button></div></div>
+<div class="bar"><select id="model" aria-label="Height axis"><option value="pc1" selected>Height: DINOv2 PC1</option><option value="pc2">Height: DINOv2 PC2</option><option value="pc3">Height: DINOv2 PC3</option></select><button class="go" id="play">Play</button><input type="range" id="scrub" min="0" value="0" aria-label="Time in the game"><select id="spd" aria-label="Speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="3" selected>3×</option><option value="8">8×</option></select><span class="lg"><span id="objlg"></span><i style="background:#7b4fd6"></i>go to H<i style="background:#e0a100"></i>go to A<i style="background:#0aa5a5"></i>go to C<i style="background:#d63384"></i>go to B</span></div>
+<div class="facts" id="facts"></div>
+<script>{
+const DATA=<<DATA>>;let J;
+const PC={H:'#7b4fd6',A:'#e0a100',C:'#0aa5a5',B:'#d63384'};   // place = colour of every 'go to' arrow into it (not the ball colours)
+const OC={red:'#dc1e1e',green:'#1ec83c',blue:'#1e3ce6',white:'#ffffff'};
+const IMG=<<IMG>>;
+let hv,hmin,pts,tl,pl,col,all,ctr,R,go,ob;
+function load(key){J=DATA[key];
+ob=J.obj.map(o=>[o.x,o.y,o.h*J.K]);
+pts=J.pts.map((p,k)=>[p[0],p[1],J.pz[k]*J.K]);tl=J.tl;
+pl=Object.fromEntries(Object.entries(J.places).map(([k,p])=>[k,[p[0],p[1],0]]));
+col=J.nxy.map(([x,y])=>`rgb(${Math.round(40+200*x)},${Math.round(90+70*(1-y))},${Math.round(40+200*y)})`);
+all=pts.concat(Object.values(pl),ob);
+ctr=[0,1,2].map(k=>(Math.min(...all.map(p=>p[k]))+Math.max(...all.map(p=>p[k])))/2);
+R=Math.max(...all.map(p=>Math.hypot(p[0]-ctr[0],p[1]-ctr[1],p[2]-ctr[2])));
+const fx=J.facts;
+document.getElementById('facts').innerHTML=fx.map(([a,b,c])=>`<div>${a}<b>${b}</b>${c}</div>`).join('');
+document.getElementById('note').textContent=J.note;
+go=tl.map(e=>{const m=/walking (\w) to (\w)/.exec(e.txt);return m?[m[1],m[2]]:null});
+for(let k=tl.length-2;k>=0;k--)if(!go[k]&&tl[k].at&&go[k+1]&&go[k+1][0]===tl[k].at)go[k]=[tl[k].at,go[k+1][1],1];
+i=Math.min(i,tl.length-1);acc=0;if(typeof stop==='function'){scrub.max=tl.length-1}}
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+let Wd=0,Ht=0,yaw=0.75,pitch=0.5,zoom=1,pan=[0,0],i=0,playing=false,acc=0,last=0;
+const ptrs=new Map();let gest=null;
+function fit(){const dpr=devicePixelRatio||1;Wd=cv.clientWidth;Ht=cv.clientHeight;cv.width=Math.round(Wd*dpr);cv.height=Math.round(Ht*dpr);g.setTransform(dpr,0,0,dpr,0,0)}
+function P(p){const x=p[0]-ctr[0],y=p[1]-ctr[1],z=p[2]-ctr[2];const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=cy*x+sy*y,y1=-sy*x+cy*y;const y2=cp*y1+sp*z,z2=-sp*y1+cp*z;const s=Math.min(Wd,Ht)*0.46/R*zoom,f=1/(1+0.2*y2/R);return [Wd/2+pan[0]+x1*s*f,Ht/2+pan[1]-z2*s*f,y2]}
+function arrow(a,b,on,lab,to){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,s0=12,s1=14;
+ const p=[a[0]+ux*s0,a[1]+uy*s0],q=[b[0]-ux*s1,b[1]-uy*s1];g.strokeStyle=PC[to];g.fillStyle=PC[to];g.globalAlpha=on?1:.5;g.lineWidth=on?5:2;
+ if(!on)g.setLineDash([5,5]);line(p,q);g.setLineDash([]);const h=on?13:9;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[0]-ux*h-uy*h*.55,q[1]-uy*h+ux*h*.55);g.lineTo(q[0]-ux*h+uy*h*.55,q[1]-uy*h-ux*h*.55);g.fill();g.globalAlpha=1;
+ if(lab){g.font='600 14px Geist,system-ui';g.fillStyle=PC[to];g.fillText(lab,(p[0]+q[0])/2+8,(p[1]+q[1])/2-8)}}
+function glyph(o,q,r,on){g.fillStyle=OC[o];g.strokeStyle=on?'#ff4f00':'rgba(20,21,23,.85)';g.lineWidth=on?3:1.2;g.beginPath();g.arc(q[0],q[1],r,0,7);g.fill();g.stroke()}
+function line(a,b){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+const posOf=e=>e.j!=null?ob[e.j]:pts[e.k];
+function draw(){if(!Wd)return;g.clearRect(0,0,Wd,Ht);const css=getComputedStyle(document.body),soft=css.getPropertyValue('--soft').trim()||'#888';
+ // floor grid
+ g.strokeStyle='rgba(128,128,128,.18)';g.lineWidth=1;const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ for(let t=0;t<=6;t++){const x=x0+(x1-x0)*t/6,y=y0+(y1-y0)*t/6;line(P([x,y0,0]),P([x,y1,0]));line(P([x0,y,0]),P([x1,y,0]))}
+ g.fillStyle=soft;g.font='12px Geist,system-ui';const a=P([x1,y0,0]),b=P([x0,y1,0]);g.fillText(`geometry PC1 ${Math.round(J.floor_var[0]*100)}%`,a[0]+6,a[1]);g.fillText(`geometry PC2 ${Math.round(J.floor_var[1]*100)}%`,b[0]+6,b[1]);
+ {const o=P([x0,y0,0]),u=P([x0,y0,J.zmax]);g.strokeStyle='rgba(128,128,128,.45)';g.lineWidth=1.5;line(o,u);g.fillStyle=soft;g.fillText(J.zlab,u[0]+6,u[1])}
+ g.strokeStyle='rgba(140,140,140,.7)';g.lineWidth=1.5;J.edges.forEach(([u,v])=>line(P(pl[u]),P(pl[v])));
+ const pp=pts.map((p,k)=>[...P(p),k]);g.globalAlpha=.75;for(const [x,y,d,k] of pp){g.fillStyle=col[k];g.beginPath();g.arc(x,y,2.4*Math.sqrt(zoom),0,7);g.fill()}g.globalAlpha=1;
+ const e=tl[i];
+ // every food or shape view: a thin stalk from the floor point the head gave it up to what DINOv2 saw
+ const order=J.obj.map((o,j)=>[o,j,P(ob[j])]).sort((u,v)=>v[2][2]-u[2][2]);
+ for(const [o,j,q] of order){const on=e.j===j,f=P([ob[j][0],ob[j][1],0]);g.strokeStyle=on?OC[o.o]:'rgba(140,140,140,.35)';g.lineWidth=on?2.5:1;g.setLineDash([3,4]);line(f,q);g.setLineDash([]);
+  if(on){g.fillStyle=OC[o.o];g.globalAlpha=.3;g.beginPath();g.arc(q[0],q[1],26*Math.sqrt(zoom),0,7);g.fill();g.globalAlpha=1}
+  glyph(o.o,q,(on?12:6)*Math.sqrt(zoom),on)}
+ g.font='600 17px Geist,system-ui';
+ for(const [k,p] of Object.entries(pl)){const q=P(p);g.fillStyle=PC[k];g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(q[0],q[1],8*Math.sqrt(zoom),0,7);g.fill();g.stroke();g.fillText(k,q[0]+12,q[1]+18)}
+ // go-to actions: the 3 edges u = z_to - z_from out of the current place, the chosen one lit
+ const lg=go[i];if(lg){for(const to of Object.keys(pl)){if(to===lg[0])continue;const on=to===lg[1];arrow(P(pl[lg[0]]),P(pl[to]),on,on&&!lg[2]?`go to ${to}`:on?`next: go to ${to}`:'',to)}}
+ // agent
+ g.strokeStyle='#ff4f00';g.lineCap='round';g.lineWidth=3;
+ for(let j=Math.max(0,i-60);j<i;j++){g.globalAlpha=(j-i+60)/60*.9;line(P(posOf(tl[j])),P(posOf(tl[j+1])))}
+ g.globalAlpha=1;const q=P(posOf(e));
+ g.fillStyle='#ff4f00';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(q[0],q[1],8,0,7);g.fill();g.stroke();
+ document.getElementById('trial').textContent=`Trial ${e.t} of ${J.n_trials}`+(e.t>J.commit?' · rule found':'');
+ document.getElementById('now').textContent=e.txt;document.getElementById('tally').textContent=e.tally;
+ const eye=document.getElementById('eye');eye.style.backgroundImage=`url(${e.j!=null?IMG.obj[e.j]:IMG.walk[e.k]})`;eye.setAttribute('aria-label',e.j!=null?`Agent's view with the ${J.obj[e.j].o} ball`:'Agent\'s maze view')
+ scrub.value=i}
+const scrub=document.getElementById("scrub");
+function loop(ts){if(playing){acc+=(ts-last)/1000*20*(+document.getElementById('spd').value);const n=Math.floor(acc);if(n){acc-=n;i=Math.min(tl.length-1,i+n);if(i===tl.length-1)stop()}}last=ts;draw();requestAnimationFrame(loop)}
+const btn=document.getElementById('play');function stop(){playing=false;btn.textContent='Play'}
+btn.addEventListener('click',()=>{if(i>=tl.length-1)i=0;playing=!playing;btn.textContent=playing?'Pause':'Play'});
+scrub.addEventListener('input',()=>{i=+scrub.value});
+document.getElementById('model').addEventListener('change',e=>{load(e.target.value);zoom=1;pan=[0,0]});
+const clampZ=z=>Math.max(.4,Math.min(12,z));
+function zoomAt(f,cx,cy){const nz=clampZ(zoom*f),r=nz/zoom;pan=[(pan[0]-(cx-Wd/2))*r+(cx-Wd/2),(pan[1]-(cy-Ht/2))*r+(cy-Ht/2)];zoom=nz}
+cv.addEventListener('wheel',e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey]);gest=null});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);const cur=[e.clientX,e.clientY,prev[2]];
+ if(ptrs.size===1){const dx=cur[0]-prev[0],dy=cur[1]-prev[1];if(prev[2]||e.shiftKey)pan=[pan[0]+dx,pan[1]+dy];else{yaw+=dx*0.01;pitch=Math.max(-0.2,Math.min(1.5,pitch+dy*0.01))}ptrs.set(e.pointerId,cur);return}
+ ptrs.set(e.pointerId,cur);const [p1,p2]=[...ptrs.values()];const mid=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2],dist=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);
+ if(gest){const b=cv.getBoundingClientRect();zoomAt(dist/gest.dist,mid[0]-b.left,mid[1]-b.top);pan=[pan[0]+mid[0]-gest.mid[0],pan[1]+mid[1]-gest.mid[1]]}gest={mid,dist}});
+const up=e=>{ptrs.delete(e.pointerId);gest=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+document.getElementById('zin').addEventListener('click',()=>zoomAt(1.3,Wd/2,Ht/2));
+document.getElementById('zout').addEventListener('click',()=>zoomAt(1/1.3,Wd/2,Ht/2));
+document.getElementById('zre').addEventListener('click',()=>{zoom=1;pan=[0,0];yaw=.75;pitch=.5});
+document.getElementById('objlg').innerHTML=Object.entries(OC).map(([k,c])=>`<i style="background:${c};width:12px;height:12px;border-radius:50%;border:1px solid #888"></i>${k}`).join('');
+load(document.getElementById('model').value);fit();draw();const ro=new ResizeObserver(()=>{fit();draw()});ro.observe(cv);requestAnimationFrame(loop);
+}</script></body></html>

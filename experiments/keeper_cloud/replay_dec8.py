@@ -76,10 +76,24 @@ def main():
     ap.add_argument('res'); ap.add_argument('out'); ap.add_argument('--speed', type=float, default=1.0)
     ap.add_argument('--fps', type=int, default=8); ap.add_argument('--hold', type=int, default=8)
     ap.add_argument('--title', default='Three balls')
+    ap.add_argument('--scene', action='store_true', help='outcome is a ball drawn in the maze at the place (Dec 15), not a full-view colour')
+    ap.add_argument('--arm-shift', type=float, default=0.3)
     a = ap.parse_args()
     from experiments.pointmaze_ts.many_mazes import Sim, grid_of
     from experiments.pointmaze_ts.mazes import ORIGINAL
     Sm = Sim(); Sm.set_maze(grid_of(ORIGINAL))
+    if a.scene:                                    # same drawing as the game (PMScreen scene mode)
+        from experiments.pointmaze_ts.play_world import MID
+        from system2.friston_games.pointmaze_walker import PLACE_CELL, SCREEN_RGB
+        from system2.friston_games.scene_objects import fit_pixel_map, draw_ball
+        walls = grid_of(ORIGINAL); A_ = fit_pixel_map(Sm.image, np.argwhere(~np.asarray(walls)) + MID); cell = float(np.linalg.norm(A_[0]))
+        pxy = {k: np.array(c, float) + MID for k, c in PLACE_CELL.items()}
+        pxy[2] = pxy[2] + a.arm_shift; pxy[3] = pxy[3] + np.array([a.arm_shift, -a.arm_shift])
+
+        def scene(here, sym):
+            k = min(pxy, key=lambda j: float(np.abs(here - pxy[j]).max()))
+            on, off = Sm.image(here, True), Sm.image(here, False); bm = np.abs(on.astype(int) - off.astype(int)).sum(-1) > 30
+            im = draw_ball(off, SCREEN_RGB[sym], np.r_[pxy[k], 1] @ A_, cell); im[bm] = on[bm]; return im
     r = pathlib.Path(a.res)
     trials = json.loads((r / 'trials.json').read_text())['trials']
     log = json.loads((r / 'walks.json').read_text())
@@ -125,14 +139,14 @@ def main():
             here = xy[walk_legs[wi - 1][-1]['ticks'][-1]] if wi else centres['H']
             img = Sm.image(here)
             vis = BALL_SYMBOLS[st.get('vis_true', st['vis'])]
-            scr = img if vis == 'none' else np.broadcast_to(np.array(BALL_RGB[vis], np.uint8), img.shape).copy()
+            scr = img if vis == 'none' else (scene(here, vis) if a.scene else np.broadcast_to(np.array(BALL_RGB[vis], np.uint8), img.shape).copy())
             q = st.get('q_cols', q)
             put(card(scr, img, title, sub, centres, cols, PL[place], (), old, f'arrived at {PL[place]}: sees {BALL_SYMBOLS[st["vis"]]}', q, None, rules), a.hold)
             if st['choice']:
                 ok = st.get('fb_true', st['fb']) == 1
                 c += ok; i += not ok
-                fb = np.full_like(img, 255) if ok else img
-                res = f'touched {CNAME[st["choice"] - 1]}: ' + ('correct (white)' if ok else 'wrong')
+                fb = (scene(here, 'white') if a.scene else np.full_like(img, 255)) if ok else img
+                res = f'touched {CNAME[st["choice"] - 1]}: ' + (('correct (white ball)' if a.scene else 'correct (white)') if ok else 'wrong')
                 put(card(fb, img, title, sub, centres, cols, PL[place], (), old, f'at {PL[place]}', q, res, rules), a.hold)
         committed = tr.get('log_odds') is None or tr['log_odds'] >= 16
         rules = (tr.get('n_plausible', 1), tr['log_odds'] if tr.get('log_odds') is not None else rules[1])
