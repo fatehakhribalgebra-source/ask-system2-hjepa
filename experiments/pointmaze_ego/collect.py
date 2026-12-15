@@ -98,7 +98,8 @@ class Driver:
 def worker(k, a):
     import h5py
     from envs.pointmaze_ego.world import EAT_DIST, EgoMaze
-    env = EgoMaze(maze=a.maze, size=a.size, p_present=a.p_present if a.objects else 0.0, top_size=a.top_size, walls=a.walls)
+    env = EgoMaze(maze=a.maze, size=a.size, p_present=a.p_present if a.objects else 0.0, top_size=a.top_size, walls=a.walls,
+                  celebrate=not a.no_celebrate)
     out = Path(a.out) / f"w{k:02d}.h5"
     S, N0, E0 = a.size, a.episodes * a.steps, a.episodes
     with h5py.File(out, "w") as h:
@@ -242,6 +243,7 @@ def main():
     ap.add_argument("--steps", type=int, default=400)
     ap.add_argument("--size", type=int, default=224)
     ap.add_argument("--top-size", type=int, default=0)
+    ap.add_argument("--no-celebrate", action="store_true", help="eating only shrinks the food, no flashing scene")
     ap.add_argument("--debug", action="store_true")
     ap.add_argument("--out", default=None, help="default data/pointmaze_ego/<name>")
     a = ap.parse_args()

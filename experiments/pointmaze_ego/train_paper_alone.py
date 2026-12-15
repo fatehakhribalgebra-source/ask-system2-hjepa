@@ -35,6 +35,12 @@ from system2.slow_svreg import GatedResidualPredictor, participation_ratio, ridg
 D, SKIP, H, T = 128, lab.SKIP, lab.H, lab.T
 
 
+def set_dim(d):
+    """latent size of the models built after this call (128 = the paper's mazes; 15 Dec: 384 for the where head)."""
+    global D
+    D = lab.D = int(d)
+
+
 class Block(nn.Module):
     """plain (post-activation) residual block, stride 2."""
 
@@ -236,6 +242,7 @@ def evaluate(model, tr, va, _maze, fit_eps):
 
 
 def make(a):
+    set_dim(a.dim)
     m = KINDS[a.impl](a.method, a.c0).cuda()
     if a.impl != "ours":
         act = torch.from_numpy((Tokens if a.impl == "dino" else Frames)(a.train).act).flatten(0, 1)
@@ -249,6 +256,7 @@ def more_args(ap):
     ap.add_argument("--method", required=True, choices=("slow", "sig"))
     ap.add_argument("--impl", default="lab", choices=("lab", "ours", "dino"), help="lab: their encoder, predictor and loss scale")
     ap.add_argument("--enc-lr", type=float, default=1e-3)
+    ap.add_argument("--dim", type=int, default=128, help="latent size D")
     ap.set_defaults(train="data/pointmaze_ego/paper_train", val="data/pointmaze_ego/paper_val", batch=32, steps=20000, pool=600,
                     swap=2, gate_step=0, eval_every=4000)
 
@@ -258,6 +266,7 @@ def final(ck):
     from experiments.pointmaze_ego.eval_split import auc, cue_looks, extra, logit
     st = torch.load(ROOT / ck, map_location="cuda", weights_only=False)
     a = st["args"]
+    set_dim(a.get("dim", 128))
     m = KINDS[a.get("impl", "ours")](a["method"]).cuda()
     m.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in st["model"].items()})
     cls = Tokens if a.get("impl") == "dino" else Frames

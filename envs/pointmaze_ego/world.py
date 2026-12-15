@@ -69,11 +69,12 @@ def _f(v):
 
 
 class EgoMaze:
-    def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0, walls="region", cue_b="block"):
+    def __init__(self, maze="large", size=224, p_present=P_PRESENT, layout_seed=0, top_size=0, walls="region", cue_b="block", celebrate=True):
         self.wall = parse(MAZES[maze])
         self.size, self.p_present, self.top_size = size, p_present, top_size
         # 'paper': camera and walls measured from the paper's Figure 1a and the authors' Large tour video (14 Dec 2026)
         self.wall_h, self.eye = (0.75, 0.2) if walls == "paper" else (WALL_H, EYE)
+        self.celebrate = celebrate                         # False: eating only shrinks the food, no flashing scene
         self.cue_b = cue_b                                 # block (violet) or pyramid (white)
         self.walls = walls                                 # region: one hue per region; stripes: every block its own pattern
         self.free = [tuple(c) for c in np.argwhere(~self.wall)]           # (row, col) cells
@@ -332,7 +333,8 @@ class EgoMaze:
         info = dict(food_eaten=False, eat_done=False)
         if self.eat_t >= 0:                                 # eating: frozen, celebrate
             a = np.zeros(2)
-            self._celebrate(self.eat_t)
+            if self.celebrate:
+                self._celebrate(self.eat_t)
             k = self.eat_t / EAT_STEPS
             m.geom_size[self.obj_geoms[2]] = self._food_size * max(0.05, 1 - k)
             self.eat_t += 1

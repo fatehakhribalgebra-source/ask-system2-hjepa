@@ -40,27 +40,44 @@ from system2.friston_games import tmaze
 
 PLACES = "HCAB"
 CELLS = [(3, 3), (1, 1), (1, 6), (5, 6)]
+SIDE = np.array([0.0, 1.0])                                      # the feeding spot is 0.3 m from its cell's centre, this way
+
+
+def hide_food():
+    """15 Dec: arms in two cells that cannot be seen from anywhere in H (check_hidden_food.py), both 6 cells from H; the cheese
+    stands against the wall below, turned so that the agent meets the same side of it as before."""
+    global SIDE
+    CELLS[2:], SIDE = [(6, 2), (6, 6)], np.array([1.0, 0.0])
+
+
 wrap = lambda a: (a + np.pi) % (2 * np.pi) - np.pi
 
 
 class Eyes:
-    def __init__(self):
+    def __init__(self, head="theirs_dino_mix_lam1", food_data="theirs_large_val", celebrate=True):
         self.dino = load_dino("cuda")
-        st = torch.load(ROOT / "checkpoints/pointmaze_split/theirs_dino_mix_lam1.pt", map_location="cuda", weights_only=False)
+        st = torch.load(ROOT / f"checkpoints/pointmaze_split/{head}.pt", map_location="cuda", weights_only=False)
+        A.set_dim(st["args"].get("dim", 128))
         self.head = A.DinoWhere("slow").cuda()
-        self.head.load_state_dict(st["model"])
+        self.head.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in st["model"].items()})
         self.head.eval()
         tr = A.Tokens("data/pointmaze_ego/theirs_mix_train")
         self.bank = A.lab.encode_eps(self.head, tr, range(tr.n)).reshape(-1, A.D)
         self.head.eval()
         self.bxy, self.byaw = tr.xy.reshape(-1, 2), tr.yaw.reshape(-1)
-        d = ROOT / "data/pointmaze_ego/theirs_large_val"
+        d = ROOT / "data/pointmaze_ego" / food_data
         import h5py
         meta = json.load(open(d / "dino_s14_g2.json"))
-        ph, ea = (np.concatenate([h5py.File(d / s, "r")[k][:n] for s, n in zip(meta["shards"], meta["sizes"])]) for k in ("eat_phase", "eating"))
+        ph, ea, fd, vis = (np.concatenate([h5py.File(d / s, "r")[k][:n] for s, n in zip(meta["shards"], meta["sizes"])])
+                           for k in ("eat_phase", "eating", "food_dist", "visible"))
         F = np.load(d / "dino_s14_g2.npy", mmap_mode="r")[:, :384].astype(np.float32)
-        self.eat = torch.from_numpy(F[(ea > 0) & (ph > 0.15)]).cuda()
-        self.walk = torch.from_numpy(F[ea == 0][::2]).cuda()
+        if celebrate:                                            # 14 Dec: food = the celebration scene
+            eat, walk = (ea > 0) & (ph > 0.15), ea == 0
+        else:                                                    # no celebration: food = the cheese close in front (before and while
+            near = (fd < 0.45) & (vis[:, 2] > 0)                 # it is eaten); walking views with the cheese near are in neither bank
+            eat, walk = near & (ph < 0.6), (ea == 0) & ~((fd < 1.2) & (vis[:, 2] > 0))
+        self.eat = torch.from_numpy(F[eat]).cuda()
+        self.walk = torch.from_numpy(F[walk][::2]).cuda()
 
     @torch.no_grad()
     def latent(self, ims):
@@ -113,11 +130,12 @@ class Eyes:
 
 
 class Walker:
-    def __init__(self, eyes, seed, record=False, cue_b="block"):
-        self.eyes, self.env, self.rng = eyes, EgoMaze(maze="medium", walls="paper", cue_b=cue_b), np.random.default_rng(seed)
+    def __init__(self, eyes, seed, record=False, cue_b="block", celebrate=True):
+        self.eyes, self.env, self.rng = eyes, EgoMaze(maze="medium", walls="paper", cue_b=cue_b, celebrate=celebrate), np.random.default_rng(seed)
         self.centres, self.film, self.record, self.err, self.walks = None, [], record, [], []
+        self.rec, self.trial, self.driver = [], 0, "reflex"      # rec: one row per film frame, see save_latents
         e = self.env
-        self.spots = {2: e.centre(CELLS[2]) + [0, 0.3], 3: e.centre(CELLS[3]) + [0, 0.3]}
+        self.spots = {k: e.centre(CELLS[k]) + 0.3 * SIDE for k in (2, 3)}
 
     # the steering code asks for these: answers come from the where head
     def xy(self):
@@ -138,6 +156,10 @@ class Walker:
                 present=[ctx == 0, ctx == 1, True], cells={ctx: CELLS[1], 2: CELLS[2 + ctx]})
         e._put(ctx, e.centre(CELLS[1]))
         e._put(2, self.spots[2 + ctx])
+        turn = (np.arctan2(SIDE[1], SIDE[0]) - np.pi / 2) / 2
+        e.data.mocap_quat[e.obj_mocap[2]] = [np.cos(turn), 0, 0, np.sin(turn)]
+        import mujoco
+        mujoco.mj_forward(e.model, e.data)                       # so that the first view already shows the objects where they are
         self.p, self.h, _ = self.eyes.where(e.render(), e.centre(CELLS[0]))     # a trial starts at H: the agent knows that
         self.lost, self.note = 0, ""
 
@@ -161,7 +183,23 @@ class Walker:
         self.err.append(float(np.linalg.norm(self.p - e.xy())))
         if self.record:
             self.film.append((im, e.xy(), self.p.copy(), self.note, self.ctx))
+            self.rec.append(dict(geometry=self.eyes.last_z.cpu().numpy(), xy=e.xy(), yaw=e.yaw(), believed_xy=self.p.copy(), believed_yaw=self.h,
+                                 action=np.asarray(act, float), trial=self.trial, ctx=self.ctx, eating=e.eat_t >= 0, driver=self.driver,
+                                 note=self.note))
         return im
+
+    def save_latents(self, path):
+        """game 1, one row per frame of game1.mp4: the geometry latent the agent steered by, and raw DINOv2 (CLS, and the 2 x 2 grid of
+        pooled patches) of the same picture. driver: who chose the move (model / scripted = the walk, reflex = simulator pose, still = no move).
+        bank_*: 4,000 reference views of the empty maze, to draw the map the game runs on."""
+        f = torch.cat([features(self.eyes.dino, np.ascontiguousarray(np.stack([x[0] for x in self.film[i:i + 256]])), "cuda")
+                       for i in range(0, len(self.film), 256)]).cpu().numpy()
+        col = {k: np.stack([r[k] for r in self.rec]) for k in self.rec[0]}
+        i = np.sort(np.random.default_rng(0).permutation(len(self.eyes.bank))[:4000])
+        np.savez_compressed(path, dino_cls=f[:, :384].astype(np.float16), dino_grid=f[:, 384:].astype(np.float16),
+                            bank_geometry=self.eyes.bank[torch.from_numpy(i).cuda()].cpu().numpy().astype(np.float16), bank_xy=self.eyes.bxy[i].astype(np.float32),
+                            bank_yaw=self.eyes.byaw[i].astype(np.float32), places=np.array(list(PLACES)), place_xy=np.stack([self.env.centre(c) for c in CELLS]),
+                            wall=self.env.wall, **{k: v.astype(np.float32) if v.dtype == np.float64 else v for k, v in col.items()})
 
     def place(self, xy):
         d = [np.linalg.norm(xy - self.env.centre(c)) for c in CELLS]
@@ -175,6 +213,14 @@ class Walker:
             ims.append(self.step(lambda: np.array([0.0, np.clip(1.5 * wrap(np.arctan2(*(target - self.env.xy())[::-1]) - self.env.yaw()), -0.45, 0.45)])))
         return ims
 
+    def step_up(self, s):                                        # reflex (simulator pose)
+        ims = self.turn_to(s)
+        for _ in range(8):
+            if np.linalg.norm(s - self.env.xy()) < 0.25 or self.env.eat_t >= 0:
+                break
+            ims.append(self.step(np.array([0.2, 0.0])))
+        return ims
+
     def look(self):
         self.turn_to(self.env.centre(CELLS[1]))
         return self.eyes.what([self.step(np.zeros(2)) for _ in range(5)]).mean(0).cpu().numpy()
@@ -184,6 +230,7 @@ class Walker:
         def act():
             a, _ = steer(self, tgt)
             return np.array([0.45 * a[0], 0.45 * a[1]])
+        self.driver = "scripted"
         self.step(act)
 
     def walk(self, src, dst):
@@ -195,6 +242,7 @@ class Walker:
                 break
 
             self.move(tgt)
+        self.driver = "reflex"
         got = self.place(self.p)
         true = self.place(e.xy())
         self.walks.append(dict(src=PLACES[src], to=PLACES[dst], frames=n, believed=got, true=true))
@@ -207,12 +255,9 @@ class Walker:
             self.step(np.zeros(2))
         if got in (2, 3):
             s = self.spots[got]                                  # reflex: step up to the feeding spot, baited or not
-            ims = self.turn_to(s)
-            for _ in range(8):
-                if np.linalg.norm(s - e.xy()) < 0.25 or e.eat_t >= 0:
-                    break
-                ims.append(self.step(np.array([0.2, 0.0])))
+            ims = self.step_up(s)
             self.note = f"watching at {PLACES[got]}"
+            self.driver = "still"
             ims += [self.step(np.zeros(2)) for _ in range(10)]
             sc = self.eyes.food_score(ims)
             self.last = dict(frames=int((sc > 0).sum()), food=bool((sc > 0).sum() >= 3), truth_ate=bool(e.meals > 0),
@@ -220,6 +265,7 @@ class Walker:
             self.note = f"DINO: {'FOOD' if self.last['food'] else 'no food'}"
             for _ in range(2):
                 self.step(np.zeros(2))
+            self.driver = "reflex"
         return got
 
     def learn_cue_groups(self, n):
@@ -276,18 +322,28 @@ def main():
     ap.add_argument("--block", default="violet", choices=("violet", "white", "pyramid"), help="cue B: violet block, white block or white pyramid")
     ap.add_argument("--ref-views", type=int, default=30000)
     ap.add_argument("--cond", default="learn_soph")
+    ap.add_argument("--head", default="theirs_dino_mix_lam1", help="checkpoints/pointmaze_split/<head>.pt")
+    ap.add_argument("--no-celebrate", action="store_true", help="eating only shrinks the food; food is then read from views of the cheese")
+    ap.add_argument("--hide-food", action="store_true", help="arms that cannot be seen from H")
+    ap.add_argument("--food-data", default="theirs_large_val", help="the views food and walking are compared with")
     ap.add_argument("--out", default="results/pointmaze_ego/food_game")
     a = ap.parse_args()
+    if a.hide_food:
+        hide_food()
+    from experiments.pointmaze_ego.check_hidden_food import seen_share
+    seen = {PLACES[k]: seen_share(tuple(np.array(CELLS[k]) + 0.3 * SIDE), CELLS[0], (0.15, 0.15)) for k in (2, 3)}
+    print("share of the places in H from which the cheese can be seen:", seen, flush=True)
+    assert not a.hide_food or max(seen.values()) == 0
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
-    eyes, t0 = Eyes(), time.time()
-    w = Walker(eyes, 0, cue_b="pyramid" if a.block == "pyramid" else "block")
+    eyes, t0 = Eyes(a.head, a.food_data, not a.no_celebrate), time.time()
+    w = Walker(eyes, 0, cue_b="pyramid" if a.block == "pyramid" else "block", celebrate=not a.no_celebrate)
     if a.block == "white":                                       # violet is also a wall colour
         g = w.env.obj_geoms[1]
         w.env.model.geom_rgba[g, :3] = 1.0
         w.env._base[2][g, :3] = 1.0                              # the look that is restored after eating
     eyes.add_reference_views(w.env, a.ref_views)
-    res = dict(args=vars(a), eating_bank=len(eyes.eat), walking_bank=len(eyes.walk), games=[])
+    res = dict(args=vars(a), cells=dict(zip(PLACES, CELLS)), cheese_seen_from_H=seen, eating_bank=len(eyes.eat), walking_bank=len(eyes.walk), games=[])
     res["cue_grouping_purity"], truth = w.learn_cue_groups(a.looks)
     print(f"cue: 2 groups from {a.looks} unlabeled looks ({sum(1 - np.array(truth))} ball, {sum(truth)} block), purity {res['cue_grouping_purity']:.2f}  "
           f"{time.time() - t0:.0f} s", flush=True)
@@ -309,6 +365,7 @@ def main():
         w.record, trials = g == 0, []
         for t in range(a.trials):
             ctx = int(wr.integers(2))
+            w.trial = t + 1
             w.new_trial(ctx)
             r = tmaze.play_trial(agent, w, ctx, wr)
             trials.append(dict(trial=t + 1, ctx=ctx, path="H" + "".join(PLACES[s["arrived"]] for s in r["steps"]), cue_first=r["cue_first"],
@@ -319,6 +376,7 @@ def main():
               + f"  {time.time() - t0:.0f} s", flush=True)
         if g == 0:
             w.video(out / "game1.mp4")
+            w.save_latents(out / "game1_latents.npz")
         al = [x for q in res["games"] for x in q]
         cue = [x for x in al if x["cue"]]
         res["summary"] = dict(
