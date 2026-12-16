@@ -6,3 +6,4 @@ C:\Users\TP130289\Documents\pusht\.venv\Lib\site-packages\pygame\pkgdata.py:25: 
 using 3d prop position use_3d_pos=False
 joint7_both seed 100: success 0.98  start-not-already-solved 0.98 (n 50)  block must move 0.97 (n 32)  20.5 min
 joint7_both seed 101: success 1.00  start-not-already-solved 1.00 (n 50)  block must move 1.00 (n 38)  18.7 min
+joint7_both seed 102: success 0.92  start-not-already-solved 0.92 (n 50)  block must move 0.89 (n 35)  24.7 min
