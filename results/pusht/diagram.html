@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Push-T world model</title>
+<meta name="claude:search" content="Interactive explainer of a content and geometry world model on the Push-T task. Play back a real solved task, switch between 7×7 and 14×14 content tokens, click frames to see what the transformer may look at, and step through how it plans to a goal image. Blue, white and orange architecture diagram with a success-rate chart.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1226);--ink:light-dark(#141a33,#eef1ff);--soft:light-dark(#4a5273,#b3bce0);--line:light-dark(#c9cfe4,#3a4470);--field:light-dark(#eef1fd,#171f42);--geo:light-dark(#2b50cf,#8ca6ff);--con:light-dark(#b84a00,#ff9c57);--conf:#ff8a3d;--geof:#4169e1;--hero:#2746b8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:18px}
+p{margin:12px 0 0;max-width:66ch}small{font-size:14px;color:var(--soft)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.hero{background:var(--hero);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#e3e9ff}
+#board{display:block;width:100%;background:#fff;border-radius:10px}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:12px}.ctl output{font-size:14px;width:7.5em;text-align:right}
+button{font:500 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--geof);border-color:var(--geof);color:#fff}
+.hero button{background:#fff;color:#2746b8;border:0}
+:focus-visible{outline:3px solid var(--conf);outline-offset:2px}
+input[type=range]{flex:1;height:44px;accent-color:var(--conf)}
+.alt{background:var(--field)}.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.flow{display:grid;grid-template-columns:1.1fr 22px 2fr 22px 1.15fr 22px 1.1fr;gap:12px;align-items:center;margin-top:28px}
+.ar{font-size:24px;text-align:center;color:var(--soft)}.ar::before{content:"→"}
+.pic{position:relative}.pic img{display:block;width:100%;border:1px solid var(--line);border-radius:6px}
+.pic i{position:absolute;inset:0;--g:calc(100%/var(--n));background:repeating-linear-gradient(90deg,#ff8a3daa 0 1px,transparent 1px var(--g)),repeating-linear-gradient(#ff8a3daa 0 1px,transparent 1px var(--g));border-radius:6px}
+.lanes,.outs{display:grid;gap:20px}.lane{display:grid;grid-template-columns:1fr 96px;gap:16px;align-items:center;padding:16px;border-radius:10px;background:var(--bg);border:2px solid var(--con)}.lane.g{border-color:var(--geo)}
+.lane b,.outs b{display:block;font:600 18px Outfit,system-ui,sans-serif}.lane small,.outs small,.tf small{display:block}
+.tok{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:var(--gap,2px);aspect-ratio:1}.tok u{background:var(--conf);border-radius:1px}
+.vec{height:34px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--geof) 0 3px,#9db4ff 3px 6px)}
+.tf{background:var(--geof);color:#fff;border-radius:10px;padding:22px 16px;text-align:center}.tf small{color:#fff}.tf h3{font-size:20px;margin-bottom:8px}
+.act{margin-top:12px;border:2px dashed var(--soft);border-radius:10px;padding:10px;text-align:center}
+.outs div{border:2px dashed var(--con);border-radius:10px;padding:14px;background:var(--bg)}.outs .g{border-color:var(--geo)}
+.frames{display:grid;grid-template-columns:repeat(6,minmax(84px,1fr));gap:12px;margin-top:24px}
+.fr{display:block;padding:12px;text-align:left;background:var(--bg);border:2px solid var(--line);min-height:0;color:var(--ink)}.fr .tok{--gap:1px;margin:8px 0}.fr .vec{height:12px}.fr small{display:block;margin-top:8px;min-height:3em;line-height:1.35}
+.fr.off .tok,.fr.off .vec{opacity:.13}.fr.now{border-color:var(--geof)}.fr.tgt{border:2px dashed var(--conf)}button.fr[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.scroll{overflow-x:auto;padding:4px}
+ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px}li b{display:block;font:600 30px/1.1 Outfit,system-ui,sans-serif;margin-bottom:6px}li.cmp{border:2px solid var(--conf)}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;font-size:17px}.eq span{padding:10px 14px;border-radius:8px;color:#fff}.eq .g{background:#3558d6}.eq .c{background:#b84a00}.eq span.no{opacity:.28;text-decoration:line-through}
+.bars{margin-top:24px;display:grid;gap:14px}.bars div{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:14px;align-items:center}.bars s{display:flex;align-items:center;text-decoration:none;gap:10px}.bars s i{height:34px;border-radius:0 6px 6px 0;background:var(--line);width:calc(var(--v)*(100% - 64px)/100)}.bars .k i{background:var(--geof)}.bars s b{font:600 20px Outfit,system-ui,sans-serif}
+.st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}.st div{border-top:4px solid var(--line);padding-top:10px}.st .d{border-color:var(--geof)}.st .r{border-color:var(--conf)}.st b{display:block}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}#board{max-width:460px}.flow{grid-template-columns:minmax(0,1fr)}.flow .pic{max-width:240px}.ar::before{content:"↓"}ol,.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){ol,.st,.bars div{grid-template-columns:minmax(0,1fr)}.bars div{gap:4px}}
+</style></head><body>
+<header class="band hero"><div class="in"><div>
+<h1>A world model that knows what and where</h1>
+<p>Push-T: a round blue agent must push a T-shaped block until both match a goal image. The model sees only pictures. One frozen encoder says what is in the scene (content), another says where things are (geometry), and one transformer learns to predict both.</p>
+<p>The replay is a real held-out task, solved by the geometry head planning on its own. Pale shapes mark the goal.</p></div>
+<div><svg id="board" viewBox="0 0 512 512" role="img" aria-label="Replay of the agent pushing the T block to its goal"></svg>
+<div class="ctl"><button id="play">Play</button><input id="time" type="range" min="0" value="0" step="1" aria-label="Replay position"><output id="lab"></output></div></div>
+</div></header>
+
+<section class="band"><div class="in"><h2>Each image becomes content tokens and one geometry token</h2>
+<p>Both encoders stay frozen. Only the transformer is being trained.</p>
+<div class="seg" id="grid"><button data-n="7" aria-pressed="true">7×7 content, training now</button><button data-n="14" aria-pressed="false">14×14 content, next</button></div>
+<div class="flow">
+<div class="pic"><div style="position:relative"><img alt="Camera image of the Push-T board" src="data:image/png;base64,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"><i></i></div><small>Camera image, split into a grid. The green T is Push-T's fixed marker, not this task's goal.</small></div><div class="ar"></div>
+<div class="lanes"><div class="lane"><div><b>What: DINOv2</b><small>Frozen, already trained. <span id="nt"></span> tokens of 384 numbers.</small></div><div class="tok" id="tok"></div></div>
+<div class="lane g"><div><b>Where: ResNet head</b><small>Trained first on Push-T, now frozen. 1 token of 128 numbers.</small></div><div class="vec"></div></div></div><div class="ar"></div>
+<div><div class="tf"><h3>Joint transformer</h3><small id="size"></small></div><div class="act"><b>Action</b><br><small>The next 5 small moves, joined to every token</small></div></div><div class="ar"></div>
+<div class="outs"><div><b>Next content</b><small>Predicted as a change from now</small></div><div class="g"><b>Next geometry</b><small>Predicted as a change from now</small></div></div>
+</div></div></section>
+
+<section class="band alt"><div class="in"><h2>It reads frames like an LLM reads words</h2>
+<p>Pick the frame it stands on. It sees that frame and the ones before it, then predicts the next. The next frame is never an input, only the answer it is graded on.</p>
+<div class="scroll"><div class="frames" id="frames"></div></div></div></section>
+
+<section class="band"><div class="in"><h2>To reach a goal, it imagines plans and keeps the best</h2>
+<ol><li><b>200</b>action plans are tried, random at first</li><li><b>5 steps</b>imagined per plan, which is 25 small moves</li><li class="cmp"><b>Score</b>how close each imagined future gets to the goal image</li><li><b>Best 30</b>shape the next 200 plans, for 30 rounds</li><li><b>1 step</b>is really done, then it looks again and replans, up to 100 moves</li></ol>
+<h3 style="margin-top:32px">The experiment changes only the score</h3>
+<div class="seg" id="cost"><button data-c="g" aria-pressed="false">Geometry only</button><button data-c="gc" aria-pressed="true">Geometry + content</button><button data-c="c" aria-pressed="false">Content only, as a check</button></div>
+<div class="eq"><b>Score =</b><span class="g">geometry distance to the goal</span><b>+</b><span class="c">content distance to the goal</span></div>
+<p><small>Each distance is divided by its typical size between two random frames, so neither dominates just by its scale. Same model, same 150 tasks, same random seeds for all three.</small></p></div></section>
+
+<section class="band alt"><div class="in"><h2>The geometry head alone already solves 97% of tasks</h2>
+<div class="bars"><div><span>First head, repo's encoder</span><s style="--v:36.7"><i></i><b>37%</b></s></div><div class="k"><span>Head in use, lab's encoder</span><s style="--v:96.7"><i></i><b>96.7%</b></s></div><div><span>Paper, Slow SVReg</span><s style="--v:87.3"><i></i><b>87.3%</b></s></div></div>
+<p><small>Our bars: one trained model each, 150 tasks over three planning seeds. Paper (arXiv 2611.35007): average of six trained models; it does not state its Push-T goal distance, so its goals may be harder than our 25 moves.</small></p>
+<div class="st"><div class="d"><b>Geometry head</b><small>Done</small></div><div class="r"><b>Joint model, 7×7</b><small>Training: step 24,500 of 50,000 at 12:53 on 16 Dec 2026</small></div><div><b>Compare the scores</b><small>Next: the three scores on 150 tasks</small></div><div><b>Goals twice as far</b><small>50 moves away, only if geometry only and geometry + content both reach 90%</small></div><div><b>Joint model, 14×14</b><small>Last: the same test with finer content</small></div></div>
+</div></section>
+<script>{
+const D={"goal": [336.42999267578125, 404.260009765625, 277.1499938964844, 395.2799987792969, 1.1799999475479126], "path": [[449.58, 418.38, 422.93, 433.77, 1.81], [408.93, 432.52, 383.02, 423.3, 1.74], [343.2, 398.88, 327.19, 410.68, 1.66], [283.92, 334.0, 294.89, 401.06, 1.23], [270.99, 337.35, 274.75, 400.19, 0.94], [346.71, 382.92, 274.75, 400.19, 0.94], [326.27, 394.95, 274.75, 400.19, 0.94]]},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=([, ,x,y,a],f)=>`<g transform="translate(${x} ${y}) rotate(${a*180/Math.PI})" fill="${f}"><path d="M-60 0H60V30H15V120H-15V30H-60Z"/></g>`;
+const A=([x,y],f)=>`<circle cx="${x}" cy="${y}" r="15" fill="${f}"/>`;
+const F=10,N=(D.path.length-1)*F,time=$('#time');time.max=N;
+const at=k=>{const i=Math.min(Math.floor(k/F),D.path.length-2),u=k/F-i,p=D.path[i],q=D.path[i+1];return p.map((v,j)=>{let d=q[j]-v;if(j==4)d=Math.atan2(Math.sin(d),Math.cos(d));return v+d*u})};
+const draw=()=>{const k=+time.value,s=at(k);$('#board').innerHTML=T(D.goal,'#cfe8cf')+A(D.goal,'#c3d0fa')+`<polyline points="${D.path.slice(0,Math.floor(k/F)+1).concat([s]).map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linejoin="round"/>`+T(s,'#778899')+A(s,'#4169e1');$('#lab').textContent='Move '+Math.round(k/F*5)+' of '+(D.path.length-1)*5};
+let run=0;const stop=()=>{clearInterval(run);run=0;$('#play').textContent='Play'};
+$('#play').onclick=()=>{if(run)return stop();if(+time.value>=N)time.value=0;$('#play').textContent='Pause';run=setInterval(()=>{time.value=+time.value+1;draw();if(+time.value>=N)stop()},45)};
+time.oninput=()=>{stop();draw()};time.value=Math.round(N*.45);draw();
+const press=(id,b)=>$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+const cells=n=>'<u></u>'.repeat(n*n);
+const grid=b=>{const n=+b.dataset.n;press('#grid',b);$('.pic i').style.setProperty('--n',n);$('#tok').style.setProperty('--n',n);$('#tok').innerHTML=cells(n);$('#nt').textContent=n*n;$('#size').textContent=n==7?'12 layers, 38 million parameters, up to 5 frames of memory':'8 layers, 26 million parameters, up to 5 frames of memory'};
+$$('#grid button').forEach(b=>b.onclick=()=>grid(b));grid($('#grid button'));
+const frames=t=>{$('#frames').innerHTML=[0,1,2,3,4,5].map(i=>`<button class="fr ${i>t?'off':''} ${i==t?'now':''} ${i==t+1?'tgt':''}" data-i="${i}" ${i==5?'disabled':''} aria-pressed="${i==t}"><b>Frame ${i+1}</b><span class="tok" style="--n:7">${cells(7)}</span><span class="vec" style="display:block"></span><small>${i<t?'Seen':i==t?'Stands here, sees itself':i==t+1?'To predict, not shown':'Hidden'}</small></button>`).join('');$$('#frames button').forEach(b=>b.onclick=()=>{frames(+b.dataset.i);$(`#frames [data-i="${b.dataset.i}"]`).focus()})};frames(2);
+$$('#cost button').forEach(b=>b.onclick=()=>{press('#cost',b);$('.eq .g').classList.toggle('no',!b.dataset.c.includes('g'));$('.eq .c').classList.toggle('no',!b.dataset.c.includes('c'))});
+}</script></body></html>

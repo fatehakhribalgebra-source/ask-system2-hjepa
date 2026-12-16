@@ -13,6 +13,8 @@ every executed model step. The planner sees images only; the true state is used 
   both       geometry + w * content, each divided by its distance between two random training states
   head       no content anywhere: the where head with its own small predictor (the paper's geometry-only world model)
 
+--goal 50: goals twice as far (not part of the standard test, reported apart). Everything else stays: horizon 5 model steps, 100 env steps.
+
 python experiments/pusht/plan.py --model checkpoints/pusht/joint_fp16.pt --cost both --seeds 100 101 102
 -> results/pusht/planning/<name>.json
 """
@@ -51,16 +53,16 @@ def raw_actions(a):
     return a.reshape(-1, 2) * ACTION_STD + ACTION_MEAN
 
 
-def episodes(seed, n, env):
+def episodes(seed, n, env, dist=GOAL):
     """start state, goal state and goal image of n tasks from the held-out episodes."""
     d, rng = SRC / "val", np.random.default_rng(seed)
     st = np.concatenate([torch.load(d / f, weights_only=True).float().numpy() for f in ("states.pth", "velocities.pth")], -1)
     act, ln = torch.load(d / "rel_actions.pth", weights_only=True).float().numpy() / 100.0, Split("val").ep_len
-    ok, out = np.where(ln > GOAL)[0], []
+    ok, out = np.where(ln > dist)[0], []
     for _ in range(n):
         e = rng.choice(ok)
-        t = rng.integers(0, ln[e] - GOAL)
-        obs, s = env.rollout(seed, st[e, t], act[e, t:t + GOAL])
+        t = rng.integers(0, ln[e] - dist)
+        obs, s = env.rollout(seed, st[e, t], act[e, t:t + dist])
         out.append(dict(episode=int(e), t=int(t), start=st[e, t], goal=s[-1], goal_img=obs["visual"][-1]))
     return out
 
@@ -130,7 +132,7 @@ def cem(model, z, goal, mu, plan_no, a, gen):
 
 
 def run_seed(model, seed, a, envs):
-    tasks, gen = episodes(seed, a.n, envs[0]), torch.Generator("cuda").manual_seed(seed)
+    tasks, gen = episodes(seed, a.n, envs[0], a.goal), torch.Generator("cuda").manual_seed(seed)
     img = np.stack([env.prepare(seed, t["start"])[0]["visual"] for env, t in zip(envs, tasks)])
     goal = model.encode(torch.from_numpy(np.stack([t["goal_img"] for t in tasks])).cuda())
     state = np.stack([t["start"] for t in tasks])
@@ -172,6 +174,7 @@ def main():
     ap.add_argument("--w", type=float, default=1.0)
     ap.add_argument("--seeds", type=int, nargs="+", default=[100, 101, 102])
     ap.add_argument("--n", type=int, default=50)
+    ap.add_argument("--goal", type=int, default=GOAL, help="env steps from start to goal")
     ap.add_argument("--samples", type=int, default=200)
     ap.add_argument("--elites", type=int, default=30)
     ap.add_argument("--iters", type=int, default=30)
