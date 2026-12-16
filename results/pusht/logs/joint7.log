@@ -68,3 +68,30 @@ step 26500  content 0.0170  geometry 0.0006  6.1 it/s
 step 27000  content 0.0207  geometry 0.0006  6.1 it/s
 step 27500  content 0.0173  geometry 0.0008  6.1 it/s
 EVAL step 27500  minutes 75.0705  content_err1 0.0368  content_err5 0.0673  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0018  geometry_err5 0.0270  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 28000  content 0.0169  geometry 0.0006  6.1 it/s
+step 28500  content 0.0177  geometry 0.0007  6.1 it/s
+step 29000  content 0.0164  geometry 0.0006  6.1 it/s
+step 29500  content 0.0193  geometry 0.0009  6.1 it/s
+step 30000  content 0.0184  geometry 0.0008  6.1 it/s
+EVAL step 30000  minutes 81.7994  content_err1 0.0364  content_err5 0.0721  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0018  geometry_err5 0.0403  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 30500  content 0.0171  geometry 0.0011  6.1 it/s
+step 31000  content 0.0156  geometry 0.0006  6.1 it/s
+step 31500  content 0.0164  geometry 0.0007  6.1 it/s
+step 32000  content 0.0189  geometry 0.0011  6.1 it/s
+step 32500  content 0.0188  geometry 0.0009  6.1 it/s
+EVAL step 32500  minutes 88.5642  content_err1 0.0359  content_err5 0.0712  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0017  geometry_err5 0.0357  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 33000  content 0.0167  geometry 0.0005  6.1 it/s
+step 33500  content 0.0169  geometry 0.0007  6.1 it/s
+step 34000  content 0.0178  geometry 0.0007  6.1 it/s
+step 34500  content 0.0161  geometry 0.0006  6.1 it/s
+step 35000  content 0.0157  geometry 0.0005  6.1 it/s
+EVAL step 35000  minutes 95.3249  content_err1 0.0358  content_err5 0.0656  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0016  geometry_err5 0.0283  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 35500  content 0.0178  geometry 0.0008  6.1 it/s
+step 36000  content 0.0161  geometry 0.0010  6.1 it/s
+step 36500  content 0.0150  geometry 0.0006  6.1 it/s
+step 37000  content 0.0167  geometry 0.0006  6.1 it/s
+step 37500  content 0.0162  geometry 0.0005  6.1 it/s
+EVAL step 37500  minutes 102.0729  content_err1 0.0352  content_err5 0.0650  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0016  geometry_err5 0.0311  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 38000  content 0.0174  geometry 0.0006  6.1 it/s
+step 38500  content 0.0164  geometry 0.0008  6.1 it/s
+step 39000  content 0.0143  geometry 0.0005  6.1 it/s
