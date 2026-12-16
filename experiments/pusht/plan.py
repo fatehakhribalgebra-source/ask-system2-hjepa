@@ -177,6 +177,7 @@ def main():
     ap.add_argument("--iters", type=int, default=30)
     ap.add_argument("--name", default=None)
     a = ap.parse_args()
+    torch.cuda.set_per_process_memory_fraction(0.75)            # 12 of 16 GB: stop with an error, never crowd the PC
     model = Head(a.model) if a.cost == "head" else Joint(a.model, a.cost, a.w)
     envs = [make_env() for _ in range(a.n)]
     name = a.name or f"{Path(a.model).stem}_{a.cost}" + (f"_w{a.w:g}" if a.cost == "both" else "")

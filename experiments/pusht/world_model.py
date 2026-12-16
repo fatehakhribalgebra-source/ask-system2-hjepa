@@ -185,6 +185,7 @@ def main():
     ap.add_argument("--eval-every", type=int, default=2500)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
+    torch.cuda.set_per_process_memory_fraction(0.75)            # 12 of 16 GB: stop with an error, never crowd the PC
     torch.manual_seed(a.seed)
     tr, va = Split("train"), Split("val")
     content, geo = Content(a.grid), load_geometry(ROOT / a.geometry)
