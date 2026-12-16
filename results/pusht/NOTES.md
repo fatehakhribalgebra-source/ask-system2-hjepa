@@ -21,6 +21,11 @@ Question: does planning on geometry + content do better than on geometry only?
 Caveats: one trained model per row against the paper's six; the paper does not state its goal distance (25 is the lab code's default); near the ceiling,
 so the standard test has little room to show a gain from content. First head (repo encoder): 36.7 %, replaced by the lab's encoder.
 
+## Farther goals (50 env steps), state on 16 Dec 18:20
+- Quick look, joint 7x7, the same 16 tasks: geometry only 9 of 16, geometry + content 11 of 16 (content fixed 3 tasks and lost 1). Far too few tasks to conclude.
+- Geometry head alone, the real test: seed 100: 33 of 50; seed 101: 29 of 50; seed 102: 26 of 50.
+- Still to run: `joint7_{geometry,both,content}_goal50`, 3 x 50 tasks each, roughly 40 min per 50 tasks.
+
 ## Left to do
 1. Goals twice as far (50 steps; agreed with Fateh, reported apart from the standard test): `head_alone_goal50`, `joint7_{geometry,both,content}_goal50`.
    `preview_joint7_*_goal50` is only a quick look (first 16 tasks of seed 100, its own noise), not part of these results.
