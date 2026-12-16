@@ -15,3 +15,29 @@ step 4500  content 0.0294  geometry 0.0024  6.1 it/s
 step 5000  content 0.0280  geometry 0.0019  6.1 it/s
 EVAL step 5000  minutes 13.7082  content_err1 0.0445  content_err5 0.0903  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0032  geometry_err5 0.0552  geometry_copy1 0.0921  geometry_copy5 0.9653
 step 5500  content 0.0312  geometry 0.0025  6.1 it/s
+step 6000  content 0.0288  geometry 0.0018  6.1 it/s
+step 6500  content 0.0315  geometry 0.0027  6.1 it/s
+step 7000  content 0.0301  geometry 0.0019  6.1 it/s
+step 7500  content 0.0312  geometry 0.0014  6.1 it/s
+EVAL step 7500  minutes 20.5344  content_err1 0.0417  content_err5 0.0877  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0029  geometry_err5 0.0568  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 8000  content 0.0244  geometry 0.0011  6.1 it/s
+step 8500  content 0.0237  geometry 0.0010  6.1 it/s
+step 9000  content 0.0286  geometry 0.0015  6.1 it/s
+step 9500  content 0.0314  geometry 0.0018  6.1 it/s
+step 10000  content 0.0242  geometry 0.0013  6.1 it/s
+EVAL step 10000  minutes 27.3607  content_err1 0.0417  content_err5 0.0863  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0026  geometry_err5 0.0523  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 10500  content 0.0237  geometry 0.0011  6.1 it/s
+step 11000  content 0.0266  geometry 0.0014  6.1 it/s
+step 11500  content 0.0245  geometry 0.0011  6.1 it/s
+step 12000  content 0.0227  geometry 0.0012  6.1 it/s
+step 12500  content 0.0216  geometry 0.0008  6.1 it/s
+EVAL step 12500  minutes 34.1867  content_err1 0.0400  content_err5 0.0779  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0024  geometry_err5 0.0438  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 13000  content 0.0251  geometry 0.0012  6.1 it/s
+step 13500  content 0.0284  geometry 0.0018  6.1 it/s
+step 14000  content 0.0233  geometry 0.0015  6.1 it/s
+step 14500  content 0.0237  geometry 0.0016  6.1 it/s
+step 15000  content 0.0189  geometry 0.0007  6.1 it/s
+EVAL step 15000  minutes 41.0131  content_err1 0.0388  content_err5 0.0777  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0023  geometry_err5 0.0394  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 15500  content 0.0234  geometry 0.0009  6.1 it/s
+step 16000  content 0.0222  geometry 0.0013  6.1 it/s
+step 16500  content 0.0256  geometry 0.0014  6.1 it/s
