@@ -1,0 +1,17 @@
+using 3d prop position use_3d_pos=False
+mean DINOv2 token: {'agent_r2': 0.9128068685531616, 'block_xy_r2': 0.9003090858459473, 'block_angle_r2': 0.6263710260391235, 'goal_rho': 0.22678810021047022, 'agent_rho': 0.18631241821878103, 'block_rho': 0.2457965711634914, 'PR': 9.478795120162115}
+38.0 M parameters, 50 tokens per state
+step 1  content 0.1184  geometry 0.0886  2.8 it/s
+step 500  content 0.0687  geometry 0.0074  6.0 it/s
+step 1000  content 0.0582  geometry 0.0075  6.0 it/s
+step 1500  content 0.0418  geometry 0.0043  6.0 it/s
+step 2000  content 0.0412  geometry 0.0034  6.0 it/s
+step 2500  content 0.0409  geometry 0.0037  6.1 it/s
+EVAL step 2500  minutes 6.8784  content_err1 0.0498  content_err5 0.1012  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0047  geometry_err5 0.0772  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 3000  content 0.0327  geometry 0.0021  6.1 it/s
+step 3500  content 0.0329  geometry 0.0020  6.1 it/s
+step 4000  content 0.0317  geometry 0.0025  6.1 it/s
+step 4500  content 0.0294  geometry 0.0024  6.1 it/s
+step 5000  content 0.0280  geometry 0.0019  6.1 it/s
+EVAL step 5000  minutes 13.7082  content_err1 0.0445  content_err5 0.0903  content_copy1 0.1321  content_copy5 0.3585  geometry_err1 0.0032  geometry_err5 0.0552  geometry_copy1 0.0921  geometry_copy5 0.9653
+step 5500  content 0.0312  geometry 0.0025  6.1 it/s
