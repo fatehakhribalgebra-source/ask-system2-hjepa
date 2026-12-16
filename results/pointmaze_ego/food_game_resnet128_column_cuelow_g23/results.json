@@ -1,0 +1,426 @@
+{
+ "args": {
+  "games": 2,
+  "first_game": 1,
+  "trials": 16,
+  "looks": 12,
+  "block": "column",
+  "ref_views": 30000,
+  "cond": "learn_soph",
+  "head": "paper_resnet128_lam10_fp16",
+  "no_celebrate": true,
+  "flag": true,
+  "hide_food": false,
+  "assist": false,
+  "show": true,
+  "layout": "cue_low",
+  "food_data": "large_food_flag4",
+  "out": "results/pointmaze_ego/food_game_resnet128_column_cuelow_g23"
+ },
+ "cells": {
+  "H": [
+   3,
+   3
+  ],
+  "C": [
+   6,
+   1
+  ],
+  "A": [
+   1,
+   1
+  ],
+  "B": [
+   5,
+   6
+  ]
+ },
+ "cheese_seen_from_H": {
+  "A": 0.6666666666666666,
+  "B": 0.8024691358024691
+ },
+ "eating_bank": 1010,
+ "walking_bank": 31358,
+ "games": [
+  [
+   {
+    "trial": 1,
+    "ctx": 1,
+    "path": "HCB",
+    "cue_first": true,
+    "ate": true,
+    "sensed": true,
+    "cue": {
+     "group": 1,
+     "truth": 1
+    },
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 2,
+    "ctx": 1,
+    "path": "HB",
+    "cue_first": false,
+    "ate": true,
+    "sensed": true,
+    "cue": {},
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 3,
+    "ctx": 1,
+    "path": "HB",
+    "cue_first": false,
+    "ate": true,
+    "sensed": true,
+    "cue": {},
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 4,
+    "ctx": 0,
+    "path": "HB",
+    "cue_first": false,
+    "ate": false,
+    "sensed": false,
+    "cue": {},
+    "arm_correct": false,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 5,
+    "ctx": 1,
+    "path": "HB",
+    "cue_first": false,
+    "ate": true,
+    "sensed": true,
+    "cue": {},
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 6,
+    "ctx": 0,
+    "path": "HB",
+    "cue_first": false,
+    "ate": false,
+    "sensed": false,
+    "cue": {},
+    "arm_correct": false,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 7,
+    "ctx": 1,
+    "path": "HB",
+    "cue_first": false,
+    "ate": true,
+    "sensed": true,
+    "cue": {},
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 8,
+    "ctx": 1,
+    "path": "HB",
+    "cue_first": false,
+    "ate": true,
+    "sensed": true,
+    "cue": {},
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 9,
+    "ctx": 0,
+    "path": "HB",
+    "cue_first": false,
+    "ate": false,
+    "sensed": false,
+    "cue": {},
+    "arm_correct": false,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 10,
+    "ctx": 0,
+    "path": "HB",
+    "cue_first": false,
+    "ate": false,
+    "sensed": false,
+    "cue": {},
+    "arm_correct": false,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 11,
+    "ctx": 0,
+    "path": "HB",
+    "cue_first": false,
+    "ate": false,
+    "sensed": false,
+    "cue": {},
+    "arm_correct": false,
+    "cue_counts": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 12,
+    "ctx": 0,
+    "path": "HCA",
+    "cue_first": true,
+    "ate": true,
+    "sensed": true,
+    "cue": {
+     "group": 0,
+     "truth": 0
+    },
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      1.983,
+      1.017
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 13,
+    "ctx": 0,
+    "path": "HCA",
+    "cue_first": true,
+    "ate": true,
+    "sensed": true,
+    "cue": {
+     "group": 0,
+     "truth": 0
+    },
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      2.972,
+      1.028
+     ],
+     [
+      1.02,
+      1.98
+     ]
+    ]
+   },
+   {
+    "trial": 14,
+    "ctx": 1,
+    "path": "HCB",
+    "cue_first": true,
+    "ate": true,
+    "sensed": true,
+    "cue": {
+     "group": 1,
+     "truth": 1
+    },
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      2.972,
+      1.028
+     ],
+     [
+      1.029,
+      2.971
+     ]
+    ]
+   },
+   {
+    "trial": 15,
+    "ctx": 0,
+    "path": "HCA",
+    "cue_first": true,
+    "ate": true,
+    "sensed": true,
+    "cue": {
+     "group": 0,
+     "truth": 0
+    },
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      3.965,
+      1.035
+     ],
+     [
+      1.029,
+      2.971
+     ]
+    ]
+   },
+   {
+    "trial": 16,
+    "ctx": 0,
+    "path": "HCA",
+    "cue_first": true,
+    "ate": true,
+    "sensed": true,
+    "cue": {
+     "group": 0,
+     "truth": 0
+    },
+    "arm_correct": true,
+    "cue_counts": [
+     [
+      4.959,
+      1.041
+     ],
+     [
+      1.029,
+      2.971
+     ]
+    ]
+   }
+  ]
+ ],
+ "cue_grouping_purity": 1.0,
+ "food_sense_test": {
+  "visits": 12,
+  "ate": 6,
+  "correct": 12
+ },
+ "summary": {
+  "food_by_trial": [
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "food_first_half": 0.75,
+  "food_second_half": 0.625,
+  "food_all": 0.6875,
+  "cue_first_second_half": 0.625,
+  "food_after_cue_second_half": 1.0,
+  "food_sense_agrees": 1.0,
+  "arm_visits": 16,
+  "cue_reads": 6,
+  "cue_consistent": 1.0,
+  "walks": 46,
+  "walks_reached_goal": 0.9782608695652174,
+  "place_belief_right": 0.9782608695652174,
+  "where_error_median_m": 0.13672166606091074,
+  "where_error_95pct_m": 0.45842576224157155
+ }
+}
