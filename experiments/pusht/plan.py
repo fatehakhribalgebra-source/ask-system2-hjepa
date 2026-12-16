@@ -71,7 +71,8 @@ class Joint:
     def __init__(self, path, cost, w):
         self.m, st = load_world_model(ROOT / path)
         self.geo, self.content = load_geometry(ROOT / st["geometry"]), Content(self.m.cfg["grid"])
-        self.cost, self.w, self.chunk = cost, w, 800 if self.m.n > 60 else 4000
+        self.cost, self.w = cost, w
+        self.chunk = 600_000 // (self.m.n * self.m.cfg["depth"])    # candidates at a time: about 6 GB of key-value cache at width 512
 
     def encode(self, px):
         with torch.autocast("cuda", torch.bfloat16):

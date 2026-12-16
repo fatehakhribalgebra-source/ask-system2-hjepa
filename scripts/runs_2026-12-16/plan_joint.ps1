@@ -7,7 +7,9 @@ while(-not (Select-String -Path $log -Pattern "^END $Tag" -Quiet)){
     Start-Sleep 5; if(-not (Select-String -Path $log -Pattern "^END $Tag" -Quiet)){ 'training stopped early'; Get-Content $log -Tail 8; exit 1 } }
   Start-Sleep 20 }
 Start-Sleep 5
-function Test-Plan($model,$cost,$goal,$name){ & $py -W ignore experiments\pusht\plan.py --model "checkpoints/pusht/$($model)_fp16.pt" --cost $cost --goal $goal --name $name 2>&1 | ForEach-Object {"$_"} | Select-String 'seed|rror' | ForEach-Object Line }
+function Test-Plan($model,$cost,$goal,$name){
+  & $py -W ignore experiments\pusht\plan.py --model "checkpoints/pusht/$($model)_fp16.pt" --cost $cost --goal $goal --name $name 2>&1 | ForEach-Object {"$_"} | Tee-Object "results\pusht\logs\plan_$name.log" | Select-String 'seed|rror' | ForEach-Object Line
+  if($LASTEXITCODE -ne 0){ "FAILED $name (exit $LASTEXITCODE), no result"; exit 1 } }
 function Get-Rate($name){ $j=Get-Content "results\pusht\planning\$name.json" -Raw | ConvertFrom-Json; $q=$j.seeds.PSObject.Properties | ForEach-Object { $_.Value } | ForEach-Object { [int]$_.success }; ($q | Measure-Object -Average).Average }
 foreach($c in 'geometry','both','content'){ Test-Plan $Tag $c 25 "$($Tag)_$c" }
 $g=Get-Rate "$($Tag)_geometry"; $b=Get-Rate "$($Tag)_both"; "standard test: geometry $g, geometry + content $b"
