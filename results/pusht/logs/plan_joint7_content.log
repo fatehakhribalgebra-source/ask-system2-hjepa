@@ -3,3 +3,5 @@ Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or conta
 See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
 C:\Users\TP130289\Documents\pusht\.venv\Lib\site-packages\pygame\pkgdata.py:25: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
   from pkg_resources import resource_stream, resource_exists
+using 3d prop position use_3d_pos=False
+joint7_content seed 100: success 0.80  start-not-already-solved 0.80 (n 50)  block must move 0.91 (n 32)  29.2 min
