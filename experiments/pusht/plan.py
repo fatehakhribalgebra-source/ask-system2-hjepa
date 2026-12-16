@@ -187,8 +187,17 @@ def main():
     name = a.name or f"{Path(a.model).stem}_{a.cost}" + (f"_w{a.w:g}" if a.cost == "both" else "")
     rs = ROOT / "results/pusht/planning"
     rs.mkdir(parents=True, exist_ok=True)
-    out = dict(args=vars(a), seeds={})
+    out, f = dict(args=vars(a), seeds={}), rs / f"{name}.json"
+    if f.exists():                                              # go on after a restart: every seed has its own tasks and noise
+        old = json.loads(f.read_text())
+        same = [k for k in vars(a) if k not in ("seeds", "name")]
+        if any(old["args"].get(k, GOAL if k == "goal" else None) != vars(a)[k] for k in same):
+            raise SystemExit(f"error: {f.name} was made with other settings; use another --name")
+        out["seeds"] = old["seeds"]
     for s in a.seeds:
+        if str(s) in out["seeds"]:
+            print(f"{name} seed {s}: already done, success {np.mean([q['success'] for q in out['seeds'][str(s)]]):.2f}", flush=True)
+            continue
         t0 = time.time()
         r = run_seed(model, s, a, envs)
         out["seeds"][str(s)] = r
