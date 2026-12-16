@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><<TITLE>></title>
+<meta name="claude:search" content="A playable 3D replay of one cue and food game in first-person PointMaze Medium. Every frame stands on the floor where the geometry head puts it (its first two principal axes) and is lifted by what frozen DINOv2 saw, so walking views lie flat while the cue and the cheese stand up above their places. System 2's go-to arrows, the agent's view and the food tally play along. Drag to turn, pinch or scroll to zoom.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#141517,#e9eaec);--soft:light-dark(#5b5d63,#9c9ea4);--line:light-dark(#cfd1d5,#2e3034);--acc:#ff4f00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px}
+h1{font-weight:600;font-size:clamp(24px,3.6vw,38px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0 0 4px;max-width:78ch;color:var(--soft)}
+.stage{position:relative;max-width:1240px;margin:8px auto 0;padding:0 16px}
+#cv{display:block;width:100%;height:min(82vh,860px);min-height:460px;background:var(--card);border:1px solid var(--line);border-radius:14px;touch-action:none;cursor:grab}
+.hud{position:absolute;top:12px;left:28px;right:28px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.read{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:360px;pointer-events:auto}
+.big{font-size:22px;font-weight:600;line-height:1.15}
+#now{font-size:14px;color:var(--soft);min-height:2.6em}
+#tally{font-size:14px;font-variant-numeric:tabular-nums}
+.side{display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:auto}
+#eye{width:240px;height:240px;background-size:cover;border-radius:10px;border:1px solid var(--line)}
+#mini{width:150px;height:150px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.zoom{position:absolute;right:28px;bottom:14px;display:flex;flex-direction:column;gap:6px}
+.lg{display:flex;align-items:center;gap:6px;font-size:14px;margin-left:8px;flex-wrap:wrap}.lg i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-left:8px}
+.bar{max-width:1240px;margin:10px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:16px;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;min-width:100px;font-weight:600}
+input[type=range]{flex:1 1 240px;accent-color:var(--acc);min-height:44px}
+.facts{max-width:1240px;margin:16px auto 32px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.facts div{border-top:2px solid var(--line);padding-top:8px;font-size:15px;color:var(--soft)}
+.facts b{display:block;color:var(--ink);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.read{max-width:48vw;padding:8px 10px}.big{font-size:18px}#eye{width:140px;height:140px}#mini{width:96px;height:96px}.hud{left:24px;right:24px}}
+</style></head><body>
+<header><h1><<TITLE>></h1>
+<p>Each frame stands on the floor point the geometry head gave it and is lifted by what frozen DINOv2 saw. Walking views stay near the floor; the cue and the cheese stand up above their places. Thin dots: the empty-maze reference views, in the maze's colours. Arrows: System 2's go-to action u = z<sub>to</sub> − z<sub>from</sub> out of the place the agent last was at, the chosen one thick and solid.</p>
+<p>Drag to turn, scroll or pinch to zoom, shift-drag or two fingers to move. The height menu switches between DINOv2 PC1, PC2 and PC3.</p></header>
+<div class="stage"><canvas id="cv" aria-label="3D latent map of the game"></canvas>
+<div class="hud"><div class="read"><div class="big" id="trial">Trial 1</div><div id="now"></div><div id="tally"></div></div><div class="side"><div id="eye" role="img" aria-label="Agent's view"></div><canvas id="mini" width="300" height="300" aria-label="True place in the maze"></canvas></div></div>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Reset view">⟲</button></div></div>
+<div class="bar"><select id="model" aria-label="Height axis"><option value="pc1" selected>Height: DINOv2 PC1</option><option value="pc2">Height: DINOv2 PC2</option><option value="pc3">Height: DINOv2 PC3</option></select><button class="go" id="play">Play</button><select id="tr" aria-label="Trial"></select><input type="range" id="scrub" min="0" value="0" aria-label="Time in the game"><select id="spd" aria-label="Speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="5">5×</option></select>
+<span class="lg">What the agent sees, by shape and its own colour: <b style="color:#2bc40f">● ball cue</b> &nbsp;<b id="cueglyph" style="text-shadow:0 0 2px #000;color:#fff"></b> &nbsp;<b style="color:#e0b800">■ cheese, eating</b> &nbsp;<b>✕ arm, no food</b>. Small dots: walking, coloured by where in the maze (as on the mini-map). Arrows:<i style="background:#7b4fd6"></i>go to H<i style="background:#0aa5a5"></i>go to C<i style="background:#e0a100"></i>go to A<i style="background:#d63384"></i>go to B</span></div>
+<div class="facts" id="facts"></div>
+<script>{
+const DATA=<<DATA>>,C=<<COMMON>>;
+const PC={H:'#7b4fd6',A:'#e0a100',C:'#0aa5a5',B:'#d63384'},KC={cue:'#2f6fe0',food:'#f4a100',arm:'#8a8d93'};
+// what the agent saw is drawn as a shape (colour stays for where): ball = circle, pyramid = triangle, column = tall bar, cheese = square, empty arm = cross
+const WC={ball:'#39ff14',pyramid:'#ffffff',column:'#ffffff',block:'#ffffff',cheese:'#ffd400',empty:'#111111'};
+const WHAT=k=>C.kind[k]==='cue'?(C.ctx[k]===0?'ball':C.cueb):C.kind[k]==='food'?'cheese':C.kind[k]==='arm'?'empty':'maze';
+function shape(x,y,r,w,stroke){g.beginPath();
+ if(w==='pyramid'){g.moveTo(x,y-r*1.25);g.lineTo(x+r*1.1,y+r*.8);g.lineTo(x-r*1.1,y+r*.8);g.closePath()}
+ else if(w==='column'||w==='block'){g.rect(x-r*.45,y-r*1.3,r*.9,r*2.6)}
+ else if(w==='cheese'){g.rect(x-r*.85,y-r*.85,r*1.7,r*1.7)}
+ else if(w==='empty'){g.lineWidth=Math.max(2,r*.45);g.moveTo(x-r*.8,y-r*.8);g.lineTo(x+r*.8,y+r*.8);g.moveTo(x+r*.8,y-r*.8);g.lineTo(x-r*.8,y+r*.8);g.stroke();return}
+ else g.arc(x,y,r,0,7);
+ g.fill();if(stroke)g.stroke()}
+const mcol=([x,y])=>`rgb(${Math.round(40+200*x)},${Math.round(90+70*(1-y))},${Math.round(40+200*y)})`;
+const bcol=C.bxy.map(mcol),pcol=C.xy.map(mcol);
+let J,pts,bank,pl,all,ctr,R;
+function load(key){J=DATA[key];pts=C.pts.map((p,k)=>[p[0],p[1],J.h[k]]);bank=C.bank.map(p=>[p[0],p[1],0]);
+ pl=Object.fromEntries(Object.entries(C.places).map(([k,p])=>[k,[p[0],p[1],0]]));
+ all=bank.concat(pts);ctr=[0,1,2].map(k=>(Math.min(...all.map(p=>p[k]))+Math.max(...all.map(p=>p[k])))/2);
+ R=Math.max(...all.map(p=>Math.hypot(p[0]-ctr[0],p[1]-ctr[1],p[2]-ctr[2])))}
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),mini=document.getElementById('mini'),mg=mini.getContext('2d');
+let Wd=0,Ht=0,yaw=0.75,pitch=0.5,zoom=1,pan=[0,0],i=0,playing=true,acc=0,last=0;const ptrs=new Map();let gest=null;
+function fit(){const dpr=devicePixelRatio||1;Wd=cv.clientWidth;Ht=cv.clientHeight;cv.width=Math.round(Wd*dpr);cv.height=Math.round(Ht*dpr);g.setTransform(dpr,0,0,dpr,0,0)}
+function P(p){const x=p[0]-ctr[0],y=p[1]-ctr[1],z=p[2]-ctr[2];const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=cy*x+sy*y,y1=-sy*x+cy*y;const y2=cp*y1+sp*z,z2=-sp*y1+cp*z;const s=Math.min(Wd,Ht)*0.46/R*zoom,f=1/(1+0.2*y2/R);return [Wd/2+pan[0]+x1*s*f,Ht/2+pan[1]-z2*s*f,y2]}
+function line(a,b){g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+function arrow(a,b,on,lab,to){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+ const p=[a[0]+ux*12,a[1]+uy*12],q=[b[0]-ux*14,b[1]-uy*14];g.strokeStyle=PC[to];g.fillStyle=PC[to];g.globalAlpha=on?1:.45;g.lineWidth=on?5:2;
+ if(!on)g.setLineDash([5,5]);line(p,q);g.setLineDash([]);const h=on?13:9;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[0]-ux*h-uy*h*.55,q[1]-uy*h+ux*h*.55);g.lineTo(q[0]-ux*h+uy*h*.55,q[1]-uy*h-ux*h*.55);g.fill();g.globalAlpha=1;
+ if(lab){g.font='600 14px Geist,system-ui';g.fillText(lab,(p[0]+q[0])/2+8,(p[1]+q[1])/2-8)}}
+function draw(){if(!Wd)return;g.clearRect(0,0,Wd,Ht);const soft=getComputedStyle(document.body).getPropertyValue('--soft').trim()||'#888',sz=Math.sqrt(zoom);
+ g.strokeStyle='rgba(128,128,128,.18)';g.lineWidth=1;const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ for(let t=0;t<=6;t++){const x=x0+(x1-x0)*t/6,y=y0+(y1-y0)*t/6;line(P([x,y0,0]),P([x,y1,0]));line(P([x0,y,0]),P([x1,y,0]))}
+ g.fillStyle=soft;g.font='12px Geist,system-ui';const a=P([x1,y0,0]),b=P([x0,y1,0]);g.fillText(`geometry PC1 ${Math.round(C.floor_var[0]*100)}%`,a[0]+6,a[1]);g.fillText(`geometry PC2 ${Math.round(C.floor_var[1]*100)}%`,b[0]+6,b[1]);
+ {const o=P([x0,y0,0]),u=P([x0,y0,J.zmax]);g.strokeStyle='rgba(128,128,128,.45)';g.lineWidth=1.5;line(o,u);g.fillText(J.zlab,u[0]+6,u[1])}
+ g.globalAlpha=.35;for(let k=0;k<bank.length;k++){const q=P(bank[k]);g.fillStyle=bcol[k];g.fillRect(q[0]-1.2*sz,q[1]-1.2*sz,2.4*sz,2.4*sz)}g.globalAlpha=1;
+ // every frame of the game: stalk from the floor point up to what DINOv2 saw
+ const seen=pts.map((p,k)=>[...P(p),k]).sort((u,v)=>v[2]-u[2]);
+ for(const [x,y,d,k] of seen){const kd=C.kind[k];if(kd==='walk'){g.globalAlpha=k<=i?.75:.25;g.fillStyle=pcol[k];g.beginPath();g.arc(x,y,2.2*sz,0,7);g.fill();continue}
+  const f=P([pts[k][0],pts[k][1],0]);g.globalAlpha=k<=i?.55:.18;g.strokeStyle=WC[WHAT(k)]==='#ffffff'?'#888':WC[WHAT(k)];g.lineWidth=1.5;g.setLineDash([3,4]);line(f,[x,y]);g.setLineDash([]);
+  g.globalAlpha=k<=i?1:.35;const w=WHAT(k);g.fillStyle=WC[w];g.strokeStyle=w==='empty'?WC[w]:'#111';g.lineWidth=1.5;shape(x,y,7*sz,w,w!=='empty')}
+ g.globalAlpha=1;g.font='600 17px Geist,system-ui';
+ for(const [k,p] of Object.entries(pl)){const q=P(p);g.fillStyle=PC[k];g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();g.arc(q[0],q[1],8*sz,0,7);g.fill();g.stroke();g.fillText(k==='C'?'C (cue)':k,q[0]+12,q[1]+18)}
+ const fr=C.frm[i],to=C.to[i];if(to&&fr!==to){for(const t of Object.keys(pl)){if(t===fr)continue;const on=t===to;arrow(P(pl[fr]),P(pl[t]),on,on?`go to ${t}`:'',t)}}
+ g.strokeStyle='#ff4f00';g.lineCap='round';g.lineWidth=3;
+ for(let j=Math.max(0,i-80);j<i;j++){if(C.trial[j]!==C.trial[i])continue;g.globalAlpha=(j-i+80)/80*.9;line(P(pts[j]),P(pts[j+1]))}
+ g.globalAlpha=1;const q=P(pts[i]);g.fillStyle='#ff4f00';g.strokeStyle=C.kind[i]==='walk'?'#fff':'#ff4f00';g.lineWidth=2;if(C.kind[i]==='walk'){g.beginPath();g.arc(q[0],q[1],9,0,7);g.fill();g.stroke()}else{const w=WHAT(i);g.fillStyle=WC[w];g.strokeStyle=w==='empty'?WC[w]:'#ff4f00';g.lineWidth=3;shape(q[0],q[1],13,w,w!=='empty')}g.lineWidth=2;
+ document.getElementById('cueglyph').textContent=C.cueb==='pyramid'?'▲ pyramid cue':C.cueb==='column'?'▮ column cue':'▮ block cue';document.getElementById('trial').textContent=`Trial ${C.trial[i]} of ${C.n_trials} · cheese in ${'AB'[C.ctx[i]]}`;
+ document.getElementById('now').textContent=C.txt[i];document.getElementById('tally').textContent=C.tally[i];
+ document.getElementById('eye').style.backgroundImage=`url(data:image/jpeg;base64,${C.ims[i]})`;
+ // mini map: true place in the maze (same colours as the floor)
+ const W=mini.width;mg.clearRect(0,0,W,W);for(let k=0;k<C.bxy.length;k+=3){mg.fillStyle=bcol[k];mg.fillRect(C.bxy[k][1]*(W-20)+8,(1-C.bxy[k][0])*(W-20)+8,4,4)}
+ mg.fillStyle='#ff4f00';mg.strokeStyle='#fff';mg.lineWidth=3;mg.beginPath();mg.arc(C.xy[i][1]*(W-20)+10,(1-C.xy[i][0])*(W-20)+10,10,0,7);mg.fill();mg.stroke();
+ scrub.value=i;trSel.value=C.trial.indexOf(C.trial[i])}
+const scrub=document.getElementById('scrub'),trSel=document.getElementById('tr');scrub.max=C.n-1;
+[...new Set(C.trial)].forEach(t=>{const o=document.createElement('option');o.value=C.trial.indexOf(t);o.textContent='Trial '+t;trSel.append(o)});
+function loop(ts){if(playing){acc+=(ts-last)/1000*12*(+document.getElementById('spd').value);const n=Math.floor(acc);if(n){acc-=n;i=Math.min(C.n-1,i+n);if(i===C.n-1)stop()}}last=ts;draw();requestAnimationFrame(loop)}
+const btn=document.getElementById('play');function stop(){playing=false;btn.textContent='Play'}btn.textContent='Pause';
+btn.addEventListener('click',()=>{if(i>=C.n-1)i=0;playing=!playing;btn.textContent=playing?'Pause':'Play'});
+scrub.addEventListener('input',()=>{i=+scrub.value});trSel.addEventListener('change',()=>{i=+trSel.value});
+document.getElementById('model').addEventListener('change',e=>{load(e.target.value);zoom=1;pan=[0,0]});
+const clampZ=z=>Math.max(.4,Math.min(12,z));
+function zoomAt(f,cx,cy){const nz=clampZ(zoom*f),r=nz/zoom;pan=[(pan[0]-(cx-Wd/2))*r+(cx-Wd/2),(pan[1]-(cy-Ht/2))*r+(cy-Ht/2)];zoom=nz}
+cv.addEventListener('wheel',e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY,e.shiftKey]);gest=null});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);const cur=[e.clientX,e.clientY,prev[2]];
+ if(ptrs.size===1){const dx=cur[0]-prev[0],dy=cur[1]-prev[1];if(prev[2]||e.shiftKey)pan=[pan[0]+dx,pan[1]+dy];else{yaw+=dx*0.01;pitch=Math.max(-0.2,Math.min(1.5,pitch+dy*0.01))}ptrs.set(e.pointerId,cur);return}
+ ptrs.set(e.pointerId,cur);const [p1,p2]=[...ptrs.values()];const mid=[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2],dist=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);
+ if(gest){const b=cv.getBoundingClientRect();zoomAt(dist/gest.dist,mid[0]-b.left,mid[1]-b.top);pan=[pan[0]+mid[0]-gest.mid[0],pan[1]+mid[1]-gest.mid[1]]}gest={mid,dist}});
+const up=e=>{ptrs.delete(e.pointerId);gest=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+document.getElementById('zin').addEventListener('click',()=>zoomAt(1.3,Wd/2,Ht/2));
+document.getElementById('zout').addEventListener('click',()=>zoomAt(1/1.3,Wd/2,Ht/2));
+document.getElementById('zre').addEventListener('click',()=>{zoom=1;pan=[0,0];yaw=.75;pitch=.5});
+document.getElementById('facts').innerHTML=C.facts.map(([a,b,c])=>`<div>${a}<b>${b}</b>${c}</div>`).join('');
+load('pc1');fit();draw();new ResizeObserver(()=>{fit();draw()}).observe(cv);requestAnimationFrame(loop);
+}</script></body></html>

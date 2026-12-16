@@ -70,10 +70,15 @@ class Eyes:
         self.head = A.KINDS[st["args"].get("impl", "ours")](st["args"]["method"]).cuda()
         self.head.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in st["model"].items()})
         self.head.eval()
-        tr = (A.Frames if self.pixels else A.Tokens)(st["args"]["train"])     # the reference views are the views the head was trained on
-        self.bank = A.lab.encode_eps(self.head, tr, range(tr.n)).reshape(-1, A.D)
+        bank_f = ROOT / f"checkpoints/pointmaze_split/{head}_bank.npz"
+        if bank_f.exists():                                      # 16 Dec: reference views saved with the head, so its train set isn't needed here
+            b = np.load(bank_f)
+            self.bank, self.bxy, self.byaw = torch.from_numpy(b["bank"]).float().cuda(), b["xy"], b["yaw"]
+        else:
+            tr = (A.Frames if self.pixels else A.Tokens)(st["args"]["train"])     # the reference views are the views the head was trained on
+            self.bank = A.lab.encode_eps(self.head, tr, range(tr.n)).reshape(-1, A.D)
+            self.bxy, self.byaw = tr.xy.reshape(-1, 2), tr.yaw.reshape(-1)
         self.head.eval()
-        self.bxy, self.byaw = tr.xy.reshape(-1, 2), tr.yaw.reshape(-1)
         d = ROOT / "data/pointmaze_ego" / food_data
         import h5py
         meta = json.load(open(d / "dino_s14_g2.json"))
@@ -344,9 +349,10 @@ class Walker:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--games", type=int, default=8)
+    ap.add_argument("--first-game", type=int, default=0, help="number of the first game (0 = game 1); seeds follow the game number")
     ap.add_argument("--trials", type=int, default=16)
     ap.add_argument("--looks", type=int, default=12)
-    ap.add_argument("--block", default="violet", choices=("violet", "white", "pyramid"), help="cue B: violet block, white block or white pyramid")
+    ap.add_argument("--block", default="violet", choices=("violet", "white", "pyramid", "column"), help="cue B: violet block, white block, white pyramid or white column")
     ap.add_argument("--ref-views", type=int, default=30000)
     ap.add_argument("--cond", default="learn_soph")
     ap.add_argument("--head", default="theirs_dino_mix_lam1", help="checkpoints/pointmaze_split/<head>.pt")
@@ -368,7 +374,7 @@ def main():
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     eyes, t0 = Eyes(a.head, a.food_data, not a.no_celebrate, a.flag), time.time()
-    w = Walker(eyes, 0, cue_b="pyramid" if a.block == "pyramid" else "block", celebrate=not a.no_celebrate, flag=a.flag)
+    w = Walker(eyes, 0, cue_b=a.block if a.block in ("pyramid", "column") else "block", celebrate=not a.no_celebrate, flag=a.flag)
     if a.block == "white":                                       # violet is also a wall colour
         g = w.env.obj_geoms[1]
         w.env.model.geom_rgba[g, :3] = 1.0
@@ -390,7 +396,7 @@ def main():
     print("food sense alone:", res["food_sense_test"], f"{time.time() - t0:.0f} s", flush=True)
     tmaze.world_outcome = lambda place, ctx, r, p_reward=0.98: (1 + w.cue["group"] if place == tmaze.C else 0,
                                                                  (1 if w.last.get("food") else 2) if place in tmaze.ARMS else 0)
-    for g in range(a.games):
+    for g in range(a.first_game, a.first_game + a.games):
         wr = np.random.default_rng(1000 + g)
         agent = tmaze.build(rng=np.random.default_rng(5000 + g), **TMAZE[a.cond])
         w.record, w.film, w.rec, trials = True, [], [], []       # 15 Dec: every game is filmed, not only the first

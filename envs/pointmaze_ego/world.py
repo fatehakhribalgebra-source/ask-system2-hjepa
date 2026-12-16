@@ -76,7 +76,7 @@ class EgoMaze:
         self.wall_h, self.eye = (0.75, 0.2) if walls == "paper" else (WALL_H, EYE)
         self.celebrate = celebrate                         # False: eating only shrinks the food, no flashing scene
         self.flag = flag                                   # 15 Dec: cheese with holes; a small flag rises out of it while it is eaten
-        self.cue_b = cue_b                                 # block (violet) or pyramid (white)
+        self.cue_b = cue_b                                 # block (violet), pyramid (white) or column (white)
         self.walls = walls                                 # region: one hue per region; stripes: every block its own pattern
         self.free = [tuple(c) for c in np.argwhere(~self.wall)]           # (row, col) cells
         self._region = {}
@@ -221,7 +221,8 @@ class EgoMaze:
                         for i in range(4))
         # cheese wedge: a triangular prism, 0.30 long, 0.22 wide, 0.16 high at the back
         wedge = "-.15 -.11 0  .15 -.11 0  -.15 -.11 .16  -.15 .11 0  .15 .11 0  -.15 .11 .16"
-        cue_b = ('<geom type="mesh" mesh="pyramid" rgba="1 1 1 1"' if self.cue_b == "pyramid" else
+        cue_b = ('<geom type="mesh" mesh="pyramid" rgba="1 1 1 1"' if self.cue_b == "pyramid" else   # 15 Dec: a white column (cylinder,
+                 '<geom type="cylinder" size=".12 .25" pos="0 0 .25" rgba="1 1 1 1"' if self.cue_b == "column" else   # 0.5 m tall, below the walls)
                  '<geom type="box" size=".13 .13 .13" pos="0 0 .13" rgba=".55 .2 .85 1"') + ' contype="1" conaffinity="1" friction="0 0 0" group="2"/>'
         holes, flag = "", ""
         if self.flag:
