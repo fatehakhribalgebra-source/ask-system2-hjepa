@@ -4,10 +4,13 @@ Per state (one frame every 5 env steps):
   content   frozen DINOv2 ViT-S/14 patch tokens as DINO-WM reads them (196 px -> 14 x 14 x 384); grid < 14 averages them
   geometry  one token from the frozen Push-T where head (train_geometry.py), any size: each stream has its own linear layer in
             and out, so content and geometry sizes do not have to match
-The 10-d embedded action is appended to every token of its state (DINO-WM), all tokens of the last 3 states go into ONE
-transformer with a block-causal mask (a state sees itself and the past), and the output at state t is the next state's content
-and geometry, both as a change added to the present one. Trained by teacher forcing: the mean squared error of each stream in
-units of that stream's variance, added with equal weight. Images only (DINO-WM's proprio input is left out).
+The embedded action is appended to every token of its state (DINO-WM). The shape is an LLM's: ONE decoder-only transformer over
+the token sequence of up to 5 states, pre-norm blocks (RMSNorm, SwiGLU, query-key norm), causal over time: a state's tokens see
+each other and the past, never the future. The output at state t is the next state's content and geometry, as a change added to
+the present one. Inputs at t: content, geometry and action up to t. The next content and geometry are only ever the target
+(check_world_model.py tests this). Trained by teacher forcing at every position, as an LLM: the squared error of each stream in
+units of its variance, added with equal weight. The 5-state context is the planner's horizon, so a planning rollout generates
+state after state from a key-value cache. Images only (DINO-WM's proprio input is left out).
 
 python experiments/pusht/world_model.py --geometry checkpoints/pusht/geo_resnet128_fp16.pt --tag joint
 -> checkpoints/pusht/<tag>.pt, <tag>_fp16.pt, results/pusht/joint/<tag>.json
@@ -28,9 +31,9 @@ import torchvision.transforms.functional as TF
 
 from experiments.mouse.encode_dino import load_dino
 from experiments.pusht.data import SKIP, Split, Windows
-from experiments.pusht.train_geometry import H, encode_idx, load_geometry, map_checks
+from experiments.pusht.train_geometry import encode_idx, load_geometry, map_checks
 
-HIST = H - 1
+HIST = 5                                                        # states the transformer can see; training windows are HIST + 1
 
 
 class Content:
@@ -52,29 +55,42 @@ class Content:
 
 
 class Block(nn.Module):
+    """pre-norm decoder block: attention (query-key norm) and SwiGLU."""
+
     def __init__(self, d, heads):
         super().__init__()
-        self.h = heads
-        self.n1, self.qkv, self.o = nn.LayerNorm(d), nn.Linear(d, 3 * d), nn.Linear(d, d)
-        self.n2, self.mlp = nn.LayerNorm(d), nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(), nn.Linear(4 * d, d))
+        self.h, k = heads, 64 * round(8 * d / 3 / 64)
+        self.n1, self.n2 = nn.RMSNorm(d), nn.RMSNorm(d)
+        self.qkv, self.o = nn.Linear(d, 3 * d, bias=False), nn.Linear(d, d, bias=False)
+        self.qn, self.kn = nn.RMSNorm(d // heads), nn.RMSNorm(d // heads)
+        self.up, self.down = nn.Linear(d, 2 * k, bias=False), nn.Linear(k, d, bias=False)
 
-    def forward(self, x, mask):
+    def forward(self, x, mask=None, past=None):
+        """past: (keys, values) of the earlier states; returns x and the extended cache."""
         B, N, D = x.shape
         q, k, v = self.qkv(self.n1(x)).reshape(B, N, 3, self.h, D // self.h).permute(2, 0, 3, 1, 4)
+        q, k = self.qn(q).to(v.dtype), self.kn(k).to(v.dtype)
+        if past is not None:
+            k, v = torch.cat([past[0], k], 2), torch.cat([past[1], v], 2)
         x = x + self.o(F.scaled_dot_product_attention(q, k, v, attn_mask=mask).transpose(1, 2).reshape(B, N, D))
-        return x + self.mlp(self.n2(x))
+        a, b = self.up(self.n2(x)).chunk(2, -1)
+        return x + self.down(F.silu(a) * b), (k, v)
 
 
 class WorldModel(nn.Module):
-    def __init__(self, grid=14, d_geo=128, d_con=384, width=384, depth=6, heads=6, act_emb=10):
+    def __init__(self, grid=14, d_geo=128, d_con=384, width=512, depth=12, heads=8, act_emb=64):
         super().__init__()
         self.cfg = dict(grid=grid, d_geo=d_geo, d_con=d_con, width=width, depth=depth, heads=heads, act_emb=act_emb)
         self.n = grid ** 2 + 1
-        self.act = nn.Linear(SKIP * 2, act_emb)
+        self.act = nn.Sequential(nn.Linear(SKIP * 2, act_emb), nn.SiLU(), nn.Linear(act_emb, act_emb))
         self.in_c, self.in_g = nn.Linear(d_con + act_emb, width), nn.Linear(d_geo + act_emb, width)
-        self.pos = nn.Parameter(torch.randn(1, HIST, self.n, width) * 0.02)
+        self.pos_t = nn.Parameter(torch.randn(1, HIST, 1, width) * 0.02)      # which state
+        self.pos_s = nn.Parameter(torch.randn(1, 1, self.n, width) * 0.02)    # which token of the state
         self.blocks = nn.ModuleList([Block(width, heads) for _ in range(depth)])
-        self.norm, self.out_c, self.out_g = nn.LayerNorm(width), nn.Linear(width, d_con), nn.Linear(width, d_geo)
+        for b in self.blocks:                                   # GPT-2's scaling of what is added to the residual stream
+            for q in (b.o, b.down):
+                nn.init.normal_(q.weight, std=0.02 / (2 * depth) ** 0.5)
+        self.norm, self.out_c, self.out_g = nn.RMSNorm(width), nn.Linear(width, d_con), nn.Linear(width, d_geo)
         for o in (self.out_c, self.out_g):                      # starts at "nothing changes"
             nn.init.zeros_(o.weight)
             nn.init.zeros_(o.bias)
@@ -87,29 +103,35 @@ class WorldModel(nn.Module):
         """raw content and geometry -> zero mean, one common scale per stream (distances keep their shape)."""
         return (c - self.c_mean) / self.c_std, (g - self.g_mean) / self.g_std
 
-    def forward(self, c, g, a):
-        """c (B, T, n - 1, Dc), g (B, T, Dg), both in units; a (B, T, 10) -> the next state's (c, g) at every t."""
-        B, T = g.shape[:2]
+    def tokens(self, c, g, a, t0=0):
+        """content (B, T, n - 1, Dc), geometry (B, T, Dg), action (B, T, 10) of states t0.. -> (B, T, n, width)"""
         e = self.act(a)
         x = torch.cat([self.in_c(torch.cat([c, e[:, :, None].expand(-1, -1, self.n - 1, -1)], -1)),
                        self.in_g(torch.cat([g, e], -1))[:, :, None]], 2)
-        x = (x + self.pos[:, :T]).flatten(1, 2)
-        mask = None if T == 1 else self.mask[:T * self.n, :T * self.n]
+        return x + self.pos_t[:, t0:t0 + g.shape[1]] + self.pos_s
+
+    def forward(self, c, g, a):
+        """states and actions 0..T-1 (in units) -> the predicted (c, g) of states 1..T."""
+        T = g.shape[1]
+        x = self.tokens(c, g, a).flatten(1, 2)
         for b in self.blocks:
-            x = b(x, mask)
+            x, _ = b(x, self.mask[:T * self.n, :T * self.n])
         x = self.norm(x).unflatten(1, (T, self.n))
         return c + self.out_c(x[:, :, :-1]), g + self.out_g(x[:, :, -1])
 
     def rollout(self, c, g, acts):
-        """one present state (B, n - 1, Dc), (B, Dg) and K actions (B, K, 10) -> predicted states 1..K."""
-        cs, gs = [c], [g]
+        """one present state (B, n - 1, Dc), (B, Dg) and K <= HIST actions (B, K, 10) -> predicted states 1..K, each made
+        from the model's own previous prediction (key-value cache: the past is computed once)."""
+        cs, gs, past = [], [], [None] * len(self.blocks)
         for k in range(acts.shape[1]):
-            lo = max(0, k + 1 - HIST)
-            cn, gn = self(torch.stack(cs[lo:], 1), torch.stack(gs[lo:], 1), acts[:, lo:k + 1])
-            cs.append(cn[:, -1])
-            gs.append(gn[:, -1])
-        return torch.stack(cs[1:], 1), torch.stack(gs[1:], 1)
-
+            x = self.tokens(c[:, None], g[:, None], acts[:, k:k + 1], k)[:, 0]
+            for i, b in enumerate(self.blocks):
+                x, past[i] = b(x, None, past[i])
+            x = self.norm(x)
+            c, g = c + self.out_c(x[:, :-1]), g + self.out_g(x[:, -1])
+            cs.append(c)
+            gs.append(g)
+        return torch.stack(cs, 1), torch.stack(gs, 1)
 
 def load_world_model(path):
     st = torch.load(path, map_location="cuda", weights_only=True)
@@ -154,9 +176,11 @@ def main():
     ap.add_argument("--tag", default="joint")
     ap.add_argument("--geometry", default="checkpoints/pusht/geo_resnet128_fp16.pt")
     ap.add_argument("--grid", type=int, default=14)
+    ap.add_argument("--width", type=int, default=512)
+    ap.add_argument("--depth", type=int, default=12)
     ap.add_argument("--steps", type=int, default=50000)
     ap.add_argument("--batch", type=int, default=32)
-    ap.add_argument("--lr", type=float, default=5e-4)
+    ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--warmup", type=int, default=1000)
     ap.add_argument("--eval-every", type=int, default=2500)
     ap.add_argument("--seed", type=int, default=0)
@@ -164,8 +188,8 @@ def main():
     torch.manual_seed(a.seed)
     tr, va = Split("train"), Split("val")
     content, geo = Content(a.grid), load_geometry(ROOT / a.geometry)
-    m = WorldModel(a.grid, geo.d).cuda()
-    opt = torch.optim.AdamW(m.parameters(), lr=a.lr)
+    m = WorldModel(a.grid, geo.d, width=a.width, depth=a.depth, heads=a.width // 64).cuda()
+    opt = torch.optim.AdamW(m.parameters(), lr=a.lr, betas=(0.9, 0.95), fused=True)
     ck, rs = ROOT / "checkpoints/pusht", ROOT / "results/pusht/joint"
     rs.mkdir(parents=True, exist_ok=True)
     full, start = ck / f"{a.tag}.pt", 0
@@ -194,7 +218,7 @@ def main():
             cv.append(c.half())
             gv.append(g)
         cv, gv = torch.cat(cv), torch.cat(gv)
-    data = Windows(tr, H, a.batch, a.seed + 1000 + start)
+    data = Windows(tr, HIST + 1, a.batch, a.seed + 1000 + start)
     print(f"{sum(p.numel() for p in m.parameters()) / 1e6:.1f} M parameters, {m.n} tokens per state", flush=True)
 
     def save(step):
@@ -213,7 +237,7 @@ def main():
             g = geo.encode(px)
         c, g = m.units(content(px), g.float())
         with torch.autocast("cuda", torch.bfloat16):
-            pc, pg = m(c[:, :-1], g[:, :-1], act)
+            pc, pg = m(c[:, :-1], g[:, :-1], act)                # the last state is never an input, only a target
         lc, lg = (pc.float() - c[:, 1:]).pow(2).mean(), (pg.float() - g[:, 1:]).pow(2).mean()
         opt.zero_grad(set_to_none=True)
         (lc + lg).backward()

@@ -1,3 +1,43 @@
 using 3d prop position use_3d_pos=False
 474498 train states, 418443 windows, 512 val states; encoder 5.3 M, predictor 6.8 M
 step 1  total 90.8964  pred 0.0122  svreg 0.9088  slow 0.5152  gate 0.1000  0.1 it/s
+step 500  total 1.8512  pred 0.1974  svreg 0.0165  slow 0.0432  gate 0.2015  17.6 it/s
+step 1000  total 0.8739  pred 0.2166  svreg 0.0066  slow 0.0388  gate 0.3035  20.3 it/s
+step 1500  total 0.2898  pred 0.1699  svreg 0.0012  slow 0.0338  gate 0.3947  21.4 it/s
+step 2000  total 0.3606  pred 0.2126  svreg 0.0015  slow 0.0353  gate 0.4538  22.0 it/s
+step 2500  total 0.5352  pred 0.2388  svreg 0.0030  slow 0.0369  gate 0.4951  22.3 it/s
+step 3000  total 0.2044  pred 0.1499  svreg 0.0005  slow 0.0342  gate 0.5312  22.6 it/s
+step 3500  total 0.1314  pred 0.0886  svreg 0.0004  slow 0.0214  gate 0.5545  22.8 it/s
+step 4000  total 0.1614  pred 0.1194  svreg 0.0004  slow 0.0305  gate 0.5706  22.9 it/s
+step 4500  total 0.0831  pred 0.0790  svreg 0.0000  slow 0.0204  gate 0.5906  23.0 it/s
+step 5000  total 0.1203  pred 0.1049  svreg 0.0002  slow 0.0227  gate 0.6015  23.1 it/s
+EVAL step 5000  minutes 3.609  agent_r2 0.630  block_xy_r2 0.835  block_angle_r2 0.062  goal_rho 0.697  agent_rho 0.546  block_rho 0.768  PR 4.853  pred_rel 0.022  copy_rel 0.070
+step 5500  total 0.3005  pred 0.1143  svreg 0.0019  slow 0.0251  gate 0.6090  22.1 it/s
+step 6000  total 0.2373  pred 0.1725  svreg 0.0006  slow 0.0217  gate 0.6121  22.3 it/s
+step 6500  total 0.0978  pred 0.0617  svreg 0.0004  slow 0.0155  gate 0.6159  22.4 it/s
+step 7000  total 0.0812  pred 0.0699  svreg 0.0001  slow 0.0236  gate 0.6148  22.5 it/s
+step 7500  total 0.1180  pred 0.0549  svreg 0.0006  slow 0.0161  gate 0.6159  22.6 it/s
+step 8000  total 0.1134  pred 0.0888  svreg 0.0002  slow 0.0170  gate 0.6160  22.7 it/s
+step 8500  total 0.1591  pred 0.1545  svreg 0.0000  slow 0.0332  gate 0.6180  22.8 it/s
+step 9000  total 0.1401  pred 0.1205  svreg 0.0002  slow 0.0269  gate 0.6201  22.8 it/s
+step 9500  total 0.1063  pred 0.0650  svreg 0.0004  slow 0.0160  gate 0.6196  22.9 it/s
+step 10000  total 0.0847  pred 0.0641  svreg 0.0002  slow 0.0152  gate 0.6185  22.9 it/s
+EVAL step 10000  minutes 7.268  agent_r2 0.747  block_xy_r2 0.873  block_angle_r2 0.157  goal_rho 0.752  agent_rho 0.581  block_rho 0.823  PR 4.921  pred_rel 0.015  copy_rel 0.067
+step 10500  total 0.0510  pred 0.0493  svreg 0.0000  slow 0.0158  gate 0.6190  22.9 it/s
+step 11000  total 0.0865  pred 0.0666  svreg 0.0002  slow 0.0153  gate 0.6196  22.9 it/s
+step 11500  total 0.1452  pred 0.0628  svreg 0.0008  slow 0.0343  gate 0.6200  23.0 it/s
+step 12000  total 0.0574  pred 0.0572  svreg 0.0000  slow 0.0210  gate 0.6189  23.0 it/s
+step 12500  total 0.0648  pred 0.0500  svreg 0.0001  slow 0.0226  gate 0.6189  23.0 it/s
+step 13000  total 0.0970  pred 0.0605  svreg 0.0004  slow 0.0279  gate 0.6182  23.1 it/s
+step 13500  total 0.0439  pred 0.0405  svreg 0.0000  slow 0.0186  gate 0.6228  23.1 it/s
+step 14000  total 0.1156  pred 0.1148  svreg 0.0000  slow 0.0265  gate 0.6227  23.1 it/s
+step 14500  total 0.0502  pred 0.0488  svreg 0.0000  slow 0.0206  gate 0.6255  23.2 it/s
+step 15000  total 0.0473  pred 0.0375  svreg 0.0001  slow 0.0170  gate 0.6259  23.2 it/s
+EVAL step 15000  minutes 10.774  agent_r2 0.794  block_xy_r2 0.893  block_angle_r2 0.302  goal_rho 0.763  agent_rho 0.571  block_rho 0.834  PR 5.179  pred_rel 0.015  copy_rel 0.069
+step 15500  total 0.0427  pred 0.0423  svreg 0.0000  slow 0.0148  gate 0.6305  23.2 it/s
+step 16000  total 0.0530  pred 0.0528  svreg 0.0000  slow 0.0196  gate 0.6326  23.2 it/s
+step 16500  total 0.0391  pred 0.0390  svreg 0.0000  slow 0.0154  gate 0.6359  23.2 it/s
+step 17000  total 0.0599  pred 0.0412  svreg 0.0002  slow 0.0293  gate 0.6377  22.0 it/s
+step 17500  total 0.0709  pred 0.0338  svreg 0.0004  slow 0.0130  gate 0.6414  20.3 it/s
+step 18000  total 0.0667  pred 0.0432  svreg 0.0002  slow 0.0322  gate 0.6458  19.0 it/s
+step 18500  total 0.0729  pred 0.0704  svreg 0.0000  slow 0.0250  gate 0.6487  18.2 it/s
