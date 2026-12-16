@@ -15,7 +15,7 @@ Question: does planning on geometry + content do better than on geometry only?
 | geometry head alone with its own small predictor | 96.7 % |
 | joint 7x7, geometry only | 96.7 % |
 | joint 7x7, geometry + content (w = 1) | 96.7 % |
-| joint 7x7, content only | 81 % on the first 100 tasks; the rest in `results/pusht/planning/joint7_content.json` |
+| joint 7x7, content only | 77.3 % (116 of 150) |
 | paper, Slow SVReg (mean of six trained models) | 87.3 % |
 
 Caveats: one trained model per row against the paper's six; the paper does not state its goal distance (25 is the lab code's default); near the ceiling,
@@ -23,6 +23,7 @@ so the standard test has little room to show a gain from content. First head (re
 
 ## Left to do
 1. Goals twice as far (50 steps; agreed with Fateh, reported apart from the standard test): `head_alone_goal50`, `joint7_{geometry,both,content}_goal50`.
+   `preview_joint7_*_goal50` is only a quick look (first 16 tasks of seed 100, its own noise), not part of these results.
    `scripts/runs_2026-12-16/plan_joint.ps1 -Tag joint7` skips every finished batch of 50 tasks and goes on. About 20-30 min per batch at 25 steps, longer at 50.
 2. 14x14 content tokens: a short safety run, then `python experiments/pusht/world_model.py --tag joint14 --grid 14 --width 512 --depth 8`
    (estimate 4-5 h, 8 GB GPU), then `plan_joint.ps1 -Tag joint14` (about 3x slower than 7x7, roughly 3 h or more per score). Training and all its planning may not
