@@ -2,7 +2,9 @@
 
 Recipe of experiments/pointmaze_ego/train_paper_alone.py --method slow --impl lab (the ResNet head kept on 15 Dec), with the
 PushT settings of arXiv 2611.35007 (Table 6, App. C.2) in place of the maze ones:
-  encoder    pre-activation ResNet, 5 stages, GroupNorm, GeM readout with p = 1 at the start (system2/slow_svreg.Encoder), D = 128
+  encoder    --enc lab: the lab's own PushT ResNet (SmallResNetGeM: 5 blocks, GroupNorm, GeM with p = 1 at the start, LayerNorm on the
+             output), as --impl lab on PointMaze. --enc repo: system2/slow_svreg.Encoder, no LayerNorm on the output; the first
+             run (geo_resnet128): latent std 2.7, so SVReg was idle, and the head alone planned at 37 % (the paper: 87 %)
   predictor  the lab's block-causal ViT, depth 6, 3-frame history, 10-d action embedding, gated residual with c0 = 0.1
   loss       pred (mean over D) + lam * SVReg + (1 / lam) * slowness of the last 1/8 of z; no stop-gradient
   training   lam 100, Adam 1e-4 (encoder), AdamW 5e-4 (predictor), 50k steps x batch 32, 470k frames
@@ -57,29 +59,30 @@ class GeometryPredictor(nn.Module):
 
 
 class Geometry(nn.Module):
-    def __init__(self, d=128):
+    def __init__(self, d=128, enc="lab"):
         super().__init__()
-        self.d, self.enc, self.pred = d, Encoder(d), GeometryPredictor(d)
+        self.d, self.lab, self.pred = d, enc == "lab", GeometryPredictor(d)
+        self.enc = lab_code("encoder/resnet.py", "lab_resnet").SmallResNetGeM(dim=d, gem_p=1.0) if self.lab else Encoder(d)
 
     def encode(self, px):
         """uint8 (..., 224, 224, 3) -> (..., D)"""
         x = px.reshape(-1, *px.shape[-3:]).permute(0, 3, 1, 2).float() / 255
-        return self.enc(x).reshape(*px.shape[:-3], self.d)
+        return self.enc(x * 2 - 1 if self.lab else x).reshape(*px.shape[:-3], self.d)
 
 
 def load_geometry(path):
     st = torch.load(path, map_location="cuda", weights_only=True)
-    m = Geometry(st["d"]).cuda()
+    m = Geometry(st["d"], st.get("enc", "repo")).cuda()
     m.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in st["model"].items()})
     return m.eval().requires_grad_(False)
 
 
-def loss_fn(m, px, act, lam):
+def loss_fn(m, px, act, lam, total=False):
     with torch.autocast("cuda", torch.bfloat16):
         z = m.encode(px)
         zh = m.pred(z[:, :-1], act)
     z, zh = z.float(), zh.float()
-    pred = (zh - z[:, 1:]).pow(2).mean()                        # the lab's loss scale: nn.MSELoss
+    pred = (zh - z[:, 1:]).pow(2).mean() * (m.d if total else 1)     # mean over D = the lab's nn.MSELoss; total = the paper's norm
     reg, slow = svreg(z.reshape(-1, m.d), 256), slowness(z[..., -(m.d // 8):])
     return pred + lam * reg + slow / lam, dict(pred=pred, svreg=reg, slow=slow, gate=m.pred.c.abs().mean())
 
@@ -133,6 +136,8 @@ def evaluate(m, tr, va, fit):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="geo_resnet128")
+    ap.add_argument("--enc", default="lab", choices=("lab", "repo"))
+    ap.add_argument("--sum-loss", action="store_true", help="prediction loss summed over the latent, not averaged")
     ap.add_argument("--dim", type=int, default=128)
     ap.add_argument("--steps", type=int, default=50000)
     ap.add_argument("--batch", type=int, default=32)
@@ -147,7 +152,8 @@ def main():
     tr, va = Split("train"), Split("val")
     data = Windows(tr, H, a.batch, a.seed)
     fit = np.sort(np.random.default_rng(123).choice(tr.n, min(6000, tr.n), replace=False))
-    m = Geometry(a.dim).cuda()
+    torch.cuda.set_per_process_memory_fraction(0.75)            # 12 of 16 GB: stop with an error, never crowd the PC
+    m = Geometry(a.dim, a.enc).cuda()
     opts = [torch.optim.Adam(m.enc.parameters(), lr=a.enc_lr), torch.optim.AdamW(m.pred.parameters(), lr=a.lr)]
     ck, rs = ROOT / "checkpoints/pusht", ROOT / "results/pusht/geometry"
     ck.mkdir(parents=True, exist_ok=True)
@@ -167,14 +173,14 @@ def main():
 
     def save(step):
         tmp = ck / f"{a.tag}.tmp"
-        torch.save(dict(model=m.state_dict(), opts=[o.state_dict() for o in opts], step=step, d=a.dim), tmp)
+        torch.save(dict(model=m.state_dict(), opts=[o.state_dict() for o in opts], step=step, d=a.dim, enc=a.enc), tmp)
         tmp.replace(full)
         half = {k: v.half() if v.is_floating_point() else v for k, v in m.state_dict().items()}
-        torch.save(dict(model=half, step=step, d=a.dim, args=vars(a)), ck / f"{a.tag}_fp16.pt")
+        torch.save(dict(model=half, step=step, d=a.dim, enc=a.enc, args=vars(a)), ck / f"{a.tag}_fp16.pt")
 
     t0 = time.time()
     for step in range(start + 1, a.steps + 1):
-        total, parts = loss_fn(m, *data.next(), a.lam)
+        total, parts = loss_fn(m, *data.next(), a.lam, a.sum_loss)
         for o in opts:
             o.zero_grad(set_to_none=True)
         total.backward()
