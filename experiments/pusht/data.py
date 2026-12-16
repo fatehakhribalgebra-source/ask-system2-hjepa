@@ -1,10 +1,10 @@
-"""DINO-WM's Push-T data (pusht_noise), cached as raw frames, one every 5 env steps. 16 Dec 2026.
+"""DINO-WM's Push-T data (pusht_noise), one frame every 5 env steps, held in RAM as lossless PNG (3 GB, not 70). 16 Dec 2026.
 
 Source: gaoyuezhou/dino_wm on Hugging Face, byte-identical to the OSF release (sha256 442f5dee...). Nothing is added to it.
 One model step = 5 env steps (DINO-WM's frameskip), so frames 0, 5, 10, ... of each episode are kept (the paper's 470k frames)
 and the action of one model step is the 5 relative actions after it (10 numbers, normalised with DINO-WM's statistics).
 
-python experiments/pusht/data.py            # data/pusht_noise/{train,val} -> data/pusht_s5/{train,val}.u8 + .npz
+python experiments/pusht/data.py            # data/pusht_noise/{train,val} -> data/pusht_s5/{train,val}.bin + .npz
 """
 import argparse
 import pickle
@@ -15,30 +15,26 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-import torch
+import torch                                                    # before cv2 / decord, or its DLLs fail to load on Windows
+import cv2
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC, DST = ROOT.parent / "data" / "pusht_noise", ROOT / "data" / "pusht_s5"
 SKIP, IMG = 5, 224
-FRAME = IMG * IMG * 3
 ACTION_MEAN = np.array([-0.0087, 0.0068], np.float32)         # datasets/pusht_dset.py of DINO-WM
 ACTION_STD = np.array([0.2019, 0.2002], np.float32)
 
 
 def decode(job):
-    """one episode: every 5th frame, written to its own place in the big file."""
-    import cv2
+    """one episode: every 5th frame as PNG bytes (the channel order is the same after encoding and decoding)."""
     import decord
-    mp4, out, first, n = job
+    mp4, n = job
     v = decord.VideoReader(str(mp4), num_threads=1)
     assert len(v) >= (n - 1) * SKIP + 1, (mp4, len(v), n)
     x = v.get_batch(list(range(0, n * SKIP, SKIP))).asnumpy()
     if x.shape[1:3] != (IMG, IMG):
         x = np.stack([cv2.resize(f, (IMG, IMG), interpolation=cv2.INTER_AREA) for f in x])
-    with open(out, "r+b") as f:
-        f.seek(first * FRAME)
-        f.write(x.astype(np.uint8).tobytes())
-    return n
+    return [cv2.imencode(".png", f, [cv2.IMWRITE_PNG_COMPRESSION, 1])[1].tobytes() for f in x.astype(np.uint8)]
 
 
 def prepare(split, workers):
@@ -60,17 +56,18 @@ def prepare(split, workers):
         a[:k] = act[e, :k]
         A[off[e]:off[e + 1]] = a.reshape(n[e], -1)              # the last one can be padded; windows never use it
     DST.mkdir(parents=True, exist_ok=True)
-    out = DST / f"{split}.u8"
-    with open(out, "wb") as f:
-        f.truncate(int(off[-1]) * FRAME)
-    jobs = [(d / "obses" / f"episode_{e:03d}.mp4", out, int(off[e]), int(n[e])) for e in range(len(ln))]
-    t0 = time.time()
-    with ProcessPoolExecutor(workers) as ex:
-        for k, _ in enumerate(ex.map(decode, jobs, chunksize=16), 1):
+    jobs = [(d / "obses" / f"episode_{e:03d}.mp4", int(n[e])) for e in range(len(ln))]
+    size, t0 = [], time.time()
+    with ProcessPoolExecutor(workers) as ex, open(DST / f"{split}.bin", "wb") as f:
+        for k, ep in enumerate(ex.map(decode, jobs, chunksize=16), 1):
+            for b in ep:
+                f.write(b)
+                size.append(len(b))
             if k % 1000 == 0 or k == len(jobs):
                 print(f"{split}: {k}/{len(jobs)} episodes, {(time.time() - t0) / 60:.1f} min", flush=True)
-    np.savez(DST / f"{split}.npz", state=S, action=A, off=off, ep_len=ln)     # written last = complete
-    print(f"{split}: {len(ln)} episodes, {off[-1]} states, {off[-1] * FRAME / 2 ** 30:.0f} GB", flush=True)
+    assert len(size) == off[-1]
+    np.savez(DST / f"{split}.npz", state=S, action=A, off=off, ep_len=ln, byte=np.r_[0, np.cumsum(size)])     # last = complete
+    print(f"{split}: {len(ln)} episodes, {off[-1]} states, {sum(size) / 1e9:.2f} GB", flush=True)
 
 
 class Split:
@@ -79,27 +76,22 @@ class Split:
     def __init__(self, split):
         z = np.load(DST / f"{split}.npz")
         self.state, self.action, self.off, self.ep_len = z["state"], z["action"], z["off"], z["ep_len"]
-        self.path, self.n = DST / f"{split}.u8", len(self.state)
+        self.byte, self.png, self.n = z["byte"], np.fromfile(DST / f"{split}.bin", np.uint8), len(self.state)
 
     def starts(self, h):
         """first index of every window of h states inside one episode."""
         return np.concatenate([np.arange(a, b - h + 1) for a, b in zip(self.off[:-1], self.off[1:]) if b - a >= h])
 
-    def frames(self, i, k=1, f=None):
+    def frames(self, i, k=1):
         """k consecutive states from i: uint8 (k, 224, 224, 3)."""
-        if f is None:
-            with open(self.path, "rb") as g:
-                return self.frames(i, k, g)
-        f.seek(int(i) * FRAME)
-        return np.frombuffer(f.read(k * FRAME), np.uint8).reshape(k, IMG, IMG, 3)
+        return np.stack([cv2.imdecode(self.png[self.byte[j]:self.byte[j + 1]], cv2.IMREAD_COLOR) for j in range(i, i + k)])
 
     def pick(self, idx):
-        with open(self.path, "rb") as f:
-            return np.stack([self.frames(i, 1, f)[0] for i in idx])
+        return np.stack([self.frames(i)[0] for i in idx])
 
 
 class Windows:
-    """endless random windows, read from disk by threads: uint8 frames (B, h, 224, 224, 3) and actions (B, h - 1, 10)."""
+    """endless random windows, decoded by threads: uint8 frames (B, h, 224, 224, 3) and actions (B, h - 1, 10)."""
 
     def __init__(self, split, h, batch, seed=0, threads=6, depth=12):
         self.s, self.h, self.batch, self.starts = split, h, batch, split.starts(h)
@@ -109,12 +101,11 @@ class Windows:
 
     def _work(self, rng):
         try:
-            with open(self.s.path, "rb", buffering=0) as f:
-                while True:
-                    i = self.starts[rng.integers(0, len(self.starts), self.batch)]
-                    x = np.stack([self.s.frames(j, self.h, f) for j in i])
-                    a = np.stack([self.s.action[j:j + self.h - 1] for j in i])
-                    self.q.put((torch.from_numpy(x).pin_memory(), torch.from_numpy(a).pin_memory()))
+            while True:
+                i = self.starts[rng.integers(0, len(self.starts), self.batch)]
+                x = np.stack([self.s.frames(j, self.h) for j in i])
+                a = np.stack([self.s.action[j:j + self.h - 1] for j in i])
+                self.q.put((torch.from_numpy(x).pin_memory(), torch.from_numpy(a).pin_memory()))
         except Exception as e:                                  # a dead reader must stop the run, not hang it
             self.q.put(e)
 

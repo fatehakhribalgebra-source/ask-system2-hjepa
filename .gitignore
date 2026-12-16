@@ -16,3 +16,8 @@ third_party/
 
 logs/save_before_reset*.log
 logs/final_runs_before_reset*.log
+
+# Push-T: full checkpoints with optimiser state stay local, the fp16 ones are pushed
+checkpoints/pusht/*.pt
+!checkpoints/pusht/*_fp16.pt
+checkpoints/pusht/*.tmp
