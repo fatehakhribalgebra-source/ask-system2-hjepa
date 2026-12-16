@@ -174,7 +174,7 @@ def evaluate(m, cv, gv, va, K=5):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="joint")
-    ap.add_argument("--geometry", default="checkpoints/pusht/geo_resnet128_fp16.pt")
+    ap.add_argument("--geometry", default="checkpoints/pusht/geo_lab128_fp16.pt")
     ap.add_argument("--grid", type=int, default=14)
     ap.add_argument("--width", type=int, default=512)
     ap.add_argument("--depth", type=int, default=12)
