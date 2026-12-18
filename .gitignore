@@ -21,3 +21,7 @@ logs/final_runs_before_reset*.log
 checkpoints/pusht/*.pt
 !checkpoints/pusht/*_fp16.pt
 checkpoints/pusht/*.tmp
+
+# AntMaze comparison: full checkpoints stay local, the fp16 ones are pushed
+checkpoints/antmaze_compare/*.pt
+!checkpoints/antmaze_compare/*_fp16.pt
